@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Sound of Thunder · Comprehension Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* === THEME ===
+   Time Safari, Inc.: a prehistoric jungle seen from a steel time machine.
+   Colors come from the butterfly (green, gold, black). The mastery bar is
+   the Path: a metal walkway that floats above the jungle floor. The time
+   dial counts down the years left on the trip home as questions are mastered. */
+:root {
+  --jungle-deep: #08140e;
+  --jungle: #0f2419;
+  --fern: #1c3d2a;
+  --on-dark: #e9f0e6;
+  --on-dark-muted: #9fb6a4;
+  --gold: #d4a72c;
+  --gold-soft: #f6ecc9;
+  --green: #2f7d4f;
+  --card: #fbfaf5;
+  --ink: #141a16;
+  --muted: #5d6a61;
+  --line: #d9ddd3;
+  --soft: #eff2ea;
+  --steel-1: #e7ebee;
+  --steel-2: #9aa5ad;
+  --good: #23683f;
+  --good-bg: #dfeee3;
+  --bad: #a33121;
+  --bad-bg: #f7e0da;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 16px 38px rgba(0,0,0,.35);
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background-color: var(--jungle-deep);
+  background-image:
+    radial-gradient(70% 40% at 12% 0%, rgba(212,167,44,.10), transparent 70%),
+    radial-gradient(60% 50% at 100% 30%, rgba(47,125,79,.22), transparent 70%),
+    repeating-linear-gradient(115deg, rgba(255,255,255,.015) 0 3px, transparent 3px 26px),
+    repeating-linear-gradient(65deg, rgba(0,0,0,.12) 0 2px, transparent 2px 34px),
+    linear-gradient(180deg, var(--fern) 0%, var(--jungle) 40%, var(--jungle-deep) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 22px 16px 48px;
+}
+
+.hidden { display: none !important; }
+
+/* === HEADER === */
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  color: var(--on-dark);
+}
+
+.kicker {
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 6px;
+}
+
+.title {
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: 54px;
+  line-height: .95;
+  font-weight: 400;
+  letter-spacing: .02em;
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 15px;
+  color: var(--on-dark-muted);
+  margin: 6px 0 0;
+}
+
+.btn-ghost {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  background: transparent;
+  border: 1px solid rgba(233,240,230,.35);
+  color: var(--on-dark);
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* === TIME DIAL === */
+.dial {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: linear-gradient(180deg, #1b2620, #0c130f);
+  border: 1px solid rgba(212,167,44,.35);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  color: var(--on-dark-muted);
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.dial b {
+  font-size: 18px;
+  color: var(--gold);
+  letter-spacing: .04em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* === CARDS & BUTTONS === */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 20px;
+}
+
+.btn {
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 20px;
+  cursor: pointer;
+  background: var(--ink);
+  color: #fff;
+  width: 100%;
+}
+
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+
+.btn-gold { background: var(--gold); color: var(--ink); }
+
+.btn-secondary {
+  background: var(--soft);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.btn + .btn { margin-top: 10px; }
+
+/* === START SCREEN === */
+.lead { font-size: 16px; margin: 0 0 18px; }
+
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.chip {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--muted);
+  cursor: pointer;
+  text-align: left;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--jungle);
+  border-color: var(--jungle);
+  color: #fff;
+}
+
+.count-note { font-size: 14px; color: var(--muted); margin: 0 0 18px; }
+
+/* === QUIZ SCREEN === */
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--on-dark-muted);
+  margin-bottom: 10px;
+}
+
+.pill {
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  background: rgba(212,167,44,.12);
+  border: 1px solid rgba(212,167,44,.45);
+  border-radius: 999px;
+  padding: 4px 10px;
+  color: var(--gold);
+}
+
+/* The Path: a steel walkway floating above the jungle floor */
+.path { margin-bottom: 18px; }
+
+.path-track {
+  position: relative;
+  height: 12px;
+  border-radius: 3px;
+  background: rgba(233,240,230,.10);
+  box-shadow: 0 7px 0 -3px rgba(0,0,0,.45);   /* its shadow on the ground below */
+  overflow: hidden;
+}
+
+.path-fill {
+  height: 100%;
+  width: 0%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 22px, rgba(0,0,0,.18) 22px 24px),
+    linear-gradient(180deg, var(--steel-1), var(--steel-2));
+  transition: width .5s ease;
+}
+
+.path-label { font-size: 13px; color: var(--on-dark-muted); margin-top: 10px; }
+
+.section-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #6b5210;
+  background: var(--gold-soft);
+  border-radius: 6px;
+  padding: 3px 8px;
+  margin-bottom: 12px;
+}
+
+.question {
+  font-size: 21px;
+  line-height: 1.35;
+  font-weight: 700;
+  margin: 0 0 18px;
+}
+
+.options {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.option {
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.option:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.option .letter {
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--soft);
+  border: 1px solid var(--line);
+}
+
+.option .text { padding-top: 2px; }
+
+.option.is-locked { cursor: default; }
+
+.option.is-correct { border-color: var(--good); background: var(--good-bg); }
+.option.is-correct .letter { background: var(--good); border-color: var(--good); color: #fff; }
+
+.option.is-wrong { border-color: var(--bad); background: var(--bad-bg); }
+.option.is-wrong .letter { background: var(--bad); border-color: var(--bad); color: #fff; }
+
+.option.is-faded { opacity: .5; }
+
+.tag { display: block; font-size: 12px; font-weight: 700; margin-top: 4px; }
+.is-correct .tag { color: var(--good); }
+.is-wrong .tag { color: var(--bad); }
+
+.feedback {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.feedback.good { background: var(--good-bg); color: var(--good); }
+.feedback.bad { background: var(--bad-bg); color: var(--bad); }
+
+.next-wrap { margin-top: 14px; }
+
+/* === ROUND & FINISH SCREENS === */
+.big {
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: .02em;
+  margin: 0 0 10px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 18px 0 20px;
+}
+
+.stat {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 10px;
+  text-align: center;
+}
+
+.stat b { display: block; font-size: 24px; line-height: 1.1; }
+.stat span { font-size: 12px; color: var(--muted); }
+
+.field {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  margin-bottom: 12px;
+}
+
+.send-note { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+
+.copied {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--good);
+  margin: 8px 0 0;
+  min-height: 20px;
+}
+
+.foot {
+  text-align: center;
+  font-size: 12px;
+  color: var(--on-dark-muted);
+  margin-top: 26px;
+}
+
+/* === PHONE === */
+@media (max-width: 420px) {
+  .title { font-size: 44px; }
+  .question { font-size: 19px; }
+  .card { padding: 18px 16px; }
+  .big { font-size: 34px; }
+  .stat b { font-size: 20px; }
+  .dial b { font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div>
+      <p class="kicker">ACI · Grade 9 · Exam 2</p>
+      <h1 class="title">A Sound of Thunder</h1>
+      <p class="subtitle">Ray Bradbury · Comprehension</p>
+    </div>
+    <button class="btn-ghost hidden" id="menuBtn" type="button">Menu</button>
+  </header>
+
+  <!-- === START === -->
+  <section id="startScreen" class="card">
+    <p class="lead">Answer every question. Any question you miss comes back in the next round until you get it right.</p>
+    <p class="label">Parts of the story</p>
+    <div class="chips" id="sectionChips"></div>
+    <p class="count-note" id="countNote"></p>
+    <button class="btn" id="startBtn" type="button">Start</button>
+  </section>
+
+  <!-- === QUIZ === -->
+  <section id="quizScreen" class="hidden">
+    <div class="dial">
+      <span>Years left on the trip home</span>
+      <b id="dialYears">60,000,000</b>
+    </div>
+    <div class="status">
+      <span class="pill" id="roundPill">Round 1</span>
+      <span id="qCounter">Question 1 of 1</span>
+    </div>
+    <div class="path">
+      <div class="path-track"><div class="path-fill" id="pathFill"></div></div>
+      <div class="path-label" id="pathLabel">Mastered 0 of 0</div>
+    </div>
+    <div class="card">
+      <span class="section-tag" id="sectionTag"></span>
+      <h2 class="question" id="questionText"></h2>
+      <ul class="options" id="options"></ul>
+      <div id="feedback" aria-live="polite"></div>
+      <div class="next-wrap hidden" id="nextWrap">
+        <button class="btn" id="nextBtn" type="button">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- === ROUND COMPLETE === -->
+  <section id="roundScreen" class="card hidden">
+    <h2 class="big" id="roundTitle">Round 1 complete</h2>
+    <p class="lead" id="roundText"></p>
+    <div class="stats">
+      <div class="stat"><b id="rsRight">0</b><span>right this round</span></div>
+      <div class="stat"><b id="rsLeft">0</b><span>to practice again</span></div>
+      <div class="stat"><b id="rsMastered">0</b><span>mastered</span></div>
+    </div>
+    <button class="btn" id="nextRoundBtn" type="button">Start the next round</button>
+  </section>
+
+  <!-- === FINISH / REPORT === -->
+  <section id="finishScreen" class="card hidden">
+    <h2 class="big" id="finishTitle">All questions mastered</h2>
+    <p class="lead" id="finishText"></p>
+    <div class="stats">
+      <div class="stat"><b id="fsFirst">0</b><span>right first time</span></div>
+      <div class="stat"><b id="fsRounds">0</b><span>rounds</span></div>
+      <div class="stat"><b id="fsTotal">0</b><span>questions</span></div>
+    </div>
+
+    <p class="label">Send to my teacher</p>
+    <p class="send-note">Type your name, copy your report, then open WhatsApp and paste it.</p>
+    <input class="field" id="studentName" type="text" placeholder="Your full name" autocomplete="name">
+    <button class="btn btn-gold" id="copyBtn" type="button">Copy my report</button>
+    <button class="btn btn-secondary" id="waBtn" type="button" disabled>Open WhatsApp</button>
+    <p class="copied" id="copiedMsg" aria-live="polite"></p>
+
+    <button class="btn btn-secondary" id="againBtn" type="button" style="margin-top:14px">Start again</button>
+  </section>
+
+  <p class="foot">Based on "A Sound of Thunder" by Ray Bradbury</p>
+</div>
+
+<script>
+/* === CONSTANTS === */
+const TEACHER_WHATSAPP = "905053613335";
+const EXAM_MINUTES = 0;          // no timer in this quiz
+const TRIP_YEARS = 60000000;     // the safari goes back about sixty million years
+
+/* === DATA ===
+   All content lives here. Each question: { id, section, question, answer, wrong: [3] }.
+   Sections follow the story in order. Every option is written for its own
+   question. The correct answer's position is balanced across A–D every round. */
+const APP = {
+  title: "A Sound of Thunder — Comprehension Quiz",
+  school: "ACI",
+  grade: 9,
+  folder: "aci-9-sound-of-thunder-comprehension",
+  book: "\"A Sound of Thunder\" by Ray Bradbury",
+  sections: [
+    { id: "office", label: "The Time Safari office", chip: "The office" },
+    { id: "path", label: "The Path and the rules", chip: "The Path & the rules" },
+    { id: "hunt", label: "The Tyrannosaurus", chip: "The hunt" },
+    { id: "return", label: "Back in 2055", chip: "Back in 2055" }
+  ],
+  questions: [
+    /* --- The Time Safari office --- */
+    { id: "q01", section: "office",
+      question: "In what year does the story begin?",
+      answer: "2055",
+      wrong: ["2015", "2155", "1952"] },
+    { id: "q02", section: "office",
+      question: "What does Time Safari, Inc. sell to its customers?",
+      answer: "Hunting trips to any year in the past",
+      wrong: ["Sightseeing trips to the distant future", "Guided tours of a dinosaur museum", "Visits to meet famous people in history"] },
+    { id: "q03", section: "office",
+      question: "How much does Eckels pay for the safari?",
+      answer: "Ten thousand dollars",
+      wrong: ["One thousand dollars", "Fifty thousand dollars", "One million dollars"] },
+    { id: "q04", section: "office",
+      question: "What does the official say the company guarantees?",
+      answer: "Nothing at all, except the dinosaurs",
+      wrong: ["A safe return home for every hunter", "A dinosaur trophy to take back home", "All the money back if a hunter is hurt"] },
+    { id: "q05", section: "office",
+      question: "Who won the presidential election the day before the safari?",
+      answer: "Keith",
+      wrong: ["Deutscher", "Kramer", "Billings"] },
+    { id: "q06", section: "office",
+      question: "How does the official describe Deutscher?",
+      answer: "A militarist who would have brought a dictatorship",
+      wrong: ["A peaceful leader who would have ended all wars", "A scientist who would have banned time travel", "A rich hunter who would have bought the company"] },
+    { id: "q07", section: "office",
+      question: "What did some callers say they would do if Deutscher won?",
+      answer: "Escape into the past and live in 1492",
+      wrong: ["Leave the country and live in Europe", "Escape into the future and live in 2155", "Hide in the jungle and live as hunters"] },
+    { id: "q08", section: "office",
+      question: "What must Eckels sign before the trip?",
+      answer: "A release saying the company is not responsible for him",
+      wrong: ["A promise to pay for any damage to the Time Machine", "A contract to give his trophy to the company", "A form agreeing never to tell anyone about the trip"] },
+    { id: "q09", section: "office",
+      question: "According to the official, who was killed on safaris the year before?",
+      answer: "Six Safari leaders and a dozen hunters",
+      wrong: ["A dozen Safari leaders and six hunters", "Nobody, because the safaris are completely safe", "One Safari leader and two hunters"] },
+    { id: "q10", section: "office",
+      question: "Which animals has Eckels hunted before?",
+      answer: "Tiger, wild boar, buffalo, and elephant",
+      wrong: ["Lion, bear, wolf, and crocodile", "Deer, rabbit, duck, and fox", "Rhino, leopard, zebra, and giraffe"] },
+
+    /* --- The Path and the rules --- */
+    { id: "q11", section: "path",
+      question: "How far back in time does the safari travel?",
+      answer: "About sixty million years",
+      wrong: ["About six thousand years", "About six million years", "About six hundred million years"] },
+    { id: "q12", section: "path",
+      question: "What is special about the Path?",
+      answer: "It floats six inches above the ground",
+      wrong: ["It is buried six inches under the ground", "It glows red so hunters can see it at night", "It moves the hunters along by itself"] },
+    { id: "q13", section: "path",
+      question: "Why did Time Safari build the Path?",
+      answer: "To stop hunters from touching the world of the past",
+      wrong: ["To lead hunters quickly to the best hunting spots", "To protect hunters from attacks by the dinosaurs", "To stop the Time Machine from sinking in the swamp"] },
+    { id: "q14", section: "path",
+      question: "What is the penalty if a hunter disobeys Travis's instructions?",
+      answer: "Another ten thousand dollars and possible government action",
+      wrong: ["Being left alone in the past for the rest of his life", "Losing his gun and watching the hunt from the Machine", "A lifetime ban from every Time Safari trip in the future"] },
+    { id: "q15", section: "path",
+      question: "Why do the hunters wear oxygen helmets?",
+      answer: "So they do not bring their bacteria into the ancient air",
+      wrong: ["Because the ancient air has too little oxygen to breathe", "So the dinosaurs cannot smell them in the jungle", "Because the ancient air is full of poisonous volcanic gas"] },
+    { id: "q16", section: "path",
+      question: "Why does Travis say that killing even one mouse is dangerous?",
+      answer: "All the animals and people that would come from it could be lost",
+      wrong: ["The mouse could carry a disease back to the year 2055", "The sound of the shot could scare the Tyrannosaurus away", "The government would close Time Safari for killing it"] },
+    { id: "q17", section: "path",
+      question: "In Travis's example, who could finally die because of one dead mouse?",
+      answer: "A cave man who would have started a whole future nation",
+      wrong: ["A sailor who would have discovered a new continent", "A scientist who would have invented the Time Machine", "A hunter who would have discovered the Tyrannosaurus"] },
+    { id: "q18", section: "path",
+      question: "According to Travis, which of these might never happen if the past is changed?",
+      answer: "Washington might not cross the Delaware",
+      wrong: ["Columbus might not sail to America", "Shakespeare might not write his plays", "Einstein might not discover relativity"] },
+    { id: "q19", section: "path",
+      question: "How does Time Safari decide which animals the hunters may shoot?",
+      answer: "They choose animals that were about to die anyway",
+      wrong: ["They choose the oldest and slowest animals in each herd", "They choose animals that attack the hunters first", "They let each hunter choose any animal he likes"] },
+    { id: "q20", section: "path",
+      question: "How does Lesperance mark the animals the hunters may shoot?",
+      answer: "With a patch of red paint",
+      wrong: ["With a small metal tag", "With a patch of white chalk", "With a rope around its neck"] },
+    { id: "q21", section: "path",
+      question: "Why can't Lesperance tell Eckels whether their own safari will get through alive?",
+      answer: "Time won't let a man meet himself; it would be a paradox",
+      wrong: ["He went back to the wrong day and missed the whole hunt", "The jungle was too thick for him to see the hunters", "Travis ordered him not to watch the hunt in advance"] },
+
+    /* --- The Tyrannosaurus --- */
+    { id: "q22", section: "hunt",
+      question: "What does Eckels say when he first sees the Tyrannosaurus?",
+      answer: "That it can't be killed",
+      wrong: ["That it is smaller than he expected", "That nobody else may shoot it", "That it looks too old to fight"] },
+    { id: "q23", section: "hunt",
+      question: "Eckels says the Tyrannosaurus is so huge that it could…",
+      answer: "Reach up and grab the moon",
+      wrong: ["Step right over the Time Machine", "Swallow the Path in one bite", "Knock down the whole jungle"] },
+    { id: "q24", section: "hunt",
+      question: "How does the narrator describe the dinosaur's claws?",
+      answer: "Delicate, like a watchmaker's",
+      wrong: ["Long and curved, like swords", "Thick and heavy, like hammers", "Bright and shiny, like knives"] },
+    { id: "q25", section: "hunt",
+      question: "What does Eckels do when he panics?",
+      answer: "He walks off the Path into the jungle",
+      wrong: ["He fires at the dinosaur before the others", "He hides behind Travis on the Path", "He drops his gun and lies flat on the Path"] },
+    { id: "q26", section: "hunt",
+      question: "Where do the hunters aim their shots?",
+      answer: "At the dinosaur's eyes",
+      wrong: ["At the dinosaur's heart", "At the dinosaur's legs", "At the dinosaur's tail"] },
+    { id: "q27", section: "hunt",
+      question: "What happens soon after the dinosaur falls?",
+      answer: "The tree that was meant to kill it crashes down on it",
+      wrong: ["The dinosaur gets up and escapes into the swamp", "A second Tyrannosaurus comes out of the jungle", "The Path breaks under the dinosaur's great weight"] },
+    { id: "q28", section: "hunt",
+      question: "Why must the bullets be taken out of the dead dinosaur?",
+      answer: "They don't belong in the past and might change something",
+      wrong: ["They cost the company a lot of money to make", "The government counts every bullet after a trip", "They could explode later and start a jungle fire"] },
+    { id: "q29", section: "hunt",
+      question: "Who has to dig the bullets out of the dinosaur?",
+      answer: "Eckels",
+      wrong: ["Travis", "Lesperance", "Billings"] },
+    { id: "q30", section: "hunt",
+      question: "What shows that Eckels went off the Path?",
+      answer: "The mud on his boots",
+      wrong: ["The tear in his suit", "The crack in his helmet", "The scratches on his gun"] },
+    { id: "q31", section: "hunt",
+      question: "What does Travis fear Time Safari might lose because of Eckels?",
+      answer: "Its license to travel in time",
+      wrong: ["Its only Time Machine", "Its office in the city", "Its best Safari leaders"] },
+    { id: "q32", section: "hunt",
+      question: "What does Travis threaten to do to Eckels after the hunt?",
+      answer: "Leave him behind in the past",
+      wrong: ["Have him arrested back home", "Take away his gun forever", "Make him pay a million dollars"] },
+
+    /* --- Back in 2055 --- */
+    { id: "q33", section: "return",
+      question: "What is wrong when the hunters return to the office?",
+      answer: "The air smells strange and the colors seem different",
+      wrong: ["The office is empty and covered in thick dust", "The office is full of soldiers with guns", "The office has moved to a different city"] },
+    { id: "q34", section: "return",
+      question: "How has the sign on the wall changed?",
+      answer: "Its words are now spelled differently",
+      wrong: ["Its words are now in another language", "It now advertises trips to the future", "It has been painted over in black"] },
+    { id: "q35", section: "return",
+      question: "What does Eckels find in the mud on his boot?",
+      answer: "A dead butterfly",
+      wrong: ["A crushed mouse", "A dinosaur tooth", "A broken flower"] },
+    { id: "q36", section: "return",
+      question: "What colors is the butterfly?",
+      answer: "Green, gold, and black",
+      wrong: ["Orange, white, and black", "Blue, silver, and white", "Red, yellow, and brown"] },
+    { id: "q37", section: "return",
+      question: "Who has won the election in the changed 2055?",
+      answer: "Deutscher",
+      wrong: ["Keith", "Travis", "Lesperance"] },
+    { id: "q38", section: "return",
+      question: "How does the official now describe the new president?",
+      answer: "As an iron man with guts",
+      wrong: ["As a fool and a weakling", "As a kind and gentle leader", "As a careful, clever scientist"] },
+    { id: "q39", section: "return",
+      question: "What does Eckels beg for at the end of the story?",
+      answer: "To go back and make the butterfly alive again",
+      wrong: ["To be allowed to go home to his family", "To be given his ten thousand dollars back", "To be taken to meet the new president"] },
+    { id: "q40", section: "return",
+      question: "What does the final \"sound of thunder\" most likely mean?",
+      answer: "Travis shoots Eckels with his rifle",
+      wrong: ["A storm breaks out over the city", "The Time Machine explodes behind them", "Another dinosaur appears in 2055"] }
+  ]
+};
+
+/* === STATE === */
+const state = {
+  selected: new Set(APP.sections.map((s) => s.id)),
+  pool: [],
+  round: 0,
+  queue: [],
+  index: 0,
+  answered: false,
+  roundRight: 0,
+  mastered: new Set(),
+  firstTry: {},
+  missedEver: new Set(),
+  copied: false
+};
+
+/* === HELPERS === */
+const $ = (id) => document.getElementById(id);
+const LETTERS = ["A", "B", "C", "D"];
+const SECTION_BY_ID = Object.fromEntries(APP.sections.map((s) => [s.id, s]));
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function show(screenId) {
+  ["startScreen", "quizScreen", "roundScreen", "finishScreen"].forEach((id) => {
+    $(id).classList.toggle("hidden", id !== screenId);
+  });
+  $("menuBtn").classList.toggle("hidden", screenId === "startScreen");
+  window.scrollTo({ top: 0 });
+}
+
+function sectionListText() {
+  if (state.selected.size === APP.sections.length) return "All parts";
+  return APP.sections.filter((s) => state.selected.has(s.id)).map((s) => s.chip).join(", ");
+}
+
+/* === START SCREEN === */
+function buildChips() {
+  const wrap = $("sectionChips");
+  wrap.innerHTML = "";
+  const allIds = APP.sections.map((s) => s.id);
+
+  const all = document.createElement("button");
+  all.type = "button";
+  all.className = "chip";
+  all.textContent = "Whole story";
+  all.setAttribute("aria-pressed", String(state.selected.size === allIds.length));
+  all.addEventListener("click", () => {
+    state.selected = new Set(allIds);
+    buildChips();
+  });
+  wrap.appendChild(all);
+
+  APP.sections.forEach((s) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.textContent = s.chip;
+    b.setAttribute("aria-pressed", String(state.selected.has(s.id)));
+    b.addEventListener("click", () => {
+      if (state.selected.size === allIds.length) {
+        state.selected = new Set([s.id]);
+      } else if (state.selected.has(s.id)) {
+        state.selected.delete(s.id);
+      } else {
+        state.selected.add(s.id);
+      }
+      buildChips();
+    });
+    wrap.appendChild(b);
+  });
+
+  const n = APP.questions.filter((q) => state.selected.has(q.section)).length;
+  $("countNote").textContent = n === 1 ? "1 question selected" : n + " questions selected";
+  $("startBtn").disabled = n === 0;
+}
+
+function startQuiz() {
+  state.pool = APP.questions.filter((q) => state.selected.has(q.section));
+  if (!state.pool.length) return;
+  state.round = 0;
+  state.mastered = new Set();
+  state.firstTry = {};
+  state.missedEver = new Set();
+  state.copied = false;
+  startRound(state.pool);
+}
+
+/* === ROUNDS (mastery loop) === */
+function startRound(questions) {
+  state.round += 1;
+  state.index = 0;
+  state.roundRight = 0;
+
+  // Balanced correct-answer positions: spread evenly across A–D, then shuffled.
+  const ordered = shuffle(questions);
+  const positions = shuffle(ordered.map((_, i) => i % 4));
+
+  state.queue = ordered.map((q, i) => {
+    const opts = shuffle(q.wrong);
+    opts.splice(positions[i], 0, q.answer);
+    return { q, options: opts, correctIndex: positions[i] };
+  });
+
+  show("quizScreen");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const item = state.queue[state.index];
+  state.answered = false;
+
+  $("roundPill").textContent = state.round === 1 ? "Round 1" : "Round " + state.round + " · Practice";
+  $("qCounter").textContent = "Question " + (state.index + 1) + " of " + state.queue.length;
+  $("sectionTag").textContent = SECTION_BY_ID[item.q.section].label;
+  $("questionText").textContent = item.q.question;
+  updateProgress();
+
+  const list = $("options");
+  list.innerHTML = "";
+  item.options.forEach((text, i) => {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "option";
+    b.innerHTML = '<span class="letter">' + LETTERS[i] + '</span><span class="text"></span>';
+    b.querySelector(".text").textContent = text;
+    b.addEventListener("click", () => choose(i));
+    li.appendChild(b);
+    list.appendChild(li);
+  });
+
+  $("feedback").innerHTML = "";
+  $("nextWrap").classList.add("hidden");
+}
+
+function choose(i) {
+  if (state.answered) return;
+  state.answered = true;
+
+  const item = state.queue[state.index];
+  const id = item.q.id;
+  const correct = i === item.correctIndex;
+  const buttons = $("options").querySelectorAll(".option");
+
+  buttons.forEach((b, k) => {
+    b.classList.add("is-locked");
+    b.setAttribute("aria-disabled", "true");
+    if (k === item.correctIndex) {
+      b.classList.add("is-correct");
+      if (!correct) addTag(b, "Correct answer");
+    } else if (k === i) {
+      b.classList.add("is-wrong");
+      addTag(b, "Your answer");
+    } else {
+      b.classList.add("is-faded");
+    }
+  });
+
+  if (!(id in state.firstTry)) state.firstTry[id] = correct;
+
+  const fb = $("feedback");
+  fb.innerHTML = "";
+  const d = document.createElement("div");
+  if (correct) {
+    state.mastered.add(id);
+    state.roundRight += 1;
+    d.className = "feedback good";
+    d.textContent = "Correct!";
+  } else {
+    state.missedEver.add(id);
+    d.className = "feedback bad";
+    d.textContent = "Not quite. The correct answer is " + LETTERS[item.correctIndex] + ": " + item.options[item.correctIndex];
+  }
+  fb.appendChild(d);
+
+  updateProgress();
+  $("nextBtn").textContent = state.index === state.queue.length - 1 ? "Finish round" : "Next";
+  $("nextWrap").classList.remove("hidden");
+  $("nextBtn").focus({ preventScroll: true });
+  $("nextWrap").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function addTag(btn, text) {
+  const t = document.createElement("span");
+  t.className = "tag";
+  t.textContent = text;
+  btn.querySelector(".text").appendChild(t);
+}
+
+function next() {
+  if (!state.answered) return;
+  if (state.index < state.queue.length - 1) {
+    state.index += 1;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else {
+    endRound();
+  }
+}
+
+/* === PROGRESS: the Path and the time dial === */
+function updateProgress() {
+  const total = state.pool.length;
+  const m = state.mastered.size;
+  const f = total ? m / total : 0;
+  $("pathFill").style.width = (f * 100) + "%";
+  $("pathLabel").textContent = "Mastered " + m + " of " + total;
+  const left = Math.round(TRIP_YEARS * (1 - f));
+  $("dialYears").textContent = left === 0 ? "Home · 2055" : left.toLocaleString("en-US");
+}
+
+function endRound() {
+  const left = state.pool.filter((q) => !state.mastered.has(q.id));
+  if (!left.length) {
+    finish();
+    return;
+  }
+  $("roundTitle").textContent = "Round " + state.round + " complete";
+  $("roundText").textContent = left.length === 1
+    ? "One question needs another try. Here it comes again."
+    : left.length + " questions need another try. They come back in a new order.";
+  $("rsRight").textContent = state.roundRight;
+  $("rsLeft").textContent = left.length;
+  $("rsMastered").textContent = state.mastered.size + "/" + state.pool.length;
+  $("nextRoundBtn").textContent = left.length === 1 ? "Practice 1 question" : "Practice " + left.length + " questions";
+  show("roundScreen");
+}
+
+function nextRound() {
+  const left = state.pool.filter((q) => !state.mastered.has(q.id));
+  startRound(left);
+}
+
+/* === REPORT === */
+function finish() {
+  const total = state.pool.length;
+  const first = state.pool.filter((q) => state.firstTry[q.id]).length;
+  $("finishTitle").textContent = "All " + total + " questions mastered";
+  $("finishText").textContent = state.round === 1
+    ? "You answered every question correctly in one round."
+    : "You kept going until every question was right.";
+  $("fsFirst").textContent = first + "/" + total;
+  $("fsRounds").textContent = state.round;
+  $("fsTotal").textContent = total;
+  state.copied = false;
+  $("waBtn").disabled = true;
+  $("copiedMsg").textContent = "";
+  $("copyBtn").textContent = "Copy my report";
+  show("finishScreen");
+}
+
+function buildReport() {
+  const name = $("studentName").value.trim();
+  const total = state.pool.length;
+  const first = state.pool.filter((q) => state.firstTry[q.id]).length;
+  const date = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const missed = state.pool.filter((q) => state.missedEver.has(q.id));
+
+  const lines = [
+    APP.title,
+    "Name: " + name,
+    "School: " + APP.school + " · Grade " + APP.grade,
+    "Date: " + date,
+    "Parts: " + sectionListText(),
+    "Questions: " + total,
+    "Right on the first try: " + first + "/" + total,
+    "Rounds needed: " + state.round,
+    "Result: all questions mastered",
+    ""
+  ];
+  if (missed.length) {
+    lines.push("Questions I missed at least once (" + missed.length + "):");
+    missed.forEach((q) => {
+      lines.push("- " + SECTION_BY_ID[q.section].chip + " · " + q.question);
+    });
+  } else {
+    lines.push("Questions I missed: none");
+  }
+  return lines.join("\n");
+}
+
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise((resolve, reject) => {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy") ? resolve() : reject();
+    } catch (e) {
+      reject(e);
+    }
+    document.body.removeChild(ta);
+  });
+}
+
+function copyReport() {
+  if (!$("studentName").value.trim()) {
+    $("copiedMsg").textContent = "Please type your name first.";
+    $("studentName").focus();
+    return;
+  }
+  copyText(buildReport()).then(() => {
+    state.copied = true;
+    $("copyBtn").textContent = "Copied ✓";
+    $("copiedMsg").textContent = "Copied ✓ Now open WhatsApp and paste your report.";
+    $("waBtn").disabled = false;
+  }).catch(() => {
+    $("copiedMsg").textContent = "Copying did not work. Please try again.";
+  });
+}
+
+function openWhatsApp() {
+  if (!state.copied) return;
+  const msg = "Hi! I finished the A Sound of Thunder quiz. My report is below.";
+  window.open("https://wa.me/" + TEACHER_WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+}
+
+/* === NAVIGATION === */
+function goMenu() {
+  const inProgress = !$("quizScreen").classList.contains("hidden") || !$("roundScreen").classList.contains("hidden");
+  if (inProgress && !confirm("Go back to the menu? Your progress in this quiz will be lost.")) return;
+  buildChips();
+  show("startScreen");
+}
+
+/* === EVENTS === */
+$("startBtn").addEventListener("click", startQuiz);
+$("nextBtn").addEventListener("click", next);
+$("nextRoundBtn").addEventListener("click", nextRound);
+$("copyBtn").addEventListener("click", copyReport);
+$("waBtn").addEventListener("click", openWhatsApp);
+$("againBtn").addEventListener("click", () => { buildChips(); show("startScreen"); });
+$("menuBtn").addEventListener("click", goMenu);
+$("studentName").addEventListener("input", () => {
+  state.copied = false;
+  $("waBtn").disabled = true;
+  $("copyBtn").textContent = "Copy my report";
+  $("copiedMsg").textContent = "";
+});
+
+document.addEventListener("keydown", (e) => {
+  if ($("quizScreen").classList.contains("hidden")) return;
+  if (e.target && e.target.tagName === "INPUT") return;
+  const k = e.key.toUpperCase();
+  const map = { "1": 0, "2": 1, "3": 2, "4": 3, A: 0, B: 1, C: 2, D: 3 };
+  if (!state.answered && k in map) {
+    e.preventDefault();
+    choose(map[k]);
+  } else if (state.answered && e.key === "Enter" && document.activeElement !== $("nextBtn")) {
+    e.preventDefault();
+    next();
+  }
+});
+
+/* === INIT === */
+buildChips();
+</script>
+</body>
+</html>
