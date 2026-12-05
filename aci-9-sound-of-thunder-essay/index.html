@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Sound of Thunder · Literary Essay Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* === THEME ===
+   A storm over the changed 2055: slate-blue sky, a lightning-yellow accent,
+   and the butterfly's green for anything marked "done". Cards are paper. */
+:root {
+  --storm: #171d29;
+  --storm-2: #232c3d;
+  --storm-3: #33405a;
+  --on-dark: #eef1f6;
+  --on-dark-muted: #a7b1c4;
+  --bolt: #f5c542;
+  --bolt-soft: #fdf3d2;
+  --paper: #fbf8f1;
+  --ink: #1a1d24;
+  --muted: #5e6472;
+  --line: #e0dbcf;
+  --soft: #f3efe5;
+  --green: #2f7d4f;
+  --green-bg: #e1efe5;
+  --warn: #9a4b12;
+  --warn-bg: #fbeadb;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(0,0,0,.25), 0 14px 34px rgba(0,0,0,.3);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background-color: var(--storm);
+  background-image:
+    radial-gradient(90% 45% at 80% -5%, rgba(245,197,66,.12), transparent 65%),
+    radial-gradient(70% 40% at 0% 10%, rgba(120,140,180,.18), transparent 70%),
+    linear-gradient(180deg, var(--storm-2), var(--storm) 55%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  line-height: 1.55;
+}
+
+.app { max-width: 780px; margin: 0 auto; padding: 22px 16px 56px; }
+.hidden { display: none !important; }
+
+/* === HEADER === */
+.kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--bolt);
+  margin: 0 0 6px;
+}
+.title {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 42px;
+  line-height: 1.05;
+  font-weight: 700;
+  color: var(--on-dark);
+  margin: 0;
+}
+.subtitle { color: var(--on-dark-muted); font-size: 15px; margin: 6px 0 18px; }
+
+/* === TABS === */
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 8px 0;
+  margin-bottom: 14px;
+  background: linear-gradient(180deg, var(--storm) 75%, rgba(23,29,41,0));
+}
+.tab {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 11px 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(238,241,246,.2);
+  background: var(--storm-2);
+  color: var(--on-dark-muted);
+  cursor: pointer;
+}
+.tab[aria-selected="true"] { background: var(--bolt); border-color: var(--bolt); color: var(--ink); }
+
+/* === CARDS === */
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px 18px;
+  margin-bottom: 14px;
+}
+.card h2, .card h3 { font-family: "Fraunces", Georgia, serif; margin: 0 0 8px; }
+.card h2 { font-size: 22px; line-height: 1.25; }
+.card h3 { font-size: 18px; }
+.intro-text { color: var(--on-dark-muted); font-size: 15px; margin: 0 0 14px; }
+
+.q-num {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #6b5210;
+  background: var(--bolt-soft);
+  border-radius: 6px;
+  padding: 3px 8px;
+  margin-bottom: 10px;
+}
+.label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 14px 0 4px;
+}
+.thesis {
+  background: var(--soft);
+  border-left: 4px solid var(--bolt);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 0;
+}
+.plan { margin: 0; padding-left: 20px; }
+.plan li { margin-bottom: 6px; }
+.ev-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+
+.btn {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  background: var(--ink);
+  color: #fff;
+}
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.btn-bolt { background: var(--bolt); color: var(--ink); }
+.btn-soft { background: var(--soft); color: var(--ink); border: 1px solid var(--line); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.btn-wide { width: 100%; }
+
+.pill {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+details.model { margin-top: 14px; }
+details.model summary { cursor: pointer; font-weight: 700; }
+.model-text { margin: 10px 0 0; padding: 12px 14px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+
+/* Quote tokens inside model paragraphs */
+.qt { background: var(--bolt-soft); border-radius: 4px; padding: 0 3px; }
+.qt-missing { color: var(--warn); font-style: italic; }
+
+/* === QUOTE BANK === */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.chip {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(238,241,246,.25);
+  background: var(--storm-2);
+  color: var(--on-dark-muted);
+  cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--on-dark); color: var(--ink); border-color: var(--on-dark); }
+
+.ev-card { padding: 16px 16px; }
+.ev-card.flash { outline: 3px solid var(--bolt); outline-offset: 2px; }
+.ev-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.ev-id { font-size: 12px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+.ev-title { font-family: "Fraunces", Georgia, serif; font-size: 18px; font-weight: 700; margin: 0; }
+.ev-where { font-size: 13px; color: var(--muted); margin: 2px 0 10px; }
+.quote-box {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 17px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--green);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 0 0 10px;
+}
+.find-box {
+  font-size: 14px;
+  background: var(--bolt-soft);
+  border: 1px dashed #d8b452;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 0 0 10px;
+}
+.find-box b { display: block; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #6b5210; margin-bottom: 2px; }
+.tech { display: inline-block; font-size: 12px; font-weight: 700; color: #fff; background: var(--storm-3); border-radius: 6px; padding: 3px 8px; margin-bottom: 6px; }
+.shows { margin: 0; font-size: 15px; }
+.fits { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+/* === WRITE === */
+.q-select { display: grid; gap: 8px; }
+.q-option {
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  cursor: pointer;
+}
+.q-option[aria-pressed="true"] { border-color: var(--ink); background: var(--soft); font-weight: 600; }
+
+.part-title { font-family: "Fraunces", Georgia, serif; font-size: 20px; margin: 0 0 2px; }
+.part-sub { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+.step { margin-top: 12px; }
+.step-label { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.step-letter {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--storm-3);
+  color: #fff;
+  font-size: 12px;
+}
+.step-help { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 74px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  resize: vertical;
+}
+textarea:focus { outline: 3px solid rgba(245,197,66,.6); border-color: #d8b452; }
+select {
+  font: inherit;
+  font-size: 15px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  margin-bottom: 8px;
+}
+.picked { margin-bottom: 8px; }
+.picked .ev-card { box-shadow: none; margin: 0; border-left: 4px solid var(--bolt); }
+
+.feedback { margin-top: 10px; display: grid; gap: 6px; }
+.fb { font-size: 14px; padding: 8px 10px; border-radius: 8px; }
+.fb.ok { background: var(--green-bg); color: var(--green); }
+.fb.todo { background: var(--warn-bg); color: var(--warn); }
+
+.field {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  margin-bottom: 10px;
+}
+.copied { font-size: 14px; font-weight: 600; color: var(--green); min-height: 20px; margin: 8px 0 0; }
+.save-note { font-size: 13px; color: var(--on-dark-muted); margin: -4px 0 12px; }
+
+.foot { text-align: center; font-size: 12px; color: var(--on-dark-muted); margin-top: 26px; }
+
+@media (max-width: 420px) {
+  .title { font-size: 34px; }
+  .card { padding: 16px 14px; }
+  .tab { font-size: 13px; padding: 10px 4px; }
+  .card h2 { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header>
+    <p class="kicker">ACI · Grade 9 · Exam 2</p>
+    <h1 class="title">A Sound of Thunder</h1>
+    <p class="subtitle">Literary Essay Studio · Ray Bradbury</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-questions" aria-selected="true" type="button">Questions</button>
+    <button class="tab" role="tab" id="tab-bank" aria-selected="false" type="button">Quote bank</button>
+    <button class="tab" role="tab" id="tab-write" aria-selected="false" type="button">Write</button>
+  </nav>
+
+  <!-- === QUESTIONS === -->
+  <section id="panel-questions">
+    <p class="intro-text">Five essay questions that could come up in the exam. Each one has a thesis you can use, a three-paragraph plan, and a model paragraph.</p>
+    <div id="questionList"></div>
+  </section>
+
+  <!-- === QUOTE BANK === -->
+  <section id="panel-bank" class="hidden">
+    <p class="intro-text">The key moments of the story, in order. Each card tells you where the quote is, which technique to name, and what it shows.</p>
+    <div class="chips" id="bankChips"></div>
+    <div id="bankList"></div>
+  </section>
+
+  <!-- === WRITE === -->
+  <section id="panel-write" class="hidden">
+    <div class="card">
+      <h2>Choose your question</h2>
+      <div class="q-select" id="writeQuestions"></div>
+    </div>
+    <p class="save-note">Your writing is saved on this device as you type.</p>
+    <div id="essayParts"></div>
+
+    <div class="card">
+      <h2>Check my essay</h2>
+      <p class="part-sub">See what is finished and what still needs work. Then compare your essay with the model paragraph.</p>
+      <button class="btn btn-bolt btn-wide" id="checkBtn" type="button">Check my essay</button>
+      <div id="checkResult"></div>
+    </div>
+
+    <div class="card">
+      <h2>Send to my teacher</h2>
+      <p class="part-sub">Type your name, copy your report, then open WhatsApp and paste it.</p>
+      <input class="field" id="studentName" type="text" placeholder="Your full name" autocomplete="name">
+      <button class="btn btn-bolt btn-wide" id="copyBtn" type="button">Copy my report</button>
+      <div style="height:8px"></div>
+      <button class="btn btn-soft btn-wide" id="waBtn" type="button" disabled>Open WhatsApp</button>
+      <p class="copied" id="copiedMsg" aria-live="polite"></p>
+      <div style="height:6px"></div>
+      <button class="btn btn-soft btn-wide" id="clearBtn" type="button">Clear this essay</button>
+    </div>
+  </section>
+
+  <p class="foot">Based on "A Sound of Thunder" by Ray Bradbury</p>
+</div>
+
+<script>
+/* === CONSTANTS === */
+const TEACHER_WHATSAPP = "905053613335";
+const EXAM_MINUTES = 0;            // no timer in this app
+const STORE_KEY = "aci9-thunder-essay-v1";
+
+/* === DATA ===
+   All content lives here.
+   evidence[]: one card per key moment, in story order.
+     quote: the author's exact words. Left empty where the words have not been
+            added yet; the card then shows `find` (where to find them). Fill
+            `quote` with the exact words from the book and the card, the
+            "Insert quote" button and every model paragraph pick it up.
+     label: short description used in a model paragraph while `quote` is empty.
+   essayQuestions[]: each has a thesis, a 3-paragraph plan (evidence ids),
+     keywords (used by the lenient checks) and a model body paragraph that uses
+     {{eNN}} tokens for evidence. */
+const APP = {
+  title: "A Sound of Thunder — Literary Essay Studio",
+  school: "ACI",
+  grade: 9,
+  folder: "aci-9-sound-of-thunder-essay",
+  book: "\"A Sound of Thunder\" by Ray Bradbury",
+
+  essayQuestions: [
+    {
+      id: "q1",
+      short: "Small actions",
+      question: "How does Bradbury show that small actions can have huge consequences in \"A Sound of Thunder\"?",
+      means: "Explain how one tiny thing (a mouse, a step, a butterfly) can change the whole future, and how Bradbury makes the reader believe it.",
+      thesis: "Bradbury shows that the smallest action can change the whole future: first through Travis's warnings about killing a mouse, then through Eckels's single step off the Path, and finally through the dead butterfly that changes the language and the government of 2055.",
+      plan: [
+        { topic: "Travis's warnings show that every living thing is connected.", evidence: ["e11", "e12", "e13"] },
+        { topic: "Eckels's one step off the Path is a small action with a big cost.", evidence: ["e08", "e18", "e21"] },
+        { topic: "The changed 2055 proves that the butterfly's death changed history.", evidence: ["e25", "e24", "e27"] }
+      ],
+      keywords: ["small", "tiny", "little", "consequence", "change", "future", "butterfly", "mouse", "effect"],
+      model: "Bradbury first shows that tiny actions matter through Travis's warnings before the hunt. Travis explains that killing one mouse could wipe out the foxes, then a lion, and finally a cave man who would have started a whole nation {{e11}}. This chain of cause and effect shows the reader that every living thing is connected, so one small death can grow into a huge loss. He then uses hyperbole when he says that {{e12}}. By linking a tiny mouse to one of the greatest buildings in history, Bradbury makes the danger feel enormous and prepares the reader for what Eckels will do. These warnings show that, in this story, no action is too small to change the future."
+    },
+    {
+      id: "q2",
+      short: "Eckels",
+      question: "How does Bradbury present the character of Eckels in \"A Sound of Thunder\"?",
+      means: "Describe what kind of person Eckels is (proud, nervous, careless) and how Bradbury shows it through his words, actions and what happens to him.",
+      thesis: "Bradbury presents Eckels as a proud but nervous man whose lack of self-control destroys the future, and who finally pays for his mistake.",
+      plan: [
+        { topic: "Eckels acts proud and confident, but he is nervous underneath.", evidence: ["e02", "e06"] },
+        { topic: "When he sees the Tyrannosaurus, Eckels panics and loses control.", evidence: ["e17", "e18"] },
+        { topic: "Eckels faces the results of his mistake, and he cannot undo them.", evidence: ["e21", "e26", "e28", "e29"] }
+      ],
+      keywords: ["eckels", "proud", "pride", "nervous", "afraid", "fear", "panic", "careless", "character"],
+      model: "Bradbury presents Eckels as a man who wants to look brave but is nervous from the very start. In the opening, Eckels is so tense that the sign seems to shake in front of his eyes {{e02}}. This imagery suggests that, under his excitement, Eckels is already afraid, and it hints that he may not cope with the hunt. Later, Eckels lists the animals he has hunted before {{e06}}. This list shows his pride, because he believes his past hunts make him ready for anything. The contrast between his boasting and his nerves shows that Eckels is not as strong as he thinks, which prepares the reader for his panic."
+    },
+    {
+      id: "q3",
+      short: "Tension",
+      question: "How does Bradbury build tension and use foreshadowing in \"A Sound of Thunder\"?",
+      means: "Show how Bradbury hints at disaster early on, makes the hunt frightening, and keeps the reader shocked until the last line.",
+      thesis: "Bradbury builds tension through early warnings that hint at disaster, a frightening climax with the Tyrannosaurus, and a shocking ending that is only suggested.",
+      plan: [
+        { topic: "Early warnings hint that the safari will go wrong.", evidence: ["e03", "e05", "e04", "e13"] },
+        { topic: "The Tyrannosaurus scene is the most frightening moment of the story.", evidence: ["e16", "e17", "e19"] },
+        { topic: "The return to 2055 and the final line leave the reader shocked.", evidence: ["e23", "e24", "e29"] }
+      ],
+      keywords: ["tension", "foreshadow", "hint", "warn", "suspense", "danger", "fear", "shock", "climax"],
+      model: "Bradbury builds tension from the first page by hinting that the safari will go wrong. The official warns Eckels that the company guarantees nothing except the dinosaurs {{e03}}. This foreshadowing makes the reader feel uneasy, because it suggests that Eckels might not come back safely. The official also reveals how many safari leaders and hunters were killed the year before {{e05}}. These numbers show that the danger is real, so the reader expects something terrible to happen. Through these early warnings, Bradbury makes the reader read on anxiously, waiting for the disaster."
+    },
+    {
+      id: "q4",
+      short: "Symbols",
+      question: "How does Bradbury use symbols to communicate the message of \"A Sound of Thunder\"?",
+      means: "Pick the main symbols (the Path, the butterfly, the thunder) and explain what each one stands for and what it teaches the reader.",
+      thesis: "Bradbury uses the Path, the butterfly and the sound of thunder as symbols to show the rules humans must follow, how fragile the world is, and the violent results of breaking those rules.",
+      plan: [
+        { topic: "The Path is a symbol of the rules that protect the future.", evidence: ["e08", "e09", "e18"] },
+        { topic: "The butterfly is a symbol of how fragile and beautiful the world is.", evidence: ["e25", "e26", "e24"] },
+        { topic: "The sound of thunder is a symbol of power, violence and punishment.", evidence: ["e19", "e29"] }
+      ],
+      keywords: ["symbol", "represent", "stand", "path", "butterfly", "thunder", "message"],
+      model: "Bradbury uses the Path as a symbol of the rules that keep humans from damaging the world. Travis explains that the Path floats above the ground so the hunters never touch the past {{e08}}. The repetition in his warning stresses how serious the rule is, and the Path itself represents the thin line between safety and disaster. Breaking the rules has a high cost, as Travis warns of a heavy penalty and possible government action {{e09}}. This shows that the Path is not just a walkway but a law that protects the future. Therefore, when Eckels steps off the Path, the reader understands that he has broken the most important rule in the story."
+    },
+    {
+      id: "q5",
+      short: "Power & technology",
+      question: "How does Bradbury present the dangers of human power and technology in \"A Sound of Thunder\"?",
+      means: "Explain how technology gives people power over time and nature, why they think they are in control, and how that control fails.",
+      thesis: "Bradbury suggests that technology gives humans great power over nature and time, but humans are not wise enough to control it, and the result can be a disaster for a whole society.",
+      plan: [
+        { topic: "Technology lets people buy power over the past.", evidence: ["e01", "e07", "e06"] },
+        { topic: "Time Safari believes it is in full control of nature and time.", evidence: ["e10", "e14", "e16"] },
+        { topic: "One human mistake breaks that control and changes society.", evidence: ["e18", "e27", "e29"] }
+      ],
+      keywords: ["power", "technology", "machine", "control", "time", "nature", "human", "danger"],
+      model: "Bradbury shows that technology gives humans a dangerous kind of power over time. At the start, the Time Safari sign advertises trips to any year in the past, where customers can shoot any animal they name {{e01}}. This advertisement shows that time travel has become a product to buy, as if the past belongs to anyone with enough money. Bradbury also describes the Time Machine with images of fire and light {{e07}}. This imagery makes the machine seem huge and almost magical, suggesting that humans have built something more powerful than they can understand. Together, these details show that human technology has grown faster than human wisdom."
+    }
+  ],
+
+  evidence: [
+    { id: "e01", part: "Opening", title: "The Time Safari sign",
+      find: "The very first lines of the story: the sign on the office wall that advertises Time Safari, Inc. (written in capital letters).",
+      quote: "", label: "the words of the Time Safari sign",
+      technique: "Setting / advertisement",
+      shows: "Time travel has become something you can buy. The past is sold like a holiday, so humans treat history as their property.",
+      questions: ["q5", "q4"] },
+    { id: "e02", part: "Opening", title: "Eckels is nervous",
+      find: "The first sentence of the story: how the sign looks to Eckels, and the warm phlegm in his throat as he stares at it.",
+      quote: "", label: "the description of the sign wavering in front of Eckels",
+      technique: "Imagery / foreshadowing",
+      shows: "Eckels is afraid before the safari even starts. His nerves hint that he will not cope when the real danger comes.",
+      questions: ["q2", "q3"] },
+    { id: "e03", part: "Opening", title: "\"We guarantee nothing\"",
+      find: "In the office, when Eckels asks if the safari guarantees he will come back alive. Look at the official's answer.",
+      quote: "", label: "the official's answer about what the company guarantees",
+      technique: "Foreshadowing / dialogue",
+      shows: "The company promises dinosaurs but not safety. The reader starts to feel that something will go wrong.",
+      questions: ["q3"] },
+    { id: "e04", part: "Opening", title: "Keith wins, Deutscher loses",
+      find: "In the office, the official talks about yesterday's election and describes Deutscher with a list of \"anti-\" words.",
+      quote: "", label: "the official's description of Deutscher",
+      technique: "Foreshadowing / context",
+      shows: "The election seems like small talk, but it sets up the ending. Bradbury tells us what a Deutscher win would mean before it happens.",
+      questions: ["q3", "q1"] },
+    { id: "e05", part: "Opening", title: "Deaths the year before",
+      find: "In the office, when the official admits he is trying to scare Eckels and says how many people died on safaris last year.",
+      quote: "", label: "the number of Safari leaders and hunters killed the year before",
+      technique: "Foreshadowing",
+      shows: "The danger is real and has numbers. The reader expects that someone may die on this trip too.",
+      questions: ["q3"] },
+    { id: "e06", part: "Opening", title: "Eckels the hunter",
+      find: "Eckels lists the animals he has hunted before (four animals).",
+      quote: "", label: "Eckels's list of the animals he has hunted",
+      technique: "Characterization / listing",
+      shows: "Eckels is proud of his hunting. He thinks killing big animals makes him strong, and he treats nature as a trophy.",
+      questions: ["q2", "q5"] },
+    { id: "e07", part: "The Time Machine", title: "The Time Machine",
+      find: "The description of the Time Machine: wires and steel boxes, an aurora of colors, and a sound compared to a huge fire.",
+      quote: "", label: "the description of the Time Machine's light and sound",
+      technique: "Imagery / simile",
+      shows: "The machine is huge, loud and almost magical. Humans have built something with enormous power.",
+      questions: ["q5"] },
+    { id: "e08", part: "The Path", title: "Stay on the Path",
+      find: "Travis shows the hunters the Path: what it is made of, how high it floats, and his warning that is repeated several times.",
+      quote: "", label: "Travis's warning to stay on the Path",
+      technique: "Symbol / repetition",
+      shows: "The Path is the line between safety and disaster. The repeated warning tells the reader this rule matters more than anything.",
+      questions: ["q4", "q1", "q5"] },
+    { id: "e09", part: "The Path", title: "The stiff penalty",
+      find: "In the office, the official explains what happens if a hunter disobeys the Safari leader.",
+      quote: "", label: "the penalty for disobeying instructions",
+      technique: "Rules / foreshadowing",
+      shows: "Breaking the rules has a price. The rules exist because the danger is serious.",
+      questions: ["q4", "q2"] },
+    { id: "e10", part: "The Path", title: "The oxygen helmets",
+      find: "Travis explains why the hunters wear oxygen helmets in the ancient jungle.",
+      quote: "", label: "Travis's reason for the oxygen helmets",
+      technique: "Detail / irony",
+      shows: "The company protects the past even from invisible bacteria. They think they have controlled every risk, which makes Eckels's mistake more ironic.",
+      questions: ["q5", "q1"] },
+    { id: "e11", part: "The Path", title: "The mouse chain",
+      find: "Travis's long speech about killing one mouse: the foxes, the lion, and the cave man who goes hungry.",
+      quote: "", label: "Travis's explanation of what one dead mouse could destroy",
+      technique: "Cause and effect / listing",
+      shows: "Every living thing is connected. One small death can wipe out whole future families, and even a nation.",
+      questions: ["q1"] },
+    { id: "e12", part: "The Path", title: "Crush the Pyramids",
+      find: "Later in the same speech, Travis says what stepping on a mouse could do to the Pyramids.",
+      quote: "", label: "Travis's line linking a mouse to the Pyramids",
+      technique: "Hyperbole / metaphor",
+      shows: "Bradbury links the tiniest act to one of the greatest things humans ever built. The danger suddenly feels enormous.",
+      questions: ["q1"] },
+    { id: "e13", part: "The Path", title: "Little subtle ways",
+      find: "Travis admits they do not really know if Time can be changed. Look for his chain from a dead mouse to a change in faraway countries.",
+      quote: "", label: "Travis's chain from a dead mouse to a change in whole countries",
+      technique: "Foreshadowing",
+      shows: "Travis describes small changes that grow until whole societies are different. This is exactly what happens at the end with the election.",
+      questions: ["q3", "q1"] },
+    { id: "e14", part: "The Path", title: "The red paint",
+      find: "How Time Safari chooses the animals: Lesperance marks the ones that are about to die anyway.",
+      quote: "", label: "the explanation of the red paint marks",
+      technique: "Detail / control",
+      shows: "The company plans every death to the minute. They believe they can control nature and time.",
+      questions: ["q5"] },
+    { id: "e15", part: "The Path", title: "The paradox",
+      find: "Eckels asks Lesperance whether their own safari got through alive. Look at Lesperance's answer about a man meeting himself.",
+      quote: "", label: "Lesperance's answer about the paradox",
+      technique: "Dialogue / science fiction idea",
+      shows: "Even the experts cannot fully explain how time works. Their knowledge has limits.",
+      questions: ["q5"] },
+    { id: "e16", part: "The Tyrannosaurus", title: "The Tyrannosaurus appears",
+      find: "The narrator's description of the Tyrannosaurus: how tall it is, the \"great evil god\", and its small claws compared to a watchmaker's.",
+      quote: "", label: "the description of the Tyrannosaurus",
+      technique: "Metaphor / simile / imagery",
+      shows: "The dinosaur is huge and godlike, but with delicate claws. Nature is far more powerful than the hunters and their guns.",
+      questions: ["q3", "q5"] },
+    { id: "e17", part: "The Tyrannosaurus", title: "\"It can't be killed\"",
+      find: "Eckels's first reaction to the dinosaur: what he says it could reach up and grab, and that it can't be killed.",
+      quote: "", label: "Eckels's reaction when he sees the dinosaur",
+      technique: "Hyperbole / dialogue",
+      shows: "Eckels's confidence disappears. His exaggerated words show pure fear.",
+      questions: ["q2", "q3"] },
+    { id: "e18", part: "The Tyrannosaurus", title: "Eckels leaves the Path",
+      find: "Eckels panics, asks to be taken out of there, and walks blindly off the Path into the jungle.",
+      quote: "", label: "the moment Eckels walks off the Path",
+      technique: "Turning point / climax",
+      shows: "One step breaks the most important rule. This is the small action that changes everything.",
+      questions: ["q1", "q2", "q4", "q5"] },
+    { id: "e19", part: "The Tyrannosaurus", title: "The dinosaur falls",
+      find: "The hunters shoot at the dinosaur's eyes and it crashes down. Look at how Bradbury describes the noise of its fall.",
+      quote: "", label: "the description of the dinosaur's fall",
+      technique: "Sound imagery / motif",
+      shows: "The fall is like thunder. Bradbury links thunder with violent death, which comes back in the last line.",
+      questions: ["q4", "q3"] },
+    { id: "e20", part: "The Tyrannosaurus", title: "The tree falls as planned",
+      find: "Soon after the dinosaur falls, the tree that was meant to kill it crashes down on the body.",
+      quote: "", label: "the tree falling on the dead dinosaur",
+      technique: "Detail / structure",
+      shows: "Time seems to follow its plan exactly. For a moment, everything looks under control.",
+      questions: ["q5"] },
+    { id: "e21", part: "After the hunt", title: "Digging out the bullets",
+      find: "Travis orders Eckels to dig the bullets out of the dinosaur. Look at how Eckels looks when he comes back.",
+      quote: "", label: "the description of Eckels after he digs out the bullets",
+      technique: "Imagery / consequence",
+      shows: "Even bullets do not belong in the past. Eckels has to face the bloody result of the hunt.",
+      questions: ["q2", "q1"] },
+    { id: "e22", part: "After the hunt", title: "Travis's anger",
+      find: "Travis sees Eckels's boots, talks about losing the license to travel, and threatens to leave him in the past.",
+      quote: "", label: "Travis's angry threat to Eckels",
+      technique: "Dialogue / foreshadowing",
+      shows: "Travis knows how serious the mistake is. His anger hints at the violent ending.",
+      questions: ["q2", "q3"] },
+    { id: "e23", part: "Back in 2055", title: "Something is wrong",
+      find: "When they return to the office: the room, the man behind the desk, the chemical smell in the air and the strange colors.",
+      quote: "", label: "the description of the changed office",
+      technique: "Sensory imagery",
+      shows: "The world has changed in ways Eckels can smell and see. The reader feels the same creeping unease.",
+      questions: ["q3", "q1"] },
+    { id: "e24", part: "Back in 2055", title: "The misspelled sign",
+      find: "Eckels reads the sign on the wall again. Compare its spelling with the sign at the start of the story.",
+      quote: "", label: "the misspelled words of the new sign",
+      technique: "Symbol / contrast",
+      shows: "Even the language has changed. The society of 2055 is less educated, a visible sign that the future is different.",
+      questions: ["q1", "q4", "q3"] },
+    { id: "e25", part: "Back in 2055", title: "The butterfly",
+      find: "Eckels finds something stuck in the mud on his boot. Look at its colors and the two words that describe it.",
+      quote: "", label: "the description of the butterfly on Eckels's boot",
+      technique: "Symbol / contrast",
+      shows: "The butterfly is beautiful but dead. Something tiny and fragile has changed the whole world.",
+      questions: ["q1", "q4"] },
+    { id: "e26", part: "Back in 2055", title: "\"Not a butterfly!\"",
+      find: "Eckels's cry when he sees what he has stepped on.",
+      quote: "", label: "Eckels's cry about the butterfly",
+      technique: "Exclamation / irony",
+      shows: "Eckels cannot believe something so small could matter. The reader sees he never really understood Travis's warnings.",
+      questions: ["q1", "q2", "q4"] },
+    { id: "e27", part: "Back in 2055", title: "Deutscher has won",
+      find: "Eckels asks who won the election. Look at the official's answer and how he now describes Deutscher and Keith.",
+      quote: "", label: "the official's answer about who won the election",
+      technique: "Irony / foreshadowing fulfilled",
+      shows: "The dictator now rules. One butterfly has changed a whole country's government, just as Travis warned.",
+      questions: ["q1", "q5", "q3"] },
+    { id: "e28", part: "Back in 2055", title: "Eckels begs",
+      find: "Eckels begs Travis to take it back and make the butterfly alive again.",
+      quote: "", label: "Eckels begging to make the butterfly alive again",
+      technique: "Dialogue / pleading",
+      shows: "Eckels finally understands, but too late. Some actions cannot be undone.",
+      questions: ["q2"] },
+    { id: "e29", part: "Back in 2055", title: "The last line",
+      find: "The last line of the story, after Travis raises his rifle.",
+      quote: "There was a sound of thunder.", label: "the last line of the story",
+      technique: "Symbol / circular ending",
+      shows: "The thunder of the dinosaur's fall comes back. Eckels, the hunter, is now the one who is killed, and the title finally makes sense.",
+      questions: ["q2", "q3", "q4", "q5"] }
+  ],
+
+  /* Essay frame: introduction, three TEAEAL body paragraphs, conclusion. */
+  intro: [
+    { key: "hook", letter: "H", name: "Hook", help: "Start with an idea about the story's big message, for example about the future or human mistakes." },
+    { key: "context", letter: "C", name: "Context", help: "Name the story, the author and what happens, in one or two sentences." },
+    { key: "thesis", letter: "T", name: "Thesis", help: "Answer the question and name your three points." }
+  ],
+  body: [
+    { key: "t", letter: "T", name: "Topic sentence", help: "Say the point of this paragraph and link it to the question." },
+    { key: "e1", letter: "E", name: "Evidence", help: "Choose a moment, then write the author's exact words in quotation marks.", evidence: true },
+    { key: "a1", letter: "A", name: "Analysis", help: "Name the technique and explain what the words show and how they affect the reader." },
+    { key: "e2", letter: "E", name: "Evidence", help: "Choose a second moment and quote it in quotation marks.", evidence: true },
+    { key: "a2", letter: "A", name: "Analysis", help: "Explain what this quote adds to your point." },
+    { key: "l", letter: "L", name: "Link", help: "Link back to the question in one sentence." }
+  ],
+  conclusion: [
+    { key: "restate", letter: "R", name: "Restate", help: "Say your answer again in new words." },
+    { key: "sum", letter: "S", name: "Sum up", help: "Bring your three points together briefly." },
+    { key: "final", letter: "F", name: "Final thought", help: "End with what the story teaches us today." }
+  ],
+
+  analysisWords: ["show", "suggest", "highlight", "emphasi", "emphasiz", "reveal", "create", "imply", "implies", "convey", "present", "demonstrate", "make", "makes", "effect", "reader", "represent", "symboli", "hint", "foreshadow"],
+  techniqueWords: ["imagery", "symbol", "foreshadow", "simile", "metaphor", "hyperbole", "repetition", "contrast", "irony", "ironic", "dialogue", "listing", "list", "personification", "exclamation", "motif", "setting", "characteri"]
+};
+
+/* Picture slots for each moment, for later. A missing picture shows nothing. */
+const ANIMATIONS = Object.fromEntries(APP.evidence.map((e) => [e.id, null]));
+
+/* === STATE === */
+const EV = Object.fromEntries(APP.evidence.map((e) => [e.id, e]));
+const QS = Object.fromEntries(APP.essayQuestions.map((q) => [q.id, q]));
+const state = {
+  tab: "questions",
+  bankFilter: "all",
+  currentQ: "q1",
+  essays: {},       // qid -> { fieldKey: text, pick_b1_e1: evidenceId, ... }
+  copied: false
+};
+
+/* === HELPERS === */
+const $ = (id) => document.getElementById(id);
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const data = JSON.parse(raw);
+      state.essays = data.essays || {};
+      if (data.currentQ && QS[data.currentQ]) state.currentQ = data.currentQ;
+    }
+  } catch (e) { /* storage not available: work without saving */ }
+}
+function saveStore() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({ essays: state.essays, currentQ: state.currentQ }));
+  } catch (e) { /* ignore */ }
+}
+function essay() {
+  if (!state.essays[state.currentQ]) state.essays[state.currentQ] = {};
+  return state.essays[state.currentQ];
+}
+
+/* Model paragraphs: {{eNN}} becomes the quote, or a marked description while the quote slot is empty. */
+function renderModel(text, container) {
+  container.innerHTML = "";
+  text.split(/(\{\{e\d\d\}\})/).forEach((part) => {
+    const m = part.match(/^\{\{(e\d\d)\}\}$/);
+    if (!m) { container.appendChild(document.createTextNode(part)); return; }
+    const ev = EV[m[1]];
+    if (ev.quote) {
+      container.appendChild(el("span", "qt", "“" + ev.quote + "”"));
+    } else {
+      container.appendChild(el("span", "qt qt-missing", "[quote: " + ev.label + "]"));
+    }
+  });
+}
+
+/* === TABS === */
+function showTab(name) {
+  state.tab = name;
+  ["questions", "bank", "write"].forEach((t) => {
+    $("panel-" + t).classList.toggle("hidden", t !== name);
+    $("tab-" + t).setAttribute("aria-selected", String(t === name));
+  });
+  window.scrollTo({ top: 0 });
+}
+
+/* === QUESTIONS PANEL === */
+function buildQuestions() {
+  const list = $("questionList");
+  list.innerHTML = "";
+  APP.essayQuestions.forEach((q, i) => {
+    const c = el("article", "card");
+    c.appendChild(el("span", "q-num", "Question " + (i + 1) + " · " + q.short));
+    c.appendChild(el("h2", null, q.question));
+    c.appendChild(el("p", "part-sub", q.means));
+
+    c.appendChild(el("p", "label", "Thesis you can use"));
+    c.appendChild(el("p", "thesis", q.thesis));
+
+    c.appendChild(el("p", "label", "Paragraph plan"));
+    const ol = el("ol", "plan");
+    q.plan.forEach((p) => {
+      const li = el("li");
+      li.appendChild(el("div", null, p.topic));
+      const links = el("div", "ev-links");
+      p.evidence.forEach((id) => {
+        const b = el("button", "pill", EV[id].title);
+        b.type = "button";
+        b.addEventListener("click", () => jumpToEvidence(id));
+        links.appendChild(b);
+      });
+      li.appendChild(links);
+      ol.appendChild(li);
+    });
+    c.appendChild(ol);
+
+    const det = el("details", "model");
+    det.appendChild(el("summary", null, "See a model paragraph (paragraph 1)"));
+    const mt = el("p", "model-text");
+    renderModel(q.model, mt);
+    det.appendChild(mt);
+    c.appendChild(det);
+
+    const row = el("div", "btn-row");
+    const w = el("button", "btn btn-bolt", "Write this essay");
+    w.type = "button";
+    w.addEventListener("click", () => { selectQuestion(q.id); showTab("write"); });
+    row.appendChild(w);
+    c.appendChild(row);
+
+    list.appendChild(c);
+  });
+}
+
+/* === QUOTE BANK PANEL === */
+function evidenceCard(ev, opts) {
+  const c = el("article", "card ev-card");
+  c.id = (opts && opts.idPrefix ? opts.idPrefix : "ev-") + ev.id;
+  const top = el("div", "ev-top");
+  top.appendChild(el("h3", "ev-title", ev.title));
+  top.appendChild(el("span", "ev-id", ev.part));
+  c.appendChild(top);
+  if (ev.quote) {
+    c.appendChild(el("p", "quote-box", "“" + ev.quote + "”"));
+  } else {
+    const f = el("div", "find-box");
+    f.appendChild(el("b", null, "Find the quote in your book"));
+    f.appendChild(document.createTextNode(ev.find));
+    c.appendChild(f);
+  }
+  c.appendChild(el("span", "tech", ev.technique));
+  c.appendChild(el("p", "shows", ev.shows));
+  const fits = ev.questions.map((id) => "Q" + id.slice(1) + " " + QS[id].short).join(" · ");
+  c.appendChild(el("p", "fits", "Use it for: " + fits));
+  return c;
+}
+
+function buildBank() {
+  const chips = $("bankChips");
+  chips.innerHTML = "";
+  const filters = [{ id: "all", label: "All moments" }].concat(
+    APP.essayQuestions.map((q, i) => ({ id: q.id, label: "Q" + (i + 1) + " " + q.short }))
+  );
+  filters.forEach((f) => {
+    const b = el("button", "chip", f.label);
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(state.bankFilter === f.id));
+    b.addEventListener("click", () => { state.bankFilter = f.id; buildBank(); });
+    chips.appendChild(b);
+  });
+
+  const list = $("bankList");
+  list.innerHTML = "";
+  APP.evidence
+    .filter((ev) => state.bankFilter === "all" || ev.questions.includes(state.bankFilter))
+    .forEach((ev) => list.appendChild(evidenceCard(ev)));
+}
+
+function jumpToEvidence(id) {
+  state.bankFilter = "all";
+  buildBank();
+  showTab("bank");
+  const card = $("ev-" + id);
+  if (card) {
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+    card.classList.add("flash");
+    setTimeout(() => card.classList.remove("flash"), 1800);
+  }
+}
+
+/* === WRITE PANEL === */
+function selectQuestion(id) {
+  state.currentQ = id;
+  saveStore();
+  buildWrite();
+}
+
+function buildWrite() {
+  const qWrap = $("writeQuestions");
+  qWrap.innerHTML = "";
+  APP.essayQuestions.forEach((q, i) => {
+    const b = el("button", "q-option", "Q" + (i + 1) + ". " + q.question);
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(q.id === state.currentQ));
+    b.addEventListener("click", () => selectQuestion(q.id));
+    qWrap.appendChild(b);
+  });
+
+  const q = QS[state.currentQ];
+  const parts = $("essayParts");
+  parts.innerHTML = "";
+  $("checkResult").innerHTML = "";
+
+  // Introduction
+  const intro = el("div", "card");
+  intro.appendChild(el("h2", "part-title", "Introduction"));
+  intro.appendChild(el("p", "part-sub", "Hook · Context · Thesis"));
+  APP.intro.forEach((s) => intro.appendChild(stepBox("intro_" + s.key, s, s.key === "thesis" ? q.thesis : "")));
+  parts.appendChild(intro);
+
+  // Body paragraphs
+  q.plan.forEach((p, bi) => {
+    const n = bi + 1;
+    const card = el("div", "card");
+    card.appendChild(el("h2", "part-title", "Body paragraph " + n));
+    card.appendChild(el("p", "part-sub", "Point: " + p.topic));
+    APP.body.forEach((s) => {
+      const key = "b" + n + "_" + s.key;
+      if (s.evidence) {
+        card.appendChild(evidenceStep(key, s, p.evidence));
+      } else {
+        card.appendChild(stepBox(key, s, s.key === "t" ? p.topic : ""));
+      }
+    });
+    parts.appendChild(card);
+  });
+
+  // Conclusion
+  const concl = el("div", "card");
+  concl.appendChild(el("h2", "part-title", "Conclusion"));
+  concl.appendChild(el("p", "part-sub", "Restate · Sum up · Final thought"));
+  APP.conclusion.forEach((s) => concl.appendChild(stepBox("concl_" + s.key, s, "")));
+  parts.appendChild(concl);
+}
+
+function stepBox(key, step, placeholderIdea) {
+  const wrap = el("div", "step");
+  const lab = el("div", "step-label");
+  lab.appendChild(el("span", "step-letter", step.letter));
+  lab.appendChild(document.createTextNode(step.name));
+  wrap.appendChild(lab);
+  wrap.appendChild(el("p", "step-help", step.help));
+  const ta = el("textarea");
+  ta.id = "f_" + key;
+  ta.value = essay()[key] || "";
+  ta.placeholder = placeholderIdea ? "Idea: " + placeholderIdea : "";
+  ta.addEventListener("input", () => {
+    essay()[key] = ta.value;
+    saveStore();
+    resetCopy();
+  });
+  wrap.appendChild(ta);
+  return wrap;
+}
+
+function evidenceStep(key, step, suggested) {
+  const wrap = el("div", "step");
+  const lab = el("div", "step-label");
+  lab.appendChild(el("span", "step-letter", step.letter));
+  lab.appendChild(document.createTextNode(step.name));
+  wrap.appendChild(lab);
+  wrap.appendChild(el("p", "step-help", step.help));
+
+  const sel = el("select");
+  sel.setAttribute("aria-label", "Choose a moment from the quote bank");
+  sel.appendChild(new Option("Choose a moment…", ""));
+  const g1 = document.createElement("optgroup");
+  g1.label = "Suggested for this paragraph";
+  suggested.forEach((id) => g1.appendChild(new Option(EV[id].title + " (" + EV[id].part + ")", id)));
+  sel.appendChild(g1);
+  const g2 = document.createElement("optgroup");
+  g2.label = "All moments";
+  APP.evidence.filter((e) => !suggested.includes(e.id))
+    .forEach((e) => g2.appendChild(new Option(e.title + " (" + e.part + ")", e.id)));
+  sel.appendChild(g2);
+  const pickKey = "pick_" + key;
+  sel.value = essay()[pickKey] || "";
+  wrap.appendChild(sel);
+
+  // The chosen moment's card sits right above the writing box, so the evidence stays in view.
+  const picked = el("div", "picked");
+  wrap.appendChild(picked);
+
+  const ta = el("textarea");
+  ta.id = "f_" + key;
+  ta.value = essay()[key] || "";
+  ta.placeholder = "For example: When …, Bradbury writes, “…”";
+  ta.addEventListener("input", () => {
+    essay()[key] = ta.value;
+    saveStore();
+    resetCopy();
+  });
+
+  function showPicked() {
+    picked.innerHTML = "";
+    const id = sel.value;
+    if (!id) return;
+    picked.appendChild(evidenceCard(EV[id], { idPrefix: "pk-" + key + "-" }));
+    if (EV[id].quote) {
+      const b = el("button", "btn btn-soft", "Insert the quote");
+      b.type = "button";
+      b.style.marginTop = "8px";
+      b.addEventListener("click", () => {
+        const add = "“" + EV[id].quote + "”";
+        ta.value = ta.value ? ta.value.replace(/\s*$/, " ") + add : add;
+        essay()[key] = ta.value;
+        saveStore();
+        resetCopy();
+        ta.focus();
+      });
+      picked.appendChild(b);
+    }
+  }
+  sel.addEventListener("change", () => {
+    essay()[pickKey] = sel.value;
+    saveStore();
+    showPicked();
+  });
+  showPicked();
+
+  wrap.appendChild(ta);
+  return wrap;
+}
+
+/* === CHECK (lenient) === */
+function has(text, words) {
+  const t = (text || "").toLowerCase();
+  return words.some((w) => t.includes(w));
+}
+function hasQuote(text) {
+  return /["“”]/.test(text || "") || /'[^']{3,}'/.test(text || "");
+}
+
+function checkEssay() {
+  const q = QS[state.currentQ];
+  const e = essay();
+  const out = $("checkResult");
+  out.innerHTML = "";
+
+  const sections = [];
+  sections.push({
+    name: "Introduction",
+    checks: [
+      [!!(e.intro_hook || "").trim(), "Hook written", "Add a hook: one sentence about the story's big idea."],
+      [has(e.intro_context, ["bradbury", "sound of thunder"]), "Story and author named", "Name the story and Ray Bradbury in your context."],
+      [has(e.intro_thesis, q.keywords), "Thesis answers the question", "Make your thesis answer the question directly (use its key words)."]
+    ]
+  });
+
+  q.plan.forEach((p, bi) => {
+    const n = bi + 1;
+    const g = (k) => e["b" + n + "_" + k] || "";
+    sections.push({
+      name: "Body paragraph " + n,
+      checks: [
+        [has(g("t"), q.keywords) || g("t").trim().split(/\s+/).length >= 8, "Topic sentence makes a point", "Write a topic sentence that links to the question."],
+        [hasQuote(g("e1")), "First evidence in quotation marks", "Put the author's exact words in quotation marks in the first evidence."],
+        [has(g("a1"), APP.analysisWords), "First analysis explains the effect", "In the first analysis, explain what the quote shows (shows, suggests, makes the reader…)."],
+        [has(g("a1") + " " + g("a2"), APP.techniqueWords), "A technique is named", "Name a technique, for example imagery, symbol, foreshadowing, hyperbole or contrast."],
+        [hasQuote(g("e2")), "Second evidence in quotation marks", "Add a second quote in quotation marks."],
+        [has(g("a2"), APP.analysisWords), "Second analysis explains the effect", "In the second analysis, explain what this quote adds."],
+        [g("l").trim().length > 15, "Link back to the question", "Finish with one sentence that links back to the question."]
+      ]
+    });
+  });
+
+  sections.push({
+    name: "Conclusion",
+    checks: [
+      [(e.concl_restate || "").trim().length > 15, "Answer restated", "Restate your answer in new words."],
+      [(e.concl_sum || "").trim().length > 15, "Points summed up", "Bring your three points together."],
+      [(e.concl_final || "").trim().length > 15, "Final thought", "End with what the story teaches the reader."]
+    ]
+  });
+
+  sections.forEach((s) => {
+    const box = el("div");
+    box.appendChild(el("p", "label", s.name));
+    const fb = el("div", "feedback");
+    s.checks.forEach(([ok, good, todo]) => {
+      fb.appendChild(el("div", "fb " + (ok ? "ok" : "todo"), (ok ? "✓ " : "→ ") + (ok ? good : todo)));
+    });
+    box.appendChild(fb);
+    out.appendChild(box);
+  });
+
+  out.appendChild(el("p", "label", "Model paragraph for this question (body paragraph 1)"));
+  const mt = el("p", "model-text");
+  renderModel(q.model, mt);
+  out.appendChild(mt);
+  out.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* === REPORT === */
+function essayText() {
+  const q = QS[state.currentQ];
+  const e = essay();
+  const join = (keys) => keys.map((k) => (e[k] || "").trim()).filter(Boolean).join(" ");
+  const paras = [];
+  paras.push(join(APP.intro.map((s) => "intro_" + s.key)));
+  q.plan.forEach((p, bi) => paras.push(join(APP.body.map((s) => "b" + (bi + 1) + "_" + s.key))));
+  paras.push(join(APP.conclusion.map((s) => "concl_" + s.key)));
+  return paras.filter(Boolean).join("\n\n");
+}
+
+function buildReport() {
+  const q = QS[state.currentQ];
+  const date = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const text = essayText();
+  const words = text ? text.split(/\s+/).length : 0;
+  return [
+    APP.title,
+    "Name: " + $("studentName").value.trim(),
+    "School: " + APP.school + " · Grade " + APP.grade,
+    "Date: " + date,
+    "Question: " + q.question,
+    "Words: " + words,
+    "",
+    text || "(No essay written yet)"
+  ].join("\n");
+}
+
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+  return new Promise((resolve, reject) => {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy") ? resolve() : reject(); } catch (err) { reject(err); }
+    document.body.removeChild(ta);
+  });
+}
+
+function resetCopy() {
+  state.copied = false;
+  $("waBtn").disabled = true;
+  $("copyBtn").textContent = "Copy my report";
+  $("copiedMsg").textContent = "";
+}
+
+function copyReport() {
+  if (!$("studentName").value.trim()) {
+    $("copiedMsg").textContent = "Please type your name first.";
+    $("studentName").focus();
+    return;
+  }
+  copyText(buildReport()).then(() => {
+    state.copied = true;
+    $("copyBtn").textContent = "Copied ✓";
+    $("copiedMsg").textContent = "Copied ✓ Now open WhatsApp and paste your report.";
+    $("waBtn").disabled = false;
+  }).catch(() => {
+    $("copiedMsg").textContent = "Copying did not work. Please try again.";
+  });
+}
+
+function openWhatsApp() {
+  if (!state.copied) return;
+  const msg = "Hi! I wrote my A Sound of Thunder essay. My report is below.";
+  window.open("https://wa.me/" + TEACHER_WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+}
+
+function clearEssay() {
+  if (!confirm("Delete everything you wrote for this question? This cannot be undone.")) return;
+  state.essays[state.currentQ] = {};
+  saveStore();
+  resetCopy();
+  buildWrite();
+}
+
+/* === EVENTS === */
+$("tab-questions").addEventListener("click", () => showTab("questions"));
+$("tab-bank").addEventListener("click", () => showTab("bank"));
+$("tab-write").addEventListener("click", () => showTab("write"));
+$("checkBtn").addEventListener("click", checkEssay);
+$("copyBtn").addEventListener("click", copyReport);
+$("waBtn").addEventListener("click", openWhatsApp);
+$("clearBtn").addEventListener("click", clearEssay);
+$("studentName").addEventListener("input", resetCopy);
+
+/* === INIT === */
+loadStore();
+buildQuestions();
+buildBank();
+buildWrite();
+</script>
+</body>
+</html>
