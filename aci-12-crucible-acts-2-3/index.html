@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Crucible · Acts Two & Three Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* === THEME ===
+   The court record: ruled paper, iron-gall ink and a wax seal. The seal
+   beside the title starts grey and fills with deep red as the student
+   masters more questions. */
+:root {
+  --paper: #f1ebdf;
+  --card: #fffdf8;
+  --ink: #1e2330;
+  --muted: #5d6270;
+  --line: #d8d0c0;
+  --soft: #f5f0e6;
+  --accent: hsl(352, 0%, 42%);       /* updated by JS as mastery grows */
+  --accent-soft: hsl(352, 0%, 93%);  /* updated by JS */
+  --good: #2d6a45;
+  --good-bg: #e2f0e6;
+  --bad: #a32a2f;
+  --bad-bg: #f8e1df;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(30,35,48,.08), 0 10px 26px rgba(30,35,48,.08);
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(90deg, transparent 0 30px, rgba(163,42,47,.22) 30px 31px, transparent 31px),
+    repeating-linear-gradient(0deg, transparent 0 31px, rgba(30,35,48,.06) 31px 32px);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 22px 16px 48px 22px;
+}
+
+/* === HEADER === */
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.kicker {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+
+.title-row { display: flex; align-items: center; gap: 12px; }
+
+.title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 46px;
+  line-height: 1;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Wax seal: a plain CSS circle that takes the accent color */
+.seal {
+  flex: 0 0 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.35), transparent 45%), var(--accent);
+  box-shadow: inset 0 0 0 4px rgba(0,0,0,.12), 0 2px 4px rgba(0,0,0,.18);
+  transition: background-color .6s ease;
+}
+
+.subtitle {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 21px;
+  color: var(--muted);
+  margin: 6px 0 0;
+}
+
+.btn-ghost {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* === CARDS & BUTTONS === */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 20px;
+}
+
+.btn {
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 20px;
+  cursor: pointer;
+  background: var(--ink);
+  color: #fff;
+  width: 100%;
+}
+
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+
+.btn-secondary {
+  background: var(--soft);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.btn + .btn { margin-top: 10px; }
+
+.hidden { display: none !important; }
+
+/* === START SCREEN === */
+.lead { font-size: 16px; margin: 0 0 18px; }
+
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.chip {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--muted);
+  cursor: pointer;
+  text-align: left;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.count-note { font-size: 14px; color: var(--muted); margin: 0 0 18px; }
+
+/* === QUIZ SCREEN === */
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.pill {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 10px;
+  color: var(--ink);
+}
+
+.mastery { margin-bottom: 16px; }
+
+.mastery-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.mastery-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width .5s ease, background-color .6s ease;
+}
+
+.mastery-label { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+.section-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 6px;
+  padding: 3px 8px;
+  margin-bottom: 12px;
+  transition: color .6s ease, background-color .6s ease;
+}
+
+.question {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 700;
+  margin: 0 0 18px;
+}
+
+.options {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.option {
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.option:focus-visible { outline: 3px solid #8b8f9a; outline-offset: 2px; }
+
+.option .letter {
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--soft);
+  border: 1px solid var(--line);
+}
+
+.option .text { padding-top: 2px; }
+
+.option.is-locked { cursor: default; }
+
+.option.is-correct { border-color: var(--good); background: var(--good-bg); }
+.option.is-correct .letter { background: var(--good); border-color: var(--good); color: #fff; }
+
+.option.is-wrong { border-color: var(--bad); background: var(--bad-bg); }
+.option.is-wrong .letter { background: var(--bad); border-color: var(--bad); color: #fff; }
+
+.option.is-faded { opacity: .5; }
+
+.tag { display: block; font-size: 12px; font-weight: 700; margin-top: 4px; }
+.is-correct .tag { color: var(--good); }
+.is-wrong .tag { color: var(--bad); }
+
+.feedback {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.feedback.good { background: var(--good-bg); color: var(--good); }
+.feedback.bad { background: var(--bad-bg); color: var(--bad); }
+
+.next-wrap { margin-top: 14px; }
+
+/* === ROUND & FINISH SCREENS === */
+.big {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 18px 0 20px;
+}
+
+.stat {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 10px;
+  text-align: center;
+}
+
+.stat b { display: block; font-size: 24px; line-height: 1.1; }
+.stat span { font-size: 12px; color: var(--muted); }
+
+.field {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  margin-bottom: 12px;
+}
+
+.send-note { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+
+.copied {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--good);
+  margin: 8px 0 0;
+  min-height: 20px;
+}
+
+.foot { text-align: center; font-size: 12px; color: var(--muted); margin-top: 26px; }
+
+/* === PHONE === */
+@media (max-width: 420px) {
+  .title { font-size: 38px; }
+  .seal { flex-basis: 28px; height: 28px; }
+  .question { font-size: 23px; }
+  .card { padding: 18px 16px; }
+  .big { font-size: 28px; }
+  .stat b { font-size: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div>
+      <p class="kicker">ACI · Grade 12 · Exam 2</p>
+      <div class="title-row"><h1 class="title">The Crucible</h1><span class="seal" aria-hidden="true"></span></div>
+      <p class="subtitle">Acts Two &amp; Three · Comprehension</p>
+    </div>
+    <button class="btn-ghost hidden" id="menuBtn" type="button">Menu</button>
+  </header>
+
+  <!-- === START === -->
+  <section id="startScreen" class="card">
+    <p class="lead">Answer every question. Any question you miss comes back in the next round until you get it right.</p>
+    <p class="label">Sections</p>
+    <div class="chips" id="sectionChips"></div>
+    <p class="count-note" id="countNote"></p>
+    <button class="btn" id="startBtn" type="button">Start</button>
+  </section>
+
+  <!-- === QUIZ === -->
+  <section id="quizScreen" class="hidden">
+    <div class="status">
+      <span class="pill" id="roundPill">Round 1</span>
+      <span id="qCounter">Question 1 of 1</span>
+    </div>
+    <div class="mastery">
+      <div class="mastery-track"><div class="mastery-fill" id="masteryFill"></div></div>
+      <div class="mastery-label" id="masteryLabel">Mastered 0 of 0</div>
+    </div>
+    <div class="card">
+      <span class="section-tag" id="sectionTag">Act Two</span>
+      <h2 class="question" id="questionText"></h2>
+      <ul class="options" id="options"></ul>
+      <div id="feedback" aria-live="polite"></div>
+      <div class="next-wrap hidden" id="nextWrap">
+        <button class="btn" id="nextBtn" type="button">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- === ROUND COMPLETE === -->
+  <section id="roundScreen" class="card hidden">
+    <h2 class="big" id="roundTitle">Round 1 complete</h2>
+    <p class="lead" id="roundText"></p>
+    <div class="stats">
+      <div class="stat"><b id="rsRight">0</b><span>right this round</span></div>
+      <div class="stat"><b id="rsLeft">0</b><span>to practice again</span></div>
+      <div class="stat"><b id="rsMastered">0</b><span>mastered</span></div>
+    </div>
+    <button class="btn" id="nextRoundBtn" type="button">Start the next round</button>
+  </section>
+
+  <!-- === FINISH / REPORT === -->
+  <section id="finishScreen" class="card hidden">
+    <h2 class="big" id="finishTitle">All questions mastered</h2>
+    <p class="lead" id="finishText"></p>
+    <div class="stats">
+      <div class="stat"><b id="fsFirst">0</b><span>right first time</span></div>
+      <div class="stat"><b id="fsRounds">0</b><span>rounds</span></div>
+      <div class="stat"><b id="fsTotal">0</b><span>questions</span></div>
+    </div>
+
+    <p class="label">Send to my teacher</p>
+    <p class="send-note">Type your name, copy your report, then open WhatsApp and paste it.</p>
+    <input class="field" id="studentName" type="text" placeholder="Your full name" autocomplete="name">
+    <button class="btn" id="copyBtn" type="button">Copy my report</button>
+    <button class="btn btn-secondary" id="waBtn" type="button" disabled>Open WhatsApp</button>
+    <p class="copied" id="copiedMsg" aria-live="polite"></p>
+
+    <button class="btn btn-secondary" id="againBtn" type="button" style="margin-top:14px">Start again</button>
+  </section>
+
+  <p class="foot">Based on <i>The Crucible</i> by Arthur Miller</p>
+</div>
+
+<script>
+/* === CONSTANTS === */
+const TEACHER_WHATSAPP = "905053613335";
+const EXAM_MINUTES = 0; // no timer in this quiz
+
+/* === DATA ===
+   All content lives here. Each question: { id, section, question, answer, wrong: [3] }.
+   Sections: Act Two in two parts and Act Three in two parts.
+   The correct answer's position is balanced across A–D every round. */
+const APP = {
+  title: "The Crucible — Acts Two & Three Comprehension Quiz",
+  school: "ACI",
+  grade: 12,
+  folder: "aci-12-crucible-acts-2-3",
+  book: "The Crucible by Arthur Miller",
+  sections: [
+    { id: "a2home", label: "Act Two · The Proctors' home", chip: "Act 2 · At home" },
+    { id: "a2arrest", label: "Act Two · Hale's visit & the arrest", chip: "Act 2 · Hale & the arrest" },
+    { id: "a3court", label: "Act Three · Proof in court", chip: "Act 3 · Proof in court" },
+    { id: "a3turn", label: "Act Three · The court turns", chip: "Act 3 · The court turns" }
+  ],
+  questions: [
+    /* --- Act Two · The Proctors' home --- */
+    { id: "q01", section: "a2home",
+      question: "How much time has passed between Act One and Act Two?",
+      answer: "Eight days",
+      wrong: ["Three months", "One night", "A full year"] },
+    { id: "q02", section: "a2home",
+      question: "What does Proctor do to Elizabeth's stew before she comes downstairs?",
+      answer: "He tastes it and adds a pinch of salt",
+      wrong: ["He tastes it and pours some of it away", "He throws it out and cuts some bread", "He moves it outside to cool on the step"] },
+    { id: "q03", section: "a2home",
+      question: "What position does Mary Warren now claim to hold?",
+      answer: "An official of the court",
+      wrong: ["A servant to the judges", "A clerk for Reverend Hale", "A nurse for Doctor Griggs"] },
+    { id: "q04", section: "a2home",
+      question: "By the time Mary returns home, how many people have been arrested?",
+      answer: "Thirty-nine",
+      wrong: ["Nine", "Twenty-six", "Seventy-two"] },
+    { id: "q05", section: "a2home",
+      question: "What does Elizabeth want John to tell the court?",
+      answer: "That Abigail admitted it had nothing to do with witchcraft",
+      wrong: ["That Mary Warren has been lying about Sarah Good in court", "That Tituba forced the girls to dance against their will", "That Parris saw Abigail drinking blood in the forest"] },
+    { id: "q06", section: "a2home",
+      question: "Why does Elizabeth become more suspicious of John during their argument?",
+      answer: "He admits he was alone with Abigail, which he had not told her",
+      wrong: ["He admits he still visits Parris's house every Sabbath", "He admits he gave Abigail money before she left the farm", "He admits he wants Mary Warren to stay at the court"] },
+    { id: "q07", section: "a2home",
+      question: "What gift does Mary Warren give Elizabeth?",
+      answer: "A small rag doll she made in court",
+      wrong: ["A loaf of bread she baked in Salem", "A ribbon she was given by Abigail", "A prayer book she found in court"] },
+    { id: "q08", section: "a2home",
+      question: "Why will Sarah Good not be hanged?",
+      answer: "She confessed, and she is pregnant",
+      wrong: ["She confessed, and she is very old", "She is ill and cannot stand trial", "She named others and was forgiven"] },
+    { id: "q09", section: "a2home",
+      question: "What does Mary say happened when Elizabeth's name came up in court?",
+      answer: "Mary spoke up for her, and the court dismissed it",
+      wrong: ["Mary stayed silent, and the court wrote it down", "Abigail defended her, and the court laughed", "Hale defended her, and Mary was sent home"] },
+    { id: "q10", section: "a2home",
+      question: "What does Elizabeth believe Abigail wants?",
+      answer: "To see her dead so she can take her place",
+      wrong: ["To win back her old job at the Proctors' farm", "To become the most powerful woman in Salem", "To marry Reverend Hale and leave Salem"] },
+
+    /* --- Act Two · Hale's visit & the arrest --- */
+    { id: "q11", section: "a2arrest",
+      question: "How often has Proctor missed church, according to Hale?",
+      answer: "Twenty-six times in seventeen months",
+      wrong: ["Twice in the last seven months", "Every Sabbath since last winter", "Eleven times in twenty-six months"] },
+    { id: "q12", section: "a2arrest",
+      question: "Why has Proctor not had his third child baptized?",
+      answer: "He does not want Parris to touch his baby",
+      wrong: ["The baby was too sick to take to church", "Elizabeth wanted to wait until the summer", "Hale told him to wait until the trials end"] },
+    { id: "q13", section: "a2arrest",
+      question: "Which commandment does Proctor forget when Hale tests him, until Elizabeth reminds him?",
+      answer: "The commandment against adultery",
+      wrong: ["The commandment against stealing", "The commandment against lying", "The commandment against killing"] },
+    { id: "q14", section: "a2arrest",
+      question: "What does Proctor finally reveal to Hale?",
+      answer: "Abigail admitted the girls' sickness was not witchcraft",
+      wrong: ["Mary Warren told him Tituba had taught the girls real spells", "Parris told him the girls had confessed to signing the book", "Elizabeth told him she had seen the Devil in their barn"] },
+    { id: "q15", section: "a2arrest",
+      question: "What is Rebecca Nurse charged with?",
+      answer: "The supernatural murder of Ann Putnam's babies",
+      wrong: ["Sending her spirit to choke Mary Warren in court", "Hiding the Devil's book in her family's barn", "Bewitching Thomas Putnam's cattle and crops"] },
+    { id: "q16", section: "a2arrest",
+      question: "Why was Martha Corey accused?",
+      answer: "Walcott claimed her books had bewitched his pigs",
+      wrong: ["Putnam claimed she had cursed his daughter Ruth", "Parris claimed she had missed church for a year", "Mercy claimed she had flown over the meeting house"] },
+    { id: "q17", section: "a2arrest",
+      question: "According to Cheever, what happened to Abigail at Parris's dinner table?",
+      answer: "She fell screaming, with a needle stuck in her stomach",
+      wrong: ["She fainted after seeing Elizabeth's face at the window", "She dropped her bowl after a sudden pain in her hand", "She saw a yellow bird and ran out into the forest"] },
+    { id: "q18", section: "a2arrest",
+      question: "How does Mary explain the needle in the poppet?",
+      answer: "She made the poppet in court and stuck the needle in herself",
+      wrong: ["Elizabeth asked her to keep the poppet hidden in the kitchen", "Abigail gave her the poppet as a present to bring home", "She found the poppet on the road outside Proctor's farm"] },
+    { id: "q19", section: "a2arrest",
+      question: "What does Proctor do with the warrant for Elizabeth's arrest?",
+      answer: "He tears it up",
+      wrong: ["He signs it", "He burns it", "He hides it"] },
+    { id: "q20", section: "a2arrest",
+      question: "Why is Mary afraid to testify against Abigail?",
+      answer: "Abigail will ruin her and charge Proctor with lechery",
+      wrong: ["The judges will hang her for lying under oath", "Elizabeth will dismiss her from the Proctor house", "Hale will accuse her of signing the Devil's book"] },
+
+    /* --- Act Three · Proof in court --- */
+    { id: "q21", section: "a3court",
+      question: "Where does Act Three take place?",
+      answer: "In a room of the Salem meeting house used by the court",
+      wrong: ["In the Salem jail, in a cell beside Elizabeth's", "In Parris's parlor, where the judges are staying", "In the Proctors' common room, a week later"] },
+    { id: "q22", section: "a3court",
+      question: "How many people does Danforth say are in jail on his signature?",
+      answer: "Nearly four hundred",
+      wrong: ["Nearly forty", "Nearly two hundred", "Ninety-one"] },
+    { id: "q23", section: "a3court",
+      question: "What evidence does Proctor bring to the court?",
+      answer: "Mary Warren's statement that she never saw any spirits",
+      wrong: ["A letter from Hale saying that the trials must stop", "Abigail's signed confession that she lied in court", "A doctor's note proving that Elizabeth is innocent"] },
+    { id: "q24", section: "a3court",
+      question: "Danforth reveals that Elizabeth claims to be pregnant. What does he then offer Proctor?",
+      answer: "She will be spared for a year if he drops his charge",
+      wrong: ["She will be freed at once if he confesses to witchcraft", "She will be moved to Boston if he leaves Salem for good", "She will be tried first if he brings more witnesses"] },
+    { id: "q25", section: "a3court",
+      question: "How many people signed the petition supporting Rebecca, Elizabeth and Martha?",
+      answer: "Ninety-one",
+      wrong: ["Nineteen", "Seventy-two", "Thirty-nine"] },
+    { id: "q26", section: "a3court",
+      question: "What does Danforth order to be done to the people who signed?",
+      answer: "They must all be brought in for questioning",
+      wrong: ["They must all sign a new oath to the court", "They must all pay a fine to the church", "They must all appear as witnesses for Mary"] },
+    { id: "q27", section: "a3court",
+      question: "What does Giles's deposition claim about Thomas Putnam?",
+      answer: "He made his daughter accuse George Jacobs to get his land",
+      wrong: ["He paid Tituba to put a curse on the Nurse family", "He forged some of the names on the ninety-one petition", "He told Abigail to stab herself with the needle"] },
+    { id: "q28", section: "a3court",
+      question: "Why is Giles Corey arrested?",
+      answer: "He refuses to name the man who gave him his evidence",
+      wrong: ["He attacks Judge Hathorne in front of the whole court", "He admits that his wife has read the Devil's books", "He refuses to swear an oath on the Bible in court"] },
+    { id: "q29", section: "a3court",
+      question: "Why does Danforth say witchcraft cannot be judged like other crimes?",
+      answer: "It is invisible, so only the witch and the victim can witness it",
+      wrong: ["It is so common that every family in Salem is involved", "It is a crime against the church, not against the state", "It is too dangerous for lawyers to discuss in a court"] },
+    { id: "q30", section: "a3court",
+      question: "Which rule does Danforth set out for everyone in Salem?",
+      answer: "A person is either with the court or against it",
+      wrong: ["A person is innocent until two witnesses agree", "A person may refuse to answer without a lawyer", "A person who confesses must name three others"] },
+
+    /* --- Act Three · The court turns --- */
+    { id: "q31", section: "a3turn",
+      question: "What happens when Mary is asked to faint in front of the court?",
+      answer: "She cannot do it",
+      wrong: ["She faints at once", "She runs from the room", "She points at Abigail"] },
+    { id: "q32", section: "a3turn",
+      question: "What does Proctor finally confess to the court?",
+      answer: "He had an affair with Abigail",
+      wrong: ["He made Mary Warren lie in court", "He has secretly met the Devil", "He wrote Giles Corey's deposition"] },
+    { id: "q33", section: "a3turn",
+      question: "According to Proctor, why is Abigail accusing Elizabeth?",
+      answer: "She wants Elizabeth dead so she can take her place",
+      wrong: ["She wants revenge for Mary's statement against the girls", "She truly believes Elizabeth sent her spirit at dinner", "She was ordered to by Parris to protect his ministry"] },
+    { id: "q34", section: "a3turn",
+      question: "How does Danforth test whether Proctor is telling the truth?",
+      answer: "He calls Elizabeth in and asks why she dismissed Abigail",
+      wrong: ["He asks Abigail to swear on the Bible about the affair", "He asks Mary Warren what she saw at the Proctors' farm", "He sends Hale to the farm to question the Proctor children"] },
+    { id: "q35", section: "a3turn",
+      question: "When Danforth asks if her husband is a lecher, what does Elizabeth answer?",
+      answer: "No, he is not",
+      wrong: ["Yes, he is", "She will not say", "Ask Abigail"] },
+    { id: "q36", section: "a3turn",
+      question: "Why does Elizabeth give that answer?",
+      answer: "She is trying to protect her husband's good name",
+      wrong: ["She truly never knew about the affair with Abigail", "She is angry with John and wants him to be punished", "She was told what to say by Reverend Parris"] },
+    { id: "q37", section: "a3turn",
+      question: "How does Hale react to Elizabeth's answer?",
+      answer: "He believes Proctor and says Abigail has always seemed false",
+      wrong: ["He believes Elizabeth and asks for Proctor to be arrested", "He says nothing and leaves to pray in the meeting house", "He believes Abigail and asks for Mary to be hanged"] },
+    { id: "q38", section: "a3turn",
+      question: "What does Abigail claim to see on the beam above the court?",
+      answer: "A yellow bird",
+      wrong: ["A black dog", "A dark cloud", "A white owl"] },
+    { id: "q39", section: "a3turn",
+      question: "Whom does Mary Warren finally accuse?",
+      answer: "John Proctor, calling him the Devil's man",
+      wrong: ["Abigail, calling her a liar and a fraud", "Elizabeth, saying she ordered the poppet", "Hale, calling him a broken minister"] },
+    { id: "q40", section: "a3turn",
+      question: "What does Hale do at the end of Act Three?",
+      answer: "He denounces the proceedings and quits the court",
+      wrong: ["He signs Proctor's warrant and leaves for Beverly", "He begs Danforth to release Elizabeth at once", "He collapses and is carried out of the court"] }
+  ]
+};
+
+/* === STATE === */
+const state = {
+  selected: new Set(APP.sections.map((s) => s.id)), // sections chosen on the start screen
+  pool: [],          // questions in this run
+  round: 0,
+  queue: [],         // questions in the current round (with built options)
+  index: 0,
+  answered: false,
+  roundRight: 0,
+  mastered: new Set(),
+  firstTry: {},      // id -> true/false (result the first time it was seen)
+  missedEver: new Set(),
+  copied: false
+};
+
+/* === HELPERS === */
+const $ = (id) => document.getElementById(id);
+const LETTERS = ["A", "B", "C", "D"];
+const SECTION_BY_ID = Object.fromEntries(APP.sections.map((s) => [s.id, s]));
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function show(screenId) {
+  ["startScreen", "quizScreen", "roundScreen", "finishScreen"].forEach((id) => {
+    $(id).classList.toggle("hidden", id !== screenId);
+  });
+  $("menuBtn").classList.toggle("hidden", screenId === "startScreen");
+  window.scrollTo({ top: 0 });
+}
+
+function sectionListText() {
+  if (state.selected.size === APP.sections.length) return "All sections";
+  return APP.sections.filter((s) => state.selected.has(s.id)).map((s) => s.chip).join(", ");
+}
+
+/* === THEME: the wax seal turns red as questions are mastered === */
+function updateAccent() {
+  const total = state.pool.length || 1;
+  const f = state.mastered.size / total;
+  const root = document.documentElement.style;
+  root.setProperty("--accent", `hsl(352, ${Math.round(68 * f)}%, ${Math.round(42 - 6 * f)}%)`);
+  root.setProperty("--accent-soft", `hsl(352, ${Math.round(60 * f)}%, 93%)`);
+}
+
+/* === START SCREEN === */
+function buildChips() {
+  const wrap = $("sectionChips");
+  wrap.innerHTML = "";
+  const allIds = APP.sections.map((s) => s.id);
+
+  const all = document.createElement("button");
+  all.type = "button";
+  all.className = "chip";
+  all.textContent = "All sections";
+  all.setAttribute("aria-pressed", String(state.selected.size === allIds.length));
+  all.addEventListener("click", () => {
+    state.selected = new Set(allIds);
+    buildChips();
+  });
+  wrap.appendChild(all);
+
+  APP.sections.forEach((s) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.textContent = s.chip;
+    b.setAttribute("aria-pressed", String(state.selected.has(s.id)));
+    b.addEventListener("click", () => {
+      if (state.selected.size === allIds.length) {
+        state.selected = new Set([s.id]);        // from "all", tap one = just that section
+      } else if (state.selected.has(s.id)) {
+        state.selected.delete(s.id);
+      } else {
+        state.selected.add(s.id);
+      }
+      buildChips();
+    });
+    wrap.appendChild(b);
+  });
+
+  const n = APP.questions.filter((q) => state.selected.has(q.section)).length;
+  $("countNote").textContent = n === 1 ? "1 question selected" : n + " questions selected";
+  $("startBtn").disabled = n === 0;
+}
+
+function startQuiz() {
+  state.pool = APP.questions.filter((q) => state.selected.has(q.section));
+  if (!state.pool.length) return;
+  state.round = 0;
+  state.mastered = new Set();
+  state.firstTry = {};
+  state.missedEver = new Set();
+  state.copied = false;
+  updateAccent();
+  startRound(state.pool);
+}
+
+/* === ROUNDS (mastery loop) === */
+function startRound(questions) {
+  state.round += 1;
+  state.index = 0;
+  state.roundRight = 0;
+
+  // Balanced correct-answer positions: spread evenly across A–D, then shuffled.
+  const ordered = shuffle(questions);
+  const positions = shuffle(ordered.map((_, i) => i % 4));
+
+  state.queue = ordered.map((q, i) => {
+    const opts = shuffle(q.wrong);
+    opts.splice(positions[i], 0, q.answer);
+    return { q, options: opts, correctIndex: positions[i] };
+  });
+
+  show("quizScreen");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const item = state.queue[state.index];
+  state.answered = false;
+
+  $("roundPill").textContent = state.round === 1 ? "Round 1" : "Round " + state.round + " · Practice";
+  $("qCounter").textContent = "Question " + (state.index + 1) + " of " + state.queue.length;
+  $("sectionTag").textContent = SECTION_BY_ID[item.q.section].label;
+  $("questionText").textContent = item.q.question;
+  updateMastery();
+
+  const list = $("options");
+  list.innerHTML = "";
+  item.options.forEach((text, i) => {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "option";
+    b.innerHTML = '<span class="letter">' + LETTERS[i] + '</span><span class="text"></span>';
+    b.querySelector(".text").textContent = text;
+    b.addEventListener("click", () => choose(i));
+    li.appendChild(b);
+    list.appendChild(li);
+  });
+
+  $("feedback").innerHTML = "";
+  $("nextWrap").classList.add("hidden");
+}
+
+function choose(i) {
+  if (state.answered) return;
+  state.answered = true;
+
+  const item = state.queue[state.index];
+  const id = item.q.id;
+  const correct = i === item.correctIndex;
+  const buttons = $("options").querySelectorAll(".option");
+
+  buttons.forEach((b, k) => {
+    b.classList.add("is-locked");
+    b.setAttribute("aria-disabled", "true");
+    if (k === item.correctIndex) {
+      b.classList.add("is-correct");
+      if (!correct) addTag(b, "Correct answer");
+    } else if (k === i) {
+      b.classList.add("is-wrong");
+      addTag(b, "Your answer");
+    } else {
+      b.classList.add("is-faded");
+    }
+  });
+
+  if (!(id in state.firstTry)) state.firstTry[id] = correct;
+
+  const fb = $("feedback");
+  if (correct) {
+    state.mastered.add(id);
+    state.roundRight += 1;
+    fb.innerHTML = '<div class="feedback good">Correct!</div>';
+  } else {
+    state.missedEver.add(id);
+    const d = document.createElement("div");
+    d.className = "feedback bad";
+    d.textContent = "Not quite. The correct answer is " + LETTERS[item.correctIndex] + ": " + item.options[item.correctIndex];
+    fb.innerHTML = "";
+    fb.appendChild(d);
+  }
+
+  updateMastery();
+  updateAccent();
+  $("nextBtn").textContent = state.index === state.queue.length - 1 ? "Finish round" : "Next";
+  $("nextWrap").classList.remove("hidden");
+  $("nextBtn").focus({ preventScroll: true });
+  $("nextWrap").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function addTag(btn, text) {
+  const t = document.createElement("span");
+  t.className = "tag";
+  t.textContent = text;
+  btn.querySelector(".text").appendChild(t);
+}
+
+function next() {
+  if (!state.answered) return;
+  if (state.index < state.queue.length - 1) {
+    state.index += 1;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else {
+    endRound();
+  }
+}
+
+function updateMastery() {
+  const total = state.pool.length;
+  const m = state.mastered.size;
+  $("masteryFill").style.width = (total ? (m / total) * 100 : 0) + "%";
+  $("masteryLabel").textContent = "Mastered " + m + " of " + total;
+}
+
+function endRound() {
+  const left = state.pool.filter((q) => !state.mastered.has(q.id));
+  if (!left.length) {
+    finish();
+    return;
+  }
+  $("roundTitle").textContent = "Round " + state.round + " complete";
+  $("roundText").textContent = left.length === 1
+    ? "One question needs another try. Here it comes again."
+    : left.length + " questions need another try. They come back in a new order.";
+  $("rsRight").textContent = state.roundRight;
+  $("rsLeft").textContent = left.length;
+  $("rsMastered").textContent = state.mastered.size + "/" + state.pool.length;
+  $("nextRoundBtn").textContent = left.length === 1 ? "Practice 1 question" : "Practice " + left.length + " questions";
+  show("roundScreen");
+}
+
+function nextRound() {
+  const left = state.pool.filter((q) => !state.mastered.has(q.id));
+  startRound(left);
+}
+
+/* === REPORT === */
+function finish() {
+  const total = state.pool.length;
+  const first = state.pool.filter((q) => state.firstTry[q.id]).length;
+  $("finishTitle").textContent = "All " + total + " questions mastered";
+  $("finishText").textContent = state.round === 1
+    ? "You answered every question correctly in one round."
+    : "You kept going until every question was right.";
+  $("fsFirst").textContent = first + "/" + total;
+  $("fsRounds").textContent = state.round;
+  $("fsTotal").textContent = total;
+  state.copied = false;
+  $("waBtn").disabled = true;
+  $("copiedMsg").textContent = "";
+  $("copyBtn").textContent = "Copy my report";
+  show("finishScreen");
+}
+
+function buildReport() {
+  const name = $("studentName").value.trim();
+  const total = state.pool.length;
+  const first = state.pool.filter((q) => state.firstTry[q.id]).length;
+  const date = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const missed = state.pool.filter((q) => state.missedEver.has(q.id));
+
+  const lines = [
+    APP.title,
+    "Name: " + name,
+    "School: " + APP.school + " · Grade " + APP.grade,
+    "Date: " + date,
+    "Sections: " + sectionListText(),
+    "Questions: " + total,
+    "Right on the first try: " + first + "/" + total,
+    "Rounds needed: " + state.round,
+    "Result: all questions mastered",
+    ""
+  ];
+  if (missed.length) {
+    lines.push("Questions I missed at least once (" + missed.length + "):");
+    missed.forEach((q) => {
+      lines.push("- " + SECTION_BY_ID[q.section].chip + " · " + q.question);
+    });
+  } else {
+    lines.push("Questions I missed: none");
+  }
+  return lines.join("\n");
+}
+
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise((resolve, reject) => {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy") ? resolve() : reject();
+    } catch (e) {
+      reject(e);
+    }
+    document.body.removeChild(ta);
+  });
+}
+
+function copyReport() {
+  if (!$("studentName").value.trim()) {
+    $("copiedMsg").textContent = "Please type your name first.";
+    $("studentName").focus();
+    return;
+  }
+  copyText(buildReport()).then(() => {
+    state.copied = true;
+    $("copyBtn").textContent = "Copied ✓";
+    $("copiedMsg").textContent = "Copied ✓ Now open WhatsApp and paste your report.";
+    $("waBtn").disabled = false;
+  }).catch(() => {
+    $("copiedMsg").textContent = "Copying did not work. Please try again.";
+  });
+}
+
+function openWhatsApp() {
+  if (!state.copied) return;
+  const msg = "Hi! I finished The Crucible Acts Two & Three quiz. My report is below.";
+  window.open("https://wa.me/" + TEACHER_WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+}
+
+/* === NAVIGATION === */
+function goMenu() {
+  const inProgress = !$("quizScreen").classList.contains("hidden") || !$("roundScreen").classList.contains("hidden");
+  if (inProgress && !confirm("Go back to the menu? Your progress in this quiz will be lost.")) return;
+  buildChips();
+  show("startScreen");
+}
+
+/* === EVENTS === */
+$("startBtn").addEventListener("click", startQuiz);
+$("nextBtn").addEventListener("click", next);
+$("nextRoundBtn").addEventListener("click", nextRound);
+$("copyBtn").addEventListener("click", copyReport);
+$("waBtn").addEventListener("click", openWhatsApp);
+$("againBtn").addEventListener("click", () => { buildChips(); show("startScreen"); });
+$("menuBtn").addEventListener("click", goMenu);
+$("studentName").addEventListener("input", () => {
+  state.copied = false;
+  $("waBtn").disabled = true;
+  $("copyBtn").textContent = "Copy my report";
+  $("copiedMsg").textContent = "";
+});
+
+document.addEventListener("keydown", (e) => {
+  if ($("quizScreen").classList.contains("hidden")) return;
+  if (e.target && e.target.tagName === "INPUT") return;
+  const k = e.key.toUpperCase();
+  const map = { "1": 0, "2": 1, "3": 2, "4": 3, A: 0, B: 1, C: 2, D: 3 };
+  if (!state.answered && k in map) {
+    e.preventDefault();
+    choose(map[k]);
+  } else if (state.answered && e.key === "Enter" && document.activeElement !== $("nextBtn")) {
+    e.preventDefault();
+    next();
+  }
+});
+
+/* === INIT === */
+buildChips();
+updateAccent();
+</script>
+</body>
+</html>
