@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macbeth Device Hunt · Acts 1–3 · Koç 10</title>
+<meta name="claude:search" content="A Grade 10 practice app for three Macbeth extracts from Acts 1 to 3. Students name, spot and write about Shakespeare's literary devices, then write a timed 40-minute essay that is checked for device names, accurate quotes and effect on the audience. Parchment and blood-red design with small animated pictures beside the writing box.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* === THEME: "Candle & Crown" — parchment page, ink, blood red, candle gold === */
+  :root { color-scheme: light;
+  --paper: #F6F1E7;
+  --card: #FFFDF8;
+  --ink: #1E1A22;
+  --muted: #6A6270;
+  --rule: #E2D8C6;
+  --blood: #9B1B24;
+  --blood-dark: #741219;
+  --blood-soft: #F6E1E1;
+  --gold: #C9A227;
+  --gold-soft: #FBF0CC;
+  --night: #1E2236;
+  --good: #1B6B3F;
+  --good-soft: #DFF2E6;
+  --bad: #B3261E;
+  --bad-soft: #FBE3E0;
+  --neutral-soft: #EFEAE2;
+  --f-display: "Cinzel", Georgia, serif;
+  --f-body: "Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+  --f-play: "Source Serif 4", Georgia, serif;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.55; background: var(--paper); }
+.wrap { max-width: 780px; margin: 0 auto; padding: 16px 16px 80px; display: flex; flex-direction: column; gap: 16px; }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.15; margin: 0; }
+h2 { font-size: 1.3rem; }
+p { margin: 0; }
+.card { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.small { font-size: .9rem; }
+.muted { color: var(--muted); }
+.label { font-family: var(--f-display); font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--blood); }
+button, .btn { appearance: none; font: inherit; font-weight: 700; border-radius: 12px; border: 2px solid var(--ink); background: var(--card); color: var(--ink); padding: 10px 16px; min-height: 46px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+button.primary, .btn.primary { background: var(--blood); border-color: var(--blood); color: #FFFFFF; }
+button:disabled, .btn.disabled { opacity: .45; cursor: not-allowed; pointer-events: none; }
+button:focus-visible, .btn:focus-visible, textarea:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+input[type=text], select, textarea { font: inherit; color: var(--ink); background: #FFFFFF; border: 2px solid var(--rule); border-radius: 12px; padding: 10px 12px; width: 100%; }
+textarea { min-height: 320px; resize: vertical; line-height: 1.6; }
+[hidden] { display: none !important; }
+
+/* === COVER === */
+.cover { position: relative; overflow: hidden; border-radius: 18px; padding: 26px 20px 24px; background: var(--night); color: #FFFFFF; display: flex; flex-direction: column; gap: 12px; }
+.cover svg.crown-bg { position: absolute; right: -6px; top: -4px; width: 170px; height: 150px; opacity: .3; pointer-events: none; }
+.cover .kicker { font-family: var(--f-display); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: .8rem; color: var(--gold); position: relative; }
+.cover h1 { font-size: clamp(1.9rem, 8vw, 2.8rem); max-width: 14ch; position: relative; }
+.cover p { color: #D9D4E6; position: relative; max-width: 48ch; }
+.cover .name-row { position: relative; display: flex; flex-wrap: wrap; gap: 10px; }
+.cover .name-row input { flex: 1 1 200px; border-color: transparent; }
+
+/* === TABS + EXTRACT PICKER === */
+.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; position: sticky; top: 0; z-index: 20; background: var(--paper); padding: 6px 0; }
+.tabs button { min-height: 50px; padding: 6px 4px; font-size: .92rem; flex-direction: column; gap: 0; }
+.tabs button small { font-weight: 400; font-size: .72rem; color: var(--muted); }
+.tabs button[aria-selected=true] { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+.tabs button[aria-selected=true] small { color: #D9D4E6; }
+.xpick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.xpick button { min-height: 58px; flex-direction: column; gap: 0; padding: 6px; font-size: .9rem; border-width: 1.5px; }
+.xpick button small { font-weight: 400; font-size: .74rem; color: var(--muted); line-height: 1.2; }
+.xpick button[aria-pressed=true] { background: var(--blood-soft); border-color: var(--blood); }
+
+/* === PLAY TEXT === */
+.play { font-family: var(--f-play); font-size: 1.05rem; line-height: 1.7; }
+.play .ref { font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; color: var(--blood); }
+.play .ctx { font-family: var(--f-body); font-size: .9rem; color: var(--muted); border-bottom: 1px solid var(--rule); padding-bottom: 8px; margin-bottom: 4px; }
+.play .sp { font-family: var(--f-display); font-weight: 700; font-size: .8rem; letter-spacing: .08em; color: var(--blood); margin-top: 10px; }
+.play .verse { white-space: pre-line; }
+.play .sd { font-style: italic; color: var(--muted); font-size: .92rem; margin: 6px 0 0; }
+.play .src { font-family: var(--f-body); font-size: .8rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 8px; margin-top: 10px; }
+.question { background: var(--blood-soft); border-left: 5px solid var(--blood); border-radius: 0 12px 12px 0; padding: 10px 12px; font-weight: 700; }
+mark.dev { background: var(--gold-soft); color: inherit; border-radius: 4px; padding: 0 2px; box-shadow: inset 0 -2px 0 var(--gold); cursor: pointer; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+mark.dev.done-ok { background: var(--good-soft); box-shadow: inset 0 -2px 0 var(--good); }
+mark.dev.done-no { background: var(--bad-soft); box-shadow: inset 0 -2px 0 var(--bad); }
+.spot-play .w { cursor: pointer; border-radius: 3px; }
+.spot-play .w.found-ok { background: var(--good-soft); }
+.spot-play .w.found-no { background: var(--bad-soft); }
+
+/* === QUESTION SHEET (Find / Spot) === */
+.sheet { border: 2px solid var(--ink); border-radius: var(--radius); padding: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px; }
+.sheet .q { font-family: var(--f-play); font-weight: 600; background: var(--gold-soft); border-radius: 8px; padding: 6px 10px; }
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.opts button { min-height: 48px; padding: 8px; }
+.opts button.ok { background: var(--good-soft); border-color: var(--good); }
+.opts button.no { background: var(--bad-soft); border-color: var(--bad); }
+.fb { border-radius: 10px; padding: 10px 12px; }
+.fb.ok { background: var(--good-soft); }
+.fb.no { background: var(--bad-soft); }
+.fb.neutral { background: var(--neutral-soft); }
+.progress-line { font-weight: 700; }
+
+/* === WRITING AREA: box on the left, picture on the right (never over the text) === */
+.wr-grid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(112px, 33%, 250px); gap: 10px; align-items: start; }
+.pic-panel { position: sticky; top: 70px; border: 2px solid var(--rule); border-radius: 12px; background: #FFFFFF; padding: 6px; display: flex; flex-direction: column; gap: 6px; }
+.pic-panel .stage { width: 100%; aspect-ratio: 200 / 140; border-radius: 8px; background: var(--neutral-soft); overflow: hidden; display: grid; place-items: center; }
+.pic-panel .stage svg { width: 100%; height: 100%; display: block; }
+.pic-panel .cap { font-size: .8rem; line-height: 1.3; min-height: 0; }
+.pic-panel .cap:empty { display: none; }
+.pic-panel .empty { font-size: .78rem; line-height: 1.3; color: var(--muted); padding: 6px; text-align: center; }
+.pic-panel .motion { min-height: 34px; padding: 4px 8px; font-size: .75rem; border-width: 1.5px; }
+.pic-panel.show { border-color: var(--blood); }
+.pic-panel.flash .stage { animation: picin .5s ease-out; }
+@keyframes picin { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+
+/* === STRUCTURE GUIDE / FEEDBACK === */
+.frame { background: var(--neutral-soft); border-radius: 12px; padding: 10px 12px; font-size: .93rem; }
+.frame ol, .frame ul { margin: 6px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 4px; }
+.frame h3 { font-size: .95rem; margin-top: 8px; color: var(--blood); }
+details.frames summary { cursor: pointer; font-weight: 700; }
+details.frames ul { margin: 6px 0 0; padding-left: 18px; font-size: .9rem; }
+.checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.checks li { border-radius: 10px; padding: 8px 10px; background: var(--good-soft); }
+.checks li.no { background: var(--bad-soft); }
+.checks li b { display: block; }
+.devfb { border: 1px solid var(--rule); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.devfb .quote { font-family: var(--f-play); font-style: italic; }
+.model { font-family: var(--f-play); background: var(--gold-soft); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.model .ptag { font-family: var(--f-display); font-weight: 700; font-size: .75rem; letter-spacing: .08em; color: var(--blood); display: block; }
+.wk-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 700px) { .wk-grid { grid-template-columns: 1fr 1fr; } }
+.wk { border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.wk.weak { background: var(--bad-soft); }
+.wk.strong { background: var(--good-soft); }
+.wk p { font-family: var(--f-play); }
+.wk ul { margin: 0; padding-left: 18px; font-size: .9rem; }
+
+/* === EXAM === */
+.exam-bar { position: sticky; top: 0; z-index: 25; background: var(--night); color: #FFFFFF; border-radius: 0 0 14px 14px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.exam-bar .time { font-family: var(--f-display); font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.exam-bar .time.low { color: var(--gold); }
+.exam-bar button { min-height: 40px; border-color: #FFFFFF; background: transparent; color: #FFFFFF; }
+.picture-first { background: var(--gold-soft); border-radius: 12px; padding: 10px 12px; }
+.picture-first b { font-family: var(--f-display); font-size: 1.05rem; }
+
+/* === REPORT === */
+.report-box { white-space: pre-wrap; font-size: .88rem; background: var(--neutral-soft); border-radius: 12px; padding: 12px; max-height: 320px; overflow: auto; }
+.copied { color: var(--good); font-weight: 700; }
+.modal { position: fixed; inset: 0; background: rgba(20,16,24,.55); display: grid; place-items: center; z-index: 60; padding: 16px; }
+.modal .box { background: var(--card); border-radius: 16px; padding: 18px; max-width: 420px; width: 100%; display: flex; flex-direction: column; gap: 14px; }
+.toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); width: min(92vw, 520px); background: var(--ink); color: #FFFFFF; border-radius: 14px; padding: 12px 16px; z-index: 50; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+
+/* === ANIMATIONS CSS (one block per device; the base styles are the still frame) === */
+.anim * { transform-box: fill-box; }
+.motion-off .anim *, .motion-off .anim { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .anim *, .anim { animation: none !important; } }
+/* a01 raven croaks over the castle; the crown at the gate dims */
+.xa01 .beak { transform-origin: 0% 50%; animation: xa01b .6s ease-in-out infinite alternate; }
+.xa01 .call { transform-origin: 0% 50%; animation: xa01c 1.5s ease-out infinite; }
+.xa01 .crown { animation: xa01k 3s ease-in-out infinite; }
+@keyframes xa01b { from { transform: rotate(0); } to { transform: rotate(-16deg); } }
+@keyframes xa01c { 0% { opacity: 0; transform: scale(.6); } 40% { opacity: 1; } 100% { opacity: 0; transform: scale(1.3); } }
+@keyframes xa01k { 0%, 30% { opacity: 1; } 70%, 100% { opacity: .15; } }
+/* a02 dark spirits flow in; her heart turns black */
+.xa02 .w1 { animation: xa02a 3s ease-in infinite; }
+.xa02 .w2 { animation: xa02b 3s ease-in infinite .4s; }
+.xa02 .w3 { animation: xa02c 3s ease-in infinite .8s; }
+.xa02 .w4 { animation: xa02d 3s ease-in infinite 1.2s; }
+.xa02 .heart { animation: xa02h 3s ease-in-out infinite; }
+@keyframes xa02a { 0% { transform: translate(0, 0); opacity: 0; } 25% { opacity: 1; } 100% { transform: translate(60px, 80px); opacity: 0; } }
+@keyframes xa02b { 0% { transform: translate(0, 0); opacity: 0; } 25% { opacity: 1; } 100% { transform: translate(-68px, 80px); opacity: 0; } }
+@keyframes xa02c { 0% { transform: translate(0, 0); opacity: 0; } 25% { opacity: 1; } 100% { transform: translate(64px, 0); opacity: 0; } }
+@keyframes xa02d { 0% { transform: translate(0, 0); opacity: 0; } 25% { opacity: 1; } 100% { transform: translate(-64px, 0); opacity: 0; } }
+@keyframes xa02h { 0%, 20% { fill: #F28CA3; } 70%, 100% { fill: #1A1220; } }
+/* a03 milk turns to bitter gall */
+.xa03 .liq { animation: xa03 3s ease-in-out infinite; }
+.xa03 .drop { animation: xa03d 1s linear infinite; }
+@keyframes xa03 { 0%, 15% { fill: #FFFDF6; } 60%, 100% { fill: #3E5220; } }
+@keyframes xa03d { 0% { transform: translateY(0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(40px); opacity: 0; } }
+/* a04 hellish smoke rolls over the sky */
+.xa04 .smoke { animation: xa04 3s ease-in-out infinite; }
+@keyframes xa04 { 0% { transform: translateX(-210px); } 60%, 90% { transform: translateX(0); } 100% { transform: translateX(0); opacity: .9; } }
+/* a05 a blanket of dark covers heaven's eye */
+.xa05 .blanket { animation: xa05 3s ease-in-out infinite; }
+@keyframes xa05 { 0% { transform: translateY(-120px); } 55%, 90% { transform: translateY(0); } 100% { transform: translateY(-120px); } }
+/* a06 his face is an open book, read through a lens */
+.xa06 .lens { animation: xa06 3s ease-in-out infinite alternate; }
+.xa06 .ln { transform-origin: 0 50%; animation: xa06l 3s linear infinite; }
+@keyframes xa06 { from { transform: translateX(0); } to { transform: translateX(60px); } }
+@keyframes xa06l { 0% { transform: scaleX(0); } 40%, 100% { transform: scaleX(1); } }
+/* a07 the innocent flower, the serpent underneath */
+.xa07 .fl { transform-origin: 50% 100%; animation: xa07f 3s ease-in-out infinite alternate; }
+.xa07 .snake { animation: xa07s 3s ease-in-out infinite alternate; }
+.xa07 .tongue { animation: xa07t .5s steps(2) infinite; }
+@keyframes xa07f { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes xa07s { from { transform: translateX(-22px); } to { transform: translateX(22px); } }
+@keyframes xa07t { 0% { opacity: 1; } 100% { opacity: 0; } }
+/* a08 the crown rises; S S S */
+.xa08 .crown { animation: xa08 3s ease-out infinite; }
+.xa08 .glow { animation: xa08g 3s ease-out infinite; }
+.xa08 .s1 { animation: xa08s 3s ease-out infinite; }
+.xa08 .s2 { animation: xa08s 3s ease-out infinite .3s; }
+.xa08 .s3 { animation: xa08s 3s ease-out infinite .6s; }
+@keyframes xa08 { 0% { transform: translateY(40px); opacity: 0; } 40%, 100% { transform: translateY(0); opacity: 1; } }
+@keyframes xa08g { 0%, 30% { opacity: 0; } 60%, 100% { opacity: .3; } }
+@keyframes xa08s { 0% { opacity: 0; } 25%, 80% { opacity: 1; } 100% { opacity: 0; } }
+/* b01 the voice echoes again and again; no sleep */
+.xb01 .ring { transform-origin: 50% 50%; animation: xb01r 3s ease-out infinite; }
+.xb01 .z { animation: xb01z 3s ease-out infinite; }
+@keyframes xb01r { 0% { opacity: 1; transform: scale(.4); } 100% { opacity: 0; transform: scale(2.4); } }
+@keyframes xb01z { 0% { opacity: 0; transform: translateY(6px); } 15% { opacity: 1; } 40%, 100% { opacity: 0; transform: translateY(-12px); } }
+/* b02 a shadow passes and sleep is gone */
+.xb02 .shadow { animation: xb02s 3s linear infinite; }
+.xb02 .moon { animation: xb02m 3s linear infinite; }
+@keyframes xb02s { 0% { transform: translateX(-50px); } 100% { transform: translateX(230px); } }
+@keyframes xb02m { 0%, 38% { opacity: 1; } 50%, 90% { opacity: .08; } 100% { opacity: 1; } }
+/* b03 the balm heals the hurt mind, then the hurt returns */
+.xb03 .glow { animation: xb03g 3s ease-in-out infinite; }
+.xb03 .crack { animation: xb03c 3s ease-in-out infinite; }
+@keyframes xb03g { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 45% { transform: translate(82px, -14px); opacity: 1; } 55%, 100% { transform: translate(82px, -14px); opacity: 0; } }
+@keyframes xb03c { 0%, 40% { opacity: 1; } 52%, 70% { opacity: .1; } 85%, 100% { opacity: 1; } }
+/* b04 the child trembles at a painted devil; the adult stays calm */
+.xb04 .kid { animation: xb04 .22s linear infinite alternate; }
+@keyframes xb04 { from { transform: translateX(-2px); } to { transform: translateX(2px); } }
+/* b05 the whole ocean cannot clean the hand */
+.xb05 .wave { animation: xb05w 2s linear infinite; }
+.xb05 .wave2 { animation: xb05w 3s linear infinite reverse; }
+.xb05 .splash { animation: xb05s 2s ease-out infinite; }
+@keyframes xb05w { from { transform: translateX(0); } to { transform: translateX(40px); } }
+@keyframes xb05s { 0% { transform: translateY(24px); opacity: 0; } 40% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-6px); opacity: 0; } }
+/* b06 the green sea turns red */
+.xb06 .sea { animation: xb06 3s ease-in-out infinite; }
+.xb06 .drop { animation: xb06d 3s ease-in infinite; }
+.xb06 .spread { transform-origin: 50% 50%; animation: xb06r 3s ease-out infinite; }
+@keyframes xb06 { 0%, 25% { fill: #2E8B6E; } 75%, 100% { fill: #9E1B24; } }
+@keyframes xb06d { 0% { transform: translateY(0); opacity: 1; } 25% { transform: translateY(56px); opacity: 1; } 26%, 100% { opacity: 0; } }
+@keyframes xb06r { 0%, 25% { opacity: 0; transform: scale(1); } 30% { opacity: 1; } 70%, 100% { opacity: 0; transform: scale(9); } }
+/* b07 red hands, a white heart */
+.xb07 .heart { transform-origin: 50% 50%; animation: xb07 1.5s ease-in-out infinite; }
+@keyframes xb07 { 0%, 100% { transform: scale(1); } 50% { transform: scale(.82); } }
+/* c01 everything poured out, nothing received */
+.xc01 .coin { animation: xc01 1.6s ease-in infinite; }
+@keyframes xc01 { 0% { transform: translate(0, 0); opacity: 1; } 100% { transform: translate(26px, 90px); opacity: 0; } }
+/* c02 the wounded snake heals and rises */
+.xc02 .head { transform-origin: 0% 100%; animation: xc02h 3s ease-in-out infinite; }
+.xc02 .cut { animation: xc02c 3s ease-in-out infinite; }
+.xc02 .tongue { animation: xa07t .5s steps(2) infinite; }
+@keyframes xc02h { 0%, 12% { transform: rotate(55deg); } 50%, 85% { transform: rotate(0); } 100% { transform: rotate(55deg); } }
+@keyframes xc02c { 0%, 15% { opacity: 1; } 60%, 100% { opacity: .1; } }
+/* c03 the dead rest in peace; the killer tosses and turns */
+.xc03 .toss { transform-origin: 50% 50%; animation: xc03t .7s ease-in-out infinite alternate; }
+.xc03 .star { animation: xc03s 3s ease-in-out infinite; }
+.xc03 .zig { animation: xc03z .4s steps(2) infinite; }
+@keyframes xc03t { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+@keyframes xc03s { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+@keyframes xc03z { 0% { opacity: 1; } 100% { opacity: .2; } }
+/* c04 a smiling mask covers a frightened face */
+.xc04 .mask { animation: xc04 3s ease-in-out infinite; }
+@keyframes xc04 { 0% { transform: translateX(110px); opacity: 0; } 25%, 70% { transform: translateX(0); opacity: 1; } 100% { transform: translateX(110px); opacity: 0; } }
+/* c05 scorpions crawl inside the mind */
+.xc05 .sc1 { animation: xc05a 1.6s ease-in-out infinite alternate; }
+.xc05 .sc2 { animation: xc05b 2.2s ease-in-out infinite alternate; }
+.xc05 .sc3 { animation: xc05a 1.9s ease-in-out infinite alternate-reverse; }
+@keyframes xc05a { from { transform: translateX(-10px); } to { transform: translateX(12px); } }
+@keyframes xc05b { from { transform: translate(8px, -6px); } to { transform: translate(-12px, 6px); } }
+/* c06 night blindfolds the eye of day */
+.xc06 .scarf { animation: xc06 3s ease-in-out infinite; }
+.xc06 .dusk { animation: xc06d 3s ease-in-out infinite; }
+@keyframes xc06 { 0% { transform: translateX(-230px); } 45%, 100% { transform: translateX(0); } }
+@keyframes xc06d { 0%, 45% { opacity: 0; } 85%, 100% { opacity: .6; } }
+/* c07 light thickens; the crow flies to the dark wood */
+.xc07 .crow { animation: xc07 3s ease-in-out infinite; }
+.xc07 .wing { transform-origin: 100% 100%; animation: xc07w .3s ease-in-out infinite alternate; }
+.xc07 .dark { animation: xc07d 3s ease-in-out infinite; }
+@keyframes xc07 { 0% { transform: translate(16px, 30px); } 100% { transform: translate(158px, 96px); } }
+@keyframes xc07w { from { transform: scaleY(1); } to { transform: scaleY(-.6); } }
+@keyframes xc07d { 0% { opacity: 0; } 90%, 100% { opacity: .72; } }
+/* c08 good things droop and drowse */
+.xc08 .hd { transform-origin: 50% 100%; animation: xc08 3s ease-in-out infinite; }
+.xc08 .sun { animation: xc08s 3s ease-in-out infinite; }
+.xc08 .d1 { animation: xa08s 3s ease-out infinite; }
+.xc08 .d2 { animation: xa08s 3s ease-out infinite .3s; }
+.xc08 .d3 { animation: xa08s 3s ease-out infinite .6s; }
+@keyframes xc08 { 0%, 10% { transform: rotate(0); } 60%, 100% { transform: rotate(60deg); } }
+@keyframes xc08s { 0% { transform: translateY(0); } 100% { transform: translateY(70px); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- === START === -->
+  <section id="start" class="cover">
+    <svg class="crown-bg" viewBox="0 0 170 150" aria-hidden="true"><path d="M20 120l10-70 30 34 25-54 25 54 30-34 10 70z" fill="none" stroke="#C9A227" stroke-width="6" stroke-linejoin="round"/><circle cx="85" cy="24" r="8" fill="#9B1B24"/></svg>
+    <span class="kicker">Koç 10 · Device Hunt</span>
+    <h1 id="app-title"></h1>
+    <p>Three extracts from Acts 1–3 of Macbeth. Find, spot and write about Shakespeare's devices, then take a 40-minute exam on the extract you choose.</p>
+    <div class="name-row"><input type="text" id="student-name" placeholder="Your name" autocomplete="name" aria-label="Your name"><button class="primary" id="btn-start" type="button">Start</button></div>
+  </section>
+
+  <!-- === TABS === -->
+  <nav class="tabs" id="tabs" role="tablist" hidden>
+    <button type="button" role="tab" data-tab="find" aria-selected="true">1 · Find<small>warm-up</small></button>
+    <button type="button" role="tab" data-tab="spot" aria-selected="false">2 · Spot<small>warm-up</small></button>
+    <button type="button" role="tab" data-tab="write" aria-selected="false">3 · Write<small>warm-up</small></button>
+    <button type="button" role="tab" data-tab="exam" aria-selected="false">4 · Exam<small>40 min</small></button>
+  </nav>
+
+  <!-- === EXTRACT PICKER === -->
+  <div class="card" id="xcard" hidden>
+    <span class="label">Choose the extract</span>
+    <div class="xpick" id="xpick"></div>
+  </div>
+
+  <!-- === 1 · FIND === -->
+  <section id="lv-find" class="level" hidden>
+    <div class="card">
+      <span class="label">1 · Find</span>
+      <h2>The devices are marked. Name each one.</h2>
+      <p class="small">Tap a marked phrase, then choose the device. If you choose wrong, you see the right answer straight away.</p>
+      <p class="progress-line" id="find-progress"></p>
+    </div>
+    <div class="card"><div class="play" id="find-play"></div></div>
+    <div class="card" id="find-sheet-card" hidden><div id="find-sheet"></div></div>
+  </section>
+
+  <!-- === 2 · SPOT === -->
+  <section id="lv-spot" class="level" hidden>
+    <div class="card">
+      <span class="label">2 · Spot</span>
+      <h2>Nothing is marked. Find the devices yourself.</h2>
+      <p class="small">Tap any word of a phrase you think is a device, then name it.</p>
+      <p class="progress-line" id="spot-progress"></p>
+    </div>
+    <div class="card"><div class="play spot-play" id="spot-play"></div></div>
+    <div class="card" id="spot-sheet-card" hidden><div id="spot-sheet"></div></div>
+  </section>
+
+  <!-- === 3 · WRITE === -->
+  <section id="lv-write" class="level" hidden>
+    <div class="card">
+      <span class="label">3 · Write</span>
+      <h2>Write about one device</h2>
+      <label class="small" for="write-dev">Choose a quotation from the extract:</label>
+      <select id="write-dev"></select>
+      <div class="frame" id="write-frame"></div>
+      <details class="frames"><summary>Device sentences (step ②)</summary><ul id="frame-list"></ul></details>
+      <details class="frames"><summary>The whole essay structure</summary><div class="frame" id="essay-frame" style="margin-top:8px"></div></details>
+    </div>
+    <div class="card">
+      <div class="wr-grid">
+        <textarea id="write-text" spellcheck="true" placeholder="First, Shakespeare’s use of … is especially significant when … says, “…”"></textarea>
+        <aside class="pic-panel" id="write-pic" aria-hidden="true"></aside>
+      </div>
+      <div class="row"><button class="primary" type="button" id="btn-write-check">Check my analysis</button><button type="button" id="btn-write-model">Show the model</button></div>
+      <div id="write-fb"></div>
+    </div>
+  </section>
+
+  <!-- === 4 · EXAM === -->
+  <section id="lv-exam" class="level" hidden>
+    <div id="exam-intro" class="card">
+      <span class="label">4 · Exam</span>
+      <h2>40-minute exam</h2>
+      <p class="question" id="exam-q-intro"></p>
+      <div class="picture-first"><b>Picture it, then write it</b><p class="small">Choose TWO devices from the extract and picture what each one shows before you write. When you type a device's words in quotation marks, its picture appears on the right of your writing box.</p></div>
+      <div class="frame" id="exam-plan"></div>
+      <p class="small">The practice levels are hidden while the exam runs. The timer keeps running if you leave the page.</p>
+      <button class="primary" type="button" id="btn-exam-start">Start the exam</button>
+    </div>
+    <div id="exam-live" hidden>
+      <div class="exam-bar"><span class="time" id="exam-time">40:00</span><button type="button" id="btn-exam-finish">Finish</button></div>
+      <div class="card" style="margin-top:12px">
+        <p class="question" id="exam-q-live"></p>
+        <div class="play" id="exam-play"></div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <span class="label">Your essay</span>
+        <div class="wr-grid">
+          <textarea id="exam-text" spellcheck="true"></textarea>
+          <aside class="pic-panel" id="exam-pic" aria-hidden="true"></aside>
+        </div>
+      </div>
+    </div>
+    <div id="exam-result" hidden>
+      <div class="card">
+        <span class="label">Your analysis, checked</span>
+        <p class="small">For each device you wrote about: the right device named, an accurate quote, the effect explained.</p>
+        <div id="exam-fb" class="row" style="flex-direction:column;align-items:stretch"></div>
+      </div>
+      <div class="card">
+        <span class="label">Your essay</span>
+        <p id="exam-own" style="white-space:pre-wrap"></p>
+      </div>
+      <div class="card">
+        <span class="label">Model essay</span>
+        <p class="small muted" id="model-note"></p>
+        <div class="model" id="exam-model"></div>
+      </div>
+      <div class="card" id="worked"></div>
+      <div class="card">
+        <span class="label">Send to my teacher</span>
+        <p class="small">Step 1: copy your report. Step 2: open WhatsApp and paste it.</p>
+        <div class="report-box" id="report-box"></div>
+        <div class="row"><button class="primary" type="button" id="btn-copy">Copy my report</button><span class="copied" id="copied" hidden>Copied ✓</span></div>
+        <div class="row"><a class="btn disabled" id="btn-wa" href="#" target="_blank" rel="noopener" aria-disabled="true">Open WhatsApp</a></div>
+        <p class="small muted" id="copy-help" hidden>Copying didn't work here. Select the report above and copy it, then open WhatsApp.</p>
+        <button type="button" id="btn-restart">Start a new exam attempt</button>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="modal" id="modal" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="modal-msg"><p id="modal-msg"></p><div class="row"><button class="primary" type="button" id="modal-yes"></button><button type="button" id="modal-no">Cancel</button></div></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+/* === CONSTANTS === */
+const TEACHER_WHATSAPP = "905053613335";
+const EXAM_MINUTES = 40;
+const STORAGE_KEY = "onur-koc10-macbeth-acts-1-3-v1";
+
+/* === DATA === */
+const APP = {
+  title: "Macbeth: Acts 1–3",
+  school: "Koç",
+  grade: 10,
+  folder: "koc-10-macbeth-acts-1-3-device-hunt",
+  author: "Shakespeare",
+  source: "Text: William Shakespeare, Macbeth, as printed in the class PDF (NoSweatShakespeare.com).",
+
+  /* O. H.'s Koç 10 Macbeth essay structure; {placeholders} are filled from each extract and device */
+  structure: {
+    intro: [
+      "{general}",
+      "In Shakespeare’s Macbeth, Macbeth, the Thane of Glamis, is an honorable soldier who fights for King Duncan. However, he is slowly corrupted by ambition after the witches’ prophecies and his wife’s persuasion.",
+      "{context}",
+      "Shakespeare explores the theme of {theme} through various literary devices in order to suggest that {playMsg}."
+    ],
+    body1: "In the given extract, Shakespeare presents the theme of {theme} to suggest that {extractMsg} through the use of {pair}.",
+    first: "First, Shakespeare’s use of {named} is especially significant when {lead} {analysis} The {wc} “{word}” implies that {means}, prompting the audience to {aud}. {reinforce}",
+    second: "Shakespeare also uses {named} when {lead} {analysis} The {wc} “{word}” suggests that {means}, inviting the audience to {aud}. The use of {short} emphasizes {emph}, so the audience realizes that {real}.",
+    close: "Through these techniques, Shakespeare develops the theme of {theme}, suggesting that {finalMsg}.",
+    conclusion: "Overall, Shakespeare’s use of {pair} highlights {highlight}. This moment is significant in the play as a whole because {significance}. Ultimately, Shakespeare warns that {warning}.",
+    effect: "The {wc} “{word}” suggests that {means}, inviting the audience to {aud}.",
+    guideDevice1: [
+      "① First, Shakespeare’s use of (device 1) is especially significant when (character) says, “___.”",
+      "② Device sentence (see the list below).",
+      "③ The noun / adjective / verb “___” implies that ___, prompting the audience to ___.",
+      "④ This idea is reinforced when (character) says, “___,” showing how ___."
+    ],
+    guideDevice2: [
+      "① Shakespeare also uses (device 2) when (character) says, “___.”",
+      "② Device sentence.",
+      "③ The noun / adjective / verb “___” suggests that ___, inviting the audience to ___.",
+      "④ The use of (device 2) emphasizes ___, so the audience realizes that ___."
+    ],
+    guideIntro: [
+      "A general sentence about the theme or character.",
+      "In Shakespeare’s Macbeth, Macbeth, the Thane of Glamis, is an honorable soldier who fights for King Duncan. However, he is slowly corrupted by ambition after the witches’ prophecies and his wife’s persuasion.",
+      "This extract takes place when / just after ___.",
+      "Shakespeare explores the theme of ___ through various literary devices in order to suggest that ___."
+    ],
+    guideBody1: "In the given extract, Shakespeare presents the theme of ___ to suggest that ___ through the use of (device 1) and (device 2).",
+    guideClose: "⑤ Through these techniques, Shakespeare develops the theme of ___, suggesting that ___.",
+    guideConclusion: [
+      "Overall, Shakespeare’s use of (device 1) and (device 2) highlights ___.",
+      "This moment is significant in the play as a whole because ___.",
+      "Ultimately, Shakespeare warns that ___."
+    ]
+  },
+
+  frames: [
+    ["Metaphor / Simile", "Comparing ___ to ___ suggests that ___."],
+    ["Personification", "By speaking to / treating ___ as if it were a person, (character) suggests that ___."],
+    ["Juxtaposition", "Placing ___ next to ___ suggests that ___."],
+    ["Repetition", "Repeating ___ suggests that ___."],
+    ["Imagery", "The picture of ___ suggests that ___."],
+    ["Alliteration", "The repeated “_” sound ___, suggesting that ___."],
+    ["Hyperbole", "By exaggerating ___, Shakespeare suggests that ___."],
+    ["Symbolism", "The ___ symbolizes ___."],
+    ["Imperative", "By giving orders to ___, (character) shows that ___."]
+  ],
+
+  extracts: [
+    /* ------------------------------------------------------------ A · Act 1, Scene 5 */
+    {
+      id: "A", ref: "Act 1, Scene 5", short: "Lady Macbeth’s plan",
+      context: "Lady Macbeth has just read her husband’s letter about the witches. A messenger tells her that King Duncan will stay at their castle tonight.",
+      question: "How does Shakespeare present Lady Macbeth’s ambition in this extract?",
+      theme: "ambition",
+      general: "Ambition can push a person to choose evil on purpose.",
+      contextSentence: "This extract takes place in Act 1, Scene 5, just after Lady Macbeth reads her husband’s letter about the witches and learns that King Duncan will stay at their castle that night.",
+      playMsg: "ambition without conscience destroys people",
+      extractMsg: "Lady Macbeth is willing to give up all kindness and call on evil to make her husband king",
+      finalMsg: "a desire for power can destroy natural feelings of pity and kindness",
+      highlight: "how completely Lady Macbeth wants to remove her own goodness and hide the murder behind a welcoming face",
+      significance: "Lady Macbeth takes control of the murder plan here, and her determination pushes Macbeth toward killing Duncan",
+      warning: "ambition without conscience leads people to choose evil on purpose",
+      defaultPair: ["a06", "a07"],
+      blocks: [
+        { sp: "LADY MACBETH", lines: [
+          "The raven himself is hoarse",
+          "That croaks the fatal entrance of Duncan",
+          "Under my battlements. Come, you spirits",
+          "That tend on mortal thoughts, unsex me here,",
+          "And fill me from the crown to the toe top-full",
+          "Of direst cruelty! make thick my blood;",
+          "Stop up the access and passage to remorse,",
+          "That no compunctious visitings of nature",
+          "Shake my fell purpose, nor keep peace between",
+          "The effect and it! Come to my woman's breasts,",
+          "And take my milk for gall, you murdering ministers,",
+          "Wherever in your sightless substances",
+          "You wait on nature's mischief! Come, thick night,",
+          "And pall thee in the dunnest smoke of hell,",
+          "That my keen knife see not the wound it makes,",
+          "Nor heaven peep through the blanket of the dark,",
+          "To cry 'Hold, hold!'" ] },
+        { sd: "Enter MACBETH" },
+        { sp: "", lines: [
+          "Great Glamis! worthy Cawdor!",
+          "Greater than both, by the all-hail hereafter!",
+          "Thy letters have transported me beyond",
+          "This ignorant present, and I feel now",
+          "The future in the instant." ] },
+        { sp: "MACBETH", lines: ["My dearest love,", "Duncan comes here to-night."] },
+        { sp: "LADY MACBETH", lines: ["And when goes hence?"] },
+        { sp: "MACBETH", lines: ["To-morrow, as he purposes."] },
+        { sp: "LADY MACBETH", lines: [
+          "O, never",
+          "Shall sun that morrow see!",
+          "Your face, my thane, is as a book where men",
+          "May read strange matters. To beguile the time,",
+          "Look like the time; bear welcome in your eye,",
+          "Your hand, your tongue: look like the innocent flower,",
+          "But be the serpent under't. He that's coming",
+          "Must be provided for: and you shall put",
+          "This night's great business into my dispatch;",
+          "Which shall to all our nights and days to come",
+          "Give solely sovereign sway and masterdom." ] },
+        { sp: "MACBETH", lines: ["We will speak further."] },
+        { sp: "LADY MACBETH", lines: ["Only look up clear;", "To alter favour ever is to fear:", "Leave all the rest to me."] }
+      ],
+      devices: [
+        { id: "a01", type: "Symbolism", named: "symbolism", short: "symbolism", paragraph: 0, speaker: "Lady Macbeth",
+          quote: "The raven himself is hoarse That croaks the fatal entrance of Duncan",
+          wrongOptions: ["Alliteration", "Hyperbole", "Imperative"],
+          hint: "A bird that people linked with death stands for something much bigger.",
+          lead: "Lady Macbeth says, “The raven himself is hoarse / That croaks the fatal entrance of Duncan.”",
+          analysis: "The raven, a black bird that people linked with death, symbolizes the murder that Lady Macbeth is already planning.",
+          word: "fatal", wc: "adjective", means: "Duncan’s visit to the castle will end in his death", aud: "fear for the king before he even arrives",
+          reinforce: "This idea is reinforced when she says the raven croaks “Under my battlements,” showing how she already sees Duncan’s death happening in her own home.",
+          emph: "the dark mood of her plan from her very first words", real: "Duncan is walking into a trap" },
+        { id: "a02", type: "Imperative", named: "imperatives", short: "imperatives", paragraph: 0, speaker: "Lady Macbeth",
+          quote: "Come, you spirits That tend on mortal thoughts, unsex me here",
+          wrongOptions: ["Personification", "Repetition", "Rhetorical question"],
+          hint: "She gives orders: the verbs come first, as commands.",
+          lead: "Lady Macbeth commands, “Come, you spirits / That tend on mortal thoughts, unsex me here.”",
+          analysis: "By giving orders to evil spirits, Lady Macbeth shows that she is not simply tempted by evil but calls it into herself on purpose.",
+          word: "unsex", wc: "verb", means: "she wants to lose the gentleness that people in Shakespeare’s time expected from a woman", aud: "see her as unnatural and dangerous",
+          reinforce: "This idea is reinforced when she asks to be filled “from the crown to the toe top-full / Of direst cruelty,” showing how completely she wants to remove her own pity.",
+          emph: "how determined she is to become cruel", real: "nothing will stop her from planning the murder" },
+        { id: "a03", type: "Metaphor", named: "a metaphor", short: "metaphor", paragraph: 0, speaker: "Lady Macbeth",
+          quote: "take my milk for gall",
+          wrongOptions: ["Simile", "Alliteration", "Hyperbole"],
+          hint: "One thing is turned into another, with no “like” or “as.”",
+          lead: "Lady Macbeth asks the spirits to “take my milk for gall.”",
+          analysis: "Comparing her milk to gall suggests that she wants the natural kindness of a mother to be replaced by bitterness and poison.",
+          word: "gall", wc: "noun", means: "something bitter and harmful will take the place of her kindness", aud: "feel disturbed that she wants to poison the most caring part of herself",
+          reinforce: "This idea is reinforced when she calls the spirits “you murdering ministers,” showing how she welcomes killers into her own body.",
+          emph: "how far she will go to destroy her own gentleness", real: "she is choosing cruelty over every natural feeling" },
+        { id: "a04", type: "Personification", named: "personification", short: "personification", paragraph: 0, speaker: "Lady Macbeth",
+          quote: "Come, thick night, And pall thee in the dunnest smoke of hell",
+          wrongOptions: ["Simile", "Alliteration", "Repetition"],
+          hint: "She speaks to the night as if it were a person who can obey her.",
+          lead: "Lady Macbeth orders, “Come, thick night, / And pall thee in the dunnest smoke of hell.”",
+          analysis: "By speaking to the night as if it were a person who can obey her, Lady Macbeth suggests that she wants darkness itself to help her commit the crime.",
+          word: "pall", wc: "verb", means: "the night should cover the world like the cloth laid over a coffin", aud: "connect the coming night with Duncan’s death",
+          reinforce: "This idea is reinforced when she hopes that “my keen knife see not the wound it makes,” showing how she wants to hide the murder even from her own eyes.",
+          emph: "the hellish darkness she wants around the murder", real: "she knows the crime is too terrible to be seen" },
+        { id: "a05", type: "Metaphor", alsoTypes: ["Personification"], named: "a metaphor", short: "metaphor", paragraph: 0, speaker: "Lady Macbeth",
+          quote: "Nor heaven peep through the blanket of the dark",
+          wrongOptions: ["Simile", "Hyperbole", "Repetition"],
+          hint: "The dark is called something it is not.",
+          lead: "Lady Macbeth hopes that heaven will not “peep through the blanket of the dark.”",
+          analysis: "Comparing darkness to a blanket suggests that she wants a thick cover over the murder so that heaven cannot see it.",
+          word: "blanket", wc: "noun", means: "darkness can hide and smother the crime", aud: "realize that she knows heaven would try to stop her",
+          reinforce: "This idea is reinforced by the words “To cry ‘Hold, hold!’”, showing how she knows that heaven would want to stop the murder.",
+          emph: "her wish to hide the crime from God as well as from people", real: "her plan is a deliberate sin" },
+        { id: "a06", type: "Simile", named: "a simile", short: "simile", paragraph: 6, speaker: "Lady Macbeth",
+          quote: "Your face, my thane, is as a book where men May read strange matters",
+          wrongOptions: ["Metaphor", "Personification", "Symbolism"],
+          hint: "A comparison that uses “as.”",
+          lead: "Lady Macbeth tells her husband, “Your face, my thane, is as a book where men / May read strange matters.”",
+          analysis: "Comparing Macbeth’s face to a book suggests that his guilty thoughts are easy for other people to see.",
+          word: "book", wc: "noun", means: "Macbeth’s face is open for anyone to read", aud: "worry that Macbeth will give away the plan before it happens",
+          reinforce: "This idea is reinforced when she orders him to “bear welcome in your eye, / Your hand, your tongue,” showing how she wants every part of him to act out a lie.",
+          emph: "that Macbeth cannot hide his feelings as well as his wife can", real: "Lady Macbeth is the calmer and more controlling partner" },
+        { id: "a07", type: "Juxtaposition", alsoTypes: ["Simile", "Metaphor"], named: "juxtaposition", short: "juxtaposition", paragraph: 6, speaker: "Lady Macbeth",
+          quote: "look like the innocent flower, But be the serpent under't",
+          wrongOptions: ["Personification", "Alliteration", "Hyperbole"],
+          hint: "Two opposite things placed side by side: something innocent and something deadly.",
+          lead: "Lady Macbeth instructs Macbeth to “look like the innocent flower, / But be the serpent under’t.”",
+          analysis: "Placing the “innocent flower” next to the “serpent” suggests that Macbeth must look kind and loyal on the outside while he hides deadly plans underneath.",
+          word: "serpent", wc: "noun", means: "Macbeth must be as deadly and deceiving as the snake that tempted Eve in the Garden of Eden", aud: "see the murder plan as pure evil",
+          reinforce: "This idea is reinforced when she says that “He that’s coming / Must be provided for,” showing how she hides the idea of murder behind polite, welcoming words.",
+          emph: "the gap between appearance and reality", real: "Duncan’s warm welcome at the castle will be completely false" },
+        { id: "a08", type: "Alliteration", named: "alliteration", short: "alliteration", paragraph: 6, speaker: "Lady Macbeth",
+          quote: "Give solely sovereign sway and masterdom",
+          wrongOptions: ["Repetition", "Hyperbole", "Imperative"],
+          hint: "Three words close together start with the same sound.",
+          lead: "Lady Macbeth says that the murder will “Give solely sovereign sway and masterdom.”",
+          analysis: "The repeated “s” sound makes the line sound smooth and powerful, suggesting that Lady Macbeth is excited by the idea of total control.",
+          word: "sovereign", wc: "adjective", means: "she imagines royal and supreme power for herself and her husband", aud: "see that she is thinking about the crown, not the crime",
+          reinforce: "This idea is reinforced when she claims the deed will rule “all our nights and days to come,” showing how she believes one murder will bring power forever.",
+          emph: "how excited she is by the reward of the murder", real: "her ambition makes her forget the victim completely" }
+      ],
+      worked: {
+        device: "a06",
+        weak: "First, Shakespeare’s use of a simile is especially significant when Lady Macbeth says, “Your face, my thane, is as a book where men / May read strange matters. To beguile the time, / Look like the time.” This shows that his face is like a book. The word “book” means something you read, prompting the audience to understand the simile. The use of simile reinforces this idea, showing how Lady Macbeth is a bad person.",
+        weakNotes: ["The quote is too long and runs into a different idea.", "“This shows that his face is like a book” only repeats the quote; it does not explain what the comparison suggests.", "Step ③ has no word class and says nothing about the play (“to understand the simile”).", "Step ④ brings no new quotation, and “a bad person” is too general."],
+        strongNotes: ["A short, exact quote with the speaker.", "Step ② explains what the comparison suggests: his guilty thoughts are easy to see.", "Step ③ names the word class and gives a precise audience reaction.", "Step ④ adds a second short quote that builds the idea."]
+      }
+    },
+
+    /* ------------------------------------------------------------ B · Act 2, Scene 2 */
+    {
+      id: "B", ref: "Act 2, Scene 2", short: "After the murder",
+      context: "Macbeth has just murdered King Duncan in his sleep. He has come back to his wife still holding the bloody daggers.",
+      question: "How does Shakespeare present guilt in this extract?",
+      theme: "guilt",
+      general: "A terrible crime can destroy a person’s peace of mind.",
+      contextSentence: "This extract takes place in Act 2, Scene 2, just after Macbeth has murdered King Duncan and returned to his wife still holding the bloody daggers.",
+      playMsg: "guilt cannot be escaped once a crime is committed",
+      extractMsg: "Macbeth is overwhelmed by guilt as soon as the murder is done, while Lady Macbeth tries to treat it as easy to forget",
+      finalMsg: "a terrible crime cannot be undone or washed away",
+      highlight: "that Macbeth has lost his peace of mind forever, while Lady Macbeth still believes the crime can be cleaned away",
+      significance: "the couple’s guilt grows from this point, and Lady Macbeth’s belief that a little water can clean them of the murder later proves to be wrong",
+      warning: "guilt cannot simply be washed away",
+      defaultPair: ["b05", "b07"],
+      blocks: [
+        { sp: "MACBETH", lines: [
+          "Methought I heard a voice cry 'Sleep no more!",
+          "Macbeth does murder sleep', the innocent sleep,",
+          "Sleep that knits up the ravell'd sleeve of care,",
+          "The death of each day's life, sore labour's bath,",
+          "Balm of hurt minds, great nature's second course,",
+          "Chief nourisher in life's feast,--" ] },
+        { sp: "LADY MACBETH", lines: ["What do you mean?"] },
+        { sp: "MACBETH", lines: [
+          "Still it cried 'Sleep no more!' to all the house:",
+          "'Glamis hath murder'd sleep, and therefore Cawdor",
+          "Shall sleep no more; Macbeth shall sleep no more.'" ] },
+        { sp: "LADY MACBETH", lines: [
+          "Who was it that thus cried? Why, worthy thane,",
+          "You do unbend your noble strength, to think",
+          "So brainsickly of things. Go get some water,",
+          "And wash this filthy witness from your hand.",
+          "Why did you bring these daggers from the place?",
+          "They must lie there: go carry them; and smear",
+          "The sleepy grooms with blood." ] },
+        { sp: "MACBETH", lines: ["I'll go no more:", "I am afraid to think what I have done;", "Look on't again I dare not."] },
+        { sp: "LADY MACBETH", lines: [
+          "Infirm of purpose!",
+          "Give me the daggers: the sleeping and the dead",
+          "Are but as pictures: 'tis the eye of childhood",
+          "That fears a painted devil. If he do bleed,",
+          "I'll gild the faces of the grooms withal;",
+          "For it must seem their guilt." ] },
+        { sd: "Exit. Knocking within" },
+        { sp: "MACBETH", lines: [
+          "Whence is that knocking?",
+          "How is't with me, when every noise appals me?",
+          "What hands are here? ha! they pluck out mine eyes.",
+          "Will all great Neptune's ocean wash this blood",
+          "Clean from my hand? No, this my hand will rather",
+          "The multitudinous seas in incarnadine,",
+          "Making the green one red." ] },
+        { sd: "Re-enter LADY MACBETH" },
+        { sp: "LADY MACBETH", lines: ["My hands are of your colour; but I shame", "To wear a heart so white."] },
+        { sd: "Knocking within" },
+        { sp: "", lines: [
+          "I hear a knocking",
+          "At the south entry: retire we to our chamber;",
+          "A little water clears us of this deed:",
+          "How easy is it, then! Your constancy",
+          "Hath left you unattended." ] },
+        { sd: "Knocking within" },
+        { sp: "", lines: [
+          "Hark! more knocking.",
+          "Get on your nightgown, lest occasion call us,",
+          "And show us to be watchers. Be not lost",
+          "So poorly in your thoughts." ] },
+        { sp: "MACBETH", lines: ["To know my deed, 'twere best not know myself."] },
+        { sd: "Knocking within" },
+        { sp: "", lines: ["Wake Duncan with thy knocking! I would thou couldst!"] }
+      ],
+      devices: [
+        { id: "b01", type: "Repetition", named: "repetition", short: "repetition", paragraph: 0, speaker: "Macbeth",
+          quote: "Sleep no more!",
+          wrongOptions: ["Alliteration", "Hyperbole", "Imperative"],
+          hint: "The same words come back again and again in this speech.",
+          lead: "Macbeth hears a voice cry, “Sleep no more!”",
+          analysis: "Repeating this cry suggests that the words keep echoing in Macbeth’s head and that he cannot escape them.",
+          word: "sleep", wc: "noun", means: "Macbeth has lost all rest and peace of mind", aud: "understand that his punishment has already begun",
+          reinforce: "This idea is reinforced when the voice names all his titles, “Glamis hath murder’d sleep, and therefore Cawdor / Shall sleep no more,” showing how his guilt follows every part of who he is.",
+          emph: "that the guilty voice will not stop", real: "Macbeth will never feel calm again" },
+        { id: "b02", type: "Personification", alsoTypes: ["Metaphor"], named: "personification", short: "personification", paragraph: 0, speaker: "Macbeth",
+          quote: "Macbeth does murder sleep",
+          wrongOptions: ["Simile", "Alliteration", "Hyperbole"],
+          hint: "Sleep is treated like a living victim that can be killed.",
+          lead: "Macbeth hears the words “Macbeth does murder sleep.”",
+          analysis: "By treating sleep as a living victim that can be killed, Shakespeare suggests that Macbeth has destroyed something innocent and peaceful, not only the king.",
+          word: "murder", wc: "verb", means: "killing Duncan has also killed Macbeth’s own ability to rest", aud: "see that the crime will punish Macbeth himself",
+          reinforce: "This idea is reinforced when he calls it “the innocent sleep,” showing how Duncan, who was asleep when he was killed, was a helpless victim.",
+          emph: "that Macbeth has harmed himself as well as Duncan", real: "his crime has already turned against him" },
+        { id: "b03", type: "Metaphor", named: "a metaphor", short: "metaphor", paragraph: 0, speaker: "Macbeth",
+          quote: "Balm of hurt minds",
+          wrongOptions: ["Simile", "Personification", "Alliteration"],
+          hint: "Sleep is called a healing cream, with no “like” or “as.”",
+          lead: "Macbeth describes sleep as the “Balm of hurt minds.”",
+          analysis: "Comparing sleep to a healing balm suggests that rest is the medicine every troubled person needs.",
+          word: "balm", wc: "noun", means: "sleep soothes pain like a soft healing cream", aud: "realize that Macbeth now has a hurt mind but has lost the only thing that could heal it",
+          reinforce: "This idea is reinforced by his long list of comforts, such as “sore labour’s bath,” showing how much peace he has given up for the crown.",
+          emph: "everything good that sleep gives", real: "Macbeth has paid a huge price for his ambition" },
+        { id: "b04", type: "Metaphor", named: "a metaphor", short: "metaphor", paragraph: 5, speaker: "Lady Macbeth",
+          quote: "'tis the eye of childhood That fears a painted devil",
+          wrongOptions: ["Simile", "Hyperbole", "Imperative"],
+          hint: "Macbeth’s fear is called a child’s fear of a picture.",
+          lead: "Lady Macbeth tells her husband that “’tis the eye of childhood / That fears a painted devil.”",
+          analysis: "Comparing Macbeth’s fear to a child’s fear of a picture suggests that she sees his guilt as silly and weak.",
+          word: "childhood", wc: "noun", means: "Macbeth is not acting like a grown man", aud: "notice how she uses insults to control him",
+          reinforce: "This idea is reinforced when she calls him “Infirm of purpose,” showing how she treats his guilt as weakness.",
+          emph: "how differently the couple react to the murder", real: "Lady Macbeth is still in control while Macbeth falls apart" },
+        { id: "b05", type: "Hyperbole", alsoTypes: ["Rhetorical question"], named: "hyperbole", short: "hyperbole", paragraph: 7, speaker: "Macbeth",
+          quote: "Will all great Neptune's ocean wash this blood Clean from my hand?",
+          wrongOptions: ["Personification", "Alliteration", "Juxtaposition"],
+          hint: "A huge exaggeration: the whole ocean is not enough.",
+          lead: "Macbeth asks, “Will all great Neptune’s ocean wash this blood / Clean from my hand?”",
+          analysis: "By exaggerating that even the whole ocean could not clean his hand, Shakespeare suggests that Macbeth’s guilt is far bigger than the blood itself.",
+          word: "ocean", wc: "noun", means: "even the largest amount of water in the world is not enough", aud: "understand that nothing can make Macbeth feel clean again",
+          reinforce: "This idea is reinforced when he asks, “What hands are here?”, showing how he can no longer recognize his own hands.",
+          emph: "the enormous size of Macbeth’s guilt", real: "his guilt can never be washed away" },
+        { id: "b06", type: "Imagery", named: "color imagery", short: "color imagery", paragraph: 7, speaker: "Macbeth",
+          quote: "Making the green one red",
+          wrongOptions: ["Alliteration", "Personification", "Repetition"],
+          hint: "Words that paint a picture with color.",
+          lead: "Macbeth imagines his bloody hand “Making the green one red.”",
+          analysis: "The picture of a green sea turning completely red suggests that Macbeth’s crime is so huge that it could stain the whole natural world.",
+          word: "red", wc: "adjective", means: "Duncan’s blood will spread into everything", aud: "picture the murder spreading far beyond Macbeth himself",
+          reinforce: "This idea is reinforced when he says his hand will color “The multitudinous seas,” showing how he imagines his guilt covering the whole world.",
+          emph: "how far his guilt spreads", real: "Macbeth feels his crime is bigger than the world around him" },
+        { id: "b07", type: "Juxtaposition", alsoTypes: ["Symbolism"], named: "juxtaposition", short: "juxtaposition", paragraph: 9, speaker: "Lady Macbeth",
+          quote: "My hands are of your colour; but I shame To wear a heart so white",
+          wrongOptions: ["Simile", "Hyperbole", "Repetition"],
+          hint: "Two opposite colors are placed side by side.",
+          lead: "Lady Macbeth says, “My hands are of your colour; but I shame / To wear a heart so white.”",
+          analysis: "Placing her red, bloody hands next to Macbeth’s “white” heart suggests that she is proud to share the crime but ashamed of his fear.",
+          word: "white", wc: "adjective", means: "Macbeth’s heart is pale and cowardly", aud: "see that Lady Macbeth judges courage by how little guilt a person shows",
+          reinforce: "This idea is reinforced when she says that “A little water clears us of this deed,” showing how she believes the crime is easy to clean away.",
+          emph: "the gap between the couple’s reactions", real: "Lady Macbeth hides her guilt while Macbeth cannot" }
+      ],
+      worked: {
+        device: "b05",
+        weak: "First, Shakespeare’s use of hyperbole is especially significant when Macbeth says, “Will all great Neptune’s ocean wash this blood.” This is an exaggeration because the ocean is big. The word “ocean” means a lot of water, prompting the audience to feel sad. The use of hyperbole reinforces this idea, showing how blood is bad.",
+        weakNotes: ["The quote stops in the middle of the question.", "“because the ocean is big” explains the word, not what the exaggeration suggests about Macbeth.", "Step ③ has no word class, and “feel sad” is too general.", "Step ④ brings no new quotation, and “blood is bad” says nothing about guilt."],
+        strongNotes: ["The full question, with the line break shown by “/”.", "Step ② says what the exaggeration shows: his guilt is bigger than the blood.", "Step ③ names the word class and gives a precise audience reaction.", "Step ④ adds “What hands are here?” to build the idea."]
+      }
+    },
+
+    /* ------------------------------------------------------------ C · Act 3, Scene 2 */
+    {
+      id: "C", ref: "Act 3, Scene 2", short: "A mind full of scorpions",
+      context: "Macbeth is now king, but he is afraid of Banquo, because the witches said Banquo’s descendants would be kings. He has secretly hired murderers to kill Banquo and his son Fleance tonight.",
+      question: "How does Shakespeare present Macbeth’s troubled mind in this extract?",
+      theme: "guilt and fear",
+      general: "Power that is gained through evil rarely brings happiness.",
+      contextSentence: "This extract takes place in Act 3, Scene 2, after Macbeth has become king and has secretly hired murderers to kill Banquo and his son Fleance.",
+      playMsg: "power gained through evil brings fear instead of happiness",
+      extractMsg: "Macbeth’s crown has given him no peace, only a mind full of fear and new plans for murder",
+      finalMsg: "power gained through evil can never make a person feel safe",
+      highlight: "that Macbeth has gained the crown but lost his peace of mind",
+      significance: "Macbeth now plans a murder without telling his wife, which shows that he no longer needs her to push him and that the couple are growing apart",
+      warning: "one evil act leads to another, as Macbeth himself admits: “Things bad begun make strong themselves by ill”",
+      defaultPair: ["c05", "c06"],
+      blocks: [
+        { sp: "LADY MACBETH", lines: [
+          "Nought's had, all's spent,",
+          "Where our desire is got without content:",
+          "'Tis safer to be that which we destroy",
+          "Than by destruction dwell in doubtful joy." ] },
+        { sd: "Enter MACBETH" },
+        { sp: "", lines: [
+          "How now, my lord! why do you keep alone,",
+          "Of sorriest fancies your companions making,",
+          "Using those thoughts which should indeed have died",
+          "With them they think on? Things without all remedy",
+          "Should be without regard: what's done is done." ] },
+        { sp: "MACBETH", lines: [
+          "We have scotch'd the snake, not kill'd it:",
+          "She'll close and be herself, whilst our poor malice",
+          "Remains in danger of her former tooth.",
+          "But let the frame of things disjoint, both the worlds suffer,",
+          "Ere we will eat our meal in fear and sleep",
+          "In the affliction of these terrible dreams",
+          "That shake us nightly: better be with the dead,",
+          "Whom we, to gain our peace, have sent to peace,",
+          "Than on the torture of the mind to lie",
+          "In restless ecstasy. Duncan is in his grave;",
+          "After life's fitful fever he sleeps well;",
+          "Treason has done his worst: nor steel, nor poison,",
+          "Malice domestic, foreign levy, nothing,",
+          "Can touch him further." ] },
+        { sp: "LADY MACBETH", lines: ["Come on;", "Gentle my lord, sleek o'er your rugged looks;", "Be bright and jovial among your guests to-night."] },
+        { sp: "MACBETH", lines: [
+          "So shall I, love; and so, I pray, be you:",
+          "Let your remembrance apply to Banquo;",
+          "Present him eminence, both with eye and tongue:",
+          "Unsafe the while, that we",
+          "Must lave our honours in these flattering streams,",
+          "And make our faces vizards to our hearts,",
+          "Disguising what they are." ] },
+        { sp: "LADY MACBETH", lines: ["You must leave this."] },
+        { sp: "MACBETH", lines: ["O, full of scorpions is my mind, dear wife!", "Thou know'st that Banquo, and his Fleance, lives."] },
+        { sp: "LADY MACBETH", lines: ["But in them nature's copy's not eterne."] },
+        { sp: "MACBETH", lines: [
+          "There's comfort yet; they are assailable;",
+          "Then be thou jocund: ere the bat hath flown",
+          "His cloister'd flight, ere to black Hecate's summons",
+          "The shard-borne beetle with his drowsy hums",
+          "Hath rung night's yawning peal, there shall be done",
+          "A deed of dreadful note." ] },
+        { sp: "LADY MACBETH", lines: ["What's to be done?"] },
+        { sp: "MACBETH", lines: [
+          "Be innocent of the knowledge, dearest chuck,",
+          "Till thou applaud the deed. Come, seeling night,",
+          "Scarf up the tender eye of pitiful day;",
+          "And with thy bloody and invisible hand",
+          "Cancel and tear to pieces that great bond",
+          "Which keeps me pale! Light thickens; and the crow",
+          "Makes wing to the rooky wood:",
+          "Good things of day begin to droop and drowse;",
+          "While night's black agents to their preys do rouse.",
+          "Thou marvell'st at my words: but hold thee still;",
+          "Things bad begun make strong themselves by ill.",
+          "So, prithee, go with me." ] }
+      ],
+      devices: [
+        { id: "c01", type: "Juxtaposition", named: "juxtaposition", short: "juxtaposition", paragraph: 0, speaker: "Lady Macbeth",
+          quote: "Nought's had, all's spent",
+          wrongOptions: ["Alliteration", "Repetition", "Hyperbole"],
+          hint: "Two opposite ideas side by side: nothing and everything.",
+          lead: "Lady Macbeth says to herself, “Nought’s had, all’s spent.”",
+          analysis: "Placing “Nought” next to “all” suggests that the Macbeths have given everything to get the crown but have received nothing in return.",
+          word: "spent", wc: "verb", means: "their peace and goodness have been used up like money", aud: "feel that their success is empty",
+          reinforce: "This idea is reinforced when she admits that their “desire is got without content,” showing how even Lady Macbeth is unhappy now that she has what she wanted.",
+          emph: "how empty their success is", real: "the crown has not brought them happiness" },
+        { id: "c02", type: "Metaphor", named: "a metaphor", short: "metaphor", paragraph: 3, speaker: "Macbeth",
+          quote: "We have scotch'd the snake, not kill'd it",
+          wrongOptions: ["Simile", "Symbolism", "Alliteration"],
+          hint: "Their danger is called a wounded snake, with no “like” or “as.”",
+          lead: "Macbeth says, “We have scotch’d the snake, not kill’d it.”",
+          analysis: "Comparing their danger to a wounded snake suggests that killing Duncan has not made them safe, because their enemies can still attack.",
+          word: "snake", wc: "noun", means: "the danger is still alive and can strike again at any moment", aud: "understand why Macbeth feels he must kill again",
+          reinforce: "This idea is reinforced when he warns that the snake will “close and be herself,” showing how Macbeth believes the danger will heal and return.",
+          emph: "that Macbeth still feels in danger", real: "his first murder has only led to more fear" },
+        { id: "c03", type: "Repetition", named: "repetition", short: "repetition", paragraph: 3, speaker: "Macbeth",
+          quote: "Whom we, to gain our peace, have sent to peace",
+          wrongOptions: ["Alliteration", "Juxtaposition", "Metaphor"],
+          hint: "One word appears twice in the same line, with two meanings.",
+          lead: "Macbeth speaks of the dead, “Whom we, to gain our peace, have sent to peace.”",
+          analysis: "Repeating the word “peace” with two different meanings suggests that the Macbeths killed Duncan to find happiness, but only Duncan has found peace, in death.",
+          word: "peace", wc: "noun", means: "first a calm, safe life and then death", aud: "notice the painful irony of Macbeth’s situation",
+          reinforce: "This idea is reinforced when he says that Duncan “sleeps well,” showing how Macbeth now envies the man he murdered.",
+          emph: "the cruel irony of their crime", real: "the victim is at peace while the murderer suffers" },
+        { id: "c04", type: "Metaphor", named: "a metaphor", short: "metaphor", paragraph: 5, speaker: "Macbeth",
+          quote: "make our faces vizards to our hearts",
+          wrongOptions: ["Simile", "Personification", "Alliteration"],
+          hint: "Their faces are called masks (“vizards”).",
+          lead: "Macbeth says they must “make our faces vizards to our hearts.”",
+          analysis: "Comparing their faces to masks suggests that the Macbeths must hide their true feelings every day, even as king and queen.",
+          word: "vizards", wc: "noun", means: "their faces have become masks", aud: "see that their whole life is now an act",
+          reinforce: "This idea is reinforced by the words “Disguising what they are,” showing how appearance and reality have completely separated for the Macbeths.",
+          emph: "how much they must hide", real: "being king has made Macbeth a prisoner of his own lies" },
+        { id: "c05", type: "Metaphor", named: "a metaphor", short: "metaphor", paragraph: 7, speaker: "Macbeth",
+          quote: "full of scorpions is my mind",
+          wrongOptions: ["Simile", "Hyperbole", "Imagery"],
+          hint: "His thoughts are called stinging creatures, with no “like” or “as.”",
+          lead: "Macbeth cries, “O, full of scorpions is my mind, dear wife!”",
+          analysis: "Comparing his thoughts to scorpions suggests that his mind is full of painful, poisonous fears that keep stinging him.",
+          word: "scorpions", wc: "noun", means: "his fears are small, hidden and deadly", aud: "feel how much Macbeth is suffering inside",
+          reinforce: "This idea is reinforced when he reminds her that “Banquo, and his Fleance, lives,” showing how the fear of Banquo and his son has replaced any joy in being king.",
+          emph: "the pain inside Macbeth’s mind", real: "the crown has brought him torture, not happiness" },
+        { id: "c06", type: "Personification", named: "personification", short: "personification", paragraph: 11, speaker: "Macbeth",
+          quote: "Come, seeling night, Scarf up the tender eye of pitiful day",
+          wrongOptions: ["Simile", "Alliteration", "Repetition"],
+          hint: "Night and day are treated like people: one blindfolds the other.",
+          lead: "Macbeth orders, “Come, seeling night, / Scarf up the tender eye of pitiful day.”",
+          analysis: "By speaking to the night as if it were a person, Macbeth suggests that he wants darkness to blindfold the day so that no one sees Banquo’s murder.",
+          word: "Scarf", wc: "verb", means: "the night should cover the day’s eye like a blindfold", aud: "see that Macbeth wants to hide his crimes from all pity and goodness",
+          reinforce: "This idea is reinforced when he asks the night to use its “bloody and invisible hand,” showing how he imagines darkness as a secret killer working for him.",
+          emph: "how Macbeth now calls on evil himself, just as his wife did before Duncan’s murder", real: "he has become as ruthless as Lady Macbeth" },
+        { id: "c07", type: "Imagery", named: "imagery", short: "imagery", paragraph: 11, speaker: "Macbeth",
+          quote: "Light thickens; and the crow Makes wing to the rooky wood",
+          wrongOptions: ["Alliteration", "Personification", "Hyperbole"],
+          hint: "Words that help you see the evening getting dark.",
+          lead: "Macbeth describes the evening: “Light thickens; and the crow / Makes wing to the rooky wood.”",
+          analysis: "The picture of fading light and a black crow flying home suggests that darkness, and the evil that comes with it, is taking over the world.",
+          word: "thickens", wc: "verb", means: "the light is becoming heavy and dark", aud: "feel that something terrible is about to happen",
+          reinforce: "This idea is reinforced when he says that “night’s black agents to their preys do rouse,” showing how he sees his murderers as hunters of the night.",
+          emph: "the darkness that surrounds Banquo’s murder", real: "evil is taking control as night falls" },
+        { id: "c08", type: "Alliteration", named: "alliteration", short: "alliteration", paragraph: 11, speaker: "Macbeth",
+          quote: "Good things of day begin to droop and drowse",
+          wrongOptions: ["Repetition", "Imagery", "Hyperbole"],
+          hint: "Two words close together start with the same sound.",
+          lead: "Macbeth says, “Good things of day begin to droop and drowse.”",
+          analysis: "The repeated “d” sound is slow and heavy, suggesting that goodness is growing weak and sleepy as night arrives.",
+          word: "droop", wc: "verb", means: "goodness is hanging down without strength", aud: "sense that nothing can stop Macbeth now",
+          reinforce: "This idea is reinforced by the contrast with “night’s black agents,” showing how evil wakes up while goodness falls asleep.",
+          emph: "the weakness of goodness as night comes", real: "evil is becoming active while goodness falls asleep" }
+      ],
+      worked: {
+        device: "c05",
+        weak: "First, Shakespeare’s use of a metaphor is especially significant when Macbeth says, “full of scorpions is my mind.” Scorpions are dangerous animals. The word “scorpions” means animals that sting, prompting the audience to be scared of scorpions. The use of metaphor reinforces this idea, showing how Macbeth is not happy.",
+        weakNotes: ["The sentence explains scorpions, not what the comparison says about Macbeth’s mind.", "Step ③ has no word class, and the audience reaction is about real scorpions, not the play.", "Step ④ brings no new quotation, and “not happy” is too general."],
+        strongNotes: ["The quote includes the speaker’s cry and “dear wife”.", "Step ② explains what the comparison suggests: painful, poisonous fears.", "Step ③ names the word class and links to Macbeth’s suffering.", "Step ④ adds “Banquo, and his Fleance, lives” to explain why he is afraid."]
+      }
+    }
+  ],
+  vocab: [],
+  questions: []
+};
+
+/* === ANIMATIONS === (one slot per device id; null shows a calm fallback) */
+const ANIMATIONS = {
+  a01: { caption: "", svg:
+    '<g class="anim xa01"><rect width="200" height="140" fill="#262A40"/><circle cx="170" cy="24" r="11" fill="#E8E1C8"/>' +
+    '<rect x="8" y="86" width="140" height="54" fill="#4A4E63"/><g fill="#4A4E63"><rect x="8" y="76" width="14" height="10"/><rect x="34" y="76" width="14" height="10"/><rect x="60" y="76" width="14" height="10"/><rect x="86" y="76" width="14" height="10"/><rect x="112" y="76" width="14" height="10"/></g>' +
+    '<path d="M62 140v-24a12 12 0 0 1 24 0v24z" fill="#15172A"/><path class="crown" d="M65 134l2-9 5 5 5-7 5 7 5-5 2 9z" fill="#C9A227"/>' +
+    '<path d="M104 66l-10 6 12-1z" fill="#0E0E12"/><ellipse cx="118" cy="66" rx="13" ry="8" fill="#0E0E12"/><circle cx="131" cy="58" r="6" fill="#0E0E12"/><circle cx="133" cy="57" r="1.4" fill="#C9A227"/>' +
+    '<g class="beak"><path d="M136 57l11 2-11 3z" fill="#33333A"/></g><path d="M115 73v4M121 73v4" stroke="#0E0E12" stroke-width="2"/>' +
+    '<g fill="none" stroke="#C9A227" stroke-width="2.5" stroke-linecap="round"><path class="call" d="M152 52q6 7 0 14"/><path class="call" style="animation-delay:.5s" d="M159 46q11 13 0 26"/><path class="call" style="animation-delay:1s" d="M166 40q16 19 0 38"/></g></g>' },
+  a02: { caption: "", svg:
+    '<g class="anim xa02"><rect width="200" height="140" fill="#2E2440"/>' +
+    '<path d="M86 84L66 56M114 84l20-28" stroke="#6B1E2A" stroke-width="8" stroke-linecap="round"/><circle cx="66" cy="54" r="4" fill="#F1D9C4"/><circle cx="134" cy="54" r="4" fill="#F1D9C4"/>' +
+    '<path d="M84 80h32l12 60H72z" fill="#6B1E2A"/><circle cx="100" cy="64" r="13" fill="#F1D9C4"/><path d="M87 60q13-16 26 0" fill="#3A2A1E"/>' +
+    '<path class="heart" d="M100 100c-6-6-13-1-9 5l9 9 9-9c4-6-3-11-9-5z" fill="#F28CA3"/>' +
+    '<g fill="none" stroke="#9FE8C0" stroke-width="3" stroke-linecap="round">' +
+    '<g transform="translate(14 14)"><path class="w1" d="M0 6q8-10 16 0t16 0"/></g><g transform="translate(152 14)"><path class="w2" d="M0 6q8-10 16 0t16 0"/></g>' +
+    '<g transform="translate(4 98)"><path class="w3" d="M0 6q8-10 16 0t16 0"/></g><g transform="translate(164 98)"><path class="w4" d="M0 6q8-10 16 0t16 0"/></g></g></g>' },
+  a03: { caption: "", svg:
+    '<g class="anim xa03"><rect width="200" height="140" fill="#F3EDE0"/>' +
+    '<path d="M136 62q22 4 14 30q-4 10-18 10" fill="none" stroke="#8A7F6E" stroke-width="4"/><path d="M64 46h72l-10 80H74z" fill="#FFFFFF" stroke="#8A7F6E" stroke-width="3"/><path class="liq" d="M69 60h62l-8 62H77z" fill="#FFFDF6"/>' +
+    '<path class="drop" d="M100 8q-6 10 0 14q6-4 0-14z" fill="#3E5220"/><path class="drop" style="animation-delay:.5s" d="M88 4q-5 9 0 12q5-3 0-12z" fill="#3E5220"/><path class="drop" style="animation-delay:.25s" d="M112 6q-5 9 0 12q5-3 0-12z" fill="#3E5220"/></g>' },
+  a04: { caption: "", svg:
+    '<g class="anim xa04"><rect width="200" height="140" fill="#5A6B8C"/><g fill="#F4EBD0"><circle cx="30" cy="24" r="1.8"/><circle cx="80" cy="16" r="1.5"/><circle cx="140" cy="30" r="1.8"/><circle cx="176" cy="14" r="1.5"/></g><circle cx="110" cy="40" r="12" fill="#E8E1C8"/>' +
+    '<path d="M0 140V108h20v-8h10v8h40v-14h10v14h50v-10h10v10h60V140z" fill="#1E2236"/>' +
+    '<g class="smoke"><g fill="#16161C" opacity=".93"><rect x="0" y="0" width="200" height="66"/><circle cx="20" cy="64" r="26"/><circle cx="62" cy="70" r="28"/><circle cx="106" cy="64" r="28"/><circle cx="150" cy="70" r="28"/><circle cx="190" cy="64" r="24"/></g><ellipse cx="100" cy="96" rx="100" ry="7" fill="#8E2A1E" opacity=".55"/></g></g>' },
+  a05: { caption: "", svg:
+    '<g class="anim xa05"><rect width="200" height="140" fill="#BFD3EA"/><g fill="#F7F1DE" opacity=".85"><circle cx="40" cy="30" r="10"/><circle cx="52" cy="30" r="8"/><circle cx="160" cy="34" r="12"/><circle cx="148" cy="36" r="8"/></g>' +
+    '<path d="M70 50q30-26 60 0q-30 26-60 0z" fill="#FFFFFF" stroke="#5A6B8C" stroke-width="2"/><circle cx="100" cy="50" r="9" fill="#4A78A8"/><circle cx="100" cy="50" r="4" fill="#14213D"/>' +
+    '<rect x="0" y="118" width="200" height="22" fill="#5B6B4C"/><path d="M84 118v-26h32v26z" fill="#3E3A4A"/>' +
+    '<g class="blanket"><rect x="0" y="0" width="200" height="118" fill="#15172A"/><path d="M0 112h200M8 0v112M192 0v112" stroke="#3B3F5C" stroke-width="2" stroke-dasharray="6 5"/></g></g>' },
+  a06: { caption: "", svg:
+    '<g class="anim xa06"><rect width="200" height="140" fill="#F4EEDD"/>' +
+    '<path d="M100 30q-30-10-62-4v90q32-6 62 4z" fill="#FFFFFF" stroke="#8A7F6E" stroke-width="2"/><path d="M100 30q30-10 62-4v90q-32-6-62 4z" fill="#FFFFFF" stroke="#8A7F6E" stroke-width="2"/>' +
+    '<path d="M62 48l14 4M138 48l-14 4" stroke="#1E1A22" stroke-width="2.5" stroke-linecap="round"/><circle cx="70" cy="58" r="4" fill="#1E1A22"/><circle cx="130" cy="58" r="4" fill="#1E1A22"/>' +
+    '<path d="M76 98q8-6 16 0t16 0t16 0" fill="none" stroke="#9B1B24" stroke-width="2.5"/>' +
+    '<g fill="#B9AE98"><rect class="ln" x="48" y="72" width="40" height="2.5"/><rect class="ln" x="112" y="72" width="40" height="2.5"/><rect class="ln" x="48" y="80" width="36" height="2.5"/><rect class="ln" x="116" y="80" width="36" height="2.5"/></g>' +
+    '<g class="lens"><circle cx="70" cy="58" r="14" fill="#BFE3F5" fill-opacity=".35" stroke="#5A4A3A" stroke-width="3"/><path d="M80 68l12 12" stroke="#5A4A3A" stroke-width="5" stroke-linecap="round"/></g></g>' },
+  a07: { caption: "", svg:
+    '<g class="anim xa07"><rect width="200" height="140" fill="#EAF2E3"/><rect x="0" y="78" width="200" height="62" fill="#7A5A3A"/><path d="M0 78h200" stroke="#5D8A3A" stroke-width="4"/>' +
+    '<g class="fl"><path d="M100 78V44" stroke="#4E7A2E" stroke-width="3"/><path d="M100 64q-12-6-16 2q10 4 16-2z" fill="#5D8A3A"/><g fill="#F2A7C3"><circle cx="100" cy="28" r="8"/><circle cx="112" cy="36" r="8"/><circle cx="88" cy="36" r="8"/><circle cx="106" cy="46" r="8"/><circle cx="94" cy="46" r="8"/></g><circle cx="100" cy="38" r="6" fill="#F2C94C"/></g>' +
+    '<g class="snake"><path d="M40 110q15-14 30 0t30 0t30 0" fill="none" stroke="#2F4A1E" stroke-width="9" stroke-linecap="round"/><circle cx="132" cy="108" r="7" fill="#2F4A1E"/><circle cx="135" cy="106" r="1.6" fill="#F2C94C"/><path class="tongue" d="M139 109h8l3-3M147 109l3 3" stroke="#B3261E" stroke-width="1.6" fill="none"/></g></g>' },
+  a08: { caption: "", svg:
+    '<g class="anim xa08"><rect width="200" height="140" fill="#2A1E33"/>' +
+    '<path d="M70 132V70h60v62h-10V96H80v36z" fill="#6B1E2A"/><path d="M66 70h68v-8H66z" fill="#8E2A36"/>' +
+    '<circle class="glow" cx="100" cy="40" r="34" fill="#C9A227"/><g class="crown"><path d="M78 54l4-22 10 12 8-16 8 16 10-12 4 22z" fill="#C9A227" stroke="#8E6E12" stroke-width="2"/></g>' +
+    '<g font-family="Cinzel, Georgia, serif" font-size="22" font-weight="700" fill="#F4E3A1"><text class="s1" x="22" y="50">S</text><text class="s2" x="30" y="88">S</text><text class="s3" x="160" y="66">S</text></g></g>' },
+  b01: { caption: "", svg:
+    '<g class="anim xb01"><rect width="200" height="140" fill="#1E2238"/>' +
+    '<rect x="30" y="92" width="140" height="22" rx="4" fill="#5A4A6A"/><rect x="30" y="80" width="10" height="44" fill="#3E3250"/><rect x="160" y="80" width="10" height="44" fill="#3E3250"/><rect x="40" y="84" width="34" height="12" rx="6" fill="#E9E2F0"/><path d="M70 88h88v10H70z" fill="#8C7BA6"/>' +
+    '<circle cx="58" cy="80" r="11" fill="#F1D9C4"/><circle cx="54" cy="78" r="2.8" fill="#FFFFFF" stroke="#1E1A22"/><circle cx="62" cy="78" r="2.8" fill="#FFFFFF" stroke="#1E1A22"/><circle cx="54" cy="78" r="1" fill="#1E1A22"/><circle cx="62" cy="78" r="1" fill="#1E1A22"/>' +
+    '<g font-family="Georgia, serif" font-weight="700" fill="#BFB4E0"><text class="z" x="74" y="64" font-size="14">z</text><text class="z" style="animation-delay:.4s" x="86" y="50" font-size="18">z</text></g>' +
+    '<g fill="none" stroke="#C9A227" stroke-width="3"><circle class="ring" cx="160" cy="34" r="12"/><circle class="ring" style="animation-delay:1s" cx="160" cy="34" r="12"/><circle class="ring" style="animation-delay:2s" cx="160" cy="34" r="12"/></g></g>' },
+  b02: { caption: "", svg:
+    '<g class="anim xb02"><rect width="200" height="140" fill="#20243A"/><g fill="#F4EBD0"><circle cx="30" cy="20" r="1.6"/><circle cx="170" cy="26" r="1.6"/><circle cx="150" cy="110" r="1.4"/></g>' +
+    '<g class="moon"><circle cx="100" cy="66" r="32" fill="#EDE3B8"/><path d="M84 62q5 4 10 0M106 62q5 4 10 0" stroke="#7A6E48" stroke-width="2" fill="none"/><path d="M90 78q10 6 20 0" stroke="#7A6E48" stroke-width="2" fill="none"/><path d="M70 50q30-34 60 0z" fill="#5B4A8C"/><circle cx="134" cy="40" r="5" fill="#F4EBD0"/><text x="134" y="104" font-family="Georgia, serif" font-size="14" fill="#BFB4E0">z</text></g>' +
+    '<g class="shadow"><path d="M0 140V72q0-18 16-18t16 18v68z" fill="#06070D"/><circle cx="16" cy="44" r="12" fill="#06070D"/></g></g>' },
+  b03: { caption: "", svg:
+    '<g class="anim xb03"><rect width="200" height="140" fill="#F1ECE4"/>' +
+    '<path d="M110 94q-2 22-12 34h60q-10-12-10-34z" fill="#E9D6C2"/><circle cx="130" cy="62" r="34" fill="#E9D6C2" stroke="#8A7F6E" stroke-width="2"/>' +
+    '<path class="crack" d="M122 34l8 12-6 8 10 10-6 10" fill="none" stroke="#9B1B24" stroke-width="3" stroke-linecap="round"/>' +
+    '<rect x="24" y="82" width="40" height="38" rx="8" fill="#FFFFFF" stroke="#8A7F6E" stroke-width="2"/><rect x="22" y="74" width="44" height="10" rx="3" fill="#C9A227"/>' +
+    '<circle class="glow" cx="44" cy="68" r="9" fill="#9FE8C0"/></g>' },
+  b04: { caption: "", svg:
+    '<g class="anim xb04"><rect width="200" height="140" fill="#F5EFE3"/><rect x="0" y="124" width="200" height="16" fill="#D9CDB6"/>' +
+    '<rect x="20" y="18" width="70" height="60" fill="#FFFDF6" stroke="#8A6A2E" stroke-width="6"/>' +
+    '<path d="M43 38l-4-12 10 8M67 38l4-12-10 8" fill="#C0392B"/><circle cx="55" cy="50" r="16" fill="#C0392B"/><circle cx="50" cy="48" r="2" fill="#1E1A22"/><circle cx="60" cy="48" r="2" fill="#1E1A22"/><path d="M48 57q7 5 14 0" stroke="#1E1A22" stroke-width="1.8" fill="none"/>' +
+    '<g class="kid"><circle cx="118" cy="100" r="9" fill="#F1D9C4"/><rect x="110" y="110" width="16" height="16" rx="6" fill="#4A78A8"/></g>' +
+    '<circle cx="168" cy="54" r="11" fill="#F1D9C4"/><path d="M156 66h24l6 58h-36z" fill="#6B1E2A"/></g>' },
+  b05: { caption: "", svg:
+    '<g class="anim xb05"><rect width="200" height="140" fill="#CFE3EC"/>' +
+    '<rect x="86" y="8" width="6" height="22" rx="3" fill="#E9C9A8"/><rect x="94" y="4" width="6" height="24" rx="3" fill="#E9C9A8"/><rect x="102" y="6" width="6" height="22" rx="3" fill="#E9C9A8"/><rect x="110" y="10" width="6" height="18" rx="3" fill="#E9C9A8"/><rect x="84" y="22" width="34" height="34" rx="10" fill="#E9C9A8"/>' +
+    '<path d="M90 30q10-6 22 2q2 14-11 18q-12-2-11-20z" fill="#9B1B24"/>' +
+    '<g class="splash" fill="#8FC3E6"><circle cx="90" cy="66" r="4"/><circle cx="100" cy="60" r="5"/><circle cx="110" cy="66" r="4"/></g>' +
+    '<g class="wave"><path d="M-40 92q20-12 40 0t40 0t40 0t40 0t40 0t40 0t40 0V140H-40z" fill="#2E6FA0"/></g>' +
+    '<g class="wave2"><path d="M-40 106q20-10 40 0t40 0t40 0t40 0t40 0t40 0t40 0V140H-40z" fill="#1F5480"/></g></g>' },
+  b06: { caption: "", svg:
+    '<g class="anim xb06"><rect width="200" height="140" fill="#E6EEF2"/><path class="sea" d="M0 72q25-10 50 0t50 0t50 0t50 0V140H0z" fill="#2E8B6E"/>' +
+    '<ellipse class="spread" cx="100" cy="82" rx="8" ry="2.5" fill="none" stroke="#9E1B24" stroke-width="2"/><path class="drop" d="M100 14q-7 12 0 17q7-5 0-17z" fill="#9E1B24"/></g>' },
+  b07: { caption: "", svg:
+    '<g class="anim xb07"><rect width="200" height="140" fill="#F7F1E8"/>' +
+    '<g fill="#9B1B24"><rect x="20" y="62" width="30" height="34" rx="9"/><rect x="21" y="40" width="6" height="26" rx="3"/><rect x="29" y="36" width="6" height="28" rx="3"/><rect x="37" y="38" width="6" height="26" rx="3"/><rect x="45" y="44" width="6" height="22" rx="3"/><rect x="48" y="70" width="12" height="7" rx="3"/>' +
+    '<rect x="150" y="62" width="30" height="34" rx="9"/><rect x="173" y="40" width="6" height="26" rx="3"/><rect x="165" y="36" width="6" height="28" rx="3"/><rect x="157" y="38" width="6" height="26" rx="3"/><rect x="149" y="44" width="6" height="22" rx="3"/><rect x="140" y="70" width="12" height="7" rx="3"/></g>' +
+    '<path class="heart" d="M100 58c-12-14-34-4-22 14l22 22 22-22c12-18-10-28-22-14z" fill="#FFFFFF" stroke="#A9A2AE" stroke-width="3"/></g>' },
+  c01: { caption: "", svg:
+    '<g class="anim xc01"><rect width="200" height="140" fill="#F3EEE2"/>' +
+    '<path d="M20 30q10-14 36-6l14 30q-6 26-34 22q-24-8-16-46z" fill="#A67C52"/><path d="M56 24l14 30" stroke="#6E4E2E" stroke-width="4"/>' +
+    '<g fill="#C9A227" stroke="#8E6E12"><circle class="coin" cx="72" cy="58" r="5"/><circle class="coin" style="animation-delay:.4s" cx="68" cy="58" r="5"/><circle class="coin" style="animation-delay:.8s" cx="76" cy="56" r="5"/><circle class="coin" style="animation-delay:1.2s" cx="70" cy="60" r="5"/></g>' +
+    '<path d="M140 60l3-14 7 8 7-10 7 10 7-8 3 14z" fill="none" stroke="#C9A227" stroke-width="2" stroke-dasharray="3 3"/>' +
+    '<path d="M130 96q22 16 46 0v-8h-46z" fill="#E9C9A8"/><path d="M130 88h46" stroke="#C9A98A" stroke-width="2"/></g>' },
+  c02: { caption: "", svg:
+    '<g class="anim xc02"><rect width="200" height="140" fill="#EDE6D4"/><rect x="0" y="116" width="200" height="24" fill="#C7B48E"/>' +
+    '<path d="M20 112q20-14 40 0t40 0t30 0" fill="none" stroke="#3E5A2A" stroke-width="10" stroke-linecap="round"/>' +
+    '<path class="cut" d="M66 102l8 14M73 102l8 14" stroke="#9B1B24" stroke-width="2.5"/>' +
+    '<g class="head"><path d="M130 112q8-30 22-36" fill="none" stroke="#3E5A2A" stroke-width="10" stroke-linecap="round"/><ellipse cx="156" cy="74" rx="11" ry="8" fill="#3E5A2A"/><circle cx="160" cy="71" r="1.8" fill="#F2C94C"/><path class="tongue" d="M166 76h9l3-3M175 76l3 3" stroke="#B3261E" stroke-width="1.6" fill="none"/></g></g>' },
+  c03: { caption: "", svg:
+    '<g class="anim xc03"><rect width="100" height="140" fill="#2A3150"/><rect x="100" width="100" height="140" fill="#3A1E2A"/>' +
+    '<rect x="0" y="120" width="100" height="20" fill="#3E5A3A"/><path d="M32 120V78a18 18 0 0 1 36 0v42z" fill="#8C90A6"/><path d="M50 86v18M43 92h14" stroke="#5A5E72" stroke-width="3"/><circle class="star" cx="50" cy="40" r="5" fill="#F4E3A1"/>' +
+    '<rect x="112" y="98" width="78" height="16" rx="4" fill="#6B4A5A"/><g class="toss"><circle cx="132" cy="90" r="9" fill="#F1D9C4"/><rect x="140" y="86" width="44" height="12" rx="6" fill="#C9A3B2"/></g>' +
+    '<path class="zig" d="M120 50l8-8 8 8 8-8 8 8 8-8 8 8" fill="none" stroke="#F28C8C" stroke-width="3"/></g>' },
+  c04: { caption: "", svg:
+    '<g class="anim xc04"><rect width="200" height="140" fill="#ECE6F0"/>' +
+    '<circle cx="100" cy="70" r="36" fill="#F1D9C4"/><path d="M84 58l10 4M116 58l-10 4" stroke="#1E1A22" stroke-width="2.5" stroke-linecap="round"/><circle cx="88" cy="68" r="3" fill="#1E1A22"/><circle cx="112" cy="68" r="3" fill="#1E1A22"/><path d="M86 92q14-10 28 0" fill="none" stroke="#1E1A22" stroke-width="2.5"/><path d="M120 76q4 6 0 9q-4-3 0-9z" fill="#7FB6F0"/>' +
+    '<g class="mask"><path d="M62 52q38-14 76 0v18q-6 36-38 40q-32-4-38-40z" fill="#FFFFFF" stroke="#C9A227" stroke-width="3"/><path d="M80 66q6-6 12 0M108 66q6-6 12 0" stroke="#1E1A22" stroke-width="2.5" fill="none"/><path d="M84 86q16 14 32 0" fill="none" stroke="#9B1B24" stroke-width="3"/><path d="M138 60l20-10" stroke="#C9A227" stroke-width="3"/></g></g>' },
+  c05: { caption: "", svg:
+    '<g class="anim xc05"><rect width="200" height="140" fill="#F1E7D6"/>' +
+    '<path d="M64 136v-22q-30-10-30-48q0-46 50-50q52-2 60 44l10 18-10 4v10q0 14-20 12h-14v32z" fill="#EAD9C4" stroke="#8A7F6E" stroke-width="2"/>' +
+    (function () {
+      const sc = '<ellipse cx="0" cy="0" rx="7" ry="4" fill="#5A2E1E"/><path d="M-7 0q-9-2-9-10q0-4 4-4" fill="none" stroke="#5A2E1E" stroke-width="2.5"/><path d="M7-2l5-4M7 2l5 4M-2 3l-2 5M2 3l2 5M-2-3l-2-5M2-3l2-5" stroke="#5A2E1E" stroke-width="1.6"/>';
+      return '<g transform="translate(76 52)"><g class="sc1">' + sc + '</g></g><g transform="translate(112 72)"><g class="sc2">' + sc + '</g></g><g transform="translate(84 92)"><g class="sc3">' + sc + '</g></g>';
+    })() + '</g>' },
+  c06: { caption: "", svg:
+    '<g class="anim xc06"><rect width="200" height="140" fill="#F7E7B4"/>' +
+    '<g stroke="#E8B53A" stroke-width="4"><path d="M100 18v-12M100 102v12M58 60h-12M142 60h12M70 30l-8-8M130 30l8-8M70 90l-8 8M130 90l8 8"/></g><circle cx="100" cy="60" r="34" fill="#F2C94C"/>' +
+    '<path d="M80 60q20-16 40 0q-20 16-40 0z" fill="#FFFFFF"/><circle cx="100" cy="60" r="6" fill="#4A78A8"/>' +
+    '<rect class="dusk" width="200" height="140" fill="#0F1020"/>' +
+    '<g class="scarf"><path d="M-10 48h220v24H-10z" fill="#1A1C2E"/><path d="M150 72l14 30-8 2-12-30z" fill="#1A1C2E"/></g></g>' },
+  c07: { caption: "", svg:
+    '<g class="anim xc07"><rect width="200" height="140" fill="#E9A86A"/><circle cx="40" cy="96" r="16" fill="#F7D58A"/>' +
+    '<rect y="124" width="200" height="16" fill="#2A2A1E"/><g fill="#1B2416"><path d="M150 128l14-60 14 60z"/><path d="M170 128l12-48 12 48z"/><path d="M132 128l12-40 12 40z"/></g>' +
+    '<rect class="dark" width="200" height="140" fill="#14162A"/>' +
+    '<g class="crow"><ellipse cx="0" cy="0" rx="9" ry="4" fill="#0E0E12"/><circle cx="9" cy="-2" r="3" fill="#0E0E12"/><path d="M12-2l4 1-4 1z" fill="#3A3A40"/><path class="wing" d="M-4-2l-6-10 12 6z" fill="#0E0E12"/></g></g>' },
+  c08: { caption: "", svg:
+    '<g class="anim xc08"><rect width="200" height="140" fill="#F7EED8"/><circle class="sun" cx="160" cy="30" r="14" fill="#F2B544"/><rect y="118" width="200" height="22" fill="#9CB27A"/>' +
+    '<path d="M50 118V74M100 118V68M150 118V76" stroke="#4E7A2E" stroke-width="3"/>' +
+    '<g class="hd"><circle cx="50" cy="66" r="9" fill="#F2A7C3"/><circle cx="50" cy="66" r="4" fill="#F2C94C"/></g>' +
+    '<g class="hd" style="animation-delay:.3s"><circle cx="100" cy="60" r="9" fill="#F2A7C3"/><circle cx="100" cy="60" r="4" fill="#F2C94C"/></g>' +
+    '<g class="hd" style="animation-delay:.6s"><circle cx="150" cy="68" r="9" fill="#F2A7C3"/><circle cx="150" cy="68" r="4" fill="#F2C94C"/></g>' +
+    '<g font-family="Georgia, serif" font-style="italic" font-size="16" fill="#8A7F6E"><text class="d1" x="20" y="40">d</text><text class="d2" x="70" y="30">d</text><text class="d3" x="118" y="44">d</text></g></g>' }
+};
+
+/* === HELPERS === */
+const $ = (id) => document.getElementById(id);
+const BY = {};
+APP.extracts.forEach((e) => e.devices.forEach((d) => { BY[d.id] = d; d.x = e.id; }));
+const ALL_TYPES = ["Simile", "Metaphor", "Personification", "Imagery", "Juxtaposition", "Repetition", "Alliteration", "Hyperbole", "Symbolism", "Imperative", "Rhetorical question"];
+const NAME_RE = {
+  "Simile": /\bsimiles?\b/, "Metaphor": /\bmetaphor/, "Personification": /\bpersonif/, "Imagery": /\bimagery\b/,
+  "Juxtaposition": /juxtapos|\bcontrast/, "Repetition": /\brepetition\b|\brepeat/, "Alliteration": /\balliterat/,
+  "Hyperbole": /\bhyperbole\b|\bexaggerat/, "Symbolism": /\bsymbol/, "Imperative": /\bimperatives?\b|\bcommands?\b/,
+  "Rhetorical question": /\brhetorical questions?\b/
+};
+const PLURAL = { "Metaphor": "metaphors", "Simile": "similes" };
+function esc(t) { return String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+function norm(t) { return " " + String(t).toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]+/g, " ").replace(/'(?![a-z])|(?<![a-z])'/g, "").replace(/\s+/g, " ").trim() + " "; }
+function words(t) { return norm(t).trim().split(" ").map((w) => w.replace(/^'+|'+$/g, "")).filter(Boolean); }
+function fill(tpl, map) { return String(tpl).replace(/\{(\w+)\}/g, (m, k) => (k in map ? map[k] : m)); }
+function blockText(b) { return b.lines ? b.lines.join("\n") : ""; }
+function lev(a, b) { const d = []; for (let i = 0; i <= a.length; i++) d[i] = [i]; for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; }
+function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+function ask(msg, yes, cb) {
+  $("modal-msg").textContent = msg; $("modal-yes").textContent = yes; $("modal").hidden = false; $("modal-yes").focus();
+  $("modal-yes").onclick = () => { $("modal").hidden = true; cb(); };
+  $("modal-no").onclick = () => { $("modal").hidden = true; };
+}
+let toastT = null;
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3200); }
+const TEXT_NORM = {};
+APP.extracts.forEach((e) => { TEXT_NORM[e.id] = norm(e.blocks.map(blockText).join(" ")); });
+APP.extracts.forEach((e) => e.devices.forEach((d) => { d.effect = fill(APP.structure.effect, d); }));
+
+/* === STATE (saved in this browser) === */
+let S = { name: "", tab: "find", x: "A", per: {}, motion: true };
+try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) { /* storage unavailable */ }
+function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(S)); } catch (e) { /* storage unavailable */ } }
+function X() { return APP.extracts.find((e) => e.id === S.x) || APP.extracts[0]; }
+function P() { if (!S.per[S.x]) S.per[S.x] = { find: {}, spot: {}, write: { dev: X().devices[0].id, text: "" }, exam: null }; return S.per[S.x]; }
+function liveExtract() { return APP.extracts.map((e) => e.id).find((id) => S.per[id] && S.per[id].exam && !S.per[id].exam.done); }
+
+/* === MODEL BUILDERS (structure in APP.structure, content in each extract and device) === */
+function pairPhrase(A, B, field) {
+  if (A.type === B.type) return "two " + (PLURAL[A.type] || ("examples of " + A.short));
+  return A[field] + " and " + B[field];
+}
+function firstBlock(d) { return fill(APP.structure.first, d); }
+function secondBlock(d) { return fill(APP.structure.second, d); }
+function modelEssay(a, b) {
+  const E = APP.extracts.find((e) => e.id === BY[a].x), A = BY[a], B = BY[b];
+  const map = Object.assign({}, E, { context: E.contextSentence, pair: pairPhrase(A, B, "named") });
+  const intro = APP.structure.intro.map((s) => fill(s, map)).join(" ");
+  const body = [fill(APP.structure.body1, map), firstBlock(A), secondBlock(B), fill(APP.structure.close, map)].join(" ");
+  const concl = fill(APP.structure.conclusion, map);
+  return [intro, body, concl];
+}
+
+/* === QUOTE MATCHING (accepts close-match quotes) === */
+function quotesIn(text, includeOpen) {
+  const out = [], re = /[“"]([^”"]*)[”"]/g; let m;
+  while ((m = re.exec(text))) out.push({ q: m[1], at: m.index });
+  if (includeOpen) { const open = /[“"]([^”"]*)$/.exec(text); if (open && (text.match(/[“”"]/g) || []).length % 2 === 1) out.push({ q: open[1], at: open.index }); }
+  return out;
+}
+function matchDevice(q, xid) {
+  const E = APP.extracts.find((e) => e.id === (xid || S.x));
+  const nq = norm(q), qw = words(q);
+  if (qw.length === 0 || nq.trim() === "macbeth") return null;
+  let best = null, bestScore = 0;
+  E.devices.forEach((d) => {
+    const nd = norm(d.quote), dw = words(d.quote);
+    let score = 0;
+    if (qw.length >= 2 && nd.indexOf(nq) >= 0) score = 1 + qw.length / 100;
+    else if (qw.length >= 2 && nq.indexOf(nd) >= 0) score = 1;
+    else if (qw.length === 1 && qw[0].length >= 5 && dw.indexOf(qw[0]) >= 0) score = .6;
+    else if (qw.length >= 3) { const hit = qw.filter((w) => dw.indexOf(w) >= 0).length; if (hit / qw.length >= .7) score = .8; }
+    if (score > bestScore) { bestScore = score; best = d; }
+  });
+  if (best && qw.length === 1) { const others = E.devices.filter((d) => words(d.quote).indexOf(qw[0]) >= 0); if (others.length > 1) return null; }
+  return best;
+}
+function quoteAccuracy(q, d) {
+  const nq = norm(q);
+  if (TEXT_NORM[d.x].indexOf(nq) >= 0) return "exact";
+  const E = APP.extracts.find((e) => e.id === d.x);
+  const qw = words(q), pw = words(blockText(E.blocks[d.paragraph] || { lines: [] }) + " " + d.quote);
+  const miss = qw.filter((w) => pw.indexOf(w) < 0);
+  const typo = (w) => pw.some((x) => Math.abs(x.length - w.length) <= 2 && x[0] === w[0] && lev(x, w) <= (w.length >= 7 ? 2 : 1));
+  return qw.length >= 2 && miss.length <= 1 && miss.every(typo) ? "close" : "wrong";
+}
+
+/* === ANALYSIS CHECKS (only three: device named, accurate quote, effect explained) === */
+function stripQuotes(t) { return String(t).replace(/[“"][^”"]*[”"]/g, " "); }
+const STOP = new Set("the a an of to in on at for and or but is are was were be been it its this that these those with by as from so very their they them he his she her we you our your i not no can will would also even".split(" "));
+const GENERIC = ["sad", "happy", "good", "bad", "nice", "interested", "interesting"];
+function checkDevice(d, segment, quotes) {
+  const plain = stripQuotes(segment).toLowerCase(), res = [];
+  const names = [d.type].concat(d.alsoTypes || []);
+  /* 1. right device named */
+  if (names.some((t) => NAME_RE[t].test(plain))) res.push([true, "Right device named", "You named it " + d.type.toLowerCase() + "."]);
+  else {
+    const other = ALL_TYPES.filter((t) => names.indexOf(t) < 0 && NAME_RE[t].test(plain));
+    res.push([false, "Right device named", (other.length ? "You named it " + other[0].toLowerCase() + ". " : "The device is not named. ") + "It is " + d.type.toLowerCase() + ": " + d.hint]);
+  }
+  /* 2. accurate quote */
+  const ev = quotes.filter((q) => words(q).length >= 2), acc = (ev.length ? ev : quotes).map((q) => quoteAccuracy(q, d));
+  if (ev.length && acc.indexOf("wrong") >= 0) res.push([false, "Accurate quote", "Check the words. The play says: “" + d.quote + "”"]);
+  else if (acc.indexOf("exact") >= 0 && acc.indexOf("close") < 0) res.push([true, "Accurate quote", "Your quotation matches the play."]);
+  else if (acc.indexOf("close") >= 0) res.push([true, "Accurate quote", "Close enough. The play says: “" + d.quote + "”"]);
+  else res.push([false, "Accurate quote", "Check the words. The play says: “" + d.quote + "”"]);
+  /* 3. effect explained: what the words make the audience feel, see or understand, in detail */
+  const re = /\b(audiences?|readers?|viewers?|spectators?)\b([^.!?]*)/g; let m, found = false, ok = false, generic = false;
+  while ((m = re.exec(plain))) {
+    found = true;
+    const ws = m[2].split(/[^a-z']+/).filter((w) => w && !STOP.has(w));
+    const isGeneric = ws.some((w) => GENERIC.indexOf(w) >= 0);
+    if (ws.length >= 3 && !(isGeneric && ws.length < 8)) ok = true;
+    if (isGeneric) generic = true;
+  }
+  if (!found) res.push([false, "Effect explained", "Say what these words make the audience feel, see or understand: “…, prompting the audience to ___.” For example: " + d.effect]);
+  else if (!ok) res.push([false, "Effect explained", (generic ? "Your effect is too general. " : "Give more detail. ") + "What exactly do these words make the audience feel or understand about the character? For example: " + d.effect]);
+  else res.push([true, "Effect explained", "You explain the effect on the audience."]);
+  return res;
+}
+function checksHTML(res) {
+  return '<ul class="checks">' + res.map((r) => '<li class="' + (r[0] ? "" : "no") + '"><b>' + (r[0] ? "✓ " : "✗ ") + esc(r[1]) + "</b>" + esc(r[2]) + "</li>").join("") + "</ul>";
+}
+/* sentences, without breaking inside quotation marks */
+function sentences(text) {
+  const out = []; let cur = "", inQ = false; const t = String(text);
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i]; cur += ch;
+    if (ch === "“") inQ = true; else if (ch === "”") inQ = false; else if (ch === '"') inQ = !inQ;
+    if ((!inQ && /[.!?]/.test(ch) && !/[.!?”"]/.test(t[i + 1] || "")) || ch === "\n") { if (cur.trim()) out.push(cur); cur = ""; inQ = false; }
+  }
+  if (cur.trim()) out.push(cur);
+  return out;
+}
+/* split an essay into one segment per device the student quoted */
+function segmentsByDevice(text) {
+  const segs = []; let cur = null;
+  sentences(text).forEach((s) => {
+    const dq = quotesIn(s, false).map((x) => ({ q: x.q, d: matchDevice(x.q) }));
+    const first = dq.filter((x) => x.d)[0];
+    if (first && (!cur || cur.dev !== first.d.id)) { cur = { dev: first.d.id, text: "", quotes: [] }; segs.push(cur); }
+    if (cur) { cur.text += s + " "; dq.forEach((x) => { if (x.d && x.d.id === cur.dev) cur.quotes.push(x.q); }); }
+  });
+  /* the same device quoted twice in separate places counts once */
+  const merged = [];
+  segs.forEach((g) => { const old = merged.find((x) => x.dev === g.dev); if (old) { old.text += g.text; old.quotes = old.quotes.concat(g.quotes); } else merged.push(g); });
+  return merged;
+}
+/* device sentences (①) that quote words which are not a key device */
+function unmatchedQuotes(text) {
+  const out = [];
+  sentences(text).forEach((s) => {
+    if (!/^\s*(first,?\s+)?shakespeare(’|')?s?\s+(use of|also uses)/i.test(s)) return;
+    const qs = quotesIn(s, false).map((x) => x.q);
+    if (qs.some((q) => matchDevice(q))) return;
+    qs.forEach((q) => { if (words(q).length >= 2 && TEXT_NORM[S.x].indexOf(norm(q)) >= 0) out.push(q); });
+  });
+  return out;
+}
+
+/* === PICTURE PANEL (only while writing, never on click or pick) === */
+function setupPanel(panel) {
+  panel.innerHTML = '<div class="stage"></div><p class="cap"></p><button type="button" class="motion"></button>';
+  panel.querySelector(".motion").onclick = () => { S.motion = !S.motion; save(); applyMotion(); };
+  showPicture(panel, null, true);
+}
+function applyMotion() {
+  document.body.classList.toggle("motion-off", !S.motion);
+  document.querySelectorAll(".pic-panel .motion").forEach((b) => { b.textContent = S.motion ? "Motion on" : "Motion off"; b.setAttribute("aria-pressed", S.motion ? "true" : "false"); });
+}
+function showPicture(panel, id, force) {
+  if (!force && panel.dataset.id === (id || "")) return;
+  panel.dataset.id = id || "";
+  const stage = panel.querySelector(".stage"), cap = panel.querySelector(".cap");
+  const A = id ? ANIMATIONS[id] : null;
+  if (!id) { stage.innerHTML = '<p class="empty">Your picture appears here when you type a device’s words in quotation marks.</p>'; cap.textContent = ""; panel.classList.remove("show"); return; }
+  if (!A) { stage.innerHTML = '<p class="empty">Picture it in your mind: what do these words show?</p>'; cap.textContent = ""; panel.classList.add("show"); return; }
+  stage.innerHTML = '<svg viewBox="0 0 200 140" role="img" aria-hidden="true">' + A.svg + "</svg>";
+  cap.textContent = A.caption || "";
+  panel.classList.add("show"); panel.classList.remove("flash"); void panel.offsetWidth; panel.classList.add("flash");
+}
+function pictureFor(text) {
+  let id = null;
+  quotesIn(text, true).forEach((x) => { const d = matchDevice(x.q); if (d) id = d.id; });
+  return id;
+}
+function updatePicture(panel, text) {
+  const id = pictureFor(text);
+  if (id) showPicture(panel, id);
+  else if (!String(text).trim()) showPicture(panel, null);
+}
+
+/* === PLAY TEXT RENDERING === */
+function pieces(text, bi) {
+  const devs = X().devices.filter((d) => d.paragraph === bi).map((d) => {
+    const m = new RegExp(d.quote.trim().split(/\s+/).map(escRe).join("\\s+")).exec(text);
+    return m ? { d, at: m.index, t: m[0] } : null;
+  }).filter(Boolean).sort((a, b) => a.at - b.at);
+  const out = []; let pos = 0;
+  devs.forEach((x) => { if (x.at < pos) return; if (x.at > pos) out.push({ t: text.slice(pos, x.at) }); out.push({ t: x.t, d: x.d }); pos = x.at + x.t.length; });
+  if (pos < text.length) out.push({ t: text.slice(pos) });
+  return out;
+}
+function renderPlay(el, mode) {
+  const E = X(), st = P();
+  el.innerHTML = "";
+  const h = document.createElement("p"); h.className = "ref"; h.textContent = "Macbeth · " + E.ref; el.appendChild(h);
+  const c = document.createElement("p"); c.className = "ctx"; c.textContent = E.context; el.appendChild(c);
+  E.blocks.forEach((b, i) => {
+    if (b.sd) { const p = document.createElement("p"); p.className = "sd"; p.textContent = b.sd; el.appendChild(p); return; }
+    if (b.sp) { const s = document.createElement("p"); s.className = "sp"; s.textContent = b.sp; el.appendChild(s); }
+    const v = document.createElement("p"); v.className = "verse";
+    const text = blockText(b);
+    if (mode === "plain") v.textContent = text;
+    else pieces(text, i).forEach((x) => {
+      if (mode === "find") {
+        if (!x.d) { v.appendChild(document.createTextNode(x.t)); return; }
+        const m = document.createElement("mark"); m.className = "dev"; m.textContent = x.t; m.dataset.id = x.d.id; m.tabIndex = 0; m.setAttribute("role", "button");
+        const r = st.find[x.d.id]; if (r) m.classList.add(r === "ok" ? "done-ok" : "done-no");
+        v.appendChild(m);
+      } else {
+        x.t.split(/(\s+)/).forEach((w) => {
+          if (!w) return;
+          if (/^\s+$/.test(w)) { v.appendChild(document.createTextNode(w)); return; }
+          const s = document.createElement("span"); s.className = "w"; s.textContent = w;
+          if (x.d) { s.dataset.id = x.d.id; const r = st.spot[x.d.id]; if (r) s.classList.add(r === "ok" ? "found-ok" : "found-no"); }
+          v.appendChild(s);
+        });
+      }
+    });
+    el.appendChild(v);
+  });
+  const src = document.createElement("p"); src.className = "src"; src.textContent = APP.source; el.appendChild(src);
+}
+
+/* === EXTRACT PICKER === */
+function renderPicker() {
+  const box = $("xpick"); box.innerHTML = "";
+  APP.extracts.forEach((e) => {
+    const b = document.createElement("button"); b.type = "button";
+    b.innerHTML = esc("Extract " + e.id) + "<small>" + esc(e.ref) + "</small><small>" + esc(e.short) + "</small>";
+    b.setAttribute("aria-pressed", e.id === S.x ? "true" : "false");
+    b.onclick = () => { S.x = e.id; save(); $("find-sheet-card").hidden = true; $("spot-sheet-card").hidden = true; $("write-fb").innerHTML = ""; showTab(S.tab); };
+    box.appendChild(b);
+  });
+}
+
+/* === 1 · FIND === */
+function renderFind() {
+  renderPlay($("find-play"), "find");
+  $("find-progress").textContent = "Named: " + Object.keys(P().find).length + " of " + X().devices.length;
+}
+function openSheet(level, d) {
+  const card = $(level + "-sheet-card"), box = $(level + "-sheet");
+  card.hidden = false;
+  box.innerHTML = '<div class="sheet"><p class="small muted">Which device is this?</p><p class="q">“' + esc(d.quote) + '”</p><div class="opts"></div><div class="fbwrap"></div></div>';
+  const opts = box.querySelector(".opts");
+  shuffle([d.type].concat(d.wrongOptions)).forEach((name) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = name;
+    b.onclick = () => {
+      const ok = name === d.type, st = P();
+      opts.querySelectorAll("button").forEach((x) => { x.disabled = true; if (x.textContent === d.type) x.classList.add("ok"); });
+      if (!ok) b.classList.add("no");
+      st[level][d.id] = st[level][d.id] || (ok ? "ok" : "no"); save();
+      box.querySelector(".fbwrap").innerHTML = '<p class="fb ' + (ok ? "ok" : "no") + '">' + (ok ? "✓ Right: " : "✗ It is " + esc(d.type.toLowerCase()) + ". ") + esc(d.hint) + '</p><p class="fb neutral"><b>Effect:</b> ' + esc(d.effect) + "</p>";
+      if (level === "find") renderFind(); else renderSpot();
+    };
+    opts.appendChild(b);
+  });
+  card.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+$("find-play").addEventListener("click", (e) => { const m = e.target.closest("mark.dev"); if (m) openSheet("find", BY[m.dataset.id]); });
+$("find-play").addEventListener("keydown", (e) => { const m = e.target.closest("mark.dev"); if (m && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openSheet("find", BY[m.dataset.id]); } });
+
+/* === 2 · SPOT === */
+function renderSpot() {
+  renderPlay($("spot-play"), "spot");
+  $("spot-progress").textContent = "Found: " + Object.keys(P().spot).length + " of " + X().devices.length;
+}
+$("spot-play").addEventListener("click", (e) => {
+  const w = e.target.closest(".w"); if (!w) return;
+  const id = w.dataset.id;
+  if (!id) { toast("No key device in these words. Read the whole line again."); return; }
+  if (P().spot[id]) { toast("You already found this one."); return; }
+  openSheet("spot", BY[id]);
+});
+
+/* === 3 · WRITE === */
+function listHTML(tag, arr) { return "<" + tag + ">" + arr.map((x) => "<li>" + esc(x) + "</li>").join("") + "</" + tag + ">"; }
+function renderWrite() {
+  const E = X(), st = P(), sel = $("write-dev"), T = APP.structure;
+  sel.innerHTML = "";
+  E.devices.forEach((d) => {
+    const o = document.createElement("option"); o.value = d.id;
+    const ws = d.quote.split(" "), short = ws.slice(0, 7).join(" ") + (ws.length > 7 ? " …" : "");
+    o.textContent = d.speaker + ": “" + short + "”"; sel.appendChild(o);
+  });
+  if (!BY[st.write.dev] || BY[st.write.dev].x !== E.id) st.write.dev = E.devices[0].id;
+  sel.value = st.write.dev;
+  $("write-text").value = st.write.text || "";
+  $("write-frame").innerHTML = "<b>Your device steps (a guide; only the analysis is checked)</b>" + listHTML("ul", T.guideDevice1);
+  if (!$("frame-list").children.length) APP.frames.forEach((f) => { const li = document.createElement("li"); li.innerHTML = "<b>" + esc(f[0]) + ":</b> " + esc(f[1]); $("frame-list").appendChild(li); });
+  $("essay-frame").innerHTML = essayGuideHTML();
+  updatePicture($("write-pic"), $("write-text").value);
+}
+function essayGuideHTML() {
+  const T = APP.structure;
+  return "<h3>Introduction</h3>" + listHTML("ol", T.guideIntro) +
+    "<h3>Body paragraph</h3>" + listHTML("ul", [T.guideBody1]) + listHTML("ul", T.guideDevice1) + listHTML("ul", T.guideDevice2) + listHTML("ul", [T.guideClose]) +
+    "<h3>Conclusion</h3>" + listHTML("ol", T.guideConclusion);
+}
+$("write-dev").onchange = () => { P().write.dev = $("write-dev").value; $("write-fb").innerHTML = ""; save(); };
+$("write-text").addEventListener("input", () => { P().write.text = $("write-text").value; save(); updatePicture($("write-pic"), P().write.text); });
+$("btn-write-check").onclick = () => {
+  const d = BY[P().write.dev], text = $("write-text").value;
+  if (!text.trim()) { toast("Write your sentences first."); return; }
+  const all = quotesIn(text, false).map((x) => x.q), mine = all.filter((q) => { const m = matchDevice(q); return m && m.id === d.id; });
+  $("write-fb").innerHTML = '<div class="devfb"><b>Your analysis of “' + esc(d.quote.split(" ").slice(0, 8).join(" ")) + '…”</b>' + checksHTML(checkDevice(d, text, mine.length ? mine : all)) + "</div>";
+};
+$("btn-write-model").onclick = () => { const d = BY[P().write.dev]; $("write-fb").innerHTML = '<div class="model"><p>' + esc(firstBlock(d)) + "</p></div>"; };
+
+/* === 4 · EXAM === */
+let tick = null;
+function examLeft(ex) { return Math.max(0, EXAM_MINUTES * 60 - Math.floor((Date.now() - ex.started) / 1000)); }
+function mmss(s) { return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
+function renderExam() {
+  const E = X(), ex = P().exam, live = !!(ex && !ex.done);
+  $("exam-q-intro").textContent = E.question; $("exam-q-live").textContent = E.question;
+  $("exam-plan").innerHTML = "<b>Write three paragraphs:</b> an introduction, ONE body paragraph on TWO devices, and a conclusion." + essayGuideHTML();
+  $("exam-intro").hidden = !!ex; $("exam-live").hidden = !live; $("exam-result").hidden = !(ex && ex.done);
+  $("tabs").hidden = live || !S.name; $("xcard").hidden = live || !S.name;
+  clearInterval(tick);
+  if (live) {
+    renderPlay($("exam-play"), "plain");
+    $("exam-text").placeholder = "In Shakespeare’s Macbeth, …";
+    $("exam-text").value = ex.text || "";
+    updatePicture($("exam-pic"), ex.text || "");
+    const step = () => { const left = examLeft(ex); $("exam-time").textContent = mmss(left); $("exam-time").classList.toggle("low", left <= 300); if (left <= 0) finishExam(true); };
+    step(); tick = setInterval(step, 1000);
+  }
+  if (ex && ex.done) renderResult();
+}
+$("btn-exam-start").onclick = () => { P().exam = { started: Date.now(), text: "", done: false }; save(); renderExam(); window.scrollTo(0, 0); };
+$("exam-text").addEventListener("input", () => { const ex = P().exam; if (!ex || ex.done) return; ex.text = $("exam-text").value; save(); updatePicture($("exam-pic"), ex.text); });
+$("btn-exam-finish").onclick = () => { ask("Finish the exam now? You cannot change your essay after this.", "Finish", () => finishExam(false)); };
+function finishExam(timeUp) {
+  const ex = P().exam;
+  if (!ex || ex.done) return;
+  ex.text = $("exam-text").value || ex.text || "";
+  ex.done = true; ex.used = Math.min(EXAM_MINUTES * 60, Math.floor((Date.now() - ex.started) / 1000)); ex.timeUp = !!timeUp;
+  save(); clearInterval(tick);
+  if (timeUp) toast("Time is up. Your essay has been saved.");
+  renderExam(); window.scrollTo(0, 0);
+}
+
+/* === EXAM RESULT === */
+function examFeedback() {
+  const text = P().exam.text || "", out = [];
+  segmentsByDevice(text).forEach((sg) => { const d = BY[sg.dev]; out.push({ d, res: checkDevice(d, sg.text, sg.quotes) }); });
+  return { out, extra: unmatchedQuotes(text) };
+}
+function renderResult() {
+  const E = X(), fb = examFeedback(), box = $("exam-fb"); box.innerHTML = "";
+  if (!fb.out.length) box.innerHTML = '<p class="fb neutral">No device quotations were found in your essay. Quote the device’s exact words in quotation marks, then explain them.</p>';
+  fb.out.forEach((x) => { const div = document.createElement("div"); div.className = "devfb"; div.innerHTML = "<b>" + esc(x.d.speaker + " · " + E.ref) + '</b><p class="quote">“' + esc(x.d.quote) + "”</p>" + checksHTML(x.res); box.appendChild(div); });
+  fb.extra.forEach((q) => { const p = document.createElement("p"); p.className = "fb neutral"; p.textContent = "“" + q + "” is from the extract but is not one of the key devices. If you think it is a device, ask your teacher."; box.appendChild(p); });
+  $("exam-own").textContent = P().exam.text || "(empty)";
+  let pair = fb.out.map((x) => x.d.id).slice(0, 2);
+  $("model-note").textContent = pair.length === 2 ? "A model for the two devices you chose." : "A model with two strong devices.";
+  if (pair.length < 2) pair = E.defaultPair;
+  const tags = ["Introduction", "Body paragraph", "Conclusion"];
+  $("exam-model").innerHTML = modelEssay(pair[0], pair[1]).map((p, i) => '<p><span class="ptag">' + tags[i] + "</span>" + esc(p) + "</p>").join("");
+  renderWorked();
+  renderReport(fb);
+}
+function renderWorked() {
+  const W = X().worked, d = BY[W.device], li = (L) => L.map((x) => "<li>" + esc(x) + "</li>").join("");
+  $("worked").innerHTML = '<span class="label">Worked example: a weak and a strong analysis</span><p class="small">The same device, the same steps. Only the analysis makes the difference.</p><div class="wk-grid">' +
+    '<div class="wk weak"><b>✗ Weak</b><p>' + esc(W.weak) + "</p><ul>" + li(W.weakNotes) + "</ul></div>" +
+    '<div class="wk strong"><b>✓ Strong</b><p>' + esc(firstBlock(d)) + "</p><ul>" + li(W.strongNotes) + "</ul></div></div>";
+}
+
+/* === REPORT (copy first, then WhatsApp) === */
+function reportText(fb) {
+  const E = X(), st = P(), ex = st.exam, L = [];
+  L.push("Name: " + (S.name || "-"));
+  L.push("App: " + APP.title + " (Koç 10 Device Hunt)");
+  L.push("Extract: " + E.id + " · " + E.ref + " (" + E.short + ")");
+  L.push("Date: " + new Date().toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }));
+  L.push("Find: named " + Object.keys(st.find).length + " of " + E.devices.length + " (" + Object.keys(st.find).filter((k) => st.find[k] === "ok").length + " right first time)");
+  L.push("Spot: found " + Object.keys(st.spot).length + " of " + E.devices.length + " (" + Object.keys(st.spot).filter((k) => st.spot[k] === "ok").length + " named right first time)");
+  if (ex && ex.done) {
+    L.push("Exam time used: " + mmss(ex.used || 0) + (ex.timeUp ? " (time up)" : ""));
+    L.push("");
+    L.push("Devices in my essay:");
+    if (!fb.out.length) L.push("- none found");
+    fb.out.forEach((x) => { L.push("- " + x.d.type + ": “" + x.d.quote + "”"); x.res.forEach((r) => L.push("   " + (r[0] ? "✓ " : "✗ ") + r[1])); });
+    L.push("");
+    L.push("My essay:");
+    L.push(ex.text || "(empty)");
+  }
+  return L.join("\n");
+}
+function renderReport(fb) {
+  $("report-box").textContent = reportText(fb);
+  $("copied").hidden = true; $("copy-help").hidden = true;
+  const wa = $("btn-wa"); wa.classList.add("disabled"); wa.setAttribute("aria-disabled", "true"); wa.href = "#";
+}
+function unlockWhatsApp() {
+  const wa = $("btn-wa"); wa.classList.remove("disabled"); wa.removeAttribute("aria-disabled");
+  wa.href = "https://wa.me/" + TEACHER_WHATSAPP + "?text=" + encodeURIComponent("Hello, this is " + (S.name || "your student") + ". Here is my report for " + APP.title + ", Extract " + S.x + ":");
+}
+$("btn-copy").onclick = () => {
+  const t = $("report-box").textContent;
+  const done = () => { $("copied").hidden = false; unlockWhatsApp(); };
+  const fail = () => {
+    const ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    ta.remove(); if (ok) done(); else { $("copy-help").hidden = false; unlockWhatsApp(); }
+  };
+  try { navigator.clipboard.writeText(t).then(done, fail); } catch (e) { fail(); }
+};
+$("btn-restart").onclick = () => { ask("Start a new exam attempt? Your current exam essay for this extract will be deleted from this device.", "Delete and start again", () => { P().exam = null; save(); renderExam(); window.scrollTo(0, 0); }); };
+
+/* === NAVIGATION === */
+function showTab(tab) {
+  const lx = liveExtract();
+  if (lx) { S.x = lx; tab = "exam"; }
+  S.tab = tab; save();
+  document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === tab ? "true" : "false"));
+  ["find", "spot", "write", "exam"].forEach((t) => { $("lv-" + t).hidden = t !== tab; });
+  renderPicker();
+  if (tab === "find") renderFind();
+  if (tab === "spot") renderSpot();
+  if (tab === "write") renderWrite();
+  renderExam();
+}
+document.querySelectorAll(".tabs button").forEach((b) => { b.onclick = () => { showTab(b.dataset.tab); window.scrollTo(0, 0); }; });
+function enter() { $("start").hidden = true; $("tabs").hidden = false; $("xcard").hidden = false; showTab(S.tab || "find"); }
+$("btn-start").onclick = () => {
+  const n = $("student-name").value.trim(); if (!n) { toast("Write your name first."); $("student-name").focus(); return; }
+  S.name = n; save(); enter();
+};
+
+/* === START UP === */
+$("app-title").textContent = APP.title;
+setupPanel($("write-pic")); setupPanel($("exam-pic")); applyMotion();
+if (S.name) { $("student-name").value = S.name; enter(); }
+</script>
+</body>
+</html>
