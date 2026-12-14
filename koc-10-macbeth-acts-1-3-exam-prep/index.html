@@ -152,7 +152,7 @@ details.frames ul { margin: 6px 0 0; padding-left: 18px; font-size: .9rem; }
 .toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); width: min(92vw, 520px); background: var(--ink); color: #FFFFFF; border-radius: 14px; padding: 12px 16px; z-index: 50; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
 
 /* === v2 ADDITIONS: five tabs, four extracts, questions === */
-.tabs { grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.tabs { grid-template-columns: repeat(4, 1fr); gap: 4px; }
 .tabs button { font-size: .86rem; padding: 6px 2px; }
 .tabs button small { font-size: .66rem; }
 .xpick { grid-template-columns: repeat(2, 1fr); }
@@ -410,15 +410,14 @@ fieldset.qpick legend { margin-bottom: 6px; padding: 0; }
     <svg class="crown-bg" viewBox="0 0 170 150" aria-hidden="true"><path d="M20 120l10-70 30 34 25-54 25 54 30-34 10 70z" fill="none" stroke="#C9A227" stroke-width="6" stroke-linejoin="round"/><circle cx="85" cy="24" r="8" fill="#9B1B24"/></svg>
     <span class="kicker">Koç 10 · Exam prep</span>
     <h1 id="app-title"></h1>
-    <p>Five extracts from Acts 1–3 of Macbeth, each with possible exam questions on a theme or a character. Find, spot and write about Shakespeare's devices, study the questions, then take a 40-minute exam.</p>
+    <p>Five extracts from Acts 1–3 of Macbeth, each with possible exam questions on a theme or a character. Find and write about Shakespeare's devices, study the questions, then take a 40-minute exam.</p>
     <div class="name-row"><input type="text" id="student-name" placeholder="Your name" autocomplete="name" aria-label="Your name"><button class="primary" id="btn-start" type="button">Start</button></div>
   </section>
 
   <!-- === TABS === -->
   <nav class="tabs" id="tabs" role="tablist" hidden>
     <button type="button" role="tab" data-tab="find" aria-selected="true">Find<small>step 1</small></button>
-    <button type="button" role="tab" data-tab="spot" aria-selected="false">Spot<small>step 2</small></button>
-    <button type="button" role="tab" data-tab="write" aria-selected="false">Write<small>step 3</small></button>
+    <button type="button" role="tab" data-tab="write" aria-selected="false">Write<small>step 2</small></button>
     <button type="button" role="tab" data-tab="questions" aria-selected="false">Questions<small>study</small></button>
     <button type="button" role="tab" data-tab="exam" aria-selected="false">Exam<small>40 min</small></button>
   </nav>
@@ -427,7 +426,6 @@ fieldset.qpick legend { margin-bottom: 6px; padding: 0; }
   <div class="card" id="xcard" hidden>
     <span class="label">Choose the extract</span>
     <div class="xpick" id="xpick"></div>
-    <div class="xq" id="xq"></div>
   </div>
 
   <!-- === 1 · FIND === -->
@@ -437,27 +435,16 @@ fieldset.qpick legend { margin-bottom: 6px; padding: 0; }
       <h2>The devices are marked. Name each one.</h2>
       <p class="small">Tap a marked phrase, then choose the device. If you choose wrong, you see the right answer straight away.</p>
       <p class="progress-line" id="find-progress"></p>
+      <div class="xq" id="xq"></div>
     </div>
     <div class="card"><div class="play" id="find-play"></div></div>
     <div class="card" id="find-sheet-card" hidden><div id="find-sheet"></div></div>
   </section>
 
-  <!-- === 2 · SPOT === -->
-  <section id="lv-spot" class="level" hidden>
-    <div class="card">
-      <span class="label">2 · Spot</span>
-      <h2>Nothing is marked. Find the devices yourself.</h2>
-      <p class="small">Tap any word of a phrase you think is a device, then name it.</p>
-      <p class="progress-line" id="spot-progress"></p>
-    </div>
-    <div class="card"><div class="play spot-play" id="spot-play"></div></div>
-    <div class="card" id="spot-sheet-card" hidden><div id="spot-sheet"></div></div>
-  </section>
-
-  <!-- === 3 · WRITE === -->
+  <!-- === 2 · WRITE === -->
   <section id="lv-write" class="level" hidden>
     <div class="card">
-      <span class="label">3 · Write</span>
+      <span class="label">2 · Write</span>
       <h2>Write about one device</h2>
       <label class="small" for="write-dev">Choose a quotation from the extract:</label>
       <select id="write-dev"></select>
@@ -475,10 +462,10 @@ fieldset.qpick legend { margin-bottom: 6px; padding: 0; }
     </div>
   </section>
 
-  <!-- === 4 · QUESTIONS (study) === -->
+  <!-- === 3 · QUESTIONS (study) === -->
   <section id="lv-questions" class="level" hidden>
     <div class="card">
-      <span class="label">4 · Questions</span>
+      <span class="label">3 · Questions</span>
       <h2>Possible questions on this extract</h2>
       <p class="small">In the exam you choose to write about a theme or a character. For each question below: the two best devices, Shakespeare’s message, and a model essay to study. Plan your own answer before you open the model.</p>
     </div>
@@ -495,10 +482,10 @@ fieldset.qpick legend { margin-bottom: 6px; padding: 0; }
     </div>
   </section>
 
-  <!-- === 5 · EXAM === -->
+  <!-- === 4 · EXAM === -->
   <section id="lv-exam" class="level" hidden>
     <div id="exam-intro" class="card">
-      <span class="label">5 · Exam</span>
+      <span class="label">4 · Exam</span>
       <h2>40-minute exam</h2>
       <fieldset class="qpick"><legend class="small"><b>Choose your question: a theme or a character</b></legend><div id="exam-qpick"></div></fieldset>
       <div class="picture-first"><b>Picture it, then write it</b><p class="small">Choose TWO devices from the extract and picture what each one shows before you write. When you type a device's words in quotation marks, its picture appears on the right of your writing box.</p></div>
@@ -1948,7 +1935,7 @@ function renderPicker() {
     const b = document.createElement("button"); b.type = "button";
     b.innerHTML = esc(XN(e)) + "<small>" + esc(e.ref) + "</small><small>" + esc(e.short) + "</small>";
     b.setAttribute("aria-pressed", e.id === S.x ? "true" : "false");
-    b.onclick = () => { S.x = e.id; save(); $("find-sheet-card").hidden = true; $("spot-sheet-card").hidden = true; $("write-fb").innerHTML = ""; showTab(S.tab); };
+    b.onclick = () => { S.x = e.id; save(); $("find-sheet-card").hidden = true; $("write-fb").innerHTML = ""; showTab(S.tab); };
     box.appendChild(b);
   });
   /* the possible exam questions for the chosen extract */
@@ -1975,7 +1962,7 @@ function openSheet(level, d) {
       if (!ok) b.classList.add("no");
       st[level][d.id] = st[level][d.id] || (ok ? "ok" : "no"); save();
       box.querySelector(".fbwrap").innerHTML = '<p class="fb ' + (ok ? "ok" : "no") + '">' + (ok ? "✓ Right: " : "✗ It is " + esc(d.type.toLowerCase()) + ". ") + esc(d.hint) + '</p><p class="fb neutral"><b>Effect:</b> ' + esc(d.effect) + "</p>";
-      if (level === "find") renderFind(); else renderSpot();
+      renderFind();
     };
     opts.appendChild(b);
   });
@@ -1984,20 +1971,7 @@ function openSheet(level, d) {
 $("find-play").addEventListener("click", (e) => { const m = e.target.closest("mark.dev"); if (m) openSheet("find", BY[m.dataset.id]); });
 $("find-play").addEventListener("keydown", (e) => { const m = e.target.closest("mark.dev"); if (m && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openSheet("find", BY[m.dataset.id]); } });
 
-/* === 2 · SPOT === */
-function renderSpot() {
-  renderPlay($("spot-play"), "spot");
-  $("spot-progress").textContent = "Found: " + Object.keys(P().spot).length + " of " + X().devices.length;
-}
-$("spot-play").addEventListener("click", (e) => {
-  const w = e.target.closest(".w"); if (!w) return;
-  const id = w.dataset.id;
-  if (!id) { toast("No key device in these words. Read the whole line again."); return; }
-  if (P().spot[id]) { toast("You already found this one."); return; }
-  openSheet("spot", BY[id]);
-});
-
-/* === 3 · WRITE === */
+/* === 2 · WRITE === */
 function listHTML(tag, arr) { return "<" + tag + ">" + arr.map((x) => "<li>" + esc(x) + "</li>").join("") + "</" + tag + ">"; }
 function renderWrite() {
   const E = X(), st = P(), sel = $("write-dev"), T = APP.structure;
@@ -2031,7 +2005,7 @@ $("btn-write-check").onclick = () => {
 };
 $("btn-write-model").onclick = () => { const d = BY[P().write.dev]; $("write-fb").innerHTML = '<div class="model"><p>' + esc(firstBlock(d)) + "</p></div>"; };
 
-/* === 4 · QUESTIONS (study) === */
+/* === 3 · QUESTIONS (study) === */
 function devLine(d) { return '<span class="qq">“' + esc(d.quote) + "”</span> (" + esc(d.speaker) + ") · " + esc(d.type); }
 function renderQuestions() {
   const E = X(), box = $("q-list"); box.innerHTML = "";
@@ -2063,7 +2037,7 @@ function renderQuestions() {
   if (!$("q-frames").children.length) APP.frames.forEach((f) => { const li = document.createElement("li"); li.innerHTML = "<b>" + esc(f[0]) + ":</b> " + esc(f[1]); $("q-frames").appendChild(li); });
 }
 
-/* === 5 · EXAM === */
+/* === 4 · EXAM === */
 let tick = null;
 function examLeft(ex) { return Math.max(0, EXAM_MINUTES * 60 - Math.floor((Date.now() - ex.started) / 1000)); }
 function mmss(s) { return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
@@ -2142,7 +2116,7 @@ function reportText(fb) {
   L.push("Extract: " + XN(E) + " · " + E.ref + " (" + E.short + ")");
   if (ex && ex.qid && QBY[ex.qid]) L.push("Question (" + QBY[ex.qid].kind + "): " + QBY[ex.qid].q);
   L.push("Date: " + new Date().toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }));
-  L.push("Warm-ups: Find " + Object.keys(st.find).length + " of " + E.devices.length + " devices named · Spot " + Object.keys(st.spot).length + " of " + E.devices.length + " found");
+  L.push("Warm-up: Find " + Object.keys(st.find).length + " of " + E.devices.length + " devices named");
   if (ex && ex.done) {
     L.push("Exam time used: " + mmss(ex.used || 0) + (ex.timeUp ? " (time up)" : ""));
     L.push("");
@@ -2182,16 +2156,15 @@ function showTab(tab) {
   if (lx) { S.x = lx; tab = "exam"; }
   S.tab = tab; save();
   document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === tab ? "true" : "false"));
-  ["find", "spot", "write", "questions", "exam"].forEach((t) => { $("lv-" + t).hidden = t !== tab; });
+  ["find", "write", "questions", "exam"].forEach((t) => { $("lv-" + t).hidden = t !== tab; });
   renderPicker();
   if (tab === "find") renderFind();
-  if (tab === "spot") renderSpot();
   if (tab === "write") renderWrite();
   if (tab === "questions") renderQuestions();
   renderExam();
 }
 document.querySelectorAll(".tabs button").forEach((b) => { b.onclick = () => { showTab(b.dataset.tab); window.scrollTo(0, 0); }; });
-function enter() { $("start").hidden = true; $("tabs").hidden = false; $("xcard").hidden = false; showTab(S.tab || "find"); }
+function enter() { $("start").hidden = true; $("tabs").hidden = false; $("xcard").hidden = false; showTab(S.tab && S.tab !== "spot" ? S.tab : "find"); }
 $("btn-start").onclick = () => {
   const n = $("student-name").value.trim(); if (!n) { toast("Write your name first."); $("student-name").focus(); return; }
   S.name = n; save(); enter();
