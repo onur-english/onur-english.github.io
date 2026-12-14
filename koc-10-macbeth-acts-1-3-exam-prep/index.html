@@ -440,8 +440,8 @@ fieldset.qpick legend { margin-bottom: 6px; padding: 0; }
     </div>
     <div id="q-list" class="qlist"></div>
     <div class="card">
-      <span class="label">The 8 themes: where to find them</span>
-      <p class="small">The extracts in this app that work best for each assigned theme and character.</p>
+      <span class="label">Themes and characters: where to find them</span>
+      <p class="small">The extracts in this app that work best for each theme and character.</p>
       <div id="theme-map"></div>
     </div>
     <div class="card">
@@ -532,6 +532,8 @@ const APP = {
     topicChar: "In the given extract, Shakespeare presents {focus} as {as} to suggest that {extractMsg} through the use of {pair}.",
     first: "First, Shakespeare’s use of {named} is especially significant when {lead} {analysis} The {wc} “{word}” implies that {means}, prompting the audience to {aud}. The use of {short} reinforces this idea, showing how {real}.",
     second: "Shakespeare also uses {named} when {lead} {analysis} The {wc} “{word}” suggests that {means}, inviting the audience to {aud}. The use of {short} emphasizes {emph}.",
+    linkFirst: "Here, Shakespeare highlights that {link}.",
+    linkSecond: "In this way, Shakespeare reveals that {link}.",
     closeTheme: "Through these techniques, Shakespeare develops the theme of {focus}, suggesting that {finalMsg}.",
     closeChar: "Through these techniques, Shakespeare develops the character of {focus}, suggesting that {finalMsg}.",
     conclusion: "Overall, Shakespeare’s use of {pair} highlights {highlight}. This moment is significant in the play as a whole because {significance}. Ultimately, Shakespeare warns that {warning}.",
@@ -550,17 +552,19 @@ const APP = {
       "① First, Shakespeare’s use of (device 1) is especially significant when (character) says, “___.”",
       "② Device sentence (see the list below).",
       "③ The noun / verb / adjective “___” implies that ___, prompting the audience to ___.",
-      "④ The use of (device 1) reinforces this idea, showing how ___."
+      "④ The use of (device 1) reinforces this idea, showing how ___.",
+      "⑤ Here, Shakespeare highlights that ___ (link back to the theme or character)."
     ],
     guideDevice2: [
       "① Shakespeare also uses (device 2) when (character) says, “___.”",
       "② Device sentence.",
       "③ The noun / verb / adjective “___” suggests that ___, inviting the audience to ___.",
-      "④ The use of (device 2) emphasizes ___."
+      "④ The use of (device 2) emphasizes ___.",
+      "⑤ In this way, Shakespeare reveals that ___ (link back to the theme or character)."
     ],
     guideClose: [
-      "⑤ THEME: Through these techniques, Shakespeare develops the theme of ___, suggesting that ___.",
-      "⑤ CHARACTER: Through these techniques, Shakespeare develops the character of ___, suggesting that ___."
+      "⑥ THEME: Through these techniques, Shakespeare develops the theme of ___, suggesting that ___.",
+      "⑥ CHARACTER: Through these techniques, Shakespeare develops the character of ___, suggesting that ___."
     ],
     guideConclusion: [
       "Overall, Shakespeare’s use of (device 1) and (device 2) highlights ___.",
@@ -575,7 +579,6 @@ const APP = {
     { name: "Guilt and Conscience", focus: "guilt and conscience" },
     { name: "Appearance vs. Reality / Deception", focus: "appearance vs. reality" },
     { name: "Fate vs. Free Will", focus: "fate vs. free will" },
-    { name: "The Supernatural", focus: "the supernatural" },
     { name: "Violence and Disruption of Order", focus: "violence and disruption of order" },
     { name: "Gender and Manhood", focus: "gender and manhood" },
     { name: "Leadership vs. Tyranny", focus: "leadership vs. tyranny" },
@@ -719,32 +722,36 @@ const APP = {
       questions: [
         { id: "D1", kind: "theme", focus: "fate vs. free will", q: "How does Shakespeare present the theme of fate vs. free will in this extract?",
           pair: ["d05", "d07"],
+          links: { d05: "the witches’ words only tempt Macbeth, and whether he acts on them is still his own choice", d07: "blaming chance is a way for Macbeth to avoid responsibility for what he secretly wants" },
           general: "People often blame fate for choices that they make themselves.",
           playMsg: "people choose their own actions, even when fate seems to decide for them",
           extractMsg: "the witches only predict Macbeth’s future, while the thought of murder comes from his own mind",
           finalMsg: "the witches can tell Macbeth what will happen, but only his ambition decides how he makes it happen",
           highlight: "that Macbeth is already choosing between waiting for fate and acting himself",
           warning: "blaming fate does not free a person from responsibility for their choices" },
-        { id: "D2", kind: "theme", focus: "the supernatural", q: "How does Shakespeare present the supernatural in this extract?",
-          pair: ["d02", "d05"],
-          general: "Evil is most dangerous when it looks like good news.",
-          playMsg: "the supernatural tempts people by feeding desires they already have",
-          extractMsg: "the witches’ words are dangerous because they mix truth with evil",
-          finalMsg: "evil forces can use the truth to lead people into sin",
-          highlight: "how the witches’ true predictions both excite and terrify Macbeth",
-          warning: "temptation is most dangerous when it begins with something true" },
-        { id: "D3", kind: "character", focus: "Macbeth", as: "a man whose ambition wakes up the moment he hears the prophecy",
-          q: "How does Shakespeare present Macbeth’s reaction to the witches’ prophecies?",
-          pair: ["d04", "d06"],
-          general: "Even good people can hide dangerous desires.",
-          playMsg: "unchecked ambition can destroy even a good man",
-          extractMsg: "even a loyal hero can be tempted when someone speaks to his secret ambition",
-          finalMsg: "Macbeth’s ambition is awake long before he acts on it",
-          highlight: "how quickly the prophecy turns Macbeth’s thoughts toward the crown and toward murder",
-          warning: "secret ambition can turn a loyal man into a traitor" },
+        { id: "D2", kind: "theme", focus: "ambition and power", q: "How does Shakespeare present the theme of ambition and power in this extract?",
+          pair: ["d04", "d05"],
+          links: { d04: "Macbeth’s ambition grows the moment the first prophecy comes true", d05: "ambition makes Macbeth listen to the witches’ temptation even while it frightens him" },
+          general: "Even a small taste of success can awaken a dangerous desire for more.",
+          playMsg: "unchecked ambition destroys even a good man",
+          extractMsg: "Macbeth’s ambition is awakened as soon as the first prophecy comes true",
+          finalMsg: "ambition grows quickly once a person believes that power is within reach",
+          highlight: "how quickly one prophecy coming true makes Macbeth hungry for the crown",
+          warning: "ambition that is fed by temptation can quickly turn into a desire to kill" },
+        { id: "D3", kind: "character", focus: "Macbeth", as: "a man torn between his ambition and his conscience",
+          q: "How does Shakespeare present Macbeth in this extract?",
+          pair: ["d06", "d07"],
+          links: { d06: "Macbeth is not yet a villain, because even imagining murder fills him with horror", d07: "Macbeth hopes to gain the crown without committing a crime, which shows that he is not yet ready to give up his conscience" },
+          general: "A person can want something and fear it at the same time.",
+          playMsg: "even a good man can be destroyed when his ambition defeats his conscience",
+          extractMsg: "Macbeth is tempted by the crown but horrified by the murder he imagines",
+          finalMsg: "Macbeth’s ambition and his conscience are already at war inside him",
+          highlight: "the struggle inside Macbeth between his desire for the crown and his fear of murder",
+          warning: "ignoring the voice of conscience leads to destruction" },
         { id: "D4", kind: "character", focus: "Banquo", as: "a wise and cautious man who sees the danger in the witches’ words",
           q: "How does Shakespeare present Banquo in this extract?",
           pair: ["d02", "d08"],
+          links: { d02: "Banquo is wise enough to see the witches as agents of evil, unlike Macbeth", d08: "Banquo trusts his friend and explains his strange silence innocently, which makes Macbeth’s secret thoughts more disturbing" },
           general: "A wise person questions good news before trusting it.",
           playMsg: "people can resist temptation if they question it",
           extractMsg: "not everyone who hears the witches is tempted by them",
@@ -879,6 +886,7 @@ const APP = {
         { id: "A1", kind: "character", focus: "Lady Macbeth", as: "a ruthless and determined woman who takes control of the murder plan",
           q: "How does Shakespeare present Lady Macbeth in this extract?",
           pair: ["a02", "a07"],
+          links: { a02: "Lady Macbeth chooses evil on purpose rather than being tricked into it", a07: "Lady Macbeth is the one who plans the deception and teaches her husband how to hide his intentions" },
           general: "Ambition can make a person reject every gentle feeling.",
           playMsg: "ambition without conscience destroys people",
           extractMsg: "Lady Macbeth is willing to give up all kindness and call on evil to make her husband king",
@@ -887,6 +895,7 @@ const APP = {
           warning: "ambition without conscience leads people to choose evil on purpose" },
         { id: "A2", kind: "theme", focus: "ambition and power", q: "How does Shakespeare present the theme of ambition and power in this extract?",
           pair: ["a03", "a08"],
+          links: { a03: "ambition can make a person willing to destroy the most loving part of themselves", a08: "the reward of power matters more to Lady Macbeth than the life she is planning to take" },
           general: "Ambition can push a person to choose evil on purpose.",
           playMsg: "ambition without conscience destroys people",
           extractMsg: "the desire for power makes Lady Macbeth ready to destroy her own kindness",
@@ -895,6 +904,7 @@ const APP = {
           warning: "unchecked ambition leads people to destroy their own humanity" },
         { id: "A3", kind: "theme", focus: "appearance vs. reality", q: "How does Shakespeare present the theme of appearance vs. reality (deception) in this extract?",
           pair: ["a06", "a07"],
+          links: { a06: "the Macbeths’ true feelings are dangerous if they show on the surface", a07: "the Macbeths’ loyal appearance will hide a murderous reality" },
           general: "People are not always what they seem.",
           playMsg: "evil often hides behind an innocent appearance",
           extractMsg: "the Macbeths must hide their murderous plan behind a loyal, welcoming face",
@@ -903,6 +913,7 @@ const APP = {
           warning: "a trusting person can be destroyed by someone who looks innocent" },
         { id: "A4", kind: "theme", focus: "gender and manhood", q: "How does Shakespeare present the theme of gender in this extract?",
           pair: ["a02", "a03"],
+          links: { a02: "Lady Macbeth believes that her womanhood stands in the way of the cruelty that murder requires", a03: "Lady Macbeth wants to turn the most motherly part of herself into poison" },
           general: "Society often links strength and cruelty with men, and gentleness with women.",
           playMsg: "linking power and cruelty with manhood is dangerous",
           extractMsg: "Lady Macbeth believes that she must reject her womanhood to become cruel enough to kill",
@@ -1041,6 +1052,7 @@ const APP = {
       questions: [
         { id: "B1", kind: "theme", focus: "guilt and conscience", q: "How does Shakespeare present the theme of guilt and conscience in this extract?",
           pair: ["b01", "b05"],
+          links: { b01: "conscience begins to punish Macbeth immediately, before anyone has discovered his crime", b05: "a guilty conscience punishes a criminal more harshly than any law could" },
           general: "A terrible crime can destroy a person’s peace of mind.",
           playMsg: "guilt cannot be escaped once a crime is committed",
           extractMsg: "Macbeth is overwhelmed by guilt as soon as the murder is done",
@@ -1050,6 +1062,7 @@ const APP = {
         { id: "B2", kind: "character", focus: "Macbeth", as: "a man who is tortured by guilt the moment the murder is done",
           q: "How does Shakespeare present Macbeth in this extract?",
           pair: ["b02", "b05"],
+          links: { b02: "Macbeth understands that by killing Duncan he has also destroyed his own peace", b05: "Macbeth is not a cold killer, because he is horrified by what he has done" },
           general: "Some people only understand the weight of a crime after they commit it.",
           playMsg: "ambition may win a crown, but it costs a person their peace",
           extractMsg: "Macbeth’s conscience punishes him immediately",
@@ -1059,6 +1072,7 @@ const APP = {
         { id: "B3", kind: "character", focus: "Lady Macbeth", as: "a cold and practical woman who hides her guilt and controls her husband",
           q: "How does Shakespeare present Lady Macbeth in this extract?",
           pair: ["b04", "b07"],
+          links: { b04: "Lady Macbeth hides any fear she feels behind mockery of her husband", b07: "Lady Macbeth sees guilt as weakness, while she proudly shares the crime" },
           general: "Some people hide their feelings behind control and confidence.",
           playMsg: "denying guilt does not make it disappear",
           extractMsg: "Lady Macbeth treats the murder as a simple problem that can be cleaned up",
@@ -1067,6 +1081,7 @@ const APP = {
           warning: "guilt that is denied will return" },
         { id: "B4", kind: "theme", focus: "violence and disruption of order", q: "How does Shakespeare present violence and its effects in this extract?",
           pair: ["b02", "b06"],
+          links: { b02: "the murder of a king destroys natural and innocent things such as sleep", b06: "the violence of one murder stains the whole natural world" },
           general: "Violence against the innocent has effects far beyond one moment.",
           playMsg: "killing a rightful king throws the whole natural order into chaos",
           extractMsg: "killing the king has disturbed nature itself",
@@ -1219,6 +1234,7 @@ const APP = {
         { id: "C1", kind: "character", focus: "Macbeth", as: "a king tortured by fear who is turning into a tyrant",
           q: "How does Shakespeare present Macbeth in this extract?",
           pair: ["c05", "c06"],
+          links: { c05: "Macbeth’s fears are pushing him toward new murders to protect his crown", c06: "Macbeth no longer needs his wife to push him toward evil" },
           general: "Power gained through evil rarely brings happiness.",
           playMsg: "power gained through evil brings fear instead of happiness",
           extractMsg: "Macbeth’s crown has given him no peace, only fear and new plans for murder",
@@ -1227,6 +1243,7 @@ const APP = {
           warning: "one evil act leads to another, as Macbeth himself admits: “Things bad begun make strong themselves by ill”" },
         { id: "C2", kind: "theme", focus: "leadership vs. tyranny", q: "How does Shakespeare present the theme of leadership vs. tyranny in this extract?",
           pair: ["c02", "c07"],
+          links: { c02: "a king who rules through murder never feels safe and keeps finding new enemies", c07: "under Macbeth’s rule, darkness and evil are taking over Scotland" },
           general: "A ruler who rules by fear can never feel safe.",
           playMsg: "a tyrant who takes power by violence can only keep it through more violence",
           extractMsg: "Macbeth rules through fear and murder instead of caring for his people",
@@ -1235,6 +1252,7 @@ const APP = {
           warning: "tyranny feeds on fear and spreads darkness" },
         { id: "C3", kind: "theme", focus: "guilt and conscience", q: "How does Shakespeare present the theme of guilt and conscience in this extract?",
           pair: ["c03", "c05"],
+          links: { c03: "guilt can make a murderer envy the very person he killed", c05: "guilt and fear torture Macbeth even after he has gained the crown" },
           general: "Guilt can make a person envy even the dead.",
           playMsg: "guilt cannot be escaped once a crime is committed",
           extractMsg: "Macbeth’s guilt and fear torture him even though he is king",
@@ -1243,6 +1261,7 @@ const APP = {
           warning: "no crown can protect a person from a guilty conscience" },
         { id: "C4", kind: "theme", focus: "appearance vs. reality", q: "How does Shakespeare present the theme of appearance vs. reality (deception) in this extract?",
           pair: ["c04", "c06"],
+          links: { c04: "the Macbeths must hide their true selves behind false faces even as king and queen", c06: "Macbeth wants darkness to hide his next crime from the world" },
           general: "Hiding the truth every day is exhausting and dangerous.",
           playMsg: "deception never brings peace",
           extractMsg: "the Macbeths must wear false faces even as king and queen",
@@ -1498,7 +1517,7 @@ function modelEssay(a, b, qid) {
   const ch = Q.kind === "character";
   const map = Object.assign({}, Q, { significance: E.significance, pair: pairPhrase(A, B, "named"), pairShort: pairPhrase(A, B, "short") });
   const intro = [Q.general, T.contextMacbeth, fill(ch ? T.thesisChar : T.thesisTheme, map)].join(" ");
-  const body = [fill(ch ? T.topicChar : T.topicTheme, map), firstBlock(A), secondBlock(B), fill(ch ? T.closeChar : T.closeTheme, map)].join(" ");
+  const body = [fill(ch ? T.topicChar : T.topicTheme, map), firstBlock(A), fill(T.linkFirst, { link: Q.links[A.id] }), secondBlock(B), fill(T.linkSecond, { link: Q.links[B.id] }), fill(ch ? T.closeChar : T.closeTheme, map)].join(" ");
   const concl = fill(T.conclusion, Object.assign({}, map, { pair: map.pairShort }));
   return [intro, body, concl];
 }
@@ -1864,8 +1883,9 @@ function renderResult() {
   $("exam-own").textContent = P().exam.text || "(empty)";
   const Q = QBY[P().exam.qid] || E.questions[0];
   let pair = fb.out.map((x) => x.d.id).slice(0, 2);
-  $("model-note").textContent = pair.length === 2 ? "A model for your question, with the two devices you chose." : "A model for your question, with two strong devices.";
-  if (pair.length < 2) pair = Q.pair;
+  $("model-note").textContent = pair.length === 2 && pair.every((id) => Q.links[id]) ? "A model for your question, with the two devices you chose." : "A model for your question, with two strong devices.";
+  /* the model uses the student's two devices when this question has link sentences for both; otherwise the question's best pair */
+  if (pair.length < 2 || !pair.every((id) => Q.links[id])) pair = Q.pair;
   $("exam-model").innerHTML = modelHTML(modelEssay(pair[0], pair[1], Q.id));
   renderWorked();
   renderReport(fb);
