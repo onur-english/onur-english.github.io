@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Macbeth Exam Prep · Acts 1–3 · Koç 10</title>
-<meta name="claude:search" content="A Grade 10 exam-prep app for four Macbeth extracts from Acts 1 to 3 (1.3, 1.5, 2.2, 3.2). Students name, spot and write about Shakespeare's literary devices, study four theme or character questions per extract with model essays, then write a timed 40-minute essay on the question they choose. Parchment and blood-red design with small animated pictures beside the writing box.">
+<meta name="claude:search" content="A Grade 10 exam-prep app for five Macbeth extracts from Acts 1 to 3 (1.3, 1.5, 1.7, 2.2, 3.2). Students name, spot and write about Shakespeare's literary devices, study theme and Lady Macbeth or Banquo character questions for each extract with model essays, then write a timed 40-minute essay on the question they choose. Parchment and blood-red design with small animated pictures beside the writing box.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -156,7 +156,7 @@ details.frames ul { margin: 6px 0 0; padding-left: 18px; font-size: .9rem; }
 .tabs button { font-size: .86rem; padding: 6px 2px; }
 .tabs button small { font-size: .66rem; }
 .xpick { grid-template-columns: repeat(2, 1fr); }
-@media (min-width: 640px) { .xpick { grid-template-columns: repeat(4, 1fr); } .tabs button { font-size: .95rem; } .tabs button small { font-size: .72rem; } }
+@media (min-width: 640px) { .xpick { grid-template-columns: repeat(5, 1fr); } .tabs button { font-size: .95rem; } .tabs button small { font-size: .72rem; } }
 .play .dir { font-family: var(--f-body); font-weight: 400; font-style: italic; letter-spacing: 0; color: var(--muted); text-transform: none; }
 .qlist { display: flex; flex-direction: column; gap: 12px; }
 .qcard .badge { align-self: flex-start; font-family: var(--f-display); font-weight: 700; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; border-radius: 999px; padding: 3px 10px; }
@@ -179,6 +179,10 @@ fieldset.qpick legend { margin-bottom: 6px; padding: 0; }
 .qopt.on { border-color: var(--blood); background: var(--blood-soft); }
 .qopt small { display: block; color: var(--muted); font-size: .76rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
 .tabs button small { white-space: nowrap; }
+.xq { margin-top: 12px; border-top: 1px solid var(--rule); padding-top: 10px; }
+.xq ul { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: .93rem; }
+.xq li { display: flex; gap: 8px; align-items: baseline; }
+.badge { flex: none; font-family: var(--f-display); font-weight: 700; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; border-radius: 999px; padding: 2px 8px; }
 
 /* === ANIMATIONS CSS (one block per device; the base styles are the still frame) === */
 .anim * { transform-box: fill-box; }
@@ -357,6 +361,45 @@ fieldset.qpick legend { margin-bottom: 6px; padding: 0; }
 /* still frame for d04 (motion off): curtains open */
 .xd04 .cl { transform: translateX(-74px); }
 .xd04 .cr { transform: translateX(74px); }
+
+/* e01 a shining golden cloak, with a glint sweeping across it */
+.xe01 .glint { animation: xe01 3s ease-in-out infinite; }
+.xe01 .spark { animation: xe01s 1.5s ease-in-out infinite alternate; }
+@keyframes xe01 { 0% { transform: translateX(-70px); opacity: 0; } 20% { opacity: .8; } 60% { transform: translateX(70px); opacity: .8; } 70%, 100% { transform: translateX(70px); opacity: 0; } }
+@keyframes xe01s { from { opacity: .2; } to { opacity: 1; } }
+/* e02 a bright robe of hope tips over and fades to a pale green, like a drunk man falling asleep */
+.xe02 .hope { transform-origin: 50% 100%; animation: xe02 3s ease-in-out infinite; }
+.xe02 .pale { animation: xe02p 3s ease-in-out infinite; }
+@keyframes xe02 { 0%, 25% { transform: rotate(0); } 65%, 90% { transform: rotate(-24deg); } 100% { transform: rotate(0); } }
+@keyframes xe02p { 0%, 30% { opacity: 0; } 65%, 90% { opacity: .75; } 100% { opacity: 0; } }
+/* e03 a hand reaches toward a crown, then shrinks back */
+.xe03 .hand { animation: xe03 3s ease-in-out infinite; }
+@keyframes xe03 { 0%, 10% { transform: translateX(0); } 45% { transform: translateX(52px); } 55% { transform: translateX(52px); } 80%, 100% { transform: translateX(0); } }
+/* e04 the cat wants the fish but pulls its paw back from the water */
+.xe04 .paw { animation: xe04 3s ease-in-out infinite; }
+.xe04 .fish { animation: xe04f 1.5s ease-in-out infinite alternate; }
+@keyframes xe04 { 0%, 15% { transform: translate(0, 0); } 45% { transform: translate(14px, 24px); } 52% { transform: translate(14px, 24px); } 75%, 100% { transform: translate(0, 0); } }
+@keyframes xe04f { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
+/* e05 a figure is pushed to grow bigger and bigger */
+.xe05 .man { transform-origin: 50% 100%; animation: xe05 3s ease-in-out infinite; }
+@keyframes xe05 { 0%, 10% { transform: scale(.7); } 70%, 90% { transform: scale(1.18); } 100% { transform: scale(.7); } }
+/* e06 a rocking cradle in warm light; a cold shadow sweeps over it and the warmth is cut off */
+.xe06 .cradle { transform-origin: 50% 0%; animation: xe06 1.5s ease-in-out infinite alternate; }
+.xe06 .shadow { animation: xe06s 3s ease-in-out infinite; }
+@keyframes xe06 { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+@keyframes xe06s { 0%, 35% { opacity: 0; } 60%, 85% { opacity: .85; } 100% { opacity: 0; } }
+/* e07 a peg is screwed tight and the string becomes straight and firm */
+.xe07 .peg { transform-origin: 50% 50%; animation: xe07 3s ease-in-out infinite; }
+.xe07 .loose { animation: xe07l 3s ease-in-out infinite; }
+.xe07 .tight { animation: xe07t 3s ease-in-out infinite; }
+@keyframes xe07 { 0% { transform: rotate(0); } 60%, 100% { transform: rotate(540deg); } }
+@keyframes xe07l { 0%, 20% { opacity: 1; } 55%, 100% { opacity: 0; } }
+@keyframes xe07t { 0%, 20% { opacity: 0; } 55%, 100% { opacity: 1; } }
+/* e08 a smiling mask slides away to show a dark heart, then covers it again */
+.xe08 .mask { animation: xe08 3s ease-in-out infinite; }
+.xe08 .heart { transform-origin: 50% 50%; animation: xe08h .75s ease-in-out infinite alternate; }
+@keyframes xe08 { 0%, 25% { transform: translateX(0); } 45%, 65% { transform: translateX(-62px); } 85%, 100% { transform: translateX(0); } }
+@keyframes xe08h { from { transform: scale(1); } to { transform: scale(1.1); } }
 </style>
 </head>
 <body>
@@ -367,7 +410,7 @@ fieldset.qpick legend { margin-bottom: 6px; padding: 0; }
     <svg class="crown-bg" viewBox="0 0 170 150" aria-hidden="true"><path d="M20 120l10-70 30 34 25-54 25 54 30-34 10 70z" fill="none" stroke="#C9A227" stroke-width="6" stroke-linejoin="round"/><circle cx="85" cy="24" r="8" fill="#9B1B24"/></svg>
     <span class="kicker">Koç 10 · Exam prep</span>
     <h1 id="app-title"></h1>
-    <p>Four extracts from Acts 1–3 of Macbeth, each with four possible exam questions: a theme or a character. Find, spot and write about Shakespeare's devices, study the questions, then take a 40-minute exam.</p>
+    <p>Five extracts from Acts 1–3 of Macbeth, each with possible exam questions on a theme or a character. Find, spot and write about Shakespeare's devices, study the questions, then take a 40-minute exam.</p>
     <div class="name-row"><input type="text" id="student-name" placeholder="Your name" autocomplete="name" aria-label="Your name"><button class="primary" id="btn-start" type="button">Start</button></div>
   </section>
 
@@ -384,6 +427,7 @@ fieldset.qpick legend { margin-bottom: 6px; padding: 0; }
   <div class="card" id="xcard" hidden>
     <span class="label">Choose the extract</span>
     <div class="xpick" id="xpick"></div>
+    <div class="xq" id="xq"></div>
   </div>
 
   <!-- === 1 · FIND === -->
@@ -435,7 +479,7 @@ fieldset.qpick legend { margin-bottom: 6px; padding: 0; }
   <section id="lv-questions" class="level" hidden>
     <div class="card">
       <span class="label">4 · Questions</span>
-      <h2>Four possible questions on this extract</h2>
+      <h2>Possible questions on this extract</h2>
       <p class="small">In the exam you choose to write about a theme or a character. For each question below: the two best devices, Shakespeare’s message, and a model essay to study. Plan your own answer before you open the model.</p>
     </div>
     <div id="q-list" class="qlist"></div>
@@ -582,7 +626,6 @@ const APP = {
     { name: "Violence and Disruption of Order", focus: "violence and disruption of order" },
     { name: "Gender and Manhood", focus: "gender and manhood" },
     { name: "Leadership vs. Tyranny", focus: "leadership vs. tyranny" },
-    { name: "Character: Macbeth", focus: "macbeth" },
     { name: "Character: Lady Macbeth", focus: "lady macbeth" },
     { name: "Character: Banquo", focus: "banquo" }
   ],
@@ -738,16 +781,6 @@ const APP = {
           finalMsg: "ambition grows quickly once a person believes that power is within reach",
           highlight: "how quickly one prophecy coming true makes Macbeth hungry for the crown",
           warning: "ambition that is fed by temptation can quickly turn into a desire to kill" },
-        { id: "D3", kind: "character", focus: "Macbeth", as: "a man torn between his ambition and his conscience",
-          q: "How does Shakespeare present Macbeth in this extract?",
-          pair: ["d06", "d07"],
-          links: { d06: "Macbeth is not yet a villain, because even imagining murder fills him with horror", d07: "Macbeth hopes to gain the crown without committing a crime, which shows that he is not yet ready to give up his conscience" },
-          general: "A person can want something and fear it at the same time.",
-          playMsg: "even a good man can be destroyed when his ambition defeats his conscience",
-          extractMsg: "Macbeth is tempted by the crown but horrified by the murder he imagines",
-          finalMsg: "Macbeth’s ambition and his conscience are already at war inside him",
-          highlight: "the struggle inside Macbeth between his desire for the crown and his fear of murder",
-          warning: "ignoring the voice of conscience leads to destruction" },
         { id: "D4", kind: "character", focus: "Banquo", as: "a wise and cautious man who sees the danger in the witches’ words",
           q: "How does Shakespeare present Banquo in this extract?",
           pair: ["d02", "d08"],
@@ -929,9 +962,191 @@ const APP = {
       }
     },
 
+    /* ------------------------------------------------------------ E · Act 1, Scene 7 */
+    {
+      id: "E", n: 3, ref: "Act 1, Scene 7", short: "Screw your courage",
+      context: "Duncan is having dinner inside the Macbeths’ castle. Macbeth has left the feast because he has doubts about the murder. Lady Macbeth comes to find him.",
+      significance: "Lady Macbeth changes Macbeth’s mind here, and he leaves the scene determined to murder Duncan",
+      blocks: [
+        { sp: "MACBETH", lines: [
+          "We will proceed no further in this business:",
+          "He hath honour'd me of late; and I have bought",
+          "Golden opinions from all sorts of people,",
+          "Which would be worn now in their newest gloss,",
+          "Not cast aside so soon." ] },
+        { sp: "LADY MACBETH", lines: [
+          "Was the hope drunk",
+          "Wherein you dress'd yourself? hath it slept since?",
+          "And wakes it now, to look so green and pale",
+          "At what it did so freely? From this time",
+          "Such I account thy love. Art thou afeard",
+          "To be the same in thine own act and valour",
+          "As thou art in desire? Wouldst thou have that",
+          "Which thou esteem'st the ornament of life,",
+          "And live a coward in thine own esteem,",
+          "Letting 'I dare not' wait upon 'I would,'",
+          "Like the poor cat i' the adage?" ] },
+        { sp: "MACBETH", lines: ["Prithee, peace:", "I dare do all that may become a man;", "Who dares do more is none."] },
+        { sp: "LADY MACBETH", lines: [
+          "What beast was't, then,",
+          "That made you break this enterprise to me?",
+          "When you durst do it, then you were a man;",
+          "And, to be more than what you were, you would",
+          "Be so much more the man. Nor time nor place",
+          "Did then adhere, and yet you would make both:",
+          "They have made themselves, and that their fitness now",
+          "Does unmake you. I have given suck, and know",
+          "How tender 'tis to love the babe that milks me:",
+          "I would, while it was smiling in my face,",
+          "Have pluck'd my nipple from his boneless gums,",
+          "And dash'd the brains out, had I so sworn as you",
+          "Have done to this." ] },
+        { sp: "MACBETH", lines: ["If we should fail?"] },
+        { sp: "LADY MACBETH", lines: [
+          "We fail!",
+          "But screw your courage to the sticking-place,",
+          "And we'll not fail. When Duncan is asleep--",
+          "Whereto the rather shall his day's hard journey",
+          "Soundly invite him--his two chamberlains",
+          "Will I with wine and wassail so convince",
+          "That memory, the warder of the brain,",
+          "Shall be a fume, and the receipt of reason",
+          "A limbeck only: when in swinish sleep",
+          "Their drenched natures lie as in a death,",
+          "What cannot you and I perform upon",
+          "The unguarded Duncan? what not put upon",
+          "His spongy officers, who shall bear the guilt",
+          "Of our great quell?" ] },
+        { sp: "MACBETH", lines: [
+          "Bring forth men-children only;",
+          "For thy undaunted mettle should compose",
+          "Nothing but males. Will it not be received,",
+          "When we have mark'd with blood those sleepy two",
+          "Of his own chamber and used their very daggers,",
+          "That they have done't?" ] },
+        { sp: "LADY MACBETH", lines: ["Who dares receive it other,", "As we shall make our griefs and clamour roar", "Upon his death?"] },
+        { sp: "MACBETH", lines: [
+          "I am settled, and bend up",
+          "Each corporal agent to this terrible feat.",
+          "Away, and mock the time with fairest show:",
+          "False face must hide what the false heart doth know." ] }
+      ],
+      devices: [
+        { id: "e01", type: "Metaphor", named: "a metaphor", short: "the metaphor", speaker: "Macbeth",
+          quote: "I have bought Golden opinions from all sorts of people, Which would be worn now in their newest gloss",
+          wrongOptions: ["Simile", "Alliteration", "Hyperbole"],
+          hint: "People’s good opinions are described as shining new clothes.",
+          lead: "Macbeth says, “I have bought / Golden opinions from all sorts of people, / Which would be worn now in their newest gloss.”",
+          analysis: "Shakespeare compares people’s respect for Macbeth to shining new clothes to suggest that he wants to enjoy his good reputation instead of throwing it away.",
+          word: "Golden", wc: "adjective", means: "Macbeth’s reputation is precious and valuable", aud: "see how much Macbeth has to lose",
+          emph: "how much Macbeth values his honest reputation", real: "Macbeth still has good reasons not to kill Duncan" },
+        { id: "e02", type: "Rhetorical question", alsoTypes: ["Personification", "Metaphor"], named: "a rhetorical question", short: "the rhetorical question", speaker: "Lady Macbeth",
+          quote: "Was the hope drunk Wherein you dress'd yourself? hath it slept since?",
+          wrongOptions: ["Simile", "Alliteration", "Hyperbole"],
+          hint: "A question that is not asking for an answer; it attacks.",
+          lead: "Lady Macbeth asks, “Was the hope drunk / Wherein you dress’d yourself? hath it slept since?”",
+          analysis: "Shakespeare has Lady Macbeth ask whether his hope was “drunk” to suggest that she mocks Macbeth’s ambition as something weak that only lasts until he sobers up.",
+          word: "drunk", wc: "adjective", means: "Macbeth’s ambition was not serious, like the brave promises of a drunk man", aud: "notice how cruelly she mocks her husband",
+          emph: "how she mocks Macbeth for changing his mind", real: "Lady Macbeth uses insults to control her husband" },
+        { id: "e03", type: "Rhetorical question", named: "a rhetorical question", short: "the rhetorical question", speaker: "Lady Macbeth",
+          quote: "Art thou afeard To be the same in thine own act and valour As thou art in desire?",
+          wrongOptions: ["Juxtaposition", "Imperative", "Hyperbole"],
+          hint: "She asks a question to accuse him, not to get an answer.",
+          lead: "Lady Macbeth challenges him: “Art thou afeard / To be the same in thine own act and valour / As thou art in desire?”",
+          analysis: "Shakespeare has Lady Macbeth ask whether Macbeth is afraid to act on his desire to suggest that she sees anyone who does not act on their ambition as a coward.",
+          word: "afeard", wc: "adjective", means: "Macbeth is frightened, which she sees as shameful", aud: "see how she attacks his pride as a soldier",
+          emph: "the gap between what Macbeth wants and what he dares to do", real: "Lady Macbeth knows exactly how to hurt her husband’s pride" },
+        { id: "e04", type: "Juxtaposition", alsoTypes: ["Simile"], named: "juxtaposition", short: "juxtaposition", speaker: "Lady Macbeth",
+          quote: "Letting 'I dare not' wait upon 'I would,' Like the poor cat i' the adage",
+          wrongOptions: ["Personification", "Repetition", "Hyperbole"],
+          hint: "Two opposite phrases side by side: what he wants and what he is afraid to do.",
+          lead: "Lady Macbeth accuses him of “Letting ‘I dare not’ wait upon ‘I would,’ / Like the poor cat i’ the adage.”",
+          analysis: "Shakespeare places “I dare not” next to “I would” to suggest that Macbeth’s fear always defeats what he really wants.",
+          word: "cat", wc: "noun", means: "Macbeth is like the cat in the old saying that wants the fish but will not get its paws wet", aud: "see Macbeth as weak and silly in his wife’s eyes",
+          emph: "how Lady Macbeth makes his doubts look childish", real: "Lady Macbeth turns his conscience into a joke" },
+        { id: "e05", type: "Repetition", named: "repetition", short: "repetition", speaker: "Lady Macbeth",
+          quote: "When you durst do it, then you were a man; And, to be more than what you were, you would Be so much more the man",
+          wrongOptions: ["Alliteration", "Simile", "Imperative"],
+          hint: "One word comes back in the same sentence.",
+          lead: "Lady Macbeth tells him, “When you durst do it, then you were a man; / And, to be more than what you were, you would / Be so much more the man.”",
+          analysis: "Shakespeare repeats “man” to emphasize that Lady Macbeth links being a man with being brave enough to kill.",
+          word: "man", wc: "noun", means: "a real man must be daring and even violent", aud: "notice that she is using his pride in his manhood against him",
+          emph: "how she defines manhood as violence", real: "Lady Macbeth knows that questioning his manhood will push him to act" },
+        { id: "e06", type: "Imagery", alsoTypes: ["Hyperbole"], named: "violent imagery", short: "violent imagery", speaker: "Lady Macbeth",
+          quote: "I would, while it was smiling in my face, Have pluck'd my nipple from his boneless gums, And dash'd the brains out",
+          wrongOptions: ["Simile", "Personification", "Alliteration"],
+          hint: "A shocking picture that the audience cannot forget.",
+          lead: "Lady Macbeth says that she would have killed her own smiling baby: “I would, while it was smiling in my face, / Have pluck’d my nipple from his boneless gums, / And dash’d the brains out.”",
+          analysis: "Shakespeare gives a detailed description of a mother killing her smiling baby to suggest that Lady Macbeth would destroy even the most loving bond rather than break a promise.",
+          word: "dash’d", wc: "verb", means: "she imagines a sudden and brutal act of violence", aud: "be horrified by how far she is willing to go",
+          emph: "how completely she rejects motherly love", real: "Lady Macbeth will do anything to make Macbeth keep his promise" },
+        { id: "e07", type: "Metaphor", alsoTypes: ["Imperative"], named: "a metaphor", short: "the metaphor", speaker: "Lady Macbeth",
+          quote: "But screw your courage to the sticking-place, And we'll not fail",
+          wrongOptions: ["Simile", "Personification", "Hyperbole"],
+          hint: "Courage is treated like something you can tighten until it stays fixed.",
+          lead: "Lady Macbeth commands, “But screw your courage to the sticking-place, / And we’ll not fail.”",
+          analysis: "Shakespeare compares Macbeth’s courage to something that must be screwed tight until it stays in place to suggest that Macbeth must force himself to be brave and not let his courage slip.",
+          word: "screw", wc: "verb", means: "courage has to be tightened with effort, like a peg on a musical instrument", aud: "feel how firmly she is pushing him toward the murder",
+          emph: "her confidence that the plan will work", real: "Lady Macbeth has now taken control of the plan" },
+        { id: "e08", type: "Repetition", alsoTypes: ["Alliteration"], named: "repetition", short: "repetition", speaker: "Macbeth",
+          quote: "False face must hide what the false heart doth know",
+          wrongOptions: ["Personification", "Simile", "Hyperbole"],
+          hint: "One word is used twice in the same short line.",
+          lead: "Macbeth ends the scene with the line, “False face must hide what the false heart doth know.”",
+          analysis: "Shakespeare repeats “false” to emphasize that both Macbeth’s face and his heart are now dishonest.",
+          word: "face", wc: "noun", means: "his outside appearance will be a mask", aud: "realize that Macbeth has fully agreed to the murder",
+          emph: "that the Macbeths will now live a lie", real: "Macbeth has taken his wife’s advice to look innocent" }
+      ],
+      questions: [
+        { id: "E1", kind: "character", focus: "Lady Macbeth", as: "a manipulative and ruthless wife who controls her husband",
+          q: "How does Shakespeare present Lady Macbeth in this extract?",
+          pair: ["e02", "e06"],
+          links: { e02: "Lady Macbeth controls her husband by making him ashamed of his doubts", e06: "Lady Macbeth is willing to give up every natural feeling to get what she wants" },
+          general: "Some people control others by attacking their pride.",
+          playMsg: "ambition without conscience destroys people",
+          extractMsg: "Lady Macbeth will use any weapon, even shocking cruelty, to change her husband’s mind",
+          finalMsg: "Lady Macbeth is the driving force behind Duncan’s murder",
+          highlight: "how skillfully and cruelly Lady Macbeth manipulates her husband",
+          warning: "people who manipulate others into evil share the guilt of the crime" },
+        { id: "E2", kind: "theme", focus: "gender and manhood", q: "How does Shakespeare present the theme of gender and manhood in this extract?",
+          pair: ["e04", "e05"],
+          links: { e04: "Lady Macbeth makes fear seem unmanly so that Macbeth will feel he has to prove himself", e05: "a false idea of manhood can push a man toward violence" },
+          general: "Society often links being a man with courage and violence.",
+          playMsg: "linking power and cruelty with manhood is dangerous",
+          extractMsg: "Lady Macbeth uses a violent idea of manhood to push Macbeth toward murder",
+          finalMsg: "a false idea of manhood can turn a man’s pride into a weapon against him",
+          highlight: "how Lady Macbeth defines manhood as the courage to kill",
+          warning: "defining manhood as violence leads people to commit terrible acts" },
+        { id: "E3", kind: "theme", focus: "ambition and power", q: "How does Shakespeare present the theme of ambition and power in this extract?",
+          pair: ["e03", "e07"],
+          links: { e03: "ambition becomes dangerous when someone else pushes a person to act on it", e07: "ambition needs determination to turn a desire for power into action" },
+          general: "Wanting power is different from being willing to do anything to get it.",
+          playMsg: "unchecked ambition destroys even a good man",
+          extractMsg: "Lady Macbeth’s ambition forces Macbeth to act on desires he was ready to give up",
+          finalMsg: "ambition becomes deadly when it silences doubt",
+          highlight: "how Lady Macbeth turns Macbeth’s secret desire for the crown into a firm decision",
+          warning: "ambition that silences doubt leads to destruction" },
+        { id: "E4", kind: "theme", focus: "appearance vs. reality", q: "How does Shakespeare present the theme of appearance vs. reality (deception) in this extract?",
+          pair: ["e01", "e08"],
+          links: { e01: "Macbeth’s honest reputation is a real appearance that he is about to destroy", e08: "the Macbeths will now hide a murderous reality behind an innocent appearance" },
+          general: "A good reputation can hide a dark secret.",
+          playMsg: "evil often hides behind an innocent appearance",
+          extractMsg: "Macbeth decides to hide his murderous plan behind the trusted face that everyone admires",
+          finalMsg: "Macbeth is ready to use his good reputation as a mask for murder",
+          highlight: "how Macbeth moves from protecting his honest reputation to hiding behind a false face",
+          warning: "those who hide evil behind a false face lose their true honor" }
+      ],
+      worked: {
+        device: "e07",
+        weak: "First, Shakespeare’s use of a metaphor is especially significant when “screw your courage to the sticking-place.” This means be brave. The word “screw” means to turn something, prompting the audience to think. The use of metaphor reinforces this idea, showing how Lady Macbeth is bad.",
+        weakNotes: ["The speaker is missing: who says these words?", "“This means be brave” translates the quote; it does not explain what the comparison suggests.", "Step ③ has no word class, and “to think” says nothing about the play.", "“Lady Macbeth is bad” is too general."],
+        strongNotes: ["The speaker comes before the quote.", "Step ② explains what the comparison suggests: courage must be forced tight.", "Step ③ names the word class and gives a precise audience reaction.", "Step ④ makes a new point: Lady Macbeth now controls the plan."]
+      }
+    },
+
     /* ------------------------------------------------------------ B · Act 2, Scene 2 */
     {
-      id: "B", n: 3, ref: "Act 2, Scene 2", short: "After the murder",
+      id: "B", n: 4, ref: "Act 2, Scene 2", short: "After the murder",
       context: "Macbeth has just murdered King Duncan in his sleep. He has come back to his wife still holding the bloody daggers.",
       significance: "the couple’s guilt grows from this point, and Lady Macbeth’s belief that a little water can clean them of the murder is later proved wrong",
       blocks: [
@@ -1059,16 +1274,6 @@ const APP = {
           finalMsg: "a terrible crime cannot be undone or washed away",
           highlight: "that Macbeth has lost his peace of mind forever",
           warning: "guilt cannot simply be washed away" },
-        { id: "B2", kind: "character", focus: "Macbeth", as: "a man who is tortured by guilt the moment the murder is done",
-          q: "How does Shakespeare present Macbeth in this extract?",
-          pair: ["b02", "b05"],
-          links: { b02: "Macbeth understands that by killing Duncan he has also destroyed his own peace", b05: "Macbeth is not a cold killer, because he is horrified by what he has done" },
-          general: "Some people only understand the weight of a crime after they commit it.",
-          playMsg: "ambition may win a crown, but it costs a person their peace",
-          extractMsg: "Macbeth’s conscience punishes him immediately",
-          finalMsg: "Macbeth is not a cold killer but a man tortured by what he has done",
-          highlight: "how Macbeth’s guilt makes him unable even to look at his own hands",
-          warning: "a crime committed for ambition destroys the criminal as well as the victim" },
         { id: "B3", kind: "character", focus: "Lady Macbeth", as: "a cold and practical woman who hides her guilt and controls her husband",
           q: "How does Shakespeare present Lady Macbeth in this extract?",
           pair: ["b04", "b07"],
@@ -1099,7 +1304,7 @@ const APP = {
 
     /* ------------------------------------------------------------ C · Act 3, Scene 2 */
     {
-      id: "C", n: 4, ref: "Act 3, Scene 2", short: "A mind full of scorpions",
+      id: "C", n: 5, ref: "Act 3, Scene 2", short: "A mind full of scorpions",
       context: "Macbeth is now king, but he is afraid of Banquo, because the witches said Banquo’s descendants would be kings. He has secretly hired murderers to kill Banquo and his son Fleance tonight.",
       significance: "Macbeth now plans a murder without telling his wife, which shows that he no longer needs her to push him and that the couple are growing apart",
       blocks: [
@@ -1231,16 +1436,6 @@ const APP = {
           emph: "the weakness of goodness as night comes", real: "evil is becoming active while goodness falls asleep" }
       ],
       questions: [
-        { id: "C1", kind: "character", focus: "Macbeth", as: "a king tortured by fear who is turning into a tyrant",
-          q: "How does Shakespeare present Macbeth in this extract?",
-          pair: ["c05", "c06"],
-          links: { c05: "Macbeth’s fears are pushing him toward new murders to protect his crown", c06: "Macbeth no longer needs his wife to push him toward evil" },
-          general: "Power gained through evil rarely brings happiness.",
-          playMsg: "power gained through evil brings fear instead of happiness",
-          extractMsg: "Macbeth’s crown has given him no peace, only fear and new plans for murder",
-          finalMsg: "Macbeth is becoming more ruthless and now plans murder on his own",
-          highlight: "that Macbeth has gained the crown but lost his peace of mind",
-          warning: "one evil act leads to another, as Macbeth himself admits: “Things bad begun make strong themselves by ill”" },
         { id: "C2", kind: "theme", focus: "leadership vs. tyranny", q: "How does Shakespeare present the theme of leadership vs. tyranny in this extract?",
           pair: ["c02", "c07"],
           links: { c02: "a king who rules through murder never feels safe and keeps finding new enemies", c07: "under Macbeth’s rule, darkness and evil are taking over Scotland" },
@@ -1454,7 +1649,45 @@ const ANIMATIONS = {
     '<g class="anim xd08"><rect width="200" height="140" fill="#F4EEDD"/><rect y="126" width="200" height="14" fill="#D9CDB6"/>' +
     '<circle cx="90" cy="40" r="12" fill="#F1D9C4"/><path d="M82 52h16l4 74H78z" fill="#3E4A6A"/>' +
     '<g transform="translate(90 54)"><g class="robe"><path d="M-22 0h44l8 72h-60z" fill="#4E6B3A"/><path d="M-22 0h44" stroke="#C9A227" stroke-width="4"/><path d="M-12 8l-4 20M12 8l4 20" stroke="#3A522A" stroke-width="2"/></g></g>' +
-    '<g transform="translate(158 82)"><g class="glass"><path d="M-12 -22h24l-10 22 10 22h-24l10-22z" fill="#FFFFFF" stroke="#8A6A2E" stroke-width="2.5"/><path d="M-6 16h12l-6-8z" fill="#C9A227"/></g></g></g>' }
+    '<g transform="translate(158 82)"><g class="glass"><path d="M-12 -22h24l-10 22 10 22h-24l10-22z" fill="#FFFFFF" stroke="#8A6A2E" stroke-width="2.5"/><path d="M-6 16h12l-6-8z" fill="#C9A227"/></g></g></g>' },
+  e01: { caption: "", svg:
+    '<g class="anim xe01"><rect width="200" height="140" fill="#2B2438"/><rect y="124" width="200" height="16" fill="#3E3250"/>' +
+    '<circle cx="100" cy="34" r="13" fill="#F1D9C4"/><path d="M76 50h48l18 76H58z" fill="#C9A227"/><path d="M76 50h48" stroke="#8E6E12" stroke-width="4"/><path d="M100 52v72" stroke="#A8851C" stroke-width="2"/>' +
+    '<clipPath id="xe01c"><path d="M76 50h48l18 76H58z"/></clipPath><g clip-path="url(#xe01c)"><rect class="glint" x="88" y="40" width="14" height="96" fill="#FFF6C8" transform="skewX(-20)"/></g>' +
+    '<g class="spark" fill="#FFF6C8"><path d="M150 46l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M46 80l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/></g></g>' },
+  e02: { caption: "", svg:
+    '<g class="anim xe02"><rect width="200" height="140" fill="#EDE6D4"/><rect y="124" width="200" height="16" fill="#C9B99A"/>' +
+    '<g class="hope"><circle cx="100" cy="40" r="12" fill="#F1D9C4"/><path d="M84 54h32l10 70H74z" fill="#F2C94C"/><path d="M84 54h32" stroke="#C9A227" stroke-width="3"/>' +
+    '<path class="pale" d="M84 54h32l10 70H74z" fill="#A9C79A"/><circle class="pale" cx="100" cy="40" r="12" fill="#B9D4A6"/></g>' +
+    '<g transform="translate(150 112)"><path d="M-10 -14h20l-4 12h-12z" fill="#8E6E12"/><path d="M-1 -2v10M-7 8h14" stroke="#8E6E12" stroke-width="3"/><path d="M-9 -13h18" stroke="#9B1B24" stroke-width="3"/></g></g>' },
+  e03: { caption: "", svg:
+    '<g class="anim xe03"><rect width="200" height="140" fill="#DCE6F2"/>' +
+    '<g transform="translate(150 60)"><path d="M-22 18l4-24 10 10 8-18 8 18 10-10 4 24z" fill="#C9A227" stroke="#8E6E12" stroke-width="2"/><circle cx="0" cy="10" r="4" fill="#9B1B24"/></g>' +
+    '<g class="hand"><path d="M20 72h46" stroke="#3E4A6A" stroke-width="14" stroke-linecap="round"/><g fill="#E9C9A8"><rect x="62" y="62" width="22" height="20" rx="6"/><rect x="80" y="62" width="14" height="5" rx="2.5"/><rect x="80" y="68" width="16" height="5" rx="2.5"/><rect x="80" y="74" width="14" height="5" rx="2.5"/></g></g></g>' },
+  e04: { caption: "", svg:
+    '<g class="anim xe04"><rect width="200" height="140" fill="#EEF1F4"/><rect x="80" y="92" width="120" height="48" fill="#6FA3C8"/><path d="M80 92h120" stroke="#4A7FA6" stroke-width="3"/>' +
+    '<g class="fish"><path d="M128 116q14-10 28 0q-14 10-28 0z" fill="#E8913A"/><path d="M156 116l10-7v14z" fill="#E8913A"/><circle cx="135" cy="114" r="1.8" fill="#1E1A22"/></g>' +
+    '<g fill="#7A7A82"><ellipse cx="46" cy="96" rx="28" ry="22"/><circle cx="50" cy="62" r="16"/><path d="M38 50l2-14 9 9zM62 50l-2-14-9 9z"/><path d="M20 100q-14-6-10-26" stroke="#7A7A82" stroke-width="6" fill="none" stroke-linecap="round"/></g>' +
+    '<circle cx="45" cy="60" r="2.5" fill="#1E1A22"/><circle cx="56" cy="60" r="2.5" fill="#1E1A22"/>' +
+    '<g class="paw"><path d="M64 84l14 4" stroke="#7A7A82" stroke-width="9" stroke-linecap="round"/><circle cx="80" cy="89" r="6" fill="#7A7A82"/></g></g>' },
+  e05: { caption: "", svg:
+    '<g class="anim xe05"><rect width="200" height="140" fill="#F1E7D6"/><rect y="126" width="200" height="14" fill="#C9B99A"/>' +
+    '<g class="man"><circle cx="100" cy="46" r="12" fill="#F1D9C4"/><path d="M86 60h28l6 66H80z" fill="#3E4A6A"/><path d="M114 66l22-22" stroke="#B9BDD0" stroke-width="4" stroke-linecap="round"/><path d="M110 70l8 0" stroke="#8E6E12" stroke-width="4"/></g>' +
+    '<g fill="#9B1B24" opacity=".7"><path d="M40 70l12-6-12-6z"/><path d="M160 70l-12-6 12-6z"/></g></g>' },
+  e06: { caption: "", svg:
+    '<g class="anim xe06"><rect width="200" height="140" fill="#F6E9D2"/><circle cx="100" cy="72" r="56" fill="#FFE6A8" opacity=".7"/>' +
+    '<path d="M100 20v30" stroke="#8A6A2E" stroke-width="2"/>' +
+    '<g transform="translate(100 50)"><g class="cradle"><path d="M-34 30q34 40 68 0z" fill="#B07A44" stroke="#7A5530" stroke-width="2"/><path d="M-30 30h60" stroke="#7A5530" stroke-width="3"/><path d="M-20 30q20-14 40 0" fill="#FFFFFF" stroke="#E0D4BE" stroke-width="1.5"/></g></g>' +
+    '<rect class="shadow" width="200" height="140" fill="#14121A"/><path class="shadow" d="M70 20l60 100" stroke="#9B1B24" stroke-width="5" stroke-linecap="round"/></g>' },
+  e07: { caption: "", svg:
+    '<g class="anim xe07"><rect width="200" height="140" fill="#EDE2CC"/><rect x="20" y="62" width="130" height="16" rx="6" fill="#8A5A30"/>' +
+    '<path class="loose" d="M30 70q60 26 130 0" stroke="#3A2A1E" stroke-width="2" fill="none"/><path class="tight" d="M30 70h130" stroke="#3A2A1E" stroke-width="2.5"/>' +
+    '<g transform="translate(166 70)"><g class="peg"><circle r="12" fill="#C9A227" stroke="#8E6E12" stroke-width="2"/><path d="M-12 0h24" stroke="#8E6E12" stroke-width="5" stroke-linecap="round"/></g></g>' +
+    '<circle cx="30" cy="70" r="5" fill="#3A2A1E"/></g>' },
+  e08: { caption: "", svg:
+    '<g class="anim xe08"><rect width="200" height="140" fill="#2B2438"/>' +
+    '<path class="heart" d="M100 96c-12-14-34-2-24 12l24 22 24-22c10-14-12-26-24-12z" transform="translate(0 -40)" fill="#1A0E14" stroke="#6B1A24" stroke-width="3"/>' +
+    '<g class="mask"><ellipse cx="100" cy="68" rx="40" ry="46" fill="#F4EEDD" stroke="#C9A227" stroke-width="3"/><ellipse cx="85" cy="58" rx="8" ry="5" fill="#2B2438"/><ellipse cx="115" cy="58" rx="8" ry="5" fill="#2B2438"/><path d="M80 84q20 18 40 0" stroke="#9B1B24" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M60 64l-14-8M140 64l14-8" stroke="#C9A227" stroke-width="2"/></g></g>' }
 };
 
 /* === HELPERS === */
@@ -1718,6 +1951,10 @@ function renderPicker() {
     b.onclick = () => { S.x = e.id; save(); $("find-sheet-card").hidden = true; $("spot-sheet-card").hidden = true; $("write-fb").innerHTML = ""; showTab(S.tab); };
     box.appendChild(b);
   });
+  /* the possible exam questions for the chosen extract */
+  const E = X();
+  $("xq").innerHTML = '<p class="small"><b>Possible questions on ' + esc(XN(E)) + " (" + esc(E.ref) + "):</b></p><ul>" +
+    E.questions.map((q) => '<li><span class="badge ' + q.kind + '">' + (q.kind === "theme" ? "Theme" : "Character") + "</span> " + esc(q.q) + "</li>").join("") + "</ul>";
 }
 
 /* === 1 · FIND === */
