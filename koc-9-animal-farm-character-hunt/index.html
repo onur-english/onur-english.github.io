@@ -1,0 +1,2654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animal Farm Character Hunt · Koç 9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* === THEME: "Barn Wall" — whitewashed planks, barn red, pasture green, hay gold === */
+:root {
+  --paper: #F3EEE3;
+  --card: #FFFFFF;
+  --ink: #2A1E17;
+  --muted: #6B5D52;
+  --rule: #DED4C3;
+  --plank: rgba(120, 90, 60, .07);
+  --barn: #9E2A2B;
+  --barn-dark: #7A1F20;
+  --green: #3F6B3A;
+  --green-soft: #E3EEDD;
+  --hay: #E9B949;
+  --hay-soft: #FFF4D4;
+  --good: #1B6B3F;
+  --good-soft: #DFF2E6;
+  --bad: #B3261E;
+  --bad-soft: #FBE3E0;
+  --neutral-soft: #F0EBE2;
+  --f-display: "Alfa Slab One", Georgia, serif;
+  --f-body: "Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+  --f-text: "Source Serif 4", Georgia, serif;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.55;
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(180deg, transparent 0 46px, var(--plank) 46px 48px);
+}
+.wrap { max-width: 780px; margin: 0 auto; padding: 16px 16px 80px; display: flex; flex-direction: column; gap: 16px; }
+h1, h2, h3 { margin: 0; line-height: 1.15; }
+h1, h2 { font-family: var(--f-display); font-weight: 400; letter-spacing: .01em; }
+h2 { font-size: 1.3rem; }
+p { margin: 0; }
+.card { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.small { font-size: .9rem; }
+.muted { color: var(--muted); }
+.label { font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--barn); }
+button, .btn { appearance: none; font: inherit; font-weight: 700; border-radius: 12px; border: 2px solid var(--ink); background: var(--card); color: var(--ink); padding: 10px 16px; min-height: 46px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+button.primary, .btn.primary { background: var(--barn); border-color: var(--barn); color: #FFFFFF; }
+button:disabled, .btn.disabled { opacity: .45; cursor: not-allowed; pointer-events: none; }
+button:focus-visible, .btn:focus-visible, textarea:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--hay); outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.col { display: flex; flex-direction: column; gap: 10px; }
+input[type=text], select, textarea { font: inherit; color: var(--ink); background: #FFFFFF; border: 2px solid var(--rule); border-radius: 12px; padding: 10px 12px; width: 100%; }
+textarea { scroll-margin-top: 84px; min-height: 300px; resize: vertical; line-height: 1.6; }
+[hidden] { display: none !important; }
+
+/* === COVER === */
+.cover { position: relative; overflow: hidden; border-radius: 18px; padding: 26px 20px 24px; background: var(--barn); color: #FFFFFF; display: flex; flex-direction: column; gap: 12px; }
+.cover::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 38px, rgba(0,0,0,.08) 38px 40px); pointer-events: none; }
+.cover svg.barn { position: absolute; right: 14px; bottom: 12px; width: 120px; height: 96px; opacity: .9; pointer-events: none; }
+.cover .kicker { position: relative; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: .8rem; color: var(--hay); }
+.cover h1 { position: relative; font-size: clamp(1.9rem, 8.5vw, 2.8rem); max-width: 12ch; }
+.cover p { position: relative; color: #F6E3DC; max-width: 44ch; }
+.cover .name-row { position: relative; display: flex; flex-wrap: wrap; gap: 10px; max-width: 520px; }
+.cover .name-row input { flex: 1 1 200px; border-color: transparent; }
+.cover .name-row button { background: var(--hay); border-color: var(--hay); color: var(--ink); }
+
+/* === TABS AND CHARACTER CHIPS === */
+.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; position: sticky; top: 0; z-index: 20; background: var(--paper); padding: 6px 0; }
+.tabs button { min-height: 50px; padding: 6px 4px; font-size: .92rem; flex-direction: column; gap: 0; }
+.tabs button small { font-weight: 400; font-size: .72rem; color: var(--muted); }
+.tabs button[aria-selected=true] { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+.tabs button[aria-selected=true] small { color: #E7DCCF; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { min-height: 40px; padding: 6px 12px; border-width: 1.5px; font-size: .92rem; }
+.chips button[aria-pressed=true] { background: var(--green); border-color: var(--green); color: #FFFFFF; }
+
+/* === EXAM SHEET (guiding question, extract, quote bank) === */
+.sheet-text { font-family: var(--f-text); font-size: 1.04rem; line-height: 1.75; display: flex; flex-direction: column; gap: 12px; }
+.sheet-text .q { font-family: var(--f-body); font-weight: 700; background: var(--green-soft); border-left: 5px solid var(--green); border-radius: 0 12px 12px 0; padding: 10px 12px; font-size: 1rem; line-height: 1.5; }
+.sheet-text .sec { font-family: var(--f-body); font-weight: 700; text-decoration: underline; font-size: .98rem; }
+.sheet-text .ref { font-family: var(--f-body); font-size: .78rem; color: var(--muted); }
+.sheet-text ol.bank { margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 10px; }
+.sheet-text ol.bank .ref { margin-left: 6px; }
+/* Find: devices are marked and tappable */
+mark.dev { background: var(--hay-soft); color: inherit; border-radius: 4px; padding: 0 2px; box-shadow: inset 0 -2px 0 var(--hay); cursor: pointer; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+mark.dev.done-ok { background: var(--good-soft); box-shadow: inset 0 -2px 0 var(--good); }
+mark.dev.done-no { background: var(--bad-soft); box-shadow: inset 0 -2px 0 var(--bad); }
+/* Spot: every word looks and behaves the same (no hover or cursor giveaways) */
+.spot-sheet .w { cursor: pointer; border-radius: 3px; }
+.spot-sheet .w.found-ok { background: var(--good-soft); }
+.spot-sheet .w.found-no { background: var(--bad-soft); }
+
+/* === NAMING SHEET (Find / Spot) === */
+.namer { border: 2px solid var(--ink); border-radius: var(--radius); padding: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px; }
+.namer .qq { font-family: var(--f-text); font-weight: 600; background: var(--hay-soft); border-radius: 8px; padding: 6px 10px; }
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.opts button { min-height: 48px; padding: 8px; }
+.opts button.ok { background: var(--good-soft); border-color: var(--good); }
+.opts button.no { background: var(--bad-soft); border-color: var(--bad); }
+.fb { border-radius: 10px; padding: 10px 12px; }
+.fb.ok { background: var(--good-soft); }
+.fb.no { background: var(--bad-soft); }
+.fb.neutral { background: var(--neutral-soft); }
+.progress-line { font-weight: 700; }
+
+/* === WRITING AREA: box on the left, picture on the right (never over the text) === */
+.wr-grid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(112px, 32%, 250px); gap: 10px; align-items: start; }
+.pic-panel { position: sticky; top: 70px; border: 2px solid var(--rule); border-radius: 12px; background: #FFFFFF; padding: 6px; display: flex; flex-direction: column; gap: 6px; }
+.pic-panel .stage { width: 100%; aspect-ratio: 200 / 140; border-radius: 8px; background: var(--neutral-soft); overflow: hidden; display: grid; place-items: center; }
+.pic-panel .stage svg { width: 100%; height: 100%; display: block; }
+.pic-panel .cap { font-size: .8rem; line-height: 1.3; min-height: 1em; }
+.pic-panel .empty { font-size: .78rem; line-height: 1.3; color: var(--muted); padding: 6px; text-align: center; }
+.pic-panel .motion { min-height: 34px; padding: 4px 8px; font-size: .75rem; border-width: 1.5px; }
+.pic-panel.show { border-color: var(--green); }
+.pic-panel.flash .stage { animation: picin .5s ease-out; }
+@keyframes picin { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+
+/* === STRUCTURE GUIDE / FEEDBACK === */
+.frame { background: var(--neutral-soft); border-radius: 12px; padding: 10px 12px; font-size: .93rem; }
+.frame ol { margin: 6px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+details.frames summary { cursor: pointer; font-weight: 700; }
+details.frames ul { margin: 6px 0 0; padding-left: 18px; font-size: .9rem; }
+.checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.checks li { border-radius: 10px; padding: 8px 10px; background: var(--good-soft); }
+.checks li.no { background: var(--bad-soft); }
+.checks li b { display: block; }
+.devfb { border: 1px solid var(--rule); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.devfb .quote { font-family: var(--f-text); font-style: italic; }
+.model { font-family: var(--f-text); background: var(--green-soft); border-radius: 12px; padding: 12px; }
+.wk-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 700px) { .wk-grid { grid-template-columns: 1fr 1fr; } }
+.wk { border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.wk.weak { background: var(--bad-soft); }
+.wk.strong { background: var(--good-soft); }
+.wk p { font-family: var(--f-text); }
+.wk ul { margin: 0; padding-left: 18px; font-size: .9rem; }
+
+/* === EXAM === */
+.exam-bar { position: sticky; top: 0; z-index: 25; background: var(--ink); color: #FFFFFF; border-radius: 0 0 14px 14px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.exam-bar .time { font-family: var(--f-display); font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.exam-bar .time.low { color: var(--hay); }
+.exam-bar button { min-height: 40px; border-color: #FFFFFF; background: transparent; color: #FFFFFF; }
+.picture-first { background: var(--hay-soft); border-radius: 12px; padding: 10px 12px; }
+.picture-first b { font-family: var(--f-display); font-weight: 400; font-size: 1.1rem; }
+
+/* === REPORT === */
+.report-box { white-space: pre-wrap; font-size: .88rem; background: var(--neutral-soft); border-radius: 12px; padding: 12px; max-height: 320px; overflow: auto; }
+.copied { color: var(--good); font-weight: 700; }
+.toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); width: min(92vw, 520px); background: var(--ink); color: #FFFFFF; border-radius: 14px; padding: 12px 16px; z-index: 50; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+
+/* === ANIMATIONS CSS (add one block per device id; base styles are the still frame) === */
+.anim * { transform-box: fill-box; }
+.motion-off .anim, .motion-off .anim * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .anim, .anim * { animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- === START === -->
+  <section id="start" class="cover">
+    <svg class="barn" viewBox="0 0 120 96" aria-hidden="true"><path d="M10 40 L60 8 L110 40 V92 H10Z" fill="#F3EEE3" opacity=".18"/><path d="M44 92 V60 H76 V92" fill="none" stroke="#E9B949" stroke-width="4"/><path d="M44 60 L76 92 M76 60 L44 92" stroke="#E9B949" stroke-width="3"/><path d="M10 40 L60 8 L110 40" fill="none" stroke="#E9B949" stroke-width="4"/></svg>
+    <span class="kicker">Koç 9 · Animal Farm</span>
+    <h1 id="app-title"></h1>
+    <p>Five character sheets, exactly like the exam: a guiding question, an extract and a quote bank. Find, spot and write about Orwell's techniques, then take a timed exam.</p>
+    <div class="name-row"><input type="text" id="student-name" placeholder="Your name" autocomplete="name" aria-label="Your name"><button type="button" id="btn-start">Start</button></div>
+  </section>
+
+  <!-- === TABS === -->
+  <nav class="tabs" id="tabs" role="tablist" hidden>
+    <button type="button" role="tab" data-tab="find" aria-selected="true">1 · Find<small>warm-up</small></button>
+    <button type="button" role="tab" data-tab="spot" aria-selected="false">2 · Spot<small>warm-up</small></button>
+    <button type="button" role="tab" data-tab="write" aria-selected="false">3 · Write<small>warm-up</small></button>
+    <button type="button" role="tab" data-tab="exam" aria-selected="false">4 · Exam<small>timed</small></button>
+  </nav>
+
+  <!-- character picker for the warm-up levels -->
+  <section id="picker" class="card" hidden>
+    <span class="label">Character</span>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <!-- === 1 · FIND === -->
+  <section id="lv-find" class="level" hidden>
+    <div class="card">
+      <span class="label">1 · Find</span>
+      <h2>The techniques are marked. Name each one.</h2>
+      <p class="small">Tap a marked phrase, then choose the technique. If you choose wrong, you see the right answer straight away.</p>
+      <p class="progress-line" id="find-progress"></p>
+    </div>
+    <div class="card"><div class="sheet-text" id="find-sheet"></div></div>
+    <div class="card" id="find-namer-card" hidden><div id="find-namer"></div></div>
+  </section>
+
+  <!-- === 2 · SPOT === -->
+  <section id="lv-spot" class="level" hidden>
+    <div class="card">
+      <span class="label">2 · Spot</span>
+      <h2>Nothing is marked. Find the techniques yourself.</h2>
+      <p class="small">Tap any word of a phrase you think is a technique, then name it.</p>
+      <p class="progress-line" id="spot-progress"></p>
+    </div>
+    <div class="card"><div class="sheet-text spot-sheet" id="spot-sheet"></div></div>
+    <div class="card" id="spot-namer-card" hidden><div id="spot-namer"></div></div>
+  </section>
+
+  <!-- === 3 · WRITE === -->
+  <section id="lv-write" class="level" hidden>
+    <div class="card">
+      <span class="label">3 · Write</span>
+      <h2>Write about one technique</h2>
+      <label class="small" for="write-dev">Choose a phrase from the extract or the quote bank:</label>
+      <select id="write-dev"></select>
+      <div class="frame" id="write-frame"></div>
+      <details class="frames"><summary>Technique frames</summary><ul id="frame-list"></ul></details>
+    </div>
+    <div class="card">
+      <div class="wr-grid">
+        <textarea id="write-text" spellcheck="true" placeholder="First, …"></textarea>
+        <aside class="pic-panel" id="write-pic" aria-hidden="true"></aside>
+      </div>
+      <div class="row"><button class="primary" type="button" id="btn-write-check">Check my analysis</button><button type="button" id="btn-write-model">Show the model</button></div>
+      <div id="write-fb"></div>
+    </div>
+  </section>
+
+  <!-- === 4 · EXAM === -->
+  <section id="lv-exam" class="level" hidden>
+    <div id="exam-intro" class="card">
+      <span class="label">4 · Exam</span>
+      <h2>Timed essay</h2>
+      <p class="small">Choose a character. You get the exam sheet: a guiding question, an extract and a quote bank.</p>
+      <div class="chips" id="exam-chips"></div>
+      <div class="picture-first"><b>Picture it, then write it</b><p class="small">Before you write, picture what each technique shows about the character.</p></div>
+      <p class="small"><b>Body 1:</b> analyze TWO techniques from the extract. <b>Body 2:</b> analyze TWO techniques from the quote bank. The practice levels are hidden while the exam runs. The timer keeps running if you leave the page.</p>
+      <p class="small muted" id="exam-time-note"></p>
+      <button class="primary" type="button" id="btn-exam-start">Start the exam</button>
+    </div>
+    <div id="exam-live" hidden>
+      <div class="exam-bar"><span class="time" id="exam-time">00:00</span><button type="button" id="btn-exam-finish">Finish</button></div>
+      <div class="card" style="margin-top:12px"><div class="sheet-text" id="exam-sheet"></div></div>
+      <div class="card" style="margin-top:12px">
+        <span class="label">Body 1 · the extract</span>
+        <div class="wr-grid">
+          <textarea id="exam-b1" spellcheck="true" placeholder="In the extract, Orwell presents …"></textarea>
+          <aside class="pic-panel" id="exam-pic1" aria-hidden="true"></aside>
+        </div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <span class="label">Body 2 · the quote bank</span>
+        <div class="wr-grid">
+          <textarea id="exam-b2" spellcheck="true" placeholder="Elsewhere in the novel, Orwell also presents …"></textarea>
+          <aside class="pic-panel" id="exam-pic2" aria-hidden="true"></aside>
+        </div>
+      </div>
+    </div>
+    <div id="exam-result" hidden>
+      <div class="card">
+        <span class="label">Your analysis, checked</span>
+        <p class="small">For each technique you wrote about: the right technique named, an accurate quote, the effect explained.</p>
+        <div id="exam-fb" class="col"></div>
+      </div>
+      <div class="card">
+        <span class="label">Your essay</span>
+        <p id="exam-own" style="white-space:pre-wrap"></p>
+      </div>
+      <div class="card">
+        <span class="label">Model essay</span>
+        <p class="small muted" id="model-note"></p>
+        <p class="model" id="exam-model1"></p>
+        <p class="model" id="exam-model2"></p>
+      </div>
+      <div class="card" id="worked"></div>
+      <div class="card">
+        <span class="label">Send to my teacher</span>
+        <p class="small">Step 1: copy your report. Step 2: open WhatsApp and paste it.</p>
+        <div class="report-box" id="report-box"></div>
+        <div class="row"><button class="primary" type="button" id="btn-copy">Copy my report</button><span class="copied" id="copied" hidden>Copied ✓</span></div>
+        <div class="row"><a class="btn disabled" id="btn-wa" href="#" target="_blank" rel="noopener" aria-disabled="true">Open WhatsApp</a></div>
+        <p class="small muted" id="copy-help" hidden>Copying didn't work here. Select the report above and copy it, then open WhatsApp.</p>
+        <button type="button" id="btn-restart">Start a new exam attempt</button>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+/* === CONSTANTS === */
+const TEACHER_WHATSAPP = "905053613335";
+const EXAM_MINUTES = 45;
+const STORAGE_KEY = "onur-koc9-animal-farm-characters-v1";
+
+/* === DATA === */
+const APP = {
+ "title": "Animal Farm Character Hunt",
+ "school": "Koç",
+ "grade": "9",
+ "folder": "koc-9-animal-farm-character-hunt",
+ "text": "Animal Farm, George Orwell (1945). Extracts and quote banks as in the teacher's copy.",
+ "namedAs": {
+  "Simile": "a simile",
+  "Metaphor": "a metaphor",
+  "Imagery": "imagery",
+  "Juxtaposition": "juxtaposition",
+  "Repetition": "repetition",
+  "Rhetorical question": "a rhetorical question",
+  "Emotive language": "emotive language",
+  "Listing": "listing",
+  "Hyperbole": "hyperbole",
+  "Symbolism": "symbolism",
+  "Irony": "irony",
+  "Direct address": "direct address",
+  "Inclusive language": "inclusive language",
+  "Dialogue": "dialogue",
+  "Allusion": "an allusion",
+  "Expert opinion": "expert opinion",
+  "Statistics": "statistics"
+ },
+ "frames": [
+  [
+   "Simile",
+   "Orwell compares ___ to ___ to suggest ___."
+  ],
+  [
+   "Metaphor",
+   "Orwell compares ___ to ___ to suggest ___."
+  ],
+  [
+   "Imagery",
+   "Orwell gives a detailed description of ___ to suggest ___."
+  ],
+  [
+   "Juxtaposition",
+   "Orwell places ___ next to ___ to suggest ___."
+  ],
+  [
+   "Repetition",
+   "Orwell repeats the words “___” more than once to suggest ___."
+  ],
+  [
+   "Rhetorical question",
+   "Orwell shows (character) asking ___ to suggest ___."
+  ],
+  [
+   "Emotive language",
+   "Orwell uses emotional words to suggest ___."
+  ],
+  [
+   "Listing",
+   "Orwell lists ___ to suggest ___."
+  ],
+  [
+   "Hyperbole",
+   "Orwell exaggerates ___ to suggest ___."
+  ],
+  [
+   "Symbolism",
+   "Orwell uses ___ as a symbol of ___ to suggest ___."
+  ],
+  [
+   "Irony",
+   "Orwell creates irony when ___, to suggest ___."
+  ],
+  [
+   "Direct address",
+   "Orwell shows (character) speaking directly to ___ to suggest ___."
+  ],
+  [
+   "Inclusive language",
+   "Orwell shows (character) using the word “we” to suggest ___."
+  ],
+  [
+   "Dialogue",
+   "Orwell shows (character) saying ___ to suggest ___."
+  ],
+  [
+   "Allusion",
+   "Orwell refers to ___ to suggest ___."
+  ],
+  [
+   "Expert opinion",
+   "Orwell shows (character) using ___ as an expert to suggest ___."
+  ],
+  [
+   "Statistics",
+   "Orwell shows (character) giving numbers about ___ to suggest ___."
+  ]
+ ],
+ "sets": [
+  {
+   "id": "major",
+   "name": "Old Major",
+   "ref": "Chapter I",
+   "extract": [
+    "“Now, comrades, what is the nature of this life of ours? Let us face it: our lives are miserable, laborious, and short. We are born, we are given just so much food as will keep the breath in our bodies, and those of us who are capable of it are forced to work to the last atom of our strength; and the very instant that our usefulness has come to an end we are slaughtered with hideous cruelty. No animal in England knows the meaning of happiness or leisure after he is a year old. No animal in England is free. The life of an animal is misery and slavery: that is the plain truth.",
+    "“But is this simply part of the order of nature? Is it because this land of ours is so poor that it cannot afford a decent life to those who dwell upon it? No, comrades, a thousand times no! The soil of England is fertile, its climate is good, it is capable of affording food in abundance to an enormously greater number of animals than now inhabit it. This single farm of ours would support a dozen horses, twenty cows, hundreds of sheep-and all of them living in a comfort and a dignity that are now almost beyond our imagining. Why then do we continue in this miserable condition? Because nearly the whole of the produce of our labour is stolen from us by human beings. There, comrades, is the answer to all our problems. It is summed up in a single word-Man. Man is the only real enemy we have. Remove Man from the scene, and the root cause of hunger and overwork is abolished forever."
+   ],
+   "bank": [
+    "He does not give milk, he does not lay eggs, he is too weak to pull the plough, he cannot run fast enough to catch rabbits. Yet he is lord of all the animals.",
+    "You cows that I see before me, how many thousands of gallons of milk have you given during this last year? And what has happened to that milk which should have been breeding up sturdy calves? Every drop of it has gone down the throats of our enemies.",
+    "But no animal escapes the cruel knife in the end. You young porkers who are sitting in front of me, every one of you will scream your lives out at the block within a year. To that horror we all must come-cows, pigs, hens, sheep, everyone.",
+    "What then must we do? Why, work night and day, body and soul, for the overthrow of the human race! That is my message to you, comrades: Rebellion!",
+    "All men are enemies. All animals are comrades.",
+    "And, above all, no animal must ever tyrannise over his own kind. Weak or strong, clever or simple, we are all brothers."
+   ],
+   "bankRefs": [
+    "Chapter I",
+    "Chapter I",
+    "Chapter I",
+    "Chapter I",
+    "Chapter I",
+    "Chapter I"
+   ],
+   "topic1": "In the extract, Orwell presents Old Major as a wise and persuasive leader who makes the animals see how unfair their lives are, through the use of {d1} and {d2}.",
+   "topic2": "In the rest of his speech, Orwell also presents Old Major as a passionate revolutionary who wants the animals to unite against Man, through the use of {d1} and {d2}.",
+   "pair1": [
+    1,
+    4
+   ],
+   "pair2": [
+    0,
+    5
+   ],
+   "devices": [
+    {
+     "type": "Rhetorical question",
+     "quote": "what is the nature of this life of ours?",
+     "word": "nature",
+     "mean": "the basic quality or character of something",
+     "ev": "Old Major asks the animals, “what is the nature of this life of ours?”",
+     "frame": "Orwell shows Old Major asking a question about their lives to suggest that he wants the animals to think about their suffering for themselves.",
+     "hl": "Orwell highlights that he speaks for everyone with the word “ours.”",
+     "feel": "The reader is curious because the question makes us wait for Old Major’s answer.",
+     "real": "The reader realizes that Old Major is a clever speaker who prepares the animals to accept his message.",
+     "pres": "Therefore, the rhetorical question presents Old Major as a wise and thoughtful leader.",
+     "msg": "Through this, Orwell wants readers to realize that powerful speeches can shape what people believe, so we must think carefully about who we listen to.",
+     "effect": "The question makes the animals stop and think about their own lives, so they are ready to accept Old Major’s answer.",
+     "id": "d01",
+     "section": "e",
+     "index": 0,
+     "named": "a rhetorical question",
+     "hint": "A question asked for effect, not for an answer.",
+     "wrongOptions": [
+      "Simile",
+      "Hyperbole",
+      "Symbolism"
+     ],
+     "altTypes": [],
+     "modelSentence": "Old Major asks the animals, “what is the nature of this life of ours?” Here, Orwell uses a rhetorical question through the word “nature,” which means the basic quality or character of something. Orwell shows Old Major asking a question about their lives to suggest that he wants the animals to think about their suffering for themselves. Orwell highlights that he speaks for everyone with the word “ours.” The reader is curious because the question makes us wait for Old Major’s answer. The reader realizes that Old Major is a clever speaker who prepares the animals to accept his message. Therefore, the rhetorical question presents Old Major as a wise and thoughtful leader. Through this, Orwell wants readers to realize that powerful speeches can shape what people believe, so we must think carefully about who we listen to.",
+     "paragraph": "Extract ¶1"
+    },
+    {
+     "type": "Listing",
+     "quote": "our lives are miserable, laborious, and short",
+     "word": "laborious",
+     "mean": "needing a lot of hard work and effort",
+     "ev": "Old Major claims that “our lives are miserable, laborious, and short.”",
+     "frame": "Orwell lists three negative adjectives to suggest that every part of the animals’ lives is full of suffering.",
+     "hl": "Orwell highlights how quickly their lives end with the final word “short.”",
+     "feel": "The reader is sympathetic because the animals work hard but get nothing back.",
+     "real": "The reader realizes that Old Major understands the animals’ pain and speaks for all of them.",
+     "pres": "Therefore, the listing presents Old Major as a caring leader who tells the truth about the animals’ lives.",
+     "msg": "Through this, Orwell wants readers to realize that working people are often treated unfairly by those who own the land and profit from their work.",
+     "effect": "Three negative words in a row make the animals’ whole life sound hard and hopeless, so the reader feels sorry for them.",
+     "id": "d02",
+     "section": "e",
+     "index": 0,
+     "named": "listing",
+     "hint": "Several items or words in a row.",
+     "wrongOptions": [
+      "Simile",
+      "Symbolism",
+      "Irony"
+     ],
+     "altTypes": [
+      "Emotive language"
+     ],
+     "modelSentence": "Old Major claims that “our lives are miserable, laborious, and short.” Here, Orwell uses listing through the word “laborious,” which means needing a lot of hard work and effort. Orwell lists three negative adjectives to suggest that every part of the animals’ lives is full of suffering. Orwell highlights how quickly their lives end with the final word “short.” The reader is sympathetic because the animals work hard but get nothing back. The reader realizes that Old Major understands the animals’ pain and speaks for all of them. Therefore, the listing presents Old Major as a caring leader who tells the truth about the animals’ lives. Through this, Orwell wants readers to realize that working people are often treated unfairly by those who own the land and profit from their work.",
+     "paragraph": "Extract ¶1"
+    },
+    {
+     "type": "Emotive language",
+     "quote": "slaughtered with hideous cruelty",
+     "word": "hideous",
+     "mean": "extremely ugly or shocking",
+     "ev": "Old Major warns that when the animals are no longer useful, “we are slaughtered with hideous cruelty.”",
+     "frame": "Orwell uses emotional words to suggest that humans see the animals only as tools to use and then kill.",
+     "hl": "Orwell highlights how violent their deaths are with the verb “slaughtered.”",
+     "feel": "The reader is horrified because the animals’ loyal work ends in a brutal death.",
+     "real": "The reader realizes that Old Major chooses shocking words to make the animals angry enough to rebel.",
+     "pres": "Therefore, the emotive language presents Old Major as a powerful and persuasive speaker.",
+     "msg": "Through this, Orwell wants readers to realize that leaders can use strong, emotional language to stir up anger and push people to act.",
+     "effect": "Shocking words about a violent death make the reader feel horror and anger toward the humans.",
+     "id": "d03",
+     "section": "e",
+     "index": 0,
+     "named": "emotive language",
+     "hint": "Strong words chosen to make you feel something.",
+     "wrongOptions": [
+      "Simile",
+      "Listing",
+      "Irony"
+     ],
+     "altTypes": [
+      "Imagery"
+     ],
+     "modelSentence": "Old Major warns that when the animals are no longer useful, “we are slaughtered with hideous cruelty.” Here, Orwell uses emotive language through the word “hideous,” which means extremely ugly or shocking. Orwell uses emotional words to suggest that humans see the animals only as tools to use and then kill. Orwell highlights how violent their deaths are with the verb “slaughtered.” The reader is horrified because the animals’ loyal work ends in a brutal death. The reader realizes that Old Major chooses shocking words to make the animals angry enough to rebel. Therefore, the emotive language presents Old Major as a powerful and persuasive speaker. Through this, Orwell wants readers to realize that leaders can use strong, emotional language to stir up anger and push people to act.",
+     "paragraph": "Extract ¶1"
+    },
+    {
+     "type": "Repetition",
+     "quote": "No animal in England knows the meaning of happiness or leisure after he is a year old. No animal in England is free.",
+     "word": "free",
+     "mean": "not controlled or owned by anyone else",
+     "ev": "Old Major states, “No animal in England is free.”",
+     "frame": "Orwell repeats the words “No animal in England” more than once to suggest that every animal in the country suffers in the same way.",
+     "hl": "Orwell highlights what the animals have lost with the words “happiness or leisure.”",
+     "feel": "The reader is moved because the repetition sounds like a sad truth that cannot be denied.",
+     "real": "The reader realizes that Old Major is turning the animals’ private suffering into a shared cause.",
+     "pres": "Therefore, the repetition presents Old Major as a strong leader who unites the animals.",
+     "msg": "Through this, Orwell wants readers to realize that injustice affects whole groups of people, not just individuals.",
+     "effect": "Repeating “No animal in England” makes the suffering sound universal, so the animals see it as a shared problem.",
+     "id": "d04",
+     "section": "e",
+     "index": 0,
+     "named": "repetition",
+     "hint": "The same words are used again on purpose.",
+     "wrongOptions": [
+      "Simile",
+      "Symbolism",
+      "Irony"
+     ],
+     "altTypes": [],
+     "modelSentence": "Old Major states, “No animal in England is free.” Here, Orwell uses repetition through the word “free,” which means not controlled or owned by anyone else. Orwell repeats the words “No animal in England” more than once to suggest that every animal in the country suffers in the same way. Orwell highlights what the animals have lost with the words “happiness or leisure.” The reader is moved because the repetition sounds like a sad truth that cannot be denied. The reader realizes that Old Major is turning the animals’ private suffering into a shared cause. Therefore, the repetition presents Old Major as a strong leader who unites the animals. Through this, Orwell wants readers to realize that injustice affects whole groups of people, not just individuals.",
+     "paragraph": "Extract ¶1"
+    },
+    {
+     "type": "Metaphor",
+     "quote": "The life of an animal is misery and slavery",
+     "word": "slavery",
+     "mean": "the state of being owned by someone and forced to work for no pay",
+     "ev": "Old Major declares that “The life of an animal is misery and slavery.”",
+     "frame": "Orwell compares the animals’ lives to slavery to suggest that they are owned and used by humans with no freedom at all.",
+     "hl": "Orwell highlights how certain Old Major is with the words “that is the plain truth.”",
+     "feel": "The reader is shocked because the comparison makes ordinary farm life seem like a prison.",
+     "real": "The reader realizes that Old Major wants the animals to see themselves as slaves who must break free.",
+     "pres": "Therefore, the metaphor presents Old Major as a bold leader who wakes the animals up.",
+     "msg": "Through this, Orwell wants readers to realize that people who are exploited often accept it as normal until someone names it.",
+     "effect": "Calling the animals’ life “slavery” makes ordinary farm life look like a prison, so the animals want to break free.",
+     "id": "d05",
+     "section": "e",
+     "index": 0,
+     "named": "a metaphor",
+     "hint": "Something is called something it is not, without “like” or “as.”",
+     "wrongOptions": [
+      "Simile",
+      "Listing",
+      "Dialogue"
+     ],
+     "altTypes": [],
+     "modelSentence": "Old Major declares that “The life of an animal is misery and slavery.” Here, Orwell uses a metaphor through the word “slavery,” which means the state of being owned by someone and forced to work for no pay. Orwell compares the animals’ lives to slavery to suggest that they are owned and used by humans with no freedom at all. Orwell highlights how certain Old Major is with the words “that is the plain truth.” The reader is shocked because the comparison makes ordinary farm life seem like a prison. The reader realizes that Old Major wants the animals to see themselves as slaves who must break free. Therefore, the metaphor presents Old Major as a bold leader who wakes the animals up. Through this, Orwell wants readers to realize that people who are exploited often accept it as normal until someone names it.",
+     "paragraph": "Extract ¶1"
+    },
+    {
+     "type": "Juxtaposition",
+     "quote": "The soil of England is fertile, its climate is good",
+     "word": "fertile",
+     "mean": "able to produce a lot of crops",
+     "ev": "Old Major claims that “The soil of England is fertile, its climate is good.”",
+     "frame": "Orwell places the rich land of England next to the animals’ “miserable condition” to suggest that their poverty is caused by humans, not by nature.",
+     "hl": "Orwell highlights how much more is possible with the words “food in abundance.”",
+     "feel": "The reader is angry because there is enough food for everyone, yet the animals go hungry.",
+     "real": "The reader realizes that Old Major blames the humans for stealing what the animals produce.",
+     "pres": "Therefore, the juxtaposition presents Old Major as an intelligent leader who explains the real cause of their suffering.",
+     "msg": "Through this, Orwell wants readers to realize that poverty is often caused by unfair sharing of wealth, not by a lack of it.",
+     "effect": "Placing the rich land next to the animals’ misery shows that humans, not nature, cause their suffering.",
+     "id": "d06",
+     "section": "e",
+     "index": 1,
+     "named": "juxtaposition",
+     "hint": "Two different things placed side by side.",
+     "wrongOptions": [
+      "Simile",
+      "Hyperbole",
+      "Repetition"
+     ],
+     "altTypes": [],
+     "modelSentence": "Old Major claims that “The soil of England is fertile, its climate is good.” Here, Orwell uses juxtaposition through the word “fertile,” which means able to produce a lot of crops. Orwell places the rich land of England next to the animals’ “miserable condition” to suggest that their poverty is caused by humans, not by nature. Orwell highlights how much more is possible with the words “food in abundance.” The reader is angry because there is enough food for everyone, yet the animals go hungry. The reader realizes that Old Major blames the humans for stealing what the animals produce. Therefore, the juxtaposition presents Old Major as an intelligent leader who explains the real cause of their suffering. Through this, Orwell wants readers to realize that poverty is often caused by unfair sharing of wealth, not by a lack of it.",
+     "paragraph": "Extract ¶2"
+    },
+    {
+     "type": "Hyperbole",
+     "quote": "No, comrades, a thousand times no!",
+     "word": "thousand",
+     "mean": "the number 1,000; here, a very large number",
+     "ev": "Old Major cries, “No, comrades, a thousand times no!”",
+     "frame": "Orwell exaggerates Old Major’s answer to suggest how strongly he rejects the idea that suffering is natural.",
+     "hl": "Orwell highlights his unity with the animals with the word “comrades.”",
+     "feel": "The reader is stirred because the exaggeration sounds passionate and certain.",
+     "real": "The reader realizes that Old Major’s strong feelings help him persuade the animals.",
+     "pres": "Therefore, the hyperbole presents Old Major as a passionate and determined leader.",
+     "msg": "Through this, Orwell wants readers to realize that passion can make a speech very powerful, for good or for bad.",
+     "effect": "The exaggerated “a thousand times” makes Old Major sound passionate and certain, so the animals are carried along.",
+     "id": "d07",
+     "section": "e",
+     "index": 1,
+     "named": "hyperbole",
+     "hint": "A big exaggeration.",
+     "wrongOptions": [
+      "Simile",
+      "Imagery",
+      "Symbolism"
+     ],
+     "altTypes": [
+      "Repetition"
+     ],
+     "modelSentence": "Old Major cries, “No, comrades, a thousand times no!” Here, Orwell uses hyperbole through the word “thousand,” which means the number 1,000; here, a very large number. Orwell exaggerates Old Major’s answer to suggest how strongly he rejects the idea that suffering is natural. Orwell highlights his unity with the animals with the word “comrades.” The reader is stirred because the exaggeration sounds passionate and certain. The reader realizes that Old Major’s strong feelings help him persuade the animals. Therefore, the hyperbole presents Old Major as a passionate and determined leader. Through this, Orwell wants readers to realize that passion can make a speech very powerful, for good or for bad.",
+     "paragraph": "Extract ¶2"
+    },
+    {
+     "type": "Direct address",
+     "quote": "There, comrades, is the answer to all our problems.",
+     "word": "comrades",
+     "mean": "friends or equal partners who share the same goals",
+     "ev": "Old Major tells the animals, “There, comrades, is the answer to all our problems.”",
+     "frame": "Orwell shows Old Major speaking directly to the animals with the word “comrades” to suggest that he sees them all as equals fighting for the same cause.",
+     "hl": "Orwell highlights the enemy he names with the words “a single word-Man.”",
+     "feel": "The reader is inspired because the animals are treated as partners, not servants.",
+     "real": "The reader realizes that Old Major builds trust before he names the enemy.",
+     "pres": "Therefore, the direct address presents Old Major as a respected leader who unites the animals.",
+     "msg": "Through this, Orwell wants readers to realize that the language of equality can bring people together, which makes it powerful.",
+     "effect": "Calling the animals “comrades” makes them feel like equal partners, so they trust Old Major.",
+     "id": "d08",
+     "section": "e",
+     "index": 1,
+     "named": "direct address",
+     "hint": "The speaker talks straight to the listeners.",
+     "wrongOptions": [
+      "Simile",
+      "Hyperbole",
+      "Irony"
+     ],
+     "altTypes": [
+      "Inclusive language"
+     ],
+     "modelSentence": "Old Major tells the animals, “There, comrades, is the answer to all our problems.” Here, Orwell uses direct address through the word “comrades,” which means friends or equal partners who share the same goals. Orwell shows Old Major speaking directly to the animals with the word “comrades” to suggest that he sees them all as equals fighting for the same cause. Orwell highlights the enemy he names with the words “a single word-Man.” The reader is inspired because the animals are treated as partners, not servants. The reader realizes that Old Major builds trust before he names the enemy. Therefore, the direct address presents Old Major as a respected leader who unites the animals. Through this, Orwell wants readers to realize that the language of equality can bring people together, which makes it powerful.",
+     "paragraph": "Extract ¶2"
+    },
+    {
+     "type": "Repetition",
+     "quote": "He does not give milk, he does not lay eggs",
+     "word": "lord",
+     "mean": "a man with power and authority over others",
+     "ev": "Old Major claims that Man “does not give milk, he does not lay eggs.”",
+     "frame": "Orwell repeats the words “he does not” more than once to suggest that humans produce nothing useful on the farm.",
+     "hl": "Orwell highlights how unfair this is with the words “Yet he is lord of all the animals.”",
+     "feel": "The reader is outraged because the weakest creature on the farm is the one in charge.",
+     "real": "The reader realizes that Old Major wants the animals to see that Man does not deserve his power.",
+     "pres": "Therefore, the repetition presents Old Major as a clever speaker who makes the animals question their masters.",
+     "msg": "Through this, Orwell wants readers to realize that people in power often live on the work of others while doing little themselves.",
+     "effect": "Repeating “he does not” shows that Man produces nothing, so his power over the animals looks unfair.",
+     "id": "d09",
+     "section": "b",
+     "index": 0,
+     "named": "repetition",
+     "hint": "The same words are used again on purpose.",
+     "wrongOptions": [
+      "Simile",
+      "Symbolism",
+      "Imagery"
+     ],
+     "altTypes": [
+      "Listing",
+      "Juxtaposition"
+     ],
+     "modelSentence": "Old Major claims that Man “does not give milk, he does not lay eggs.” Here, Orwell uses repetition through the word “lord,” which means a man with power and authority over others. Orwell repeats the words “he does not” more than once to suggest that humans produce nothing useful on the farm. Orwell highlights how unfair this is with the words “Yet he is lord of all the animals.” The reader is outraged because the weakest creature on the farm is the one in charge. The reader realizes that Old Major wants the animals to see that Man does not deserve his power. Therefore, the repetition presents Old Major as a clever speaker who makes the animals question their masters. Through this, Orwell wants readers to realize that people in power often live on the work of others while doing little themselves.",
+     "paragraph": "Quote bank 1"
+    },
+    {
+     "type": "Rhetorical question",
+     "quote": "how many thousands of gallons of milk have you given during this last year?",
+     "word": "thousands",
+     "mean": "many groups of a thousand; a very large amount",
+     "ev": "Old Major asks the cows, “how many thousands of gallons of milk have you given during this last year?”",
+     "frame": "Orwell shows Old Major asking the cows a question to suggest that they have given a huge amount and received nothing back.",
+     "hl": "Orwell highlights where the milk really goes with the words “down the throats of our enemies.”",
+     "feel": "The reader is angry because the milk that should feed the calves is taken away.",
+     "real": "The reader realizes that Old Major turns each animal’s own loss into a reason to rebel.",
+     "pres": "Therefore, the rhetorical question presents Old Major as a persuasive leader who speaks to every animal personally.",
+     "msg": "Through this, Orwell wants readers to realize that workers are exploited when the products of their work are taken from them.",
+     "effect": "The question makes the cows count how much they have given, so they feel cheated.",
+     "id": "d10",
+     "section": "b",
+     "index": 1,
+     "named": "a rhetorical question",
+     "hint": "A question asked for effect, not for an answer.",
+     "wrongOptions": [
+      "Simile",
+      "Listing",
+      "Symbolism"
+     ],
+     "altTypes": [
+      "Direct address"
+     ],
+     "modelSentence": "Old Major asks the cows, “how many thousands of gallons of milk have you given during this last year?” Here, Orwell uses a rhetorical question through the word “thousands,” which means many groups of a thousand; a very large amount. Orwell shows Old Major asking the cows a question to suggest that they have given a huge amount and received nothing back. Orwell highlights where the milk really goes with the words “down the throats of our enemies.” The reader is angry because the milk that should feed the calves is taken away. The reader realizes that Old Major turns each animal’s own loss into a reason to rebel. Therefore, the rhetorical question presents Old Major as a persuasive leader who speaks to every animal personally. Through this, Orwell wants readers to realize that workers are exploited when the products of their work are taken from them.",
+     "paragraph": "Quote bank 2"
+    },
+    {
+     "type": "Emotive language",
+     "quote": "every one of you will scream your lives out at the block within a year",
+     "word": "block",
+     "mean": "a large piece of wood on which animals are killed",
+     "ev": "Old Major warns the young pigs that “every one of you will scream your lives out at the block within a year.”",
+     "frame": "Orwell uses emotional words to suggest that every animal, however young, faces a violent and terrifying death.",
+     "hl": "Orwell highlights that no one is safe with the words “cows, pigs, hens, sheep, everyone.”",
+     "feel": "The reader is horrified because the young pigs are told exactly how they will die.",
+     "real": "The reader realizes that Old Major uses fear to show the animals that they have nothing to lose.",
+     "pres": "Therefore, the emotive language presents Old Major as a powerful speaker who frightens the animals into action.",
+     "msg": "Through this, Orwell wants readers to realize that fear is one of the strongest tools a speaker can use to move a crowd.",
+     "effect": "The terrifying picture of the young pigs screaming makes the reader feel horror and fear.",
+     "id": "d11",
+     "section": "b",
+     "index": 2,
+     "named": "emotive language",
+     "hint": "Strong words chosen to make you feel something.",
+     "wrongOptions": [
+      "Simile",
+      "Juxtaposition",
+      "Symbolism"
+     ],
+     "altTypes": [
+      "Imagery",
+      "Direct address"
+     ],
+     "modelSentence": "Old Major warns the young pigs that “every one of you will scream your lives out at the block within a year.” Here, Orwell uses emotive language through the word “block,” which means a large piece of wood on which animals are killed. Orwell uses emotional words to suggest that every animal, however young, faces a violent and terrifying death. Orwell highlights that no one is safe with the words “cows, pigs, hens, sheep, everyone.” The reader is horrified because the young pigs are told exactly how they will die. The reader realizes that Old Major uses fear to show the animals that they have nothing to lose. Therefore, the emotive language presents Old Major as a powerful speaker who frightens the animals into action. Through this, Orwell wants readers to realize that fear is one of the strongest tools a speaker can use to move a crowd.",
+     "paragraph": "Quote bank 3"
+    },
+    {
+     "type": "Rhetorical question",
+     "quote": "What then must we do?",
+     "word": "overthrow",
+     "mean": "to remove a ruler from power by force",
+     "ev": "Old Major asks, “What then must we do?” and answers, “work night and day, body and soul, for the overthrow of the human race!”",
+     "frame": "Orwell shows Old Major asking and answering his own question to suggest that rebellion is the only possible solution.",
+     "hl": "Orwell highlights the total effort he demands with the words “body and soul.”",
+     "feel": "The reader is excited because the speech builds up to a clear call for action.",
+     "real": "The reader realizes that Old Major has planned his speech to end with one powerful word: “Rebellion!”",
+     "pres": "Therefore, the rhetorical question presents Old Major as an inspiring revolutionary leader.",
+     "msg": "Through this, Orwell wants readers to realize that revolutions often begin with inspiring words and big promises.",
+     "effect": "Asking and then answering the question makes rebellion sound like the only solution.",
+     "id": "d12",
+     "section": "b",
+     "index": 3,
+     "named": "a rhetorical question",
+     "hint": "A question asked for effect, not for an answer.",
+     "wrongOptions": [
+      "Simile",
+      "Imagery",
+      "Irony"
+     ],
+     "altTypes": [],
+     "modelSentence": "Old Major asks, “What then must we do?” and answers, “work night and day, body and soul, for the overthrow of the human race!” Here, Orwell uses a rhetorical question through the word “overthrow,” which means to remove a ruler from power by force. Orwell shows Old Major asking and answering his own question to suggest that rebellion is the only possible solution. Orwell highlights the total effort he demands with the words “body and soul.” The reader is excited because the speech builds up to a clear call for action. The reader realizes that Old Major has planned his speech to end with one powerful word: “Rebellion!” Therefore, the rhetorical question presents Old Major as an inspiring revolutionary leader. Through this, Orwell wants readers to realize that revolutions often begin with inspiring words and big promises.",
+     "paragraph": "Quote bank 4"
+    },
+    {
+     "type": "Juxtaposition",
+     "quote": "All men are enemies. All animals are comrades.",
+     "word": "enemies",
+     "mean": "people who hate or fight against you",
+     "ev": "Old Major states, “All men are enemies. All animals are comrades.”",
+     "frame": "Orwell places “men” next to “animals” and “enemies” next to “comrades” to suggest that the world is divided into two simple sides.",
+     "hl": "Orwell highlights how simple and easy to remember the rule is with the repeated word “All.”",
+     "feel": "The reader is uneasy because the rule is clear but leaves no room for differences between individuals.",
+     "real": "The reader realizes that this simple idea will later be easy for the pigs to twist.",
+     "pres": "Therefore, the juxtaposition presents Old Major as a leader with a clear but simple vision.",
+     "msg": "Through this, Orwell wants readers to realize that dividing the world into “us” and “them” is powerful but dangerous.",
+     "effect": "Two opposite groups side by side make the world seem simple: animals good, humans bad.",
+     "id": "d13",
+     "section": "b",
+     "index": 4,
+     "named": "juxtaposition",
+     "hint": "Two different things placed side by side.",
+     "wrongOptions": [
+      "Simile",
+      "Imagery",
+      "Hyperbole"
+     ],
+     "altTypes": [
+      "Repetition"
+     ],
+     "modelSentence": "Old Major states, “All men are enemies. All animals are comrades.” Here, Orwell uses juxtaposition through the word “enemies,” which means people who hate or fight against you. Orwell places “men” next to “animals” and “enemies” next to “comrades” to suggest that the world is divided into two simple sides. Orwell highlights how simple and easy to remember the rule is with the repeated word “All.” The reader is uneasy because the rule is clear but leaves no room for differences between individuals. The reader realizes that this simple idea will later be easy for the pigs to twist. Therefore, the juxtaposition presents Old Major as a leader with a clear but simple vision. Through this, Orwell wants readers to realize that dividing the world into “us” and “them” is powerful but dangerous.",
+     "paragraph": "Quote bank 5"
+    },
+    {
+     "type": "Inclusive language",
+     "quote": "Weak or strong, clever or simple, we are all brothers.",
+     "word": "brothers",
+     "mean": "boys or men with the same parents; here, equal members of one family",
+     "ev": "Old Major insists, “Weak or strong, clever or simple, we are all brothers.”",
+     "frame": "Orwell shows Old Major using the word “we” to suggest that every animal is equal and belongs to one family.",
+     "hl": "Orwell highlights his warning against cruel leaders with the word “tyrannise.”",
+     "feel": "The reader is hopeful because Old Major’s dream sounds fair and kind.",
+     "real": "The reader realizes that the pigs will later break this rule, which makes the dream tragic.",
+     "pres": "Therefore, the inclusive language presents Old Major as a fair-minded leader who believes in equality.",
+     "msg": "Through this, Orwell wants readers to realize that a fair dream can be betrayed by the very people who claim to follow it.",
+     "effect": "“We are all brothers” includes every animal, so the reader feels hopeful about equality.",
+     "id": "d14",
+     "section": "b",
+     "index": 5,
+     "named": "inclusive language",
+     "hint": "“We,” “our” or “brothers” include everyone.",
+     "wrongOptions": [
+      "Simile",
+      "Imagery",
+      "Hyperbole"
+     ],
+     "altTypes": [
+      "Juxtaposition",
+      "Irony"
+     ],
+     "modelSentence": "Old Major insists, “Weak or strong, clever or simple, we are all brothers.” Here, Orwell uses inclusive language through the word “brothers,” which means boys or men with the same parents; here, equal members of one family. Orwell shows Old Major using the word “we” to suggest that every animal is equal and belongs to one family. Orwell highlights his warning against cruel leaders with the word “tyrannise.” The reader is hopeful because Old Major’s dream sounds fair and kind. The reader realizes that the pigs will later break this rule, which makes the dream tragic. Therefore, the inclusive language presents Old Major as a fair-minded leader who believes in equality. Through this, Orwell wants readers to realize that a fair dream can be betrayed by the very people who claim to follow it.",
+     "paragraph": "Quote bank 6"
+    }
+   ],
+   "question": "How does Orwell use literary techniques to present the character of Old Major in the given extract?"
+  },
+  {
+   "id": "mollie",
+   "name": "Mollie",
+   "ref": "Chapter V",
+   "extract": [
+    "As winter drew on, Mollie became more and more troublesome. She was late for work every morning and excused herself by saying that she had overslept, and she complained of mysterious pains, although her appetite was excellent. On every kind of pretext she would run away from work and go to the drinking pool, where she would stand foolishly gazing at her own reflection in the water.",
+    "But there were also rumours of something more serious. One day, as Mollie strolled blithely into the yard, flirting her long tail and chewing at a stalk of hay, Clover took her aside. \"Mollie,\" she said, \"I have something very serious to say to you. This morning I saw you looking over the hedge that divides Animal Farm from Foxwood. One of Mr. Pilkington's men was standing on the other side of the hedge. And-I was a long way away, but I am almost certain I saw this-he was talking to you and you were allowing him to stroke your nose. What does that mean, Mollie?\"",
+    "“He didn't! I wasn't! It isn't true!\" cried Mollie, beginning to prance about and paw the ground.",
+    "“Mollie! Look me in the face. Do you give me your word of honour that that man was not stroking your nose?\"",
+    "“It isn't true!\" repeated Mollie, but she could not look Clover in the face, and the next moment she took to her heels and galloped away into the field.",
+    "A thought struck Clover. Without saying anything to the others, she went to Mollie's stall and turned over the straw with her hoof. Hidden under the straw was a little pile of lump sugar and several bunches of ribbon of different colours."
+   ],
+   "bank": [
+    "Mollie, the foolish, pretty white mare who drew Mr. Jones's trap, came mincing daintily in, chewing at a lump of sugar.",
+    "\"Will there still be sugar after the Rebellion?\"",
+    "She had taken a piece of blue ribbon from Mrs. Jones's dressing-table, and was holding it against her shoulder and admiring herself in the glass in a very foolish manner.",
+    "Mollie, it was true, was not good at getting up in the mornings, and had a way of leaving work early on the ground that there was a stone in her hoof.",
+    "In the end, however, she was found hiding in her stall with her head buried among the hay in the manger. She had taken to flight as soon as the gun went off.",
+    "Her coat was newly clipped and she wore a scarlet ribbon round her forelock. She appeared to be enjoying herself, so the pigeons said."
+   ],
+   "bankRefs": [
+    "Chapter I",
+    "Chapter II",
+    "Chapter II",
+    "Chapter III",
+    "Chapter IV",
+    "Chapter V"
+   ],
+   "topic1": "In the extract, Orwell presents Mollie as a vain and selfish character who cares more about comfort than about the Rebellion, through the use of {d1} and {d2}.",
+   "topic2": "Elsewhere in the novel, Orwell also presents Mollie as a shallow animal who never truly believes in Animalism, through the use of {d1} and {d2}.",
+   "pair1": [
+    1,
+    3
+   ],
+   "pair2": [
+    1,
+    5
+   ],
+   "devices": [
+    {
+     "type": "Juxtaposition",
+     "quote": "she complained of mysterious pains, although her appetite was excellent",
+     "word": "mysterious",
+     "mean": "strange and difficult to explain",
+     "ev": "Orwell writes that Mollie “complained of mysterious pains, although her appetite was excellent.”",
+     "frame": "Orwell places her “mysterious pains” next to her excellent appetite to suggest that she is pretending to be ill to avoid work.",
+     "hl": "Orwell highlights how often she makes excuses with the words “On every kind of pretext.”",
+     "feel": "The reader is amused but disapproving because her excuses are so obviously false.",
+     "real": "The reader realizes that Mollie only cares about her own comfort, not the shared work of the farm.",
+     "pres": "Therefore, the juxtaposition presents Mollie as lazy and dishonest.",
+     "msg": "Through this, Orwell wants readers to realize that some people only support a cause when it is easy for them.",
+     "effect": "Placing her “pains” next to her excellent appetite shows that her illness is fake.",
+     "id": "d15",
+     "section": "e",
+     "index": 0,
+     "named": "juxtaposition",
+     "hint": "Two different things placed side by side.",
+     "wrongOptions": [
+      "Simile",
+      "Repetition",
+      "Symbolism"
+     ],
+     "altTypes": [
+      "Irony"
+     ],
+     "modelSentence": "Orwell writes that Mollie “complained of mysterious pains, although her appetite was excellent.” Here, Orwell uses juxtaposition through the word “mysterious,” which means strange and difficult to explain. Orwell places her “mysterious pains” next to her excellent appetite to suggest that she is pretending to be ill to avoid work. Orwell highlights how often she makes excuses with the words “On every kind of pretext.” The reader is amused but disapproving because her excuses are so obviously false. The reader realizes that Mollie only cares about her own comfort, not the shared work of the farm. Therefore, the juxtaposition presents Mollie as lazy and dishonest. Through this, Orwell wants readers to realize that some people only support a cause when it is easy for them.",
+     "paragraph": "Extract ¶1"
+    },
+    {
+     "type": "Imagery",
+     "quote": "stand foolishly gazing at her own reflection in the water",
+     "word": "reflection",
+     "mean": "the picture of yourself that you see in a mirror or in water",
+     "ev": "Orwell describes Mollie going to “stand foolishly gazing at her own reflection in the water.”",
+     "frame": "Orwell gives a detailed description of Mollie staring at herself to suggest that she is vain and only interested in her looks.",
+     "hl": "Orwell highlights his judgment of her with the adverb “foolishly.”",
+     "feel": "The reader is critical because she admires herself while the others work.",
+     "real": "The reader realizes that Mollie’s vanity makes her useless to the Rebellion.",
+     "pres": "Therefore, the imagery presents Mollie as vain and self-centered.",
+     "msg": "Through this, Orwell wants readers to realize that people who care only about themselves will not fight for a shared cause.",
+     "effect": "The picture of Mollie staring at herself in the water shows her vanity.",
+     "id": "d16",
+     "section": "e",
+     "index": 0,
+     "named": "imagery",
+     "hint": "Words that help you see the scene.",
+     "wrongOptions": [
+      "Simile",
+      "Listing",
+      "Hyperbole"
+     ],
+     "altTypes": [
+      "Symbolism"
+     ],
+     "modelSentence": "Orwell describes Mollie going to “stand foolishly gazing at her own reflection in the water.” Here, Orwell uses imagery through the word “reflection,” which means the picture of yourself that you see in a mirror or in water. Orwell gives a detailed description of Mollie staring at herself to suggest that she is vain and only interested in her looks. Orwell highlights his judgment of her with the adverb “foolishly.” The reader is critical because she admires herself while the others work. The reader realizes that Mollie’s vanity makes her useless to the Rebellion. Therefore, the imagery presents Mollie as vain and self-centered. Through this, Orwell wants readers to realize that people who care only about themselves will not fight for a shared cause.",
+     "paragraph": "Extract ¶1"
+    },
+    {
+     "type": "Dialogue",
+     "quote": "He didn't! I wasn't! It isn't true!",
+     "word": "true",
+     "mean": "correct; matching the facts",
+     "ev": "Mollie cries, “He didn't! I wasn't! It isn't true!”",
+     "frame": "Orwell shows Mollie saying three short denials to suggest that she is panicking because she is guilty.",
+     "hl": "Orwell highlights her guilt because “she could not look Clover in the face.”",
+     "feel": "The reader is suspicious because her answers are too quick and too loud to be honest.",
+     "real": "The reader realizes that Mollie is lying to hide her secret meetings with the humans.",
+     "pres": "Therefore, the dialogue presents Mollie as dishonest and guilty.",
+     "msg": "Through this, Orwell wants readers to realize that people who betray a cause often deny it, even when the truth is clear.",
+     "effect": "Her three short, panicked denials make her sound guilty.",
+     "id": "d17",
+     "section": "e",
+     "index": 2,
+     "named": "dialogue",
+     "hint": "A character’s own spoken words show who they are.",
+     "wrongOptions": [
+      "Simile",
+      "Metaphor",
+      "Symbolism"
+     ],
+     "altTypes": [
+      "Repetition"
+     ],
+     "modelSentence": "Mollie cries, “He didn't! I wasn't! It isn't true!” Here, Orwell uses dialogue through the word “true,” which means correct; matching the facts. Orwell shows Mollie saying three short denials to suggest that she is panicking because she is guilty. Orwell highlights her guilt because “she could not look Clover in the face.” The reader is suspicious because her answers are too quick and too loud to be honest. The reader realizes that Mollie is lying to hide her secret meetings with the humans. Therefore, the dialogue presents Mollie as dishonest and guilty. Through this, Orwell wants readers to realize that people who betray a cause often deny it, even when the truth is clear.",
+     "paragraph": "Extract ¶3"
+    },
+    {
+     "type": "Symbolism",
+     "quote": "a little pile of lump sugar and several bunches of ribbon of different colours",
+     "word": "ribbon",
+     "mean": "a long, narrow strip of cloth used for decoration",
+     "ev": "Orwell reveals that under Mollie’s straw there was “a little pile of lump sugar and several bunches of ribbon.”",
+     "frame": "Orwell uses the sugar and ribbons as a symbol of the comfortable life with humans to suggest that Mollie never gave up the luxuries of slavery.",
+     "hl": "Orwell highlights that she hid them on purpose with the word “Hidden.”",
+     "feel": "The reader is disappointed because Mollie has secretly kept the things the Rebellion rejected.",
+     "real": "The reader realizes that Mollie values small luxuries more than freedom.",
+     "pres": "Therefore, the symbolism presents Mollie as selfish and disloyal.",
+     "msg": "Through this, Orwell wants readers to realize that some people will give up freedom for comfort and small rewards.",
+     "effect": "The hidden sugar and ribbons stand for the human comforts Mollie secretly prefers to freedom.",
+     "id": "d18",
+     "section": "e",
+     "index": 5,
+     "named": "symbolism",
+     "hint": "An object that stands for a bigger idea.",
+     "wrongOptions": [
+      "Simile",
+      "Hyperbole",
+      "Repetition"
+     ],
+     "altTypes": [
+      "Imagery"
+     ],
+     "modelSentence": "Orwell reveals that under Mollie’s straw there was “a little pile of lump sugar and several bunches of ribbon.” Here, Orwell uses symbolism through the word “ribbon,” which means a long, narrow strip of cloth used for decoration. Orwell uses the sugar and ribbons as a symbol of the comfortable life with humans to suggest that Mollie never gave up the luxuries of slavery. Orwell highlights that she hid them on purpose with the word “Hidden.” The reader is disappointed because Mollie has secretly kept the things the Rebellion rejected. The reader realizes that Mollie values small luxuries more than freedom. Therefore, the symbolism presents Mollie as selfish and disloyal. Through this, Orwell wants readers to realize that some people will give up freedom for comfort and small rewards.",
+     "paragraph": "Extract ¶6"
+    },
+    {
+     "type": "Imagery",
+     "quote": "came mincing daintily in, chewing at a lump of sugar",
+     "word": "mincing",
+     "mean": "walking with short, delicate steps in a fussy way",
+     "ev": "Orwell introduces Mollie as “the foolish, pretty white mare” who “came mincing daintily in, chewing at a lump of sugar.”",
+     "frame": "Orwell gives a detailed description of Mollie’s movements to suggest that she is delicate, spoiled and more interested in treats than in Old Major’s message.",
+     "hl": "Orwell highlights his opinion of her with the adjective “foolish.”",
+     "feel": "The reader is unimpressed because she arrives at a serious meeting eating sugar.",
+     "real": "The reader realizes from her first appearance that Mollie will not be a loyal rebel.",
+     "pres": "Therefore, the imagery presents Mollie as vain and spoiled.",
+     "msg": "Through this, Orwell wants readers to realize that people who enjoy privileges under an unfair system often do not want it to change.",
+     "effect": "Her dainty walk and lump of sugar show a spoiled animal who cares about treats.",
+     "id": "d19",
+     "section": "b",
+     "index": 0,
+     "named": "imagery",
+     "hint": "Words that help you see the scene.",
+     "wrongOptions": [
+      "Simile",
+      "Repetition",
+      "Irony"
+     ],
+     "altTypes": [],
+     "modelSentence": "Orwell introduces Mollie as “the foolish, pretty white mare” who “came mincing daintily in, chewing at a lump of sugar.” Here, Orwell uses imagery through the word “mincing,” which means walking with short, delicate steps in a fussy way. Orwell gives a detailed description of Mollie’s movements to suggest that she is delicate, spoiled and more interested in treats than in Old Major’s message. Orwell highlights his opinion of her with the adjective “foolish.” The reader is unimpressed because she arrives at a serious meeting eating sugar. The reader realizes from her first appearance that Mollie will not be a loyal rebel. Therefore, the imagery presents Mollie as vain and spoiled. Through this, Orwell wants readers to realize that people who enjoy privileges under an unfair system often do not want it to change.",
+     "paragraph": "Quote bank 1"
+    },
+    {
+     "type": "Dialogue",
+     "quote": "Will there still be sugar after the Rebellion?",
+     "word": "sugar",
+     "mean": "a sweet food; here, a small luxury",
+     "ev": "Mollie’s very first question to Snowball is, “Will there still be sugar after the Rebellion?”",
+     "frame": "Orwell shows Mollie asking about sugar to suggest that she only thinks about her own pleasure, not about freedom.",
+     "hl": "Orwell highlights how small her concern is because she asks it about “the Rebellion,” the biggest event in the animals’ lives.",
+     "feel": "The reader is amused because her question is so selfish and childish.",
+     "real": "The reader realizes that Mollie does not understand what the Rebellion is for.",
+     "pres": "Therefore, the dialogue presents Mollie as shallow and selfish.",
+     "msg": "Through this, Orwell wants readers to realize that some people judge a revolution only by what it gives them personally.",
+     "effect": "Her own question shows that she cares about sugar, not freedom.",
+     "id": "d20",
+     "section": "b",
+     "index": 1,
+     "named": "dialogue",
+     "hint": "A character’s own spoken words show who they are.",
+     "wrongOptions": [
+      "Simile",
+      "Hyperbole",
+      "Repetition"
+     ],
+     "altTypes": [
+      "Symbolism"
+     ],
+     "modelSentence": "Mollie’s very first question to Snowball is, “Will there still be sugar after the Rebellion?” Here, Orwell uses dialogue through the word “sugar,” which means a sweet food; here, a small luxury. Orwell shows Mollie asking about sugar to suggest that she only thinks about her own pleasure, not about freedom. Orwell highlights how small her concern is because she asks it about “the Rebellion,” the biggest event in the animals’ lives. The reader is amused because her question is so selfish and childish. The reader realizes that Mollie does not understand what the Rebellion is for. Therefore, the dialogue presents Mollie as shallow and selfish. Through this, Orwell wants readers to realize that some people judge a revolution only by what it gives them personally.",
+     "paragraph": "Quote bank 2"
+    },
+    {
+     "type": "Symbolism",
+     "quote": "holding it against her shoulder and admiring herself in the glass",
+     "word": "admiring",
+     "mean": "looking at something with pleasure and approval",
+     "ev": "Orwell describes Mollie with Mrs. Jones’s blue ribbon, “holding it against her shoulder and admiring herself in the glass.”",
+     "frame": "Orwell uses the blue ribbon as a symbol of human luxury to suggest that Mollie is attracted to the life of the humans she should reject.",
+     "hl": "Orwell highlights his criticism with the words “in a very foolish manner.”",
+     "feel": "The reader is disapproving because she admires herself in the house of the man who enslaved them.",
+     "real": "The reader realizes that Mollie is already being pulled back toward human comforts.",
+     "pres": "Therefore, the symbolism presents Mollie as vain and easily tempted.",
+     "msg": "Through this, Orwell wants readers to realize that the love of luxury can make people forget their ideals.",
+     "effect": "The ribbon stands for the human luxury that tempts Mollie.",
+     "id": "d21",
+     "section": "b",
+     "index": 2,
+     "named": "symbolism",
+     "hint": "An object that stands for a bigger idea.",
+     "wrongOptions": [
+      "Simile",
+      "Repetition",
+      "Hyperbole"
+     ],
+     "altTypes": [
+      "Imagery"
+     ],
+     "modelSentence": "Orwell describes Mollie with Mrs. Jones’s blue ribbon, “holding it against her shoulder and admiring herself in the glass.” Here, Orwell uses symbolism through the word “admiring,” which means looking at something with pleasure and approval. Orwell uses the blue ribbon as a symbol of human luxury to suggest that Mollie is attracted to the life of the humans she should reject. Orwell highlights his criticism with the words “in a very foolish manner.” The reader is disapproving because she admires herself in the house of the man who enslaved them. The reader realizes that Mollie is already being pulled back toward human comforts. Therefore, the symbolism presents Mollie as vain and easily tempted. Through this, Orwell wants readers to realize that the love of luxury can make people forget their ideals.",
+     "paragraph": "Quote bank 3"
+    },
+    {
+     "type": "Irony",
+     "quote": "had a way of leaving work early on the ground that there was a stone in her hoof",
+     "word": "ground",
+     "mean": "a reason or excuse for doing something",
+     "ev": "Orwell writes that Mollie “had a way of leaving work early on the ground that there was a stone in her hoof.”",
+     "frame": "Orwell creates irony when he seems to excuse Mollie while really showing that the “stone in her hoof” is a fake reason, to suggest that she avoids work whenever she can.",
+     "hl": "Orwell highlights her laziness with the gentle words “was not good at getting up in the mornings.”",
+     "feel": "The reader is amused because the narrator’s polite tone makes her laziness even clearer.",
+     "real": "The reader realizes that Mollie never shares the hard work the other animals do.",
+     "pres": "Therefore, the irony presents Mollie as lazy and unreliable.",
+     "msg": "Through this, Orwell wants readers to realize that a community suffers when some members enjoy its benefits but avoid its work.",
+     "effect": "The narrator seems to excuse her, but the fake “stone in her hoof” shows her laziness.",
+     "id": "d22",
+     "section": "b",
+     "index": 3,
+     "named": "irony",
+     "hint": "What is said or believed is the opposite of the truth.",
+     "wrongOptions": [
+      "Simile",
+      "Repetition",
+      "Listing"
+     ],
+     "altTypes": [],
+     "modelSentence": "Orwell writes that Mollie “had a way of leaving work early on the ground that there was a stone in her hoof.” Here, Orwell uses irony through the word “ground,” which means a reason or excuse for doing something. Orwell creates irony when he seems to excuse Mollie while really showing that the “stone in her hoof” is a fake reason, to suggest that she avoids work whenever she can. Orwell highlights her laziness with the gentle words “was not good at getting up in the mornings.” The reader is amused because the narrator’s polite tone makes her laziness even clearer. The reader realizes that Mollie never shares the hard work the other animals do. Therefore, the irony presents Mollie as lazy and unreliable. Through this, Orwell wants readers to realize that a community suffers when some members enjoy its benefits but avoid its work.",
+     "paragraph": "Quote bank 4"
+    },
+    {
+     "type": "Imagery",
+     "quote": "she was found hiding in her stall with her head buried among the hay in the manger",
+     "word": "hiding",
+     "mean": "staying out of sight so that no one can find you",
+     "ev": "After the battle, Mollie “was found hiding in her stall with her head buried among the hay.”",
+     "frame": "Orwell gives a detailed description of Mollie hiding to suggest that she is a coward who will not fight for the farm.",
+     "hl": "Orwell highlights how quickly she ran with the words “as soon as the gun went off.”",
+     "feel": "The reader is disappointed because the other animals risked their lives while Mollie hid.",
+     "real": "The reader realizes that Mollie only thinks of her own safety.",
+     "pres": "Therefore, the imagery presents Mollie as cowardly and selfish.",
+     "msg": "Through this, Orwell wants readers to realize that freedom has to be defended, and that some people will always leave the danger to others.",
+     "effect": "The picture of Mollie with her head buried in the hay shows her cowardice.",
+     "id": "d23",
+     "section": "b",
+     "index": 4,
+     "named": "imagery",
+     "hint": "Words that help you see the scene.",
+     "wrongOptions": [
+      "Simile",
+      "Repetition",
+      "Hyperbole"
+     ],
+     "altTypes": [],
+     "modelSentence": "After the battle, Mollie “was found hiding in her stall with her head buried among the hay.” Here, Orwell uses imagery through the word “hiding,” which means staying out of sight so that no one can find you. Orwell gives a detailed description of Mollie hiding to suggest that she is a coward who will not fight for the farm. Orwell highlights how quickly she ran with the words “as soon as the gun went off.” The reader is disappointed because the other animals risked their lives while Mollie hid. The reader realizes that Mollie only thinks of her own safety. Therefore, the imagery presents Mollie as cowardly and selfish. Through this, Orwell wants readers to realize that freedom has to be defended, and that some people will always leave the danger to others.",
+     "paragraph": "Quote bank 5"
+    },
+    {
+     "type": "Symbolism",
+     "quote": "she wore a scarlet ribbon round her forelock",
+     "word": "scarlet",
+     "mean": "bright red",
+     "ev": "The pigeons report that “she wore a scarlet ribbon round her forelock.”",
+     "frame": "Orwell uses the scarlet ribbon as a symbol of the human world to suggest that Mollie has chosen comfort and decoration over freedom.",
+     "hl": "Orwell highlights her choice with the words “She appeared to be enjoying herself.”",
+     "feel": "The reader is saddened because Mollie seems happy to work for humans again.",
+     "real": "The reader realizes that Mollie has fully returned to the life of slavery that the Rebellion fought against.",
+     "pres": "Therefore, the symbolism presents Mollie as a traitor to the Rebellion.",
+     "msg": "Through this, Orwell wants readers to realize that some people will happily give up freedom in exchange for comfort and attention.",
+     "effect": "The scarlet ribbon stands for the human comforts Mollie chose over freedom.",
+     "id": "d24",
+     "section": "b",
+     "index": 5,
+     "named": "symbolism",
+     "hint": "An object that stands for a bigger idea.",
+     "wrongOptions": [
+      "Simile",
+      "Repetition",
+      "Hyperbole"
+     ],
+     "altTypes": [
+      "Imagery",
+      "Irony"
+     ],
+     "modelSentence": "The pigeons report that “she wore a scarlet ribbon round her forelock.” Here, Orwell uses symbolism through the word “scarlet,” which means bright red. Orwell uses the scarlet ribbon as a symbol of the human world to suggest that Mollie has chosen comfort and decoration over freedom. Orwell highlights her choice with the words “She appeared to be enjoying herself.” The reader is saddened because Mollie seems happy to work for humans again. The reader realizes that Mollie has fully returned to the life of slavery that the Rebellion fought against. Therefore, the symbolism presents Mollie as a traitor to the Rebellion. Through this, Orwell wants readers to realize that some people will happily give up freedom in exchange for comfort and attention.",
+     "paragraph": "Quote bank 6"
+    }
+   ],
+   "question": "How does Orwell use literary techniques to present the character of Mollie in the given extract?"
+  },
+  {
+   "id": "snowball",
+   "name": "Snowball",
+   "ref": "Chapter IV",
+   "extract": [
+    "Snowball, who had studied an old book of Julius Caesar's campaigns which he had found in the farmhouse, was in charge of the defensive operations. He gave his orders quickly, and in a couple of minutes every animal was at his post. As the human beings approached the farm buildings, Snowball launched his first attack. All the pigeons, to the number of thirty-five, flew to and fro over the men's heads and muted upon them from mid-air; and while the men were dealing with this, the geese, who had been hiding behind the hedge, rushed out and pecked viciously at the calves of their legs. However, this was only a light skirmishing manoeuvre, intended to create a little disorder, and the men easily drove the geese off with their sticks. Snowball now launched his second line of attack. Muriel, Benjamin, and all the sheep, with Snowball at the head of them, rushed forward and prodded and butted the men from every side, while Benjamin turned around and lashed at them with his small hoofs. But once again the men, with their sticks and their hobnailed boots, were too strong for them; and suddenly, at a squeal from Snowball, which was the signal for retreat, all the animals turned and fled through the gateway into the yard.",
+    "The men gave a shout of triumph. They saw, as they imagined, their enemies in flight, and they rushed after them in disorder. This was just what Snowball had intended. As soon as they were well inside the yard, the three horses, the three cows, and the rest of the pigs, who had been lying in ambush in the cowshed, suddenly emerged in their rear, cutting them off. Snowball now gave the signal for the charge. He himself dashed straight for Jones. Jones saw him coming, raised his gun and fired. The pellets scored bloody streaks along Snowball's back, and a sheep dropped dead. Without halting for an instant, Snowball flung his fifteen stone against Jones's legs. Jones was hurled into a pile of dung and his gun flew out of his hands."
+   ],
+   "bank": [
+    "Snowball was a more vivacious pig than Napoleon, quicker in speech and more inventive, but was not considered to have the same depth of character.",
+    "He formed the Egg Production Committee for the hens, the Clean Tails League for the cows, the Wild Comrades' Re-education Committee (the object of this was to tame the rats and rabbits), the Whiter Wool Movement for the sheep, and various others, besides instituting classes in reading and writing.",
+    "\"No sentimentality, comrade!\" cried Snowball from whose wounds the blood was still dripping. \"War is war. The only good human being is a dead one.\"",
+    "In glowing sentences he painted a picture of Animal Farm as it might be when sordid labour was lifted from the animals' backs.",
+    "He was running as only a pig can run, but the dogs were close on his heels.",
+    "Whenever anything went wrong it became usual to attribute it to Snowball. If a window was broken or a drain was blocked up, someone was certain to say that Snowball had come in the night and done it, and when the key of the store-shed was lost, the whole farm was convinced that Snowball had thrown it down the well."
+   ],
+   "bankRefs": [
+    "Chapter II",
+    "Chapter III",
+    "Chapter IV",
+    "Chapter V",
+    "Chapter V",
+    "Chapter VII"
+   ],
+   "topic1": "In the extract, Orwell presents Snowball as a brave and intelligent leader who protects the farm, through the use of {d1} and {d2}.",
+   "topic2": "Elsewhere in the novel, Orwell also presents Snowball as a gifted but idealistic leader who is driven out and then blamed for everything, through the use of {d1} and {d2}.",
+   "pair1": [
+    0,
+    3
+   ],
+   "pair2": [
+    3,
+    5
+   ],
+   "devices": [
+    {
+     "type": "Allusion",
+     "quote": "studied an old book of Julius Caesar's campaigns",
+     "word": "campaigns",
+     "mean": "a series of planned military actions in a war",
+     "ev": "Orwell writes that Snowball “had studied an old book of Julius Caesar's campaigns.”",
+     "frame": "Orwell refers to the famous Roman general Julius Caesar to suggest that Snowball is clever, well-read and a skilled military planner.",
+     "hl": "Orwell highlights his leadership with the words “was in charge of the defensive operations.”",
+     "feel": "The reader is impressed because Snowball has prepared carefully for the battle.",
+     "real": "The reader realizes that Snowball uses knowledge, not just force, to protect the farm.",
+     "pres": "Therefore, the allusion presents Snowball as an intelligent and responsible leader.",
+     "msg": "Through this, Orwell wants readers to realize that education and planning are powerful tools for defending freedom.",
+     "effect": "The reference to Julius Caesar shows that Snowball is clever and has prepared like a real general.",
+     "id": "d25",
+     "section": "e",
+     "index": 0,
+     "named": "an allusion",
+     "hint": "A reference to a famous real person, event or book.",
+     "wrongOptions": [
+      "Simile",
+      "Hyperbole",
+      "Repetition"
+     ],
+     "altTypes": [],
+     "modelSentence": "Orwell writes that Snowball “had studied an old book of Julius Caesar's campaigns.” Here, Orwell uses an allusion through the word “campaigns,” which means a series of planned military actions in a war. Orwell refers to the famous Roman general Julius Caesar to suggest that Snowball is clever, well-read and a skilled military planner. Orwell highlights his leadership with the words “was in charge of the defensive operations.” The reader is impressed because Snowball has prepared carefully for the battle. The reader realizes that Snowball uses knowledge, not just force, to protect the farm. Therefore, the allusion presents Snowball as an intelligent and responsible leader. Through this, Orwell wants readers to realize that education and planning are powerful tools for defending freedom.",
+     "paragraph": "Extract ¶1"
+    },
+    {
+     "type": "Repetition",
+     "quote": "Snowball now launched his second line of attack",
+     "word": "launched",
+     "mean": "started something, such as an attack, with force",
+     "ev": "Orwell writes that “Snowball now launched his second line of attack.”",
+     "frame": "Orwell repeats the words “Snowball now” more than once to suggest that he is in control of every stage of the battle.",
+     "hl": "Orwell highlights his speed and authority with the words “He gave his orders quickly.”",
+     "feel": "The reader is confident because the battle is clearly following Snowball’s plan.",
+     "real": "The reader realizes that Snowball is a natural commander whom the animals trust.",
+     "pres": "Therefore, the repetition presents Snowball as a confident and organized leader.",
+     "msg": "Through this, Orwell wants readers to realize that good leaders earn trust through clear action, not through fear.",
+     "effect": "Repeating “Snowball now” at each stage shows that he controls the whole battle.",
+     "id": "d26",
+     "section": "e",
+     "index": 0,
+     "named": "repetition",
+     "hint": "The same words are used again on purpose.",
+     "wrongOptions": [
+      "Simile",
+      "Symbolism",
+      "Emotive language"
+     ],
+     "altTypes": [],
+     "modelSentence": "Orwell writes that “Snowball now launched his second line of attack.” Here, Orwell uses repetition through the word “launched,” which means started something, such as an attack, with force. Orwell repeats the words “Snowball now” more than once to suggest that he is in control of every stage of the battle. Orwell highlights his speed and authority with the words “He gave his orders quickly.” The reader is confident because the battle is clearly following Snowball’s plan. The reader realizes that Snowball is a natural commander whom the animals trust. Therefore, the repetition presents Snowball as a confident and organized leader. Through this, Orwell wants readers to realize that good leaders earn trust through clear action, not through fear.",
+     "paragraph": "Extract ¶1"
+    },
+    {
+     "type": "Irony",
+     "quote": "They saw, as they imagined, their enemies in flight",
+     "word": "imagined",
+     "mean": "believed something that was not real",
+     "ev": "Orwell writes that the men “saw, as they imagined, their enemies in flight.”",
+     "frame": "Orwell creates irony when the men think they are winning but are really walking into Snowball’s trap, to suggest that Snowball is smarter than the humans.",
+     "hl": "Orwell highlights his cleverness with the words “This was just what Snowball had intended.”",
+     "feel": "The reader is excited because we know the trap is about to close.",
+     "real": "The reader realizes that Snowball has outthought the humans who once ruled them.",
+     "pres": "Therefore, the irony presents Snowball as a clever and skillful planner.",
+     "msg": "Through this, Orwell wants readers to realize that intelligence and courage can defeat those who seem more powerful.",
+     "effect": "The men think they are winning, but we know they are walking into Snowball’s trap.",
+     "id": "d27",
+     "section": "e",
+     "index": 1,
+     "named": "irony",
+     "hint": "What is said or believed is the opposite of the truth.",
+     "wrongOptions": [
+      "Simile",
+      "Repetition",
+      "Listing"
+     ],
+     "altTypes": [],
+     "modelSentence": "Orwell writes that the men “saw, as they imagined, their enemies in flight.” Here, Orwell uses irony through the word “imagined,” which means believed something that was not real. Orwell creates irony when the men think they are winning but are really walking into Snowball’s trap, to suggest that Snowball is smarter than the humans. Orwell highlights his cleverness with the words “This was just what Snowball had intended.” The reader is excited because we know the trap is about to close. The reader realizes that Snowball has outthought the humans who once ruled them. Therefore, the irony presents Snowball as a clever and skillful planner. Through this, Orwell wants readers to realize that intelligence and courage can defeat those who seem more powerful.",
+     "paragraph": "Extract ¶2"
+    },
+    {
+     "type": "Imagery",
+     "quote": "The pellets scored bloody streaks along Snowball's back",
+     "word": "bloody",
+     "mean": "covered with blood",
+     "ev": "Orwell describes how “The pellets scored bloody streaks along Snowball's back.”",
+     "frame": "Orwell gives a detailed description of Snowball’s wounds to suggest that he risks his own life for the farm.",
+     "hl": "Orwell highlights his bravery with the words “Without halting for an instant.”",
+     "feel": "The reader is full of admiration because Snowball keeps fighting even when he is hurt.",
+     "real": "The reader realizes that Snowball is a true hero of the battle, which makes his later removal unfair.",
+     "pres": "Therefore, the imagery presents Snowball as brave and self-sacrificing.",
+     "msg": "Through this, Orwell wants readers to realize that true heroes can later be erased from history by those who want power.",
+     "effect": "The picture of bloody streaks on his back shows Snowball’s courage.",
+     "id": "d28",
+     "section": "e",
+     "index": 1,
+     "named": "imagery",
+     "hint": "Words that help you see the scene.",
+     "wrongOptions": [
+      "Simile",
+      "Hyperbole",
+      "Repetition"
+     ],
+     "altTypes": [],
+     "modelSentence": "Orwell describes how “The pellets scored bloody streaks along Snowball's back.” Here, Orwell uses imagery through the word “bloody,” which means covered with blood. Orwell gives a detailed description of Snowball’s wounds to suggest that he risks his own life for the farm. Orwell highlights his bravery with the words “Without halting for an instant.” The reader is full of admiration because Snowball keeps fighting even when he is hurt. The reader realizes that Snowball is a true hero of the battle, which makes his later removal unfair. Therefore, the imagery presents Snowball as brave and self-sacrificing. Through this, Orwell wants readers to realize that true heroes can later be erased from history by those who want power.",
+     "paragraph": "Extract ¶2"
+    },
+    {
+     "type": "Juxtaposition",
+     "quote": "a more vivacious pig than Napoleon, quicker in speech and more inventive",
+     "word": "vivacious",
+     "mean": "full of energy and life",
+     "ev": "Orwell describes Snowball as “a more vivacious pig than Napoleon, quicker in speech and more inventive.”",
+     "frame": "Orwell places Snowball next to Napoleon to suggest that Snowball is the livelier and more creative leader.",
+     "hl": "Orwell highlights a possible weakness with the words “not considered to have the same depth of character.”",
+     "feel": "The reader is curious because the two leaders seem very different.",
+     "real": "The reader realizes that this difference will lead to a struggle for power between them.",
+     "pres": "Therefore, the juxtaposition presents Snowball as clever and energetic.",
+     "msg": "Through this, Orwell wants readers to realize that rival leaders often fight for power after a revolution.",
+     "effect": "Placing Snowball next to Napoleon shows that Snowball is the livelier, more creative pig.",
+     "id": "d29",
+     "section": "b",
+     "index": 0,
+     "named": "juxtaposition",
+     "hint": "Two different things placed side by side.",
+     "wrongOptions": [
+      "Simile",
+      "Repetition",
+      "Symbolism"
+     ],
+     "altTypes": [],
+     "modelSentence": "Orwell describes Snowball as “a more vivacious pig than Napoleon, quicker in speech and more inventive.” Here, Orwell uses juxtaposition through the word “vivacious,” which means full of energy and life. Orwell places Snowball next to Napoleon to suggest that Snowball is the livelier and more creative leader. Orwell highlights a possible weakness with the words “not considered to have the same depth of character.” The reader is curious because the two leaders seem very different. The reader realizes that this difference will lead to a struggle for power between them. Therefore, the juxtaposition presents Snowball as clever and energetic. Through this, Orwell wants readers to realize that rival leaders often fight for power after a revolution.",
+     "paragraph": "Quote bank 1"
+    },
+    {
+     "type": "Listing",
+     "quote": "the Egg Production Committee for the hens, the Clean Tails League for the cows",
+     "word": "Committee",
+     "mean": "a group of people chosen to do a particular job",
+     "ev": "Orwell lists Snowball’s projects, such as “the Egg Production Committee for the hens, the Clean Tails League for the cows.”",
+     "frame": "Orwell lists Snowball’s many committees to suggest that he is full of ideas and wants to improve every animal’s life.",
+     "hl": "Orwell highlights how hopeful but impossible some plans are with the aim “to tame the rats and rabbits.”",
+     "feel": "The reader is amused because some of the committees are clearly impossible.",
+     "real": "The reader realizes that Snowball is idealistic but not always practical.",
+     "pres": "Therefore, the listing presents Snowball as an energetic but unrealistic dreamer.",
+     "msg": "Through this, Orwell wants readers to realize that big plans for a better society can be hard to turn into reality.",
+     "effect": "The long list of committees shows how full of ideas Snowball is.",
+     "id": "d30",
+     "section": "b",
+     "index": 1,
+     "named": "listing",
+     "hint": "Several items or words in a row.",
+     "wrongOptions": [
+      "Simile",
+      "Rhetorical question",
+      "Hyperbole"
+     ],
+     "altTypes": [
+      "Irony"
+     ],
+     "modelSentence": "Orwell lists Snowball’s projects, such as “the Egg Production Committee for the hens, the Clean Tails League for the cows.” Here, Orwell uses listing through the word “Committee,” which means a group of people chosen to do a particular job. Orwell lists Snowball’s many committees to suggest that he is full of ideas and wants to improve every animal’s life. Orwell highlights how hopeful but impossible some plans are with the aim “to tame the rats and rabbits.” The reader is amused because some of the committees are clearly impossible. The reader realizes that Snowball is idealistic but not always practical. Therefore, the listing presents Snowball as an energetic but unrealistic dreamer. Through this, Orwell wants readers to realize that big plans for a better society can be hard to turn into reality.",
+     "paragraph": "Quote bank 2"
+    },
+    {
+     "type": "Dialogue",
+     "quote": "War is war. The only good human being is a dead one.",
+     "word": "sentimentality",
+     "mean": "showing too much soft feeling, such as pity",
+     "ev": "After the battle, Snowball says, “War is war. The only good human being is a dead one.”",
+     "frame": "Orwell shows Snowball saying these harsh words to suggest that, even though he is brave, he can also be ruthless.",
+     "hl": "Orwell highlights his hardness with the words “No sentimentality, comrade!”",
+     "feel": "The reader is uncomfortable because Snowball shows no pity for the dead boy.",
+     "real": "The reader realizes that Snowball is not a perfect hero and is also capable of cruelty.",
+     "pres": "Therefore, the dialogue presents Snowball as brave but ruthless.",
+     "msg": "Through this, Orwell wants readers to realize that even idealistic revolutionaries can accept violence to reach their goals.",
+     "effect": "His own harsh words show that Snowball can be cruel as well as brave.",
+     "id": "d31",
+     "section": "b",
+     "index": 2,
+     "named": "dialogue",
+     "hint": "A character’s own spoken words show who they are.",
+     "wrongOptions": [
+      "Simile",
+      "Imagery",
+      "Symbolism"
+     ],
+     "altTypes": [
+      "Repetition"
+     ],
+     "modelSentence": "After the battle, Snowball says, “War is war. The only good human being is a dead one.” Here, Orwell uses dialogue through the word “sentimentality,” which means showing too much soft feeling, such as pity. Orwell shows Snowball saying these harsh words to suggest that, even though he is brave, he can also be ruthless. Orwell highlights his hardness with the words “No sentimentality, comrade!” The reader is uncomfortable because Snowball shows no pity for the dead boy. The reader realizes that Snowball is not a perfect hero and is also capable of cruelty. Therefore, the dialogue presents Snowball as brave but ruthless. Through this, Orwell wants readers to realize that even idealistic revolutionaries can accept violence to reach their goals.",
+     "paragraph": "Quote bank 3"
+    },
+    {
+     "type": "Metaphor",
+     "quote": "In glowing sentences he painted a picture of Animal Farm",
+     "word": "glowing",
+     "mean": "shining with light; here, full of excitement and praise",
+     "ev": "Orwell writes that “In glowing sentences he painted a picture of Animal Farm as it might be.”",
+     "frame": "Orwell compares Snowball’s speech to a painting to suggest that he can make the animals see a bright future in their minds.",
+     "hl": "Orwell highlights the hard life he promises to end with the words “sordid labour.”",
+     "feel": "The reader is inspired because Snowball’s dream of an easier life sounds hopeful.",
+     "real": "The reader realizes that Snowball’s power comes from his imagination and his words.",
+     "pres": "Therefore, the metaphor presents Snowball as an inspiring and imaginative speaker.",
+     "msg": "Through this, Orwell wants readers to realize that hopeful visions can win people’s support, but visions alone cannot protect a leader from force.",
+     "effect": "Calling his speech a painted picture shows how vividly Snowball makes the animals imagine the future.",
+     "id": "d32",
+     "section": "b",
+     "index": 3,
+     "named": "a metaphor",
+     "hint": "Something is called something it is not, without “like” or “as.”",
+     "wrongOptions": [
+      "Simile",
+      "Repetition",
+      "Irony"
+     ],
+     "altTypes": [
+      "Imagery"
+     ],
+     "modelSentence": "Orwell writes that “In glowing sentences he painted a picture of Animal Farm as it might be.” Here, Orwell uses a metaphor through the word “glowing,” which means shining with light; here, full of excitement and praise. Orwell compares Snowball’s speech to a painting to suggest that he can make the animals see a bright future in their minds. Orwell highlights the hard life he promises to end with the words “sordid labour.” The reader is inspired because Snowball’s dream of an easier life sounds hopeful. The reader realizes that Snowball’s power comes from his imagination and his words. Therefore, the metaphor presents Snowball as an inspiring and imaginative speaker. Through this, Orwell wants readers to realize that hopeful visions can win people’s support, but visions alone cannot protect a leader from force.",
+     "paragraph": "Quote bank 4"
+    },
+    {
+     "type": "Imagery",
+     "quote": "He was running as only a pig can run, but the dogs were close on his heels.",
+     "word": "heels",
+     "mean": "the back parts of the feet",
+     "ev": "Orwell describes how Snowball “was running as only a pig can run, but the dogs were close on his heels.”",
+     "frame": "Orwell gives a detailed description of the chase to suggest that Snowball is suddenly powerless and running for his life.",
+     "hl": "Orwell highlights the danger with the words “close on his heels.”",
+     "feel": "The reader is shocked because the hero of the Battle of the Cowshed is now being hunted.",
+     "real": "The reader realizes that Snowball loses not because his ideas are weak, but because Napoleon has the dogs.",
+     "pres": "Therefore, the imagery presents Snowball as a victim of Napoleon’s violence.",
+     "msg": "Through this, Orwell wants readers to realize that in a dictatorship, force can defeat good ideas.",
+     "effect": "The picture of the dogs close on his heels shows Snowball suddenly hunted and powerless.",
+     "id": "d33",
+     "section": "b",
+     "index": 4,
+     "named": "imagery",
+     "hint": "Words that help you see the scene.",
+     "wrongOptions": [
+      "Symbolism",
+      "Repetition",
+      "Listing"
+     ],
+     "altTypes": [
+      "Hyperbole"
+     ],
+     "modelSentence": "Orwell describes how Snowball “was running as only a pig can run, but the dogs were close on his heels.” Here, Orwell uses imagery through the word “heels,” which means the back parts of the feet. Orwell gives a detailed description of the chase to suggest that Snowball is suddenly powerless and running for his life. Orwell highlights the danger with the words “close on his heels.” The reader is shocked because the hero of the Battle of the Cowshed is now being hunted. The reader realizes that Snowball loses not because his ideas are weak, but because Napoleon has the dogs. Therefore, the imagery presents Snowball as a victim of Napoleon’s violence. Through this, Orwell wants readers to realize that in a dictatorship, force can defeat good ideas.",
+     "paragraph": "Quote bank 5"
+    },
+    {
+     "type": "Irony",
+     "quote": "Whenever anything went wrong it became usual to attribute it to Snowball.",
+     "word": "attribute",
+     "mean": "to say that something was caused by a particular person",
+     "ev": "Orwell writes that “Whenever anything went wrong it became usual to attribute it to Snowball.”",
+     "frame": "Orwell creates irony when the brave hero of the farm is blamed for every small problem, to suggest that Napoleon uses Snowball as a scapegoat.",
+     "hl": "Orwell highlights how ridiculous the blame is with the claim that “Snowball had thrown it down the well.”",
+     "feel": "The reader is frustrated because the animals believe these impossible stories.",
+     "real": "The reader realizes that Snowball has become an invented enemy who helps Napoleon control the farm.",
+     "pres": "Therefore, the irony presents Snowball as an innocent victim of propaganda.",
+     "msg": "Through this, Orwell wants readers to realize that dictators invent enemies so that people blame them instead of the leader.",
+     "effect": "The former hero is now blamed for every small problem, which shows how propaganda works.",
+     "id": "d34",
+     "section": "b",
+     "index": 5,
+     "named": "irony",
+     "hint": "What is said or believed is the opposite of the truth.",
+     "wrongOptions": [
+      "Simile",
+      "Imagery",
+      "Listing"
+     ],
+     "altTypes": [
+      "Hyperbole"
+     ],
+     "modelSentence": "Orwell writes that “Whenever anything went wrong it became usual to attribute it to Snowball.” Here, Orwell uses irony through the word “attribute,” which means to say that something was caused by a particular person. Orwell creates irony when the brave hero of the farm is blamed for every small problem, to suggest that Napoleon uses Snowball as a scapegoat. Orwell highlights how ridiculous the blame is with the claim that “Snowball had thrown it down the well.” The reader is frustrated because the animals believe these impossible stories. The reader realizes that Snowball has become an invented enemy who helps Napoleon control the farm. Therefore, the irony presents Snowball as an innocent victim of propaganda. Through this, Orwell wants readers to realize that dictators invent enemies so that people blame them instead of the leader.",
+     "paragraph": "Quote bank 6"
+    }
+   ],
+   "question": "How does Orwell use literary techniques to present the character of Snowball in the given extract?"
+  },
+  {
+   "id": "squealer",
+   "name": "Squealer",
+   "ref": "Chapter III",
+   "extract": [
+    "The mystery of where the milk went to was soon cleared up. It was mixed every day into the pigs' mash. The early apples were now ripening, and the grass of the orchard was littered with windfalls. The animals had assumed as a matter of course that these would be shared out equally; one day, however, the order went forth that all the windfalls were to be collected and brought to the harness-room for the use of the pigs. At this some of the other animals murmured, but it was no use. All the pigs were in full agreement on this point, even Snowball and Napoleon. Squealer was sent to make the necessary explanations to the others.",
+    "“Comrades!\" he cried. \"You do not imagine, I hope, that we pigs are doing this in a spirit of selfishness and privilege? Many of us actually dislike milk and apples. I dislike them myself. Our sole object in taking these things is to preserve our health. Milk and apples (this has been proved by Science, comrades) contain substances absolutely necessary to the well-being of a pig. We pigs are brainworkers. The whole management and organisation of this farm depend on us. Day and night we are watching over your welfare. It is for your sake that we drink that milk and eat those apples. Do you know what would happen if we pigs failed in our duty? Jones would come back! Yes, Jones would come back! Surely, comrades,\" cried Squealer almost pleadingly, skipping from side to side and whisking his tail, \"surely there is no one among you who wants to see Jones come back?\"",
+    "Now if there was one thing that the animals were completely certain of, it was that they did not want Jones back. When it was put to them in this light, they had no more to say."
+   ],
+   "bank": [
+    "The others said of Squealer that he could turn black into white.",
+    "\"Bravery is not enough,\" said Squealer. \"Loyalty and obedience are more important.\"",
+    "A bed merely means a place to sleep in. A pile of straw in a stall is a bed, properly regarded.",
+    "Squealer, holding down a long strip of paper with his trotter, would read out to them lists of figures proving that the production of every class of foodstuff had increased by two hundred per cent, three hundred per cent, or five hundred per cent, as the case might be.",
+    "Squealer, temporarily stunned, was sprawling beside it, and near at hand there lay a lantern, a paint-brush, and an overturned pot of white paint.",
+    "\"It was the most affecting sight I have ever seen!\" said Squealer, lifting his trotter and wiping away a tear."
+   ],
+   "bankRefs": [
+    "Chapter II",
+    "Chapter V",
+    "Chapter VI",
+    "Chapter IX",
+    "Chapter VIII",
+    "Chapter IX"
+   ],
+   "topic1": "In the extract, Orwell presents Squealer as a clever and dishonest speaker who persuades the animals to accept the pigs’ greed, through the use of {d1} and {d2}.",
+   "topic2": "Elsewhere in the novel, Orwell also presents Squealer as a skilled liar who twists words, numbers and history to keep the pigs in power, through the use of {d1} and {d2}.",
+   "pair1": [
+    2,
+    4
+   ],
+   "pair2": [
+    0,
+    3
+   ],
+   "devices": [
+    {
+     "type": "Rhetorical question",
+     "quote": "You do not imagine, I hope, that we pigs are doing this in a spirit of selfishness and privilege?",
+     "word": "privilege",
+     "mean": "a special advantage that only some people have",
+     "ev": "Squealer asks, “You do not imagine, I hope, that we pigs are doing this in a spirit of selfishness and privilege?”",
+     "frame": "Orwell shows Squealer asking a question to suggest that he is denying the truth before anyone can say it.",
+     "hl": "Orwell highlights his false modesty with the words “I dislike them myself.”",
+     "feel": "The reader is suspicious because the pigs are clearly keeping the milk and apples for themselves.",
+     "real": "The reader realizes that Squealer is using clever words to hide the pigs’ greed.",
+     "pres": "Therefore, the rhetorical question presents Squealer as a cunning and dishonest speaker.",
+     "msg": "Through this, Orwell wants readers to realize that people in power often deny their privileges while enjoying them.",
+     "effect": "The question denies the pigs’ greed before anyone can mention it.",
+     "id": "d35",
+     "section": "e",
+     "index": 1,
+     "named": "a rhetorical question",
+     "hint": "A question asked for effect, not for an answer.",
+     "wrongOptions": [
+      "Simile",
+      "Imagery",
+      "Listing"
+     ],
+     "altTypes": [],
+     "modelSentence": "Squealer asks, “You do not imagine, I hope, that we pigs are doing this in a spirit of selfishness and privilege?” Here, Orwell uses a rhetorical question through the word “privilege,” which means a special advantage that only some people have. Orwell shows Squealer asking a question to suggest that he is denying the truth before anyone can say it. Orwell highlights his false modesty with the words “I dislike them myself.” The reader is suspicious because the pigs are clearly keeping the milk and apples for themselves. The reader realizes that Squealer is using clever words to hide the pigs’ greed. Therefore, the rhetorical question presents Squealer as a cunning and dishonest speaker. Through this, Orwell wants readers to realize that people in power often deny their privileges while enjoying them.",
+     "paragraph": "Extract ¶2"
+    },
+    {
+     "type": "Expert opinion",
+     "quote": "this has been proved by Science, comrades",
+     "word": "Science",
+     "mean": "knowledge gained by studying and testing the world",
+     "ev": "Squealer claims that “this has been proved by Science, comrades.”",
+     "frame": "Orwell shows Squealer using Science as if it were an expert to suggest that he uses big, trusted words to stop the animals from questioning him.",
+     "hl": "Orwell highlights the pigs’ false importance with the word “brainworkers.”",
+     "feel": "The reader is doubtful because Squealer gives no real evidence.",
+     "real": "The reader realizes that the animals cannot check his claims, so he can say anything.",
+     "pres": "Therefore, the expert opinion presents Squealer as a skilled manipulator.",
+     "msg": "Through this, Orwell wants readers to realize that propaganda often uses false appeals to science or experts to make lies sound true.",
+     "effect": "Saying that “Science” has proved it makes the lie sound like a fact the animals cannot argue with.",
+     "id": "d36",
+     "section": "e",
+     "index": 1,
+     "named": "expert opinion",
+     "hint": "Someone or something “expert” is used to make a claim sound true.",
+     "wrongOptions": [
+      "Simile",
+      "Imagery",
+      "Listing"
+     ],
+     "altTypes": [],
+     "modelSentence": "Squealer claims that “this has been proved by Science, comrades.” Here, Orwell uses expert opinion through the word “Science,” which means knowledge gained by studying and testing the world. Orwell shows Squealer using Science as if it were an expert to suggest that he uses big, trusted words to stop the animals from questioning him. Orwell highlights the pigs’ false importance with the word “brainworkers.” The reader is doubtful because Squealer gives no real evidence. The reader realizes that the animals cannot check his claims, so he can say anything. Therefore, the expert opinion presents Squealer as a skilled manipulator. Through this, Orwell wants readers to realize that propaganda often uses false appeals to science or experts to make lies sound true.",
+     "paragraph": "Extract ¶2"
+    },
+    {
+     "type": "Repetition",
+     "quote": "Jones would come back! Yes, Jones would come back!",
+     "word": "back",
+     "mean": "to the place or situation someone was in before",
+     "ev": "Squealer warns, “Jones would come back! Yes, Jones would come back!”",
+     "frame": "Orwell repeats the words “Jones would come back” more than once to suggest that Squealer uses fear to frighten the animals into obeying.",
+     "hl": "Orwell highlights how much he is acting with the words “cried Squealer almost pleadingly.”",
+     "feel": "The reader is uneasy because the threat is used to stop all argument.",
+     "real": "The reader realizes that fear of Jones is Squealer’s strongest weapon.",
+     "pres": "Therefore, the repetition presents Squealer as a manipulative speaker who controls the animals through fear.",
+     "msg": "Through this, Orwell wants readers to realize that leaders often use fear of a past enemy to make people accept unfair rules.",
+     "effect": "Repeating the threat of Jones frightens the animals into silence.",
+     "id": "d37",
+     "section": "e",
+     "index": 1,
+     "named": "repetition",
+     "hint": "The same words are used again on purpose.",
+     "wrongOptions": [
+      "Simile",
+      "Imagery",
+      "Symbolism"
+     ],
+     "altTypes": [
+      "Emotive language"
+     ],
+     "modelSentence": "Squealer warns, “Jones would come back! Yes, Jones would come back!” Here, Orwell uses repetition through the word “back,” which means to the place or situation someone was in before. Orwell repeats the words “Jones would come back” more than once to suggest that Squealer uses fear to frighten the animals into obeying. Orwell highlights how much he is acting with the words “cried Squealer almost pleadingly.” The reader is uneasy because the threat is used to stop all argument. The reader realizes that fear of Jones is Squealer’s strongest weapon. Therefore, the repetition presents Squealer as a manipulative speaker who controls the animals through fear. Through this, Orwell wants readers to realize that leaders often use fear of a past enemy to make people accept unfair rules.",
+     "paragraph": "Extract ¶2"
+    },
+    {
+     "type": "Imagery",
+     "quote": "skipping from side to side and whisking his tail",
+     "word": "skipping",
+     "mean": "moving lightly with small jumps",
+     "ev": "Orwell describes Squealer “skipping from side to side and whisking his tail.”",
+     "frame": "Orwell gives a detailed description of Squealer’s movements to suggest that he uses lively body language to distract and persuade the animals.",
+     "hl": "Orwell highlights his acting with the word “pleadingly.”",
+     "feel": "The reader is distrustful because his movements look like a performance.",
+     "real": "The reader realizes that Squealer persuades through charm, not truth.",
+     "pres": "Therefore, the imagery presents Squealer as a slippery and persuasive character.",
+     "msg": "Through this, Orwell wants readers to realize that charming speakers can be the most dangerous liars.",
+     "effect": "The picture of Squealer skipping and whisking his tail shows a performer, not an honest speaker.",
+     "id": "d38",
+     "section": "e",
+     "index": 1,
+     "named": "imagery",
+     "hint": "Words that help you see the scene.",
+     "wrongOptions": [
+      "Simile",
+      "Repetition",
+      "Listing"
+     ],
+     "altTypes": [],
+     "modelSentence": "Orwell describes Squealer “skipping from side to side and whisking his tail.” Here, Orwell uses imagery through the word “skipping,” which means moving lightly with small jumps. Orwell gives a detailed description of Squealer’s movements to suggest that he uses lively body language to distract and persuade the animals. Orwell highlights his acting with the word “pleadingly.” The reader is distrustful because his movements look like a performance. The reader realizes that Squealer persuades through charm, not truth. Therefore, the imagery presents Squealer as a slippery and persuasive character. Through this, Orwell wants readers to realize that charming speakers can be the most dangerous liars.",
+     "paragraph": "Extract ¶2"
+    },
+    {
+     "type": "Irony",
+     "quote": "It is for your sake that we drink that milk and eat those apples.",
+     "word": "sake",
+     "mean": "for the good of someone",
+     "ev": "Squealer claims that “It is for your sake that we drink that milk and eat those apples.”",
+     "frame": "Orwell creates irony when Squealer says the pigs take the food for the other animals’ benefit, to suggest that the pigs are twisting the truth to hide their greed.",
+     "hl": "Orwell highlights the pigs’ pretended sacrifice with the words “Day and night we are watching over your welfare.”",
+     "feel": "The reader is angry because the pigs take the best food and call it a favor.",
+     "real": "The reader realizes that this is the first sign of the pigs becoming a ruling class.",
+     "pres": "Therefore, the irony presents Squealer as a dishonest servant of the pigs’ power.",
+     "msg": "Through this, Orwell wants readers to realize that leaders often present their own privileges as sacrifices for the people.",
+     "effect": "Squealer says the pigs eat the food for the others’ sake, which is the opposite of the truth.",
+     "id": "d39",
+     "section": "e",
+     "index": 1,
+     "named": "irony",
+     "hint": "What is said or believed is the opposite of the truth.",
+     "wrongOptions": [
+      "Simile",
+      "Imagery",
+      "Listing"
+     ],
+     "altTypes": [],
+     "modelSentence": "Squealer claims that “It is for your sake that we drink that milk and eat those apples.” Here, Orwell uses irony through the word “sake,” which means for the good of someone. Orwell creates irony when Squealer says the pigs take the food for the other animals’ benefit, to suggest that the pigs are twisting the truth to hide their greed. Orwell highlights the pigs’ pretended sacrifice with the words “Day and night we are watching over your welfare.” The reader is angry because the pigs take the best food and call it a favor. The reader realizes that this is the first sign of the pigs becoming a ruling class. Therefore, the irony presents Squealer as a dishonest servant of the pigs’ power. Through this, Orwell wants readers to realize that leaders often present their own privileges as sacrifices for the people.",
+     "paragraph": "Extract ¶2"
+    },
+    {
+     "type": "Metaphor",
+     "quote": "he could turn black into white",
+     "word": "turn",
+     "mean": "to change into something different",
+     "ev": "Orwell writes that the others said Squealer “could turn black into white.”",
+     "frame": "Orwell compares Squealer’s talking to changing black into white to suggest that he can make lies look like the truth.",
+     "hl": "Orwell highlights that this is how others see him with the words “The others said.”",
+     "feel": "The reader is wary because his skill with words is dangerous.",
+     "real": "The reader realizes that Squealer will be the pigs’ main tool for controlling the animals’ minds.",
+     "pres": "Therefore, the metaphor presents Squealer as a master of persuasion and lies.",
+     "msg": "Through this, Orwell wants readers to realize that skilled propaganda can make people believe the opposite of what is true.",
+     "effect": "Turning “black into white” shows that Squealer can make lies look true.",
+     "id": "d40",
+     "section": "b",
+     "index": 0,
+     "named": "a metaphor",
+     "hint": "Something is called something it is not, without “like” or “as.”",
+     "wrongOptions": [
+      "Simile",
+      "Listing",
+      "Symbolism"
+     ],
+     "altTypes": [
+      "Hyperbole",
+      "Juxtaposition"
+     ],
+     "modelSentence": "Orwell writes that the others said Squealer “could turn black into white.” Here, Orwell uses a metaphor through the word “turn,” which means to change into something different. Orwell compares Squealer’s talking to changing black into white to suggest that he can make lies look like the truth. Orwell highlights that this is how others see him with the words “The others said.” The reader is wary because his skill with words is dangerous. The reader realizes that Squealer will be the pigs’ main tool for controlling the animals’ minds. Therefore, the metaphor presents Squealer as a master of persuasion and lies. Through this, Orwell wants readers to realize that skilled propaganda can make people believe the opposite of what is true.",
+     "paragraph": "Quote bank 1"
+    },
+    {
+     "type": "Juxtaposition",
+     "quote": "Bravery is not enough",
+     "word": "obedience",
+     "mean": "doing what you are told",
+     "ev": "Squealer argues that “Bravery is not enough” and that “Loyalty and obedience are more important.”",
+     "frame": "Orwell places bravery next to obedience to suggest that Squealer wants the animals to value following orders more than courage.",
+     "hl": "Orwell highlights what the pigs now demand with the word “Loyalty.”",
+     "feel": "The reader is alarmed because courage, which saved the farm, is now treated as unimportant.",
+     "real": "The reader realizes that Squealer is preparing the animals to obey Napoleon without question.",
+     "pres": "Therefore, the juxtaposition presents Squealer as a liar who reshapes the animals’ values.",
+     "msg": "Through this, Orwell wants readers to realize that dictators demand blind obedience and punish independent thinking.",
+     "effect": "Placing bravery next to obedience shows that the pigs now want followers, not heroes.",
+     "id": "d41",
+     "section": "b",
+     "index": 1,
+     "named": "juxtaposition",
+     "hint": "Two different things placed side by side.",
+     "wrongOptions": [
+      "Simile",
+      "Imagery",
+      "Hyperbole"
+     ],
+     "altTypes": [
+      "Dialogue"
+     ],
+     "modelSentence": "Squealer argues that “Bravery is not enough” and that “Loyalty and obedience are more important.” Here, Orwell uses juxtaposition through the word “obedience,” which means doing what you are told. Orwell places bravery next to obedience to suggest that Squealer wants the animals to value following orders more than courage. Orwell highlights what the pigs now demand with the word “Loyalty.” The reader is alarmed because courage, which saved the farm, is now treated as unimportant. The reader realizes that Squealer is preparing the animals to obey Napoleon without question. Therefore, the juxtaposition presents Squealer as a liar who reshapes the animals’ values. Through this, Orwell wants readers to realize that dictators demand blind obedience and punish independent thinking.",
+     "paragraph": "Quote bank 2"
+    },
+    {
+     "type": "Irony",
+     "quote": "A bed merely means a place to sleep in.",
+     "word": "merely",
+     "mean": "only; nothing more than",
+     "ev": "Squealer explains that “A bed merely means a place to sleep in.”",
+     "frame": "Orwell creates irony when Squealer changes the meaning of the word “bed” so that the pigs’ broken rule looks innocent, to suggest that he twists language to excuse the pigs.",
+     "hl": "Orwell highlights his trick with the words “A pile of straw in a stall is a bed, properly regarded.”",
+     "feel": "The reader is frustrated because the animals accept such an obvious trick.",
+     "real": "The reader realizes that Squealer controls the animals by controlling the meaning of words.",
+     "pres": "Therefore, the irony presents Squealer as a cunning liar who bends the rules for the pigs.",
+     "msg": "Through this, Orwell wants readers to realize that those in power can change the meaning of words to escape their own rules.",
+     "effect": "Squealer changes the meaning of “bed” so that a broken rule looks innocent.",
+     "id": "d42",
+     "section": "b",
+     "index": 2,
+     "named": "irony",
+     "hint": "What is said or believed is the opposite of the truth.",
+     "wrongOptions": [
+      "Simile",
+      "Imagery",
+      "Listing"
+     ],
+     "altTypes": [],
+     "modelSentence": "Squealer explains that “A bed merely means a place to sleep in.” Here, Orwell uses irony through the word “merely,” which means only; nothing more than. Orwell creates irony when Squealer changes the meaning of the word “bed” so that the pigs’ broken rule looks innocent, to suggest that he twists language to excuse the pigs. Orwell highlights his trick with the words “A pile of straw in a stall is a bed, properly regarded.” The reader is frustrated because the animals accept such an obvious trick. The reader realizes that Squealer controls the animals by controlling the meaning of words. Therefore, the irony presents Squealer as a cunning liar who bends the rules for the pigs. Through this, Orwell wants readers to realize that those in power can change the meaning of words to escape their own rules.",
+     "paragraph": "Quote bank 3"
+    },
+    {
+     "type": "Statistics",
+     "quote": "lists of figures proving that the production of every class of foodstuff had increased",
+     "word": "figures",
+     "mean": "numbers",
+     "ev": "Squealer would read out “lists of figures proving that the production of every class of foodstuff had increased.”",
+     "frame": "Orwell shows Squealer giving statistics about food production to suggest that he uses numbers to hide the animals’ real hunger.",
+     "hl": "Orwell highlights how unbelievable the numbers are with the words “five hundred per cent.”",
+     "feel": "The reader is angry because the animals are hungry while being told they have more food.",
+     "real": "The reader realizes that the animals cannot check the figures, so they have to believe them.",
+     "pres": "Therefore, the statistics present Squealer as a liar who uses false numbers to control the animals.",
+     "msg": "Through this, Orwell wants readers to realize that governments can use false statistics to make people ignore their own experience.",
+     "effect": "The impossible numbers make the animals believe they have more food, even though they are hungry.",
+     "id": "d43",
+     "section": "b",
+     "index": 3,
+     "named": "statistics",
+     "hint": "Numbers are used to make a claim sound true.",
+     "wrongOptions": [
+      "Simile",
+      "Imagery",
+      "Symbolism"
+     ],
+     "altTypes": [
+      "Listing",
+      "Hyperbole"
+     ],
+     "modelSentence": "Squealer would read out “lists of figures proving that the production of every class of foodstuff had increased.” Here, Orwell uses statistics through the word “figures,” which means numbers. Orwell shows Squealer giving statistics about food production to suggest that he uses numbers to hide the animals’ real hunger. Orwell highlights how unbelievable the numbers are with the words “five hundred per cent.” The reader is angry because the animals are hungry while being told they have more food. The reader realizes that the animals cannot check the figures, so they have to believe them. Therefore, the statistics present Squealer as a liar who uses false numbers to control the animals. Through this, Orwell wants readers to realize that governments can use false statistics to make people ignore their own experience.",
+     "paragraph": "Quote bank 4"
+    },
+    {
+     "type": "Symbolism",
+     "quote": "a lantern, a paint-brush, and an overturned pot of white paint",
+     "word": "overturned",
+     "mean": "turned upside down",
+     "ev": "Orwell describes Squealer “sprawling beside it” with “a lantern, a paint-brush, and an overturned pot of white paint.”",
+     "frame": "Orwell uses the paint-brush and paint as a symbol of the pigs secretly rewriting the Commandments to suggest that Squealer changes the rules in the dark.",
+     "hl": "Orwell highlights that this happens in secret with the “lantern,” which shows it was done at night.",
+     "feel": "The reader is frustrated because the animals do not understand what they have seen.",
+     "real": "The reader realizes that Squealer has been caught in the act of changing the rules.",
+     "pres": "Therefore, the symbolism presents Squealer as a secret liar who rewrites the truth.",
+     "msg": "Through this, Orwell wants readers to realize that dictators rewrite history and laws in secret to keep power.",
+     "effect": "The paint-brush and white paint stand for the pigs secretly rewriting the rules.",
+     "id": "d44",
+     "section": "b",
+     "index": 4,
+     "named": "symbolism",
+     "hint": "An object that stands for a bigger idea.",
+     "wrongOptions": [
+      "Simile",
+      "Repetition",
+      "Hyperbole"
+     ],
+     "altTypes": [
+      "Imagery",
+      "Irony"
+     ],
+     "modelSentence": "Orwell describes Squealer “sprawling beside it” with “a lantern, a paint-brush, and an overturned pot of white paint.” Here, Orwell uses symbolism through the word “overturned,” which means turned upside down. Orwell uses the paint-brush and paint as a symbol of the pigs secretly rewriting the Commandments to suggest that Squealer changes the rules in the dark. Orwell highlights that this happens in secret with the “lantern,” which shows it was done at night. The reader is frustrated because the animals do not understand what they have seen. The reader realizes that Squealer has been caught in the act of changing the rules. Therefore, the symbolism presents Squealer as a secret liar who rewrites the truth. Through this, Orwell wants readers to realize that dictators rewrite history and laws in secret to keep power.",
+     "paragraph": "Quote bank 5"
+    },
+    {
+     "type": "Irony",
+     "quote": "It was the most affecting sight I have ever seen!",
+     "word": "affecting",
+     "mean": "making you feel sad or emotional",
+     "ev": "Squealer claims, “It was the most affecting sight I have ever seen!”",
+     "frame": "Orwell creates irony when Squealer pretends to cry over Boxer, whom the pigs sold to the horse slaughterer, to suggest that his sadness is a lie.",
+     "hl": "Orwell highlights his fake emotion with the action of “wiping away a tear.”",
+     "feel": "The reader is disgusted because we know Boxer was sent to be killed.",
+     "real": "The reader realizes that Squealer will lie even about the death of the farm’s most loyal worker.",
+     "pres": "Therefore, the irony presents Squealer as heartless and completely dishonest.",
+     "msg": "Through this, Orwell wants readers to realize that propaganda can hide terrible crimes behind fake emotion.",
+     "effect": "Squealer’s fake tears hide the truth that Boxer was sold to be killed.",
+     "id": "d45",
+     "section": "b",
+     "index": 5,
+     "named": "irony",
+     "hint": "What is said or believed is the opposite of the truth.",
+     "wrongOptions": [
+      "Simile",
+      "Repetition",
+      "Listing"
+     ],
+     "altTypes": [
+      "Emotive language",
+      "Imagery"
+     ],
+     "modelSentence": "Squealer claims, “It was the most affecting sight I have ever seen!” Here, Orwell uses irony through the word “affecting,” which means making you feel sad or emotional. Orwell creates irony when Squealer pretends to cry over Boxer, whom the pigs sold to the horse slaughterer, to suggest that his sadness is a lie. Orwell highlights his fake emotion with the action of “wiping away a tear.” The reader is disgusted because we know Boxer was sent to be killed. The reader realizes that Squealer will lie even about the death of the farm’s most loyal worker. Therefore, the irony presents Squealer as heartless and completely dishonest. Through this, Orwell wants readers to realize that propaganda can hide terrible crimes behind fake emotion.",
+     "paragraph": "Quote bank 6"
+    }
+   ],
+   "question": "How does Orwell use literary techniques to present the character of Squealer in the given extract?"
+  },
+  {
+   "id": "boxer",
+   "name": "Boxer",
+   "ref": "Chapter VI",
+   "extract": [
+    "But it was a slow, laborious process. Frequently it took a whole day of exhausting effort to drag a single boulder to the top of the quarry, and sometimes when it was pushed over the edge it failed to break. Nothing could have been achieved without Boxer, whose strength seemed equal to that of all the rest of the animals put together. When the boulder began to slip and the animals cried out in despair at finding themselves dragged down the hill, it was always Boxer who strained himself against the rope and brought the boulder to a stop. To see him toiling up the slope inch by inch, his breath coming fast, the tips of his hoofs clawing at the ground, and his great sides matted with sweat, filled everyone with admiration.",
+    "Clover warned him sometimes to be careful not to overstrain himself, but Boxer would never listen to her. His two slogans, \"I will work harder\" and \"Napoleon is always right,\" seemed to him a sufficient answer to all problems. He had made arrangements with the cockerel to call him three-quarters of an hour earlier in the mornings instead of half an hour. And in his spare moments, of which there were not many nowadays, he would go alone to the quarry, collect a load of broken stone, and drag it down to the site of the windmill unassisted."
+   ],
+   "bank": [
+    "Boxer was an enormous beast, nearly eighteen hands high, and as strong as any two ordinary horses put together. A white stripe down his nose gave him a somewhat stupid appearance, and in fact he was not of first-rate intelligence, but he was universally respected for his steadiness of character and tremendous powers of work.",
+    "His answer to every problem, every setback, was \"I will work harder!\"-which he had adopted as his personal motto.",
+    "\"He is dead,\" said Boxer sorrowfully. \"I had no intention of doing that. I forgot that I was wearing iron shoes.\"",
+    "\"If Comrade Napoleon says it, it must be right.\"",
+    "\"I do not understand it. I would not have believed that such things could happen on our farm. It must be due to some fault in ourselves.\"",
+    "The time had been when a few kicks from Boxer's hoofs would have smashed the van to matchwood. But alas! his strength had left him; and in a few moments the sound of drumming hoofs grew fainter and died away."
+   ],
+   "bankRefs": [
+    "Chapter I",
+    "Chapter III",
+    "Chapter IV",
+    "Chapter V",
+    "Chapter VII",
+    "Chapter IX"
+   ],
+   "topic1": "In the extract, Orwell presents Boxer as a hardworking and loyal horse who gives everything to the farm, through the use of {d1} and {d2}.",
+   "topic2": "Elsewhere in the novel, Orwell also presents Boxer as a gentle but naive worker whose blind loyalty leads to his betrayal, through the use of {d1} and {d2}.",
+   "pair1": [
+    0,
+    1
+   ],
+   "pair2": [
+    3,
+    5
+   ],
+   "devices": [
+    {
+     "type": "Hyperbole",
+     "quote": "whose strength seemed equal to that of all the rest of the animals put together",
+     "word": "equal",
+     "mean": "the same in size or amount",
+     "ev": "Orwell writes that Boxer’s “strength seemed equal to that of all the rest of the animals put together.”",
+     "frame": "Orwell exaggerates Boxer’s strength to suggest that the whole farm depends on him.",
+     "hl": "Orwell highlights how important he is with the words “Nothing could have been achieved without Boxer.”",
+     "feel": "The reader is impressed because Boxer does the work of many animals.",
+     "real": "The reader realizes that the pigs’ success is built on Boxer’s body.",
+     "pres": "Therefore, the hyperbole presents Boxer as incredibly strong and essential to the farm.",
+     "msg": "Through this, Orwell wants readers to realize that ordinary workers are the real strength of any society.",
+     "effect": "Saying his strength equals all the other animals together shows how much the farm depends on him.",
+     "id": "d46",
+     "section": "e",
+     "index": 0,
+     "named": "hyperbole",
+     "hint": "A big exaggeration.",
+     "wrongOptions": [
+      "Simile",
+      "Symbolism",
+      "Irony"
+     ],
+     "altTypes": [],
+     "modelSentence": "Orwell writes that Boxer’s “strength seemed equal to that of all the rest of the animals put together.” Here, Orwell uses hyperbole through the word “equal,” which means the same in size or amount. Orwell exaggerates Boxer’s strength to suggest that the whole farm depends on him. Orwell highlights how important he is with the words “Nothing could have been achieved without Boxer.” The reader is impressed because Boxer does the work of many animals. The reader realizes that the pigs’ success is built on Boxer’s body. Therefore, the hyperbole presents Boxer as incredibly strong and essential to the farm. Through this, Orwell wants readers to realize that ordinary workers are the real strength of any society.",
+     "paragraph": "Extract ¶1"
+    },
+    {
+     "type": "Imagery",
+     "quote": "the tips of his hoofs clawing at the ground, and his great sides matted with sweat",
+     "word": "clawing",
+     "mean": "scratching or pulling hard, as if with claws",
+     "ev": "Orwell describes Boxer with “the tips of his hoofs clawing at the ground, and his great sides matted with sweat.”",
+     "frame": "Orwell gives a detailed description of Boxer’s body to suggest that he is pushing himself beyond his limits.",
+     "hl": "Orwell highlights how slow and painful the work is with the words “inch by inch.”",
+     "feel": "The reader is worried because Boxer is clearly exhausting himself.",
+     "real": "The reader realizes that Boxer’s hard work is slowly destroying his body.",
+     "pres": "Therefore, the imagery presents Boxer as a devoted but overworked hero.",
+     "msg": "Through this, Orwell wants readers to realize that loyal workers can be worn out by leaders who never stop demanding more.",
+     "effect": "The picture of his clawing hoofs and sweating sides shows how hard Boxer pushes himself.",
+     "id": "d47",
+     "section": "e",
+     "index": 0,
+     "named": "imagery",
+     "hint": "Words that help you see the scene.",
+     "wrongOptions": [
+      "Simile",
+      "Irony",
+      "Symbolism"
+     ],
+     "altTypes": [
+      "Listing"
+     ],
+     "modelSentence": "Orwell describes Boxer with “the tips of his hoofs clawing at the ground, and his great sides matted with sweat.” Here, Orwell uses imagery through the word “clawing,” which means scratching or pulling hard, as if with claws. Orwell gives a detailed description of Boxer’s body to suggest that he is pushing himself beyond his limits. Orwell highlights how slow and painful the work is with the words “inch by inch.” The reader is worried because Boxer is clearly exhausting himself. The reader realizes that Boxer’s hard work is slowly destroying his body. Therefore, the imagery presents Boxer as a devoted but overworked hero. Through this, Orwell wants readers to realize that loyal workers can be worn out by leaders who never stop demanding more.",
+     "paragraph": "Extract ¶1"
+    },
+    {
+     "type": "Juxtaposition",
+     "quote": "Clover warned him sometimes to be careful not to overstrain himself, but Boxer would never listen to her.",
+     "word": "overstrain",
+     "mean": "to work so hard that you hurt yourself",
+     "ev": "Orwell writes that “Clover warned him sometimes to be careful not to overstrain himself, but Boxer would never listen to her.”",
+     "frame": "Orwell places Clover’s caring warning next to Boxer’s refusal to listen to suggest that his determination is also dangerous to himself.",
+     "hl": "Orwell highlights how stubborn he is with the word “never.”",
+     "feel": "The reader is anxious because we sense that Boxer will be hurt.",
+     "real": "The reader realizes that Boxer’s greatest strength, his love of work, is also his weakness.",
+     "pres": "Therefore, the juxtaposition presents Boxer as determined but stubborn.",
+     "msg": "Through this, Orwell wants readers to realize that people who sacrifice everything for a cause can be used up by it.",
+     "effect": "Clover’s warning next to Boxer’s refusal shows that his determination is dangerous to himself.",
+     "id": "d48",
+     "section": "e",
+     "index": 1,
+     "named": "juxtaposition",
+     "hint": "Two different things placed side by side.",
+     "wrongOptions": [
+      "Simile",
+      "Symbolism",
+      "Hyperbole"
+     ],
+     "altTypes": [],
+     "modelSentence": "Orwell writes that “Clover warned him sometimes to be careful not to overstrain himself, but Boxer would never listen to her.” Here, Orwell uses juxtaposition through the word “overstrain,” which means to work so hard that you hurt yourself. Orwell places Clover’s caring warning next to Boxer’s refusal to listen to suggest that his determination is also dangerous to himself. Orwell highlights how stubborn he is with the word “never.” The reader is anxious because we sense that Boxer will be hurt. The reader realizes that Boxer’s greatest strength, his love of work, is also his weakness. Therefore, the juxtaposition presents Boxer as determined but stubborn. Through this, Orwell wants readers to realize that people who sacrifice everything for a cause can be used up by it.",
+     "paragraph": "Extract ¶2"
+    },
+    {
+     "type": "Irony",
+     "quote": "seemed to him a sufficient answer to all problems",
+     "word": "slogans",
+     "mean": "short phrases that are easy to remember",
+     "ev": "Orwell writes that Boxer’s two slogans, “I will work harder” and “Napoleon is always right,” seemed “a sufficient answer to all problems.”",
+     "frame": "Orwell creates irony when Boxer believes two simple slogans can solve every problem, to suggest that his loyalty stops him from thinking for himself.",
+     "hl": "Orwell highlights his blind trust with the slogan “Napoleon is always right.”",
+     "feel": "The reader is frustrated because Boxer’s loyalty will be used against him.",
+     "real": "The reader realizes that Boxer trusts Napoleon completely, even when he should question him.",
+     "pres": "Therefore, the irony presents Boxer as loyal but naive.",
+     "msg": "Through this, Orwell wants readers to realize that blind loyalty and slogans can stop people from noticing when they are being exploited.",
+     "effect": "Boxer thinks two slogans can solve every problem, but the reader sees how dangerous that is.",
+     "id": "d49",
+     "section": "e",
+     "index": 1,
+     "named": "irony",
+     "hint": "What is said or believed is the opposite of the truth.",
+     "wrongOptions": [
+      "Simile",
+      "Imagery",
+      "Hyperbole"
+     ],
+     "altTypes": [
+      "Repetition"
+     ],
+     "modelSentence": "Orwell writes that Boxer’s two slogans, “I will work harder” and “Napoleon is always right,” seemed “a sufficient answer to all problems.” Here, Orwell uses irony through the word “slogans,” which means short phrases that are easy to remember. Orwell creates irony when Boxer believes two simple slogans can solve every problem, to suggest that his loyalty stops him from thinking for himself. Orwell highlights his blind trust with the slogan “Napoleon is always right.” The reader is frustrated because Boxer’s loyalty will be used against him. The reader realizes that Boxer trusts Napoleon completely, even when he should question him. Therefore, the irony presents Boxer as loyal but naive. Through this, Orwell wants readers to realize that blind loyalty and slogans can stop people from noticing when they are being exploited.",
+     "paragraph": "Extract ¶2"
+    },
+    {
+     "type": "Imagery",
+     "quote": "an enormous beast, nearly eighteen hands high",
+     "word": "enormous",
+     "mean": "extremely large",
+     "ev": "Orwell introduces Boxer as “an enormous beast, nearly eighteen hands high.”",
+     "frame": "Orwell gives a detailed description of Boxer’s size to suggest that he is physically powerful and impressive.",
+     "hl": "Orwell highlights his weakness with the words “not of first-rate intelligence.”",
+     "feel": "The reader is fond of Boxer because he is strong but gentle and simple.",
+     "real": "The reader realizes that Boxer’s strength without education makes him easy for others to use.",
+     "pres": "Therefore, the imagery presents Boxer as strong but simple-minded.",
+     "msg": "Through this, Orwell wants readers to realize that working people without education are easily exploited by clever leaders.",
+     "effect": "The picture of an enormous horse shows Boxer’s great strength.",
+     "id": "d50",
+     "section": "b",
+     "index": 0,
+     "named": "imagery",
+     "hint": "Words that help you see the scene.",
+     "wrongOptions": [
+      "Symbolism",
+      "Irony",
+      "Rhetorical question"
+     ],
+     "altTypes": [
+      "Simile",
+      "Hyperbole"
+     ],
+     "modelSentence": "Orwell introduces Boxer as “an enormous beast, nearly eighteen hands high.” Here, Orwell uses imagery through the word “enormous,” which means extremely large. Orwell gives a detailed description of Boxer’s size to suggest that he is physically powerful and impressive. Orwell highlights his weakness with the words “not of first-rate intelligence.” The reader is fond of Boxer because he is strong but gentle and simple. The reader realizes that Boxer’s strength without education makes him easy for others to use. Therefore, the imagery presents Boxer as strong but simple-minded. Through this, Orwell wants readers to realize that working people without education are easily exploited by clever leaders.",
+     "paragraph": "Quote bank 1"
+    },
+    {
+     "type": "Repetition",
+     "quote": "His answer to every problem, every setback",
+     "word": "motto",
+     "mean": "a short sentence that expresses what a person believes",
+     "ev": "Orwell writes that Boxer’s “answer to every problem, every setback” was his motto, “I will work harder!”",
+     "frame": "Orwell repeats the word “every” more than once to suggest that Boxer answers all difficulties in the same simple way.",
+     "hl": "Orwell highlights how much this shapes his life with the words “his personal motto.”",
+     "feel": "The reader is full of admiration but also sorry for him because he never asks why the work is so hard.",
+     "real": "The reader realizes that his motto makes him the perfect worker for the pigs to use.",
+     "pres": "Therefore, the repetition presents Boxer as hardworking but unquestioning.",
+     "msg": "Through this, Orwell wants readers to realize that hard work alone cannot protect people if they never question their leaders.",
+     "effect": "Repeating “every” shows that Boxer meets all problems with the same answer: more work.",
+     "id": "d51",
+     "section": "b",
+     "index": 1,
+     "named": "repetition",
+     "hint": "The same words are used again on purpose.",
+     "wrongOptions": [
+      "Simile",
+      "Symbolism",
+      "Hyperbole"
+     ],
+     "altTypes": [
+      "Listing"
+     ],
+     "modelSentence": "Orwell writes that Boxer’s “answer to every problem, every setback” was his motto, “I will work harder!” Here, Orwell uses repetition through the word “motto,” which means a short sentence that expresses what a person believes. Orwell repeats the word “every” more than once to suggest that Boxer answers all difficulties in the same simple way. Orwell highlights how much this shapes his life with the words “his personal motto.” The reader is full of admiration but also sorry for him because he never asks why the work is so hard. The reader realizes that his motto makes him the perfect worker for the pigs to use. Therefore, the repetition presents Boxer as hardworking but unquestioning. Through this, Orwell wants readers to realize that hard work alone cannot protect people if they never question their leaders.",
+     "paragraph": "Quote bank 2"
+    },
+    {
+     "type": "Dialogue",
+     "quote": "I had no intention of doing that.",
+     "word": "sorrowfully",
+     "mean": "in a very sad way",
+     "ev": "After the battle, Boxer says “sorrowfully,” “I had no intention of doing that.”",
+     "frame": "Orwell shows Boxer saying he never meant to kill the stable-lad to suggest that he is gentle and kind, even though he is so strong.",
+     "hl": "Orwell highlights his innocence with the words “I forgot that I was wearing iron shoes.”",
+     "feel": "The reader is touched because Boxer feels guilty about hurting an enemy.",
+     "real": "The reader realizes that Boxer has a good heart, unlike the leaders who will later betray him.",
+     "pres": "Therefore, the dialogue presents Boxer as gentle and morally good.",
+     "msg": "Through this, Orwell wants readers to realize that ordinary people are often more decent than the leaders who command them.",
+     "effect": "His sad words show that Boxer is gentle and never wanted to kill.",
+     "id": "d52",
+     "section": "b",
+     "index": 2,
+     "named": "dialogue",
+     "hint": "A character’s own spoken words show who they are.",
+     "wrongOptions": [
+      "Simile",
+      "Hyperbole",
+      "Symbolism"
+     ],
+     "altTypes": [],
+     "modelSentence": "After the battle, Boxer says “sorrowfully,” “I had no intention of doing that.” Here, Orwell uses dialogue through the word “sorrowfully,” which means in a very sad way. Orwell shows Boxer saying he never meant to kill the stable-lad to suggest that he is gentle and kind, even though he is so strong. Orwell highlights his innocence with the words “I forgot that I was wearing iron shoes.” The reader is touched because Boxer feels guilty about hurting an enemy. The reader realizes that Boxer has a good heart, unlike the leaders who will later betray him. Therefore, the dialogue presents Boxer as gentle and morally good. Through this, Orwell wants readers to realize that ordinary people are often more decent than the leaders who command them.",
+     "paragraph": "Quote bank 3"
+    },
+    {
+     "type": "Irony",
+     "quote": "If Comrade Napoleon says it, it must be right.",
+     "word": "must",
+     "mean": "certainly; it has to be",
+     "ev": "Boxer says, “If Comrade Napoleon says it, it must be right.”",
+     "frame": "Orwell creates irony when Boxer trusts Napoleon completely just after Napoleon has chased Snowball away with dogs, to suggest that Boxer’s loyalty is blind.",
+     "hl": "Orwell highlights his trust in one leader with the title “Comrade Napoleon.”",
+     "feel": "The reader is frustrated because Boxer gives up his own judgment.",
+     "real": "The reader realizes that Napoleon’s power depends on loyal animals like Boxer.",
+     "pres": "Therefore, the irony presents Boxer as loyal but naive.",
+     "msg": "Through this, Orwell wants readers to realize that dictators depend on ordinary people who stop questioning them.",
+     "effect": "Boxer trusts Napoleon completely just after Napoleon used violence, which the reader sees as dangerous.",
+     "id": "d53",
+     "section": "b",
+     "index": 3,
+     "named": "irony",
+     "hint": "What is said or believed is the opposite of the truth.",
+     "wrongOptions": [
+      "Simile",
+      "Imagery",
+      "Listing"
+     ],
+     "altTypes": [
+      "Dialogue"
+     ],
+     "modelSentence": "Boxer says, “If Comrade Napoleon says it, it must be right.” Here, Orwell uses irony through the word “must,” which means certainly; it has to be. Orwell creates irony when Boxer trusts Napoleon completely just after Napoleon has chased Snowball away with dogs, to suggest that Boxer’s loyalty is blind. Orwell highlights his trust in one leader with the title “Comrade Napoleon.” The reader is frustrated because Boxer gives up his own judgment. The reader realizes that Napoleon’s power depends on loyal animals like Boxer. Therefore, the irony presents Boxer as loyal but naive. Through this, Orwell wants readers to realize that dictators depend on ordinary people who stop questioning them.",
+     "paragraph": "Quote bank 4"
+    },
+    {
+     "type": "Dialogue",
+     "quote": "It must be due to some fault in ourselves.",
+     "word": "fault",
+     "mean": "a mistake or weakness that makes something go wrong",
+     "ev": "After the executions, Boxer says, “It must be due to some fault in ourselves.”",
+     "frame": "Orwell shows Boxer blaming the animals instead of Napoleon to suggest that he cannot imagine his leader doing wrong.",
+     "hl": "Orwell highlights his confusion with the words “I do not understand it.”",
+     "feel": "The reader is saddened because Boxer blames himself for Napoleon’s cruelty.",
+     "real": "The reader realizes that Boxer’s loyalty stops him from seeing the truth.",
+     "pres": "Therefore, the dialogue presents Boxer as loyal, confused and innocent.",
+     "msg": "Through this, Orwell wants readers to realize that people who trust their leaders blindly often blame themselves for their leaders’ crimes.",
+     "effect": "His own words show that he blames the animals, not Napoleon.",
+     "id": "d54",
+     "section": "b",
+     "index": 4,
+     "named": "dialogue",
+     "hint": "A character’s own spoken words show who they are.",
+     "wrongOptions": [
+      "Simile",
+      "Hyperbole",
+      "Symbolism"
+     ],
+     "altTypes": [
+      "Irony"
+     ],
+     "modelSentence": "After the executions, Boxer says, “It must be due to some fault in ourselves.” Here, Orwell uses dialogue through the word “fault,” which means a mistake or weakness that makes something go wrong. Orwell shows Boxer blaming the animals instead of Napoleon to suggest that he cannot imagine his leader doing wrong. Orwell highlights his confusion with the words “I do not understand it.” The reader is saddened because Boxer blames himself for Napoleon’s cruelty. The reader realizes that Boxer’s loyalty stops him from seeing the truth. Therefore, the dialogue presents Boxer as loyal, confused and innocent. Through this, Orwell wants readers to realize that people who trust their leaders blindly often blame themselves for their leaders’ crimes.",
+     "paragraph": "Quote bank 5"
+    },
+    {
+     "type": "Juxtaposition",
+     "quote": "a few kicks from Boxer's hoofs would have smashed the van to matchwood",
+     "word": "alas",
+     "mean": "a word used to show sadness",
+     "ev": "Orwell writes that once “a few kicks from Boxer's hoofs would have smashed the van to matchwood,” but “his strength had left him.”",
+     "frame": "Orwell places Boxer’s past strength next to his weakness now to suggest how cruelly he has been used up and thrown away.",
+     "hl": "Orwell highlights the sadness of the moment with the word “alas.”",
+     "feel": "The reader is heartbroken because the strongest animal on the farm cannot save himself.",
+     "real": "The reader realizes that the pigs sold Boxer once he was no longer useful.",
+     "pres": "Therefore, the juxtaposition presents Boxer as a tragic victim of the pigs’ betrayal.",
+     "msg": "Through this, Orwell wants readers to realize that those in power can throw away loyal workers once they are no longer useful.",
+     "effect": "His past strength next to his weakness now shows how the pigs used him up.",
+     "id": "d55",
+     "section": "b",
+     "index": 5,
+     "named": "juxtaposition",
+     "hint": "Two different things placed side by side.",
+     "wrongOptions": [
+      "Simile",
+      "Symbolism",
+      "Rhetorical question"
+     ],
+     "altTypes": [
+      "Emotive language",
+      "Hyperbole"
+     ],
+     "modelSentence": "Orwell writes that once “a few kicks from Boxer's hoofs would have smashed the van to matchwood,” but “his strength had left him.” Here, Orwell uses juxtaposition through the word “alas,” which means a word used to show sadness. Orwell places Boxer’s past strength next to his weakness now to suggest how cruelly he has been used up and thrown away. Orwell highlights the sadness of the moment with the word “alas.” The reader is heartbroken because the strongest animal on the farm cannot save himself. The reader realizes that the pigs sold Boxer once he was no longer useful. Therefore, the juxtaposition presents Boxer as a tragic victim of the pigs’ betrayal. Through this, Orwell wants readers to realize that those in power can throw away loyal workers once they are no longer useful.",
+     "paragraph": "Quote bank 6"
+    }
+   ],
+   "question": "How does Orwell use literary techniques to present the character of Boxer in the given extract?"
+  }
+ ],
+ "devices": [],
+ "vocab": [],
+ "questions": [],
+ "worked": {
+  "device": "d02",
+  "weak": "First, Old Major says “our lives are miserable, laborious, and short.” This is a list. It shows that their lives are bad. The reader feels sad.",
+  "weakNotes": [
+   "The technique is named, but no key word is picked out and explained.",
+   "“bad” and “sad” are too general, and there is no “because.”",
+   "It does not say what the list shows about Old Major, or what Orwell wants readers to realize."
+  ],
+  "strongNotes": [
+   "It names the technique and explains the key word “laborious.”",
+   "It gives a precise feeling (sympathetic) and the reason for it.",
+   "It ends with what the technique shows about Old Major and Orwell’s message."
+  ]
+ }
+};
+
+/* === ANIMATIONS === (one slot per device id; null shows a calm fallback) */
+const ANIMATIONS = {
+ "d01": null,
+ "d02": null,
+ "d03": null,
+ "d04": null,
+ "d05": null,
+ "d06": null,
+ "d07": null,
+ "d08": null,
+ "d09": null,
+ "d10": null,
+ "d11": null,
+ "d12": null,
+ "d13": null,
+ "d14": null,
+ "d15": null,
+ "d16": null,
+ "d17": null,
+ "d18": null,
+ "d19": null,
+ "d20": null,
+ "d21": null,
+ "d22": null,
+ "d23": null,
+ "d24": null,
+ "d25": null,
+ "d26": null,
+ "d27": null,
+ "d28": null,
+ "d29": null,
+ "d30": null,
+ "d31": null,
+ "d32": null,
+ "d33": null,
+ "d34": null,
+ "d35": null,
+ "d36": null,
+ "d37": null,
+ "d38": null,
+ "d39": null,
+ "d40": null,
+ "d41": null,
+ "d42": null,
+ "d43": null,
+ "d44": null,
+ "d45": null,
+ "d46": null,
+ "d47": null,
+ "d48": null,
+ "d49": null,
+ "d50": null,
+ "d51": null,
+ "d52": null,
+ "d53": null,
+ "d54": null,
+ "d55": null
+};
+
+/* === HELPERS === */
+const $ = (id) => document.getElementById(id);
+const BY = {}, SET_OF = {}, SETS = {};
+APP.sets.forEach((s) => { SETS[s.id] = s; s.devices.forEach((d) => { BY[d.id] = d; SET_OF[d.id] = s; }); });
+const ALL_TYPES = Object.keys(APP.namedAs);
+const NAME_RE = {
+  "Simile": /\bsimiles?\b/, "Metaphor": /\bmetaphors?\b/, "Imagery": /\bimagery\b/, "Juxtaposition": /juxtapos|\bcontrast/,
+  "Repetition": /\brepetition\b|\brepeats?\b/, "Rhetorical question": /\brhetorical questions?\b/, "Emotive language": /\bemotive\b|\bemotional (language|words)\b/,
+  "Listing": /\blisting\b|\blists?\b/, "Hyperbole": /\bhyperbole\b|\bexaggerat/, "Symbolism": /\bsymbol/, "Irony": /\birony\b|\bironic/,
+  "Direct address": /\bdirect address\b|\bspeak(s|ing)? directly\b|\baddress(es)? the (animals|reader)\b/, "Inclusive language": /\binclusive language\b/,
+  "Dialogue": /\bdialogue\b/, "Allusion": /\ballusion\b|\balludes?\b/, "Expert opinion": /\bexpert/, "Statistics": /\bstatistic/
+};
+function esc(t) { return String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function norm(t) { return " " + String(t).toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim() + " "; }
+function words(t) { return norm(t).trim().split(" ").filter(Boolean); }
+function lev(a, b) { const d = []; for (let i = 0; i <= a.length; i++) d[i] = [i]; for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; }
+function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+function textAt(set, d) { return d.section === "e" ? set.extract[d.index] : set.bank[d.index]; }
+function sheetNorm(set) { return set._norm || (set._norm = norm(set.extract.concat(set.bank).join(" "))); }
+let toastT = null;
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3200); }
+
+/* === STATE (saved in this browser) === */
+let S = { name: "", tab: "find", set: APP.sets[0].id, find: {}, spot: {}, write: {}, exam: null, motion: true, examSet: APP.sets[0].id };
+try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) { /* storage unavailable */ }
+function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(S)); } catch (e) { /* storage unavailable */ } }
+function curSet() { return SETS[S.set] || APP.sets[0]; }
+
+/* === QUOTE MATCHING (accepts close-match quotes) === */
+function quotesIn(text, includeOpen) {
+  const out = [], re = /[“"]([^”"]*)[”"]/g; let m;
+  while ((m = re.exec(text))) out.push({ q: m[1], at: m.index });
+  if (includeOpen) { const open = /[“"]([^”"]*)$/.exec(text); if (open && (text.match(/[“”"]/g) || []).length % 2 === 1) out.push({ q: open[1], at: open.index }); }
+  return out;
+}
+function matchDevice(q, set) {
+  const nq = norm(q), qw = words(q);
+  if (!qw.length) return null;
+  let best = null, bestScore = 0;
+  set.devices.forEach((d) => {
+    const nd = norm(d.quote), dw = words(d.quote); let score = 0;
+    if (qw.length >= 2 && nd.indexOf(nq) >= 0) score = 1 + qw.length / 100;            /* part of the technique's words */
+    else if (qw.length >= 2 && nq.indexOf(nd) >= 0) score = 1;                         /* the technique's words inside a longer quote */
+    else if (qw.length === 1 && qw[0].length >= 5 && dw.indexOf(qw[0]) >= 0) score = .6; /* a key word of one technique */
+    else if (qw.length >= 3) { const hit = qw.filter((w) => dw.indexOf(w) >= 0).length; if (hit / qw.length >= .7) score = .8; }
+    if (score > bestScore) { bestScore = score; best = d; }
+  });
+  if (best && qw.length === 1) { const others = set.devices.filter((d) => words(d.quote).indexOf(qw[0]) >= 0); if (others.length > 1) return null; }
+  return best;
+}
+function quoteAccuracy(q, d, set) {
+  if (sheetNorm(set).indexOf(norm(q)) >= 0) return "exact";
+  const qw = words(q), pw = words(textAt(set, d) + " " + d.quote);
+  const miss = qw.filter((w) => pw.indexOf(w) < 0);
+  const typo = (w) => pw.some((x) => Math.abs(x.length - w.length) <= 2 && x[0] === w[0] && lev(x, w) <= (w.length >= 7 ? 2 : 1));
+  return qw.length >= 2 && miss.length <= 1 && miss.every(typo) ? "close" : "wrong";
+}
+
+/* === ANALYSIS CHECKS (only three: technique named, accurate quote, effect explained) === */
+function stripQuotes(t) { return String(t).replace(/[“"][^”"]*[”"]/g, " "); }
+function checkDevice(d, set, segment, quotes) {
+  const plain = stripQuotes(segment).toLowerCase(), res = [];
+  /* 1. right technique named (other fair names for the same words are accepted too) */
+  const okTypes = [d.type].concat(d.altTypes || []);
+  const namedOk = okTypes.filter((t) => NAME_RE[t].test(plain));
+  if (namedOk.length) res.push([true, "Right technique named", "You named it " + namedOk[0].toLowerCase() + "."]);
+  else {
+    const other = ALL_TYPES.filter((t) => okTypes.indexOf(t) < 0 && NAME_RE[t].test(plain));
+    res.push([false, "Right technique named", (other.length ? "You named it " + other[0].toLowerCase() + ". " : "The technique is not named. ") + "It is " + d.type.toLowerCase() + ": " + d.hint]);
+  }
+  /* 2. accurate quote */
+  const ev = quotes.filter((q) => words(q).length >= 2), acc = (ev.length ? ev : quotes).map((q) => quoteAccuracy(q, d, set));
+  if (ev.length && acc.indexOf("wrong") >= 0) res.push([false, "Accurate quote", "Check the words. The text says: “" + d.quote + "”"]);
+  else if (acc.indexOf("exact") >= 0 && acc.indexOf("close") < 0) res.push([true, "Accurate quote", "Your quotation matches the text."]);
+  else if (acc.indexOf("close") >= 0) res.push([true, "Accurate quote", "Close enough. The text says: “" + d.quote + "”"]);
+  else res.push([false, "Accurate quote", "Check the words. The text says: “" + d.quote + "”"]);
+  /* 3. effect explained: a precise feeling and the reason for it */
+  const fm = /\b(?:the )?readers? (?:is|are|feels?|becomes?|may feel|might feel|will feel|is left) (?:very |so |really |quite )?([a-z]+)([^.]*?)\b(?:because|as|since|when)\b([^.]*)/.exec(plain);
+  const PLAIN = ["sad", "happy", "good", "bad", "nice", "interested", "interesting", "feel", "feels"];
+  const STOP = " the a an of to in on at for and or but is are was were be it its this that these those with by as from so very their they them he his she her we you our your i not no can will would ";
+  const reasonWords = fm ? fm[3].split(/\s+/).filter((w) => w && STOP.indexOf(" " + w.replace(/[^a-z']/g, "") + " ") < 0).length : 0;
+  if (!fm) res.push([false, "Effect explained", "Say how the reader feels and why: “The reader is ___ because ___.” For example: " + d.effect]);
+  else if (PLAIN.indexOf(fm[1]) >= 0) res.push([false, "Effect explained", "“" + fm[1] + "” is too general. Name a precise feeling (shocked, uneasy, angry, sympathetic…) and say which words cause it. For example: " + d.effect]);
+  else if (reasonWords < 3) res.push([false, "Effect explained", "Give the full reason after “because”: what do these words make the reader see or feel? For example: " + d.effect]);
+  else res.push([true, "Effect explained", "You name a precise feeling and explain why."]);
+  return res;
+}
+function checksHTML(res) { return '<ul class="checks">' + res.map((r) => '<li class="' + (r[0] ? "" : "no") + '"><b>' + (r[0] ? "✓ " : "✗ ") + esc(r[1]) + "</b>" + esc(r[2]) + "</li>").join("") + "</ul>"; }
+/* split into sentences, but never inside a quotation (a quote may contain ! or ?) */
+function sentencesOf(text) {
+  const t = String(text), out = []; let cur = "", open = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i]; cur += c;
+    if (c === "“") open = true; else if (c === "”") open = false; else if (c === '"') open = !open;
+    if (!open && /[.!?]/.test(c) && (i + 1 >= t.length || /\s/.test(t[i + 1]))) { out.push(cur); cur = ""; }
+  }
+  if (cur.trim()) out.push(cur);
+  return out;
+}
+/* split one body into a segment per technique the student quoted */
+function segmentsByDevice(text, set) {
+  const segs = []; let cur = null;
+  sentencesOf(text).forEach((s) => {
+    const dq = quotesIn(s, false).map((x) => ({ q: x.q, d: matchDevice(x.q, set) }));
+    const first = dq.filter((x) => x.d)[0];
+    if (first && (!cur || cur.dev !== first.d.id)) { cur = { dev: first.d.id, text: "", quotes: [] }; segs.push(cur); }
+    if (cur) { cur.text += s + " "; dq.forEach((x) => { if (x.d && x.d.id === cur.dev) cur.quotes.push(x.q); }); }
+  });
+  return segs;
+}
+/* evidence sentences (First, … / Furthermore, …) that quote the sheet but not a key technique */
+function unmatchedQuotes(text, set) {
+  const out = [];
+  sentencesOf(text).forEach((s) => {
+    if (!/^\s*(first|firstly|furthermore|moreover|secondly|in addition|additionally)\b/i.test(s)) return;
+    const qs = quotesIn(s, false).map((x) => x.q);
+    if (qs.some((q) => matchDevice(q, set))) return;
+    qs.forEach((q) => { if (words(q).length >= 2 && sheetNorm(set).indexOf(norm(q)) >= 0) out.push(q); });
+  });
+  return out;
+}
+
+/* === PICTURE PANEL (only while writing, never on click or pick) === */
+function setupPanel(panel) {
+  panel.innerHTML = '<div class="stage"></div><p class="cap"></p><button type="button" class="motion"></button>';
+  panel.querySelector(".motion").onclick = () => { S.motion = !S.motion; save(); applyMotion(); };
+  showPicture(panel, null);
+}
+function applyMotion() {
+  document.body.classList.toggle("motion-off", !S.motion);
+  document.querySelectorAll(".pic-panel .motion").forEach((b) => { b.textContent = S.motion ? "Motion on" : "Motion off"; b.setAttribute("aria-pressed", S.motion ? "true" : "false"); });
+}
+function showPicture(panel, id) {
+  if (panel.dataset.id === (id || "")) return;
+  panel.dataset.id = id || "";
+  const stage = panel.querySelector(".stage"), cap = panel.querySelector(".cap"), A = id ? ANIMATIONS[id] : null;
+  if (!id) { stage.innerHTML = '<p class="empty">Picture it, then write it.</p>'; cap.textContent = ""; panel.classList.remove("show"); return; }
+  if (!A) { stage.innerHTML = '<p class="empty">Picture what these words show about the character.</p>'; cap.textContent = ""; panel.classList.add("show"); return; }
+  stage.innerHTML = '<svg viewBox="0 0 200 140" aria-hidden="true">' + A.svg + "</svg>";
+  cap.textContent = A.caption || "";
+  panel.classList.add("show"); panel.classList.remove("flash"); void panel.offsetWidth; panel.classList.add("flash");
+}
+/* the newest technique quote in the box decides the picture; it stays until another technique is quoted */
+function updatePicture(panel, text, set) {
+  let id = null;
+  quotesIn(text, true).forEach((x) => { const d = matchDevice(x.q, set); if (d) id = d.id; });
+  if (id) showPicture(panel, id); else if (!String(text).trim()) showPicture(panel, null);
+}
+
+/* === SHEET RENDERING (guiding question, extract, quote bank — the exam layout) === */
+function pieces(set, sec, idx) {
+  const t = sec === "e" ? set.extract[idx] : set.bank[idx];
+  const devs = set.devices.filter((d) => d.section === sec && d.index === idx).map((d) => ({ d, at: t.indexOf(d.quote) })).filter((x) => x.at >= 0).sort((a, b) => a.at - b.at);
+  const out = []; let pos = 0;
+  devs.forEach((x) => { if (x.at < pos) return; if (x.at > pos) out.push({ t: t.slice(pos, x.at) }); out.push({ t: x.d.quote, d: x.d }); pos = x.at + x.d.quote.length; });
+  if (pos < t.length) out.push({ t: t.slice(pos) });
+  return out;
+}
+function renderSheet(el, set, fill) {
+  el.innerHTML = "";
+  const q = document.createElement("p"); q.className = "q"; q.textContent = "Guiding Question: " + set.question; el.appendChild(q);
+  const h1 = document.createElement("p"); h1.className = "sec"; h1.textContent = "Extract:"; el.appendChild(h1);
+  set.extract.forEach((t, i) => { const p = document.createElement("p"); fill(p, set, "e", i); el.appendChild(p); });
+  const r = document.createElement("p"); r.className = "ref"; r.textContent = "From " + set.ref; el.appendChild(r);
+  const h2 = document.createElement("p"); h2.className = "sec"; h2.textContent = "Quote Bank:"; el.appendChild(h2);
+  const ol = document.createElement("ol"); ol.className = "bank";
+  set.bank.forEach((t, i) => { const li = document.createElement("li"); const span = document.createElement("span"); fill(span, set, "b", i); li.appendChild(span); const rf = document.createElement("span"); rf.className = "ref"; rf.textContent = "(" + set.bankRefs[i] + ")"; li.appendChild(rf); ol.appendChild(li); });
+  el.appendChild(ol);
+}
+function plainFill(el, set, sec, idx) { el.appendChild(document.createTextNode(sec === "e" ? set.extract[idx] : set.bank[idx])); }
+
+/* === CHARACTER PICKER === */
+function renderChips(box, current, onPick) {
+  box.innerHTML = "";
+  APP.sets.forEach((s) => { const b = document.createElement("button"); b.type = "button"; b.textContent = s.name; b.setAttribute("aria-pressed", s.id === current ? "true" : "false"); b.onclick = () => onPick(s.id); box.appendChild(b); });
+}
+function pickSet(id) { S.set = id; save(); $("find-namer-card").hidden = true; $("spot-namer-card").hidden = true; $("write-fb").innerHTML = ""; showTab(S.tab); }
+
+/* === 1 · FIND === */
+function renderFind() {
+  const set = curSet();
+  renderSheet($("find-sheet"), set, (el, s, sec, idx) => {
+    pieces(s, sec, idx).forEach((x) => {
+      if (!x.d) { el.appendChild(document.createTextNode(x.t)); return; }
+      const m = document.createElement("mark"); m.className = "dev"; m.textContent = x.t; m.dataset.id = x.d.id; m.tabIndex = 0; m.setAttribute("role", "button");
+      const r = S.find[x.d.id]; if (r) m.classList.add(r === "ok" ? "done-ok" : "done-no");
+      el.appendChild(m);
+    });
+  });
+  $("find-progress").textContent = "Named: " + set.devices.filter((d) => S.find[d.id]).length + " of " + set.devices.length;
+}
+function openNamer(level, d) {
+  const card = $(level + "-namer-card"), box = $(level + "-namer");
+  card.hidden = false;
+  box.innerHTML = '<div class="namer"><p class="small muted">Which technique is this?</p><p class="qq">“' + esc(d.quote) + '”</p><div class="opts"></div><div class="fbwrap"></div></div>';
+  const opts = box.querySelector(".opts");
+  shuffle([d.type].concat(d.wrongOptions)).forEach((name) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = name;
+    b.onclick = () => {
+      const ok = name === d.type;
+      opts.querySelectorAll("button").forEach((x) => { x.disabled = true; if (x.textContent === d.type) x.classList.add("ok"); });
+      if (!ok) b.classList.add("no");
+      S[level][d.id] = S[level][d.id] || (ok ? "ok" : "no"); save();
+      box.querySelector(".fbwrap").innerHTML = '<p class="fb ' + (ok ? "ok" : "no") + '">' + (ok ? "✓ Right: " : "✗ It is " + esc(d.type.toLowerCase()) + ". ") + esc(d.hint) + '</p><p class="fb neutral"><b>Effect:</b> ' + esc(d.effect) + "</p>";
+      if (level === "find") renderFind(); else renderSpot();
+    };
+    opts.appendChild(b);
+  });
+  card.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+$("find-sheet").addEventListener("click", (e) => { const m = e.target.closest("mark.dev"); if (m) openNamer("find", BY[m.dataset.id]); });
+$("find-sheet").addEventListener("keydown", (e) => { const m = e.target.closest("mark.dev"); if (m && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openNamer("find", BY[m.dataset.id]); } });
+
+/* === 2 · SPOT === */
+function renderSpot() {
+  const set = curSet();
+  renderSheet($("spot-sheet"), set, (el, s, sec, idx) => {
+    pieces(s, sec, idx).forEach((x) => {
+      String(x.t).split(/(\s+)/).forEach((w) => {
+        if (!w) return;
+        if (/^\s+$/.test(w)) { el.appendChild(document.createTextNode(w)); return; }
+        const sp = document.createElement("span"); sp.className = "w"; sp.textContent = w;
+        if (x.d) { sp.dataset.id = x.d.id; const r = S.spot[x.d.id]; if (r) sp.classList.add(r === "ok" ? "found-ok" : "found-no"); }
+        el.appendChild(sp);
+      });
+    });
+  });
+  $("spot-progress").textContent = "Found: " + set.devices.filter((d) => S.spot[d.id]).length + " of " + set.devices.length;
+}
+$("spot-sheet").addEventListener("click", (e) => {
+  const w = e.target.closest(".w"); if (!w) return;
+  const id = w.dataset.id;
+  if (!id) { toast("No technique in these words. Read the whole sentence again."); return; }
+  if (S.spot[id]) { toast("You already found this one."); return; }
+  openNamer("spot", BY[id]);
+});
+
+/* === 3 · WRITE === */
+function structureGuide(set) {
+  return "<b>The structure (a guide; it is not marked)</b><ol>" + [
+    "Topic sentence: In the extract, Orwell presents " + set.name + " as ___ through the use of (technique 1) and (technique 2).",
+    "First, " + set.name + " says / Orwell describes " + set.name + " as “___.”",
+    "Here, Orwell uses (technique) through the word “___,” which means ___.",
+    "The technique frame (see below), then: Orwell highlights ___.",
+    "The reader is ___ because ___. The reader realizes ___.",
+    "Therefore, the (technique) presents " + set.name + " as ___.",
+    "Through this, Orwell wants readers to realize that ___.",
+    "Furthermore, … (steps 2–7 again for technique 2).",
+    "Body 2 starts: Elsewhere in the novel, Orwell also presents " + set.name + " as ___ through the use of (technique 1) and (technique 2)."
+  ].map((x) => "<li>" + esc(x) + "</li>").join("") + "</ol>";
+}
+function renderWrite() {
+  const set = curSet(), sel = $("write-dev");
+  sel.innerHTML = "";
+  set.devices.forEach((d) => {
+    const o = document.createElement("option"); o.value = d.id;
+    const ws = d.quote.split(" "), short = ws.slice(0, 7).join(" ") + (ws.length > 7 ? " …" : "");
+    o.textContent = d.paragraph + ": “" + short + "”"; sel.appendChild(o);
+  });
+  if (!$("frame-list").children.length) APP.frames.forEach((f) => { const li = document.createElement("li"); li.innerHTML = "<b>" + esc(f[0]) + ":</b> " + esc(f[1]); $("frame-list").appendChild(li); });
+  const w = S.write[set.id] || (S.write[set.id] = { dev: set.devices[0].id, text: "" });
+  sel.value = w.dev;
+  $("write-text").value = w.text || "";
+  $("write-frame").innerHTML = structureGuide(set);
+  $("write-pic").dataset.id = "x"; updatePicture($("write-pic"), w.text || "", set); if (!String(w.text || "").trim()) showPicture($("write-pic"), null);
+}
+$("write-dev").onchange = () => { S.write[S.set].dev = $("write-dev").value; $("write-fb").innerHTML = ""; save(); };
+$("write-text").addEventListener("input", () => { const set = curSet(); S.write[set.id].text = $("write-text").value; save(); updatePicture($("write-pic"), S.write[set.id].text, set); });
+$("btn-write-check").onclick = () => {
+  const set = curSet(), d = BY[S.write[set.id].dev], text = $("write-text").value;
+  if (!text.trim()) { toast("Write your sentences first."); return; }
+  const all = quotesIn(text, false).map((x) => x.q), mine = all.filter((q) => { const m = matchDevice(q, set); return m && m.id === d.id; });
+  $("write-fb").innerHTML = '<div class="devfb"><b>Your analysis of “' + esc(d.quote.split(" ").slice(0, 8).join(" ")) + '…”</b>' + checksHTML(checkDevice(d, set, text, mine.length ? mine : all)) + "</div>";
+};
+$("btn-write-model").onclick = () => { const d = BY[S.write[S.set].dev]; $("write-fb").innerHTML = '<p class="model">First, ' + esc(d.modelSentence) + "</p>"; };
+
+/* === 4 · EXAM === */
+let tick = null;
+function examLeft() { return Math.max(0, EXAM_MINUTES * 60 - Math.floor((Date.now() - S.exam.started) / 1000)); }
+function mmss(s) { return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
+function renderExam() {
+  const ex = S.exam, live = !!(ex && !ex.done);
+  $("exam-intro").hidden = !!ex; $("exam-live").hidden = !live; $("exam-result").hidden = !(ex && ex.done);
+  $("tabs").hidden = live || !S.name; $("picker").hidden = live || S.tab === "exam" || !S.name;
+  $("exam-time-note").textContent = "Time: " + EXAM_MINUTES + " minutes.";
+  renderChips($("exam-chips"), S.examSet, (id) => { S.examSet = id; save(); renderExam(); });
+  clearInterval(tick);
+  if (live) {
+    const set = SETS[ex.set];
+    renderSheet($("exam-sheet"), set, plainFill);
+    $("exam-b1").value = ex.b1 || ""; $("exam-b2").value = ex.b2 || "";
+    updatePicture($("exam-pic1"), ex.b1 || "", set); updatePicture($("exam-pic2"), ex.b2 || "", set);
+    const step = () => { const left = examLeft(); $("exam-time").textContent = mmss(left); $("exam-time").classList.toggle("low", left <= 300); if (left <= 0) finishExam(true); };
+    step(); tick = setInterval(step, 1000);
+  }
+  if (ex && ex.done) renderResult();
+}
+$("btn-exam-start").onclick = () => {
+  S.exam = { set: S.examSet, started: Date.now(), b1: "", b2: "", done: false };
+  ["exam-pic1", "exam-pic2"].forEach((id) => showPicture($(id), null));
+  save(); renderExam(); window.scrollTo(0, 0);
+};
+["b1", "b2"].forEach((k, i) => {
+  $("exam-" + k).addEventListener("input", () => { if (!S.exam || S.exam.done) return; S.exam[k] = $("exam-" + k).value; save(); updatePicture($("exam-pic" + (i + 1)), S.exam[k], SETS[S.exam.set]); });
+});
+$("btn-exam-finish").onclick = () => { if (confirm("Finish the exam now? You cannot change your essay after this.")) finishExam(false); };
+function finishExam(timeUp) {
+  if (!S.exam || S.exam.done) return;
+  S.exam.b1 = $("exam-b1").value || S.exam.b1 || ""; S.exam.b2 = $("exam-b2").value || S.exam.b2 || "";
+  S.exam.done = true; S.exam.used = Math.min(EXAM_MINUTES * 60, Math.floor((Date.now() - S.exam.started) / 1000)); S.exam.timeUp = !!timeUp;
+  save(); clearInterval(tick);
+  if (timeUp) toast("Time is up. Your essay has been saved.");
+  renderExam(); window.scrollTo(0, 0);
+}
+
+/* === EXAM RESULT === */
+function bodyFeedback(text, set, want) {
+  const out = segmentsByDevice(text, set).map((sg) => { const d = BY[sg.dev]; return { d, res: checkDevice(d, set, sg.text, sg.quotes), wrongSource: d.section !== want }; });
+  return { out, extra: unmatchedQuotes(text, set) };
+}
+function examFeedback() {
+  const set = SETS[S.exam.set];
+  return { set, b1: bodyFeedback(S.exam.b1 || "", set, "e"), b2: bodyFeedback(S.exam.b2 || "", set, "b") };
+}
+function bodyModel(set, ids, pair, sec, topic) {
+  let pick = ids.filter((id, i, a) => a.indexOf(id) === i && BY[id].section === sec).slice(0, 2);
+  const mine = pick.length === 2;
+  if (!mine) pick = pair.map((i) => set.devices.filter((d) => d.section === sec)[i].id);
+  const A = BY[pick[0]], B = BY[pick[1]];
+  return { mine, text: topic.replace("{d1}", A.named).replace("{d2}", B.named) + " First, " + A.modelSentence + " Furthermore, " + B.modelSentence };
+}
+function renderResult() {
+  const fb = examFeedback(), set = fb.set, box = $("exam-fb"); box.innerHTML = "";
+  [["Body 1 · the extract", fb.b1, "the quote bank", "the extract"], ["Body 2 · the quote bank", fb.b2, "the extract", "the quote bank"]].forEach(([title, b, wrongPlace, rightPlace]) => {
+    const h = document.createElement("h3"); h.textContent = title; box.appendChild(h);
+    if (!b.out.length) { const p = document.createElement("p"); p.className = "fb neutral"; p.textContent = "No technique quotations were found in this body. Quote the technique’s exact words in quotation marks, then explain them."; box.appendChild(p); }
+    b.out.forEach((x) => {
+      const div = document.createElement("div"); div.className = "devfb";
+      div.innerHTML = "<b>" + esc(x.d.paragraph) + '</b><p class="quote">“' + esc(x.d.quote) + "”</p>" + checksHTML(x.res) +
+        (x.wrongSource ? '<p class="fb neutral">Note: these words are from ' + wrongPlace + ". This body should analyze " + rightPlace + ".</p>" : "");
+      box.appendChild(div);
+    });
+    b.extra.forEach((q) => { const p = document.createElement("p"); p.className = "fb neutral"; p.textContent = "“" + q + "” is from the sheet but is not one of the key techniques. If you think it is a technique, ask your teacher."; box.appendChild(p); });
+  });
+  $("exam-own").textContent = "Body 1:\n" + (S.exam.b1 || "(empty)") + "\n\nBody 2:\n" + (S.exam.b2 || "(empty)");
+  const m1 = bodyModel(set, fb.b1.out.map((x) => x.d.id), set.pair1, "e", set.topic1), m2 = bodyModel(set, fb.b2.out.map((x) => x.d.id), set.pair2, "b", set.topic2);
+  $("model-note").textContent = "A model essay on " + set.name + ". " + (m1.mine && m2.mine ? "It uses the techniques you chose." : "Where you used fewer than two techniques in a body, it uses two strong ones.");
+  $("exam-model1").textContent = m1.text; $("exam-model2").textContent = m2.text;
+  renderWorked();
+  renderReport(fb);
+}
+function renderWorked() {
+  const W = APP.worked, d = BY[W.device], li = (L) => L.map((x) => "<li>" + esc(x) + "</li>").join("");
+  $("worked").innerHTML = '<span class="label">Worked example: a weak and a strong analysis</span><p class="small">The same technique, the same structure. Only the analysis makes the difference.</p><div class="wk-grid">' +
+    '<div class="wk weak"><b>✗ Weak</b><p>' + esc(W.weak) + "</p><ul>" + li(W.weakNotes) + "</ul></div>" +
+    '<div class="wk strong"><b>✓ Strong</b><p>' + esc("First, " + d.modelSentence) + "</p><ul>" + li(W.strongNotes) + "</ul></div></div>";
+}
+
+/* === REPORT (copy first, then WhatsApp) === */
+function reportText(fb) {
+  const L = [], set = fb.set, all = APP.sets.reduce((n, s) => n + s.devices.length, 0);
+  L.push("Name: " + (S.name || "-"));
+  L.push("App: " + APP.title + " (Koç 9, Animal Farm)");
+  L.push("Date: " + new Date().toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }));
+  L.push("Find: named " + Object.keys(S.find).length + " of " + all + " techniques (" + Object.keys(S.find).filter((k) => S.find[k] === "ok").length + " right first time)");
+  L.push("Spot: found " + Object.keys(S.spot).length + " of " + all + " techniques (" + Object.keys(S.spot).filter((k) => S.spot[k] === "ok").length + " named right first time)");
+  L.push("Exam character: " + set.name + " · time used " + mmss(S.exam.used || 0) + (S.exam.timeUp ? " (time up)" : ""));
+  [["Body 1 (extract)", fb.b1, S.exam.b1], ["Body 2 (quote bank)", fb.b2, S.exam.b2]].forEach(([title, b, text]) => {
+    L.push(""); L.push(title + " — techniques:");
+    if (!b.out.length) L.push("- none found");
+    b.out.forEach((x) => { L.push("- " + x.d.type + ": “" + x.d.quote + "”"); x.res.forEach((r) => L.push("   " + (r[0] ? "✓ " : "✗ ") + r[1])); });
+    L.push(title + " — my paragraph:"); L.push(text || "(empty)");
+  });
+  return L.join("\n");
+}
+function renderReport(fb) {
+  $("report-box").textContent = reportText(fb);
+  $("copied").hidden = true; $("copy-help").hidden = true;
+  const wa = $("btn-wa"); wa.classList.add("disabled"); wa.setAttribute("aria-disabled", "true"); wa.href = "#";
+}
+function unlockWhatsApp() {
+  const wa = $("btn-wa"); wa.classList.remove("disabled"); wa.removeAttribute("aria-disabled");
+  wa.href = "https://wa.me/" + TEACHER_WHATSAPP + "?text=" + encodeURIComponent("Hello, this is " + (S.name || "your student") + ". Here is my report for " + APP.title + ":");
+}
+$("btn-copy").onclick = () => {
+  const t = $("report-box").textContent;
+  const done = () => { $("copied").hidden = false; unlockWhatsApp(); };
+  const fail = () => {
+    const ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    ta.remove(); if (ok) done(); else { $("copy-help").hidden = false; unlockWhatsApp(); }
+  };
+  try { navigator.clipboard.writeText(t).then(done, fail); } catch (e) { fail(); }
+};
+$("btn-restart").onclick = () => { if (confirm("Start a new exam attempt? Your current essay will be deleted from this device.")) { S.exam = null; save(); renderExam(); window.scrollTo(0, 0); } };
+
+/* === NAVIGATION === */
+function showTab(tab) {
+  if (S.exam && !S.exam.done && tab !== "exam") tab = "exam";
+  S.tab = tab; save();
+  document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === tab ? "true" : "false"));
+  ["find", "spot", "write", "exam"].forEach((t) => { $("lv-" + t).hidden = t !== tab; });
+  renderChips($("chips"), S.set, pickSet);
+  if (tab === "find") renderFind();
+  if (tab === "spot") renderSpot();
+  if (tab === "write") renderWrite();
+  renderExam();
+}
+document.querySelectorAll(".tabs button").forEach((b) => { b.onclick = () => { showTab(b.dataset.tab); window.scrollTo(0, 0); }; });
+$("btn-start").onclick = () => {
+  const n = $("student-name").value.trim(); if (!n) { toast("Write your name first."); $("student-name").focus(); return; }
+  S.name = n; save(); $("start").hidden = true; $("tabs").hidden = false; showTab(S.exam && !S.exam.done ? "exam" : S.tab || "find");
+};
+
+/* === START UP === */
+$("app-title").textContent = APP.title;
+setupPanel($("write-pic")); setupPanel($("exam-pic1")); setupPanel($("exam-pic2")); applyMotion();
+if (S.name) { $("student-name").value = S.name; $("start").hidden = true; $("tabs").hidden = false; showTab(S.exam && !S.exam.done ? "exam" : S.tab || "find"); }
+</script>
+</body>
+</html>
