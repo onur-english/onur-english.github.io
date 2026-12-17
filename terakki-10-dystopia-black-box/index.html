@@ -1,0 +1,3525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>The Black Box · Grade 10 Unit 2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* === THEME ===
+   Layout: "The Black Box". Unit 2 is about two dystopian stories: the village lottery's black box and the
+   purple uniforms of the Federal Bureau of Termination. Cards are slips of paper, the accent is Bureau purple,
+   and a black spot marks the start screen. */
+:root {
+  --paper: #E8E6ED;        /* grey-lilac ground */
+  --grid: #DAD6E2;
+  --card: #FFFFFF;         /* slip of paper */
+  --ink: #1C1826;          /* black-box ink */
+  --muted: #5E576E;
+  --line: #D8D3E1;
+  --soft: #F3F1F7;
+  --cobalt: #5B2A86;       /* Bureau purple accent */
+  --marker: #C7A6EE;       /* lavender highlight */
+  --marker-soft: #EEE5FA;
+  --marker-ink: #45206B;
+  --right: #11845A; --right-soft: #DDF3E9;
+  --wrong: #C8372B; --wrong-soft: #FBE3DF;
+  --boss: #1C1826; --boss-ink: #FFFFFF;
+  --shadow: 0 1px 0 rgba(28, 24, 38, .06), 0 8px 22px rgba(28, 24, 38, .10);
+  --f-display: "Big Shoulders Display", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121019; --grid: #1B1824; --card: #1B1824; --ink: #ECE8F4; --muted: #A79FB8; --line: #2F2942; --soft: #231F2F;
+    --cobalt: #B48CF0; --marker: #9A73D6; --marker-soft: #2E2342; --marker-ink: #DCC6FF;
+    --right: #4CD49A; --right-soft: #12352A; --wrong: #FF8A7C; --wrong-soft: #40201E;
+    --boss: #ECE8F4; --boss-ink: #121019;
+    --shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 8px 22px rgba(0, 0, 0, .35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121019; --grid: #1B1824; --card: #1B1824; --ink: #ECE8F4; --muted: #A79FB8; --line: #2F2942; --soft: #231F2F;
+  --cobalt: #B48CF0; --marker: #9A73D6; --marker-soft: #2E2342; --marker-ink: #DCC6FF;
+  --right: #4CD49A; --right-soft: #12352A; --wrong: #FF8A7C; --wrong-soft: #40201E;
+  --boss: #ECE8F4; --boss-ink: #121019;
+  --shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 8px 22px rgba(0, 0, 0, .35);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body {
+  color: var(--ink); font-family: var(--f-body); font-size: 18px; line-height: 1.5; -webkit-text-size-adjust: 100%; min-height: 100vh;
+  background-color: var(--paper);
+  background-image: linear-gradient(180deg, var(--grid) 0, var(--paper) 280px);
+}
+.wrap { max-width: 740px; margin: 0 auto; padding-block: 14px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 16px; }
+h1, h2, h3 { font-family: var(--f-display); margin: 0; line-height: 1.05; text-wrap: balance; font-weight: 800; letter-spacing: .01em; }
+p { margin: 0; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 2px; }
+.mono { font-family: var(--f-mono); }
+
+/* Header */
+.top { display: flex; align-items: center; gap: 12px; }
+.logo { background: #fff; border-radius: 10px; padding: 4px 6px; flex: none; box-shadow: var(--shadow); display: grid; place-items: center; }
+.logo img { width: 68px; height: auto; display: block; }
+.top-text { min-width: 0; display: flex; flex-direction: column; }
+.top-title { font-family: var(--f-display); font-weight: 800; font-size: 1.35rem; line-height: 1.05; letter-spacing: .02em; }
+.top-sub { color: var(--muted); font-size: .85rem; }
+
+.card { background: var(--card); border-radius: 14px; box-shadow: var(--shadow); padding: 20px; display: flex; flex-direction: column; gap: 14px; border: 1px solid var(--line); }
+
+/* Buttons */
+.btn {
+  appearance: none; border: 2px solid var(--ink); border-radius: 10px; padding: 12px 20px; font-family: var(--f-display); font-weight: 800; font-size: 1.3rem; text-transform: uppercase;
+  letter-spacing: .01em; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px;
+  background: var(--ink); color: var(--paper); box-shadow: 3px 3px 0 var(--marker); transition: transform .08s, box-shadow .08s;
+}
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--marker); }
+.btn-ghost { background: var(--card); color: var(--ink); box-shadow: 3px 3px 0 var(--line); }
+.btn-ghost:active { box-shadow: 1px 1px 0 var(--line); }
+.btn-marker { background: var(--marker); color: #1C1826; border-color: #1C1826; box-shadow: 3px 3px 0 var(--ink); }
+.btn:disabled { opacity: .45; cursor: default; transform: none; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn-row .btn { flex: 1 1 200px; }
+
+/* Welcome */
+.hero { padding-block: 26px; gap: 16px; }
+.eyebrow { font-family: var(--f-mono); font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--cobalt); }
+.hero h1 { font-size: clamp(2.8rem, 13vw, 4.4rem); font-weight: 900; text-transform: uppercase; line-height: .95; }
+.hero h1 .box { display: inline-block; background: var(--ink); color: var(--paper); padding: .02em .16em .06em; margin-top: .08em; position: relative; }
+.hero h1 .box::after { content: ""; position: absolute; right: -.32em; top: .1em; width: .22em; height: .22em; border-radius: 50%; background: var(--ink); }
+.hero h1 .strike { position: relative; display: inline-block; color: var(--muted); }
+.hero h1 .strike::after { content: ""; position: absolute; left: -4%; right: -4%; top: 52%; height: .12em; background: var(--wrong); transform: rotate(-4deg); border-radius: 4px; }
+.hero h1 .fact { background: linear-gradient(transparent 58%, var(--marker) 58%); padding: 0 .08em; }
+.hero .sub { color: var(--muted); font-size: 1.05rem; max-width: 34em; }
+.claims { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
+.claim { border: 1px dashed var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; background: var(--soft); }
+.claim b { font-weight: 700; }
+.claim span { font-family: var(--f-mono); font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.claim .m { color: var(--wrong); } .claim .v { color: var(--right); }
+.field { display: flex; flex-direction: column; gap: 6px; max-width: 380px; }
+.field label { font-weight: 700; font-size: .95rem; }
+.field input { font: inherit; font-size: 1.1rem; padding: 12px 14px; border-radius: 10px; border: 2px solid var(--line); background: var(--soft); color: var(--ink); }
+.field input:focus { border-color: var(--cobalt); outline: none; }
+.hero .btn { max-width: 380px; }
+
+/* Player strip */
+.player { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 14px 16px; }
+.avatar { width: 50px; height: 50px; border-radius: 10px; display: grid; place-items: center; font-family: var(--f-display); font-weight: 900; font-size: 1.4rem; color: var(--paper); background: var(--ink); box-shadow: 3px 3px 0 var(--marker); }
+.player-name { font-family: var(--f-display); font-weight: 800; font-size: 1.15rem; line-height: 1.1; overflow-wrap: anywhere; }
+.rank { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-mono); font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--marker-ink); background: var(--marker-soft); padding: 2px 8px; border-radius: 6px; margin-top: 6px; }
+.totals { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-family: var(--f-mono); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.totals .stars-total { font-size: 1.05rem; }
+.totals .xp { font-size: .82rem; color: var(--muted); }
+.rank-bar { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 4px; }
+.rank-bar .track { height: 8px; background: var(--soft); border-radius: 4px; overflow: hidden; border: 1px solid var(--line); }
+.rank-bar .fill { height: 100%; background: var(--cobalt); transition: width .6s; }
+.rank-bar small { color: var(--muted); font-size: .8rem; }
+
+/* Map */
+.map-title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 10px; padding-inline: 2px; }
+.map-title h2 { font-size: 1.4rem; font-stretch: 115%; }
+.map-title small { color: var(--muted); font-family: var(--f-mono); font-size: .78rem; }
+.levels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 420px) { .levels { grid-template-columns: 1fr; } }
+.lvl {
+  appearance: none; text-align: left; cursor: pointer; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px;
+  box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px; position: relative; min-width: 0; transition: transform .1s, border-color .15s;
+}
+.lvl:active { transform: translateY(2px); }
+@media (hover: hover) { .lvl:hover { border-color: var(--c); transform: translateY(-2px); } }
+.lvl-head { display: flex; align-items: center; gap: 10px; }
+.lvl-icon { width: 44px; height: 44px; flex: none; border-radius: 10px; display: grid; place-items: center; font-size: 1.45rem; background: color-mix(in srgb, var(--c) 16%, transparent); border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); }
+.lvl-num { font-family: var(--f-mono); font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--c); }
+.lvl-name { font-family: var(--f-display); font-weight: 800; font-size: 1.3rem; line-height: 1.05; letter-spacing: .02em; }
+.lvl-topic { font-size: .85rem; color: var(--muted); line-height: 1.35; }
+.lvl-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); }
+.dots { display: inline-flex; gap: 5px; align-items: center; }
+.dots i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--c, var(--cobalt)); display: inline-block; }
+.dots i.on { background: var(--c, var(--cobalt)); }
+.lvl-status { font-family: var(--f-mono); font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--soft); color: var(--muted); white-space: nowrap; }
+.lvl-status.go { background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--ink); }
+.lvl.boss { grid-column: 1 / -1; background: var(--boss); color: var(--boss-ink); border-color: var(--boss); }
+.lvl.boss .lvl-icon { background: color-mix(in srgb, var(--marker) 25%, transparent); border-color: var(--marker); }
+.lvl.boss .lvl-num { color: var(--marker); }
+.lvl.boss .lvl-topic { color: color-mix(in srgb, var(--boss-ink) 75%, transparent); }
+.lvl.boss .lvl-foot { border-top-color: color-mix(in srgb, var(--boss-ink) 25%, transparent); }
+.lvl.boss .lvl-status { background: color-mix(in srgb, var(--boss-ink) 14%, transparent); color: var(--boss-ink); }
+.lvl.boss .dots i { border-color: var(--marker); }
+.lvl.boss .dots i.on { background: var(--marker); }
+.group-h { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 10px 2px 0; border-bottom: 2px solid var(--ink); }
+.group-h h3 { font-size: 1.25rem; text-transform: uppercase; letter-spacing: .03em; min-width: 0; }
+.group-h small { color: var(--muted); font-family: var(--f-mono); font-size: .75rem; font-weight: 700; white-space: nowrap; }
+.how p { display: flex; gap: 10px; }
+.how p b.k { font-family: var(--f-mono); flex: none; width: 1.6em; color: var(--cobalt); }
+.tiny-links { display: flex; justify-content: center; gap: 16px; font-size: .85rem; color: var(--muted); }
+.link { appearance: none; background: none; border: 0; padding: 4px; color: var(--muted); text-decoration: underline; cursor: pointer; }
+.confirm { border: 2px solid var(--wrong); }
+.confirm .btn-row .btn { flex: 1 1 140px; }
+
+/* Play */
+.play-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.back { appearance: none; border: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow); border-radius: 10px; padding: 8px 14px; font-weight: 700; cursor: pointer; min-height: 44px; }
+.chips { display: flex; gap: 8px; align-items: center; }
+.chip { display: inline-flex; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 8px; padding: 6px 10px; font-family: var(--f-mono); font-weight: 700; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.chip.cold { opacity: .55; }
+.chip.hot { animation: bump .45s; }
+@keyframes bump { 40% { transform: scale(1.18); } }
+.lvl-banner { display: flex; align-items: center; gap: 12px; }
+.lvl-banner .lvl-icon { width: 48px; height: 48px; }
+.lvl-banner .r { font-family: var(--f-mono); font-size: .76rem; color: var(--muted); font-weight: 700; letter-spacing: .03em; }
+.board { display: grid; grid-template-columns: repeat(auto-fill, minmax(16px, 1fr)); gap: 4px; }
+.cell { aspect-ratio: 1; border-radius: 3px; background: var(--soft); border: 1px solid var(--line); }
+.cell.first { background: var(--marker); border-color: color-mix(in srgb, var(--marker) 60%, #000); }
+.cell.later { background: var(--c, var(--cobalt)); border-color: var(--c, var(--cobalt)); }
+.cell.missed { background: var(--wrong-soft); border: 2px solid var(--wrong); }
+.cell.now { outline: 2px solid var(--ink); outline-offset: 1px; }
+.cell.pop { animation: pop .45s ease-out; }
+@keyframes pop { 0% { transform: scale(.3); } 70% { transform: scale(1.3); } 100% { transform: scale(1); } }
+.board-meta { display: flex; justify-content: space-between; gap: 8px; font-family: var(--f-mono); font-size: .76rem; color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .8rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+.retry-tag { align-self: flex-start; font-family: var(--f-mono); font-size: .74rem; font-weight: 700; padding: 3px 10px; border-radius: 6px; background: var(--wrong-soft); color: var(--wrong); }
+.q-note { font-size: .9rem; color: var(--muted); font-weight: 700; margin-bottom: -4px; }
+.q-fig { border: 1px solid var(--line); border-radius: 10px; background: var(--soft); padding: 10px; overflow-x: auto; }
+.q-fig svg { display: block; width: 100%; height: auto; max-width: 560px; margin: 0 auto; }
+.q-fig img { display: block; width: 100%; height: auto; max-width: 560px; margin: 0 auto; border-radius: 6px; background: #fff; }
+.q-fig .cap { font-family: var(--f-mono); font-size: .7rem; color: var(--muted); text-align: right; margin-top: 4px; }
+.q-fig table { border-collapse: collapse; width: 100%; font-size: .72rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.q-fig th, .q-fig td { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.q-fig td:first-child, .q-fig thead th { white-space: normal; }
+.q-fig th, .q-fig td { padding-inline: 3px; }
+@media (min-width: 500px) { .q-fig table { font-size: .92rem; } .q-fig th, .q-fig td { padding: 6px 8px; } }
+.q-fig th:first-child, .q-fig td:first-child { text-align: left; }
+.q-fig thead th { font-family: var(--f-mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); border-bottom: 2px solid var(--ink); }
+.q-fig tfoot td { font-weight: 700; border-top: 2px solid var(--ink); border-bottom: 0; }
+.q-fig .ftitle { font-family: var(--f-display); font-weight: 800; font-size: .95rem; margin-bottom: 6px; }
+.fig-axis { stroke: var(--muted); stroke-width: 1; fill: none; }
+.fig-gridl { stroke: var(--line); stroke-width: 1; fill: none; }
+.fig-line { stroke: var(--cobalt); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.fig-pt { fill: var(--card); stroke: var(--cobalt); stroke-width: 2; }
+.fig-bar { fill: var(--ink); }
+.fig-t { fill: var(--muted); font-family: var(--f-body); font-size: 12px; }
+.fig-tb { fill: var(--ink); font-family: var(--f-body); font-size: 13px; font-weight: 700; }
+.fig-title { fill: var(--ink); font-family: var(--f-display); font-size: 16px; font-weight: 800; }
+
+.q-text { font-family: var(--f-body); font-weight: 700; font-size: clamp(1.15rem, 4.4vw, 1.36rem); line-height: 1.4; white-space: pre-line; }
+.q-text .hl { background: linear-gradient(transparent 55%, var(--marker) 55%); padding: 0 3px; color: inherit; font-weight: 800; }
+.q-text .gap { display: inline-block; min-width: 3.2em; border-bottom: 3px solid var(--c, var(--cobalt)); height: 1em; vertical-align: baseline; }
+
+.opts { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.opts.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.opt {
+  appearance: none; text-align: left; border: 2px solid var(--line); background: var(--card); border-radius: 10px; padding: 11px 12px;
+  display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: center; cursor: pointer; min-height: 58px; min-width: 0;
+  transition: transform .08s, border-color .15s, background .15s; font-weight: 700; font-size: 1.03rem;
+}
+.opt:active:not(:disabled) { transform: translateY(2px); }
+@media (hover: hover) { .opt:hover:not(:disabled) { border-color: var(--c, var(--cobalt)); } }
+.opt .key { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; font-family: var(--f-mono); font-weight: 700; background: var(--soft); border: 1px solid var(--line); }
+.opt .txt { min-width: 0; overflow-wrap: anywhere; }
+.opt:disabled { cursor: default; }
+.opt.is-right { border-color: var(--right); background: var(--right-soft); }
+.opt.is-right .key { background: var(--right); color: var(--card); border-color: var(--right); }
+.opt.is-wrong { border-color: var(--wrong); background: var(--wrong-soft); }
+.opt.is-wrong .key { background: var(--wrong); color: var(--card); border-color: var(--wrong); }
+.opt.is-dim { opacity: .45; }
+.shake { animation: shake .35s; }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+.feedback { border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; border: 2px solid transparent; }
+.feedback.good { background: var(--right-soft); border-color: color-mix(in srgb, var(--right) 40%, transparent); }
+.feedback.bad { background: var(--wrong-soft); border-color: color-mix(in srgb, var(--wrong) 40%, transparent); }
+.feedback.reveal { background: var(--marker-soft); border-color: color-mix(in srgb, var(--marker) 70%, transparent); }
+.stamp { align-self: flex-start; font-family: var(--f-mono); font-weight: 700; font-size: .95rem; letter-spacing: .14em; text-transform: uppercase; padding: 2px 12px; border: 2.5px solid currentColor; border-radius: 999px; transform: rotate(-3deg); }
+.feedback.good .stamp { color: var(--right); }
+.feedback.bad .stamp { color: var(--wrong); }
+.feedback.reveal .stamp { color: var(--marker-ink); }
+.stamp.thud { animation: thud .35s ease-out; }
+@keyframes thud { 0% { transform: rotate(-3deg) scale(1.8); opacity: 0; } 100% { transform: rotate(-3deg) scale(1); opacity: 1; } }
+.fb-head { font-family: var(--f-display); font-weight: 800; font-size: 1.35rem; letter-spacing: .02em; }
+.fb-note { font-size: .88rem; color: var(--muted); }
+.fb-xp { font-family: var(--f-mono); font-weight: 700; font-size: .85rem; color: var(--marker-ink); }
+.fb-answer { font-weight: 700; }
+
+/* Between + results */
+.center { text-align: center; align-items: center; }
+.big-num { font-family: var(--f-display); font-weight: 900; font-stretch: 120%; font-size: clamp(3rem, 15vw, 4.4rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.big-num small { font-size: .36em; color: var(--muted); font-weight: 700; font-family: var(--f-mono); font-stretch: 100%; }
+.mega-dots { display: flex; gap: 14px; justify-content: center; }
+.mega-dots i { width: 34px; height: 34px; border-radius: 50%; border: 4px solid var(--c, var(--cobalt)); display: inline-block; }
+.mega-dots i.on { background: var(--c, var(--cobalt)); animation: dotpop .5s backwards; }
+@keyframes dotpop { 0% { transform: scale(0); } 70% { transform: scale(1.3); } 100% { transform: scale(1); } }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; }
+.stat { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.stat b { font-family: var(--f-mono); font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.stat span { font-size: .78rem; color: var(--muted); text-align: center; }
+.tricky { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; text-align: left; width: 100%; }
+.tricky li { border-left: 4px solid var(--wrong); background: var(--soft); border-radius: 0 10px 10px 0; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+.tricky .tq { font-weight: 700; white-space: pre-line; }
+.tricky .ta { color: var(--right); font-weight: 700; }
+.tricky .tm { font-family: var(--f-mono); font-size: .72rem; color: var(--muted); }
+.who { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: .92rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 12px; width: 100%; }
+.who b { color: var(--ink); }
+.rank-up { background: var(--marker-soft); color: var(--marker-ink); font-weight: 700; padding: 8px 14px; border-radius: 10px; }
+
+/* Typed gaps */
+.q-lead { display: block; font-family: var(--f-body); font-size: 1rem; font-weight: 400; color: var(--ink); background: var(--soft); border: 1px dashed var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; line-height: 1.45; white-space: normal; }
+.q-text.typed { line-height: 2.15; }
+.tglue { white-space: normal; }
+.tgap { display: inline-flex; align-items: baseline; white-space: nowrap; vertical-align: baseline; background: var(--marker-soft); border-bottom: 3px solid var(--c, var(--cobalt)); border-radius: 6px 6px 0 0; padding-left: 6px; }
+.tgap .first { font-family: var(--f-body); font-weight: 700; color: var(--marker-ink); }
+.tgap input { font: inherit; font-family: var(--f-body); font-weight: 700; color: var(--ink); width: 7em; max-width: 54vw; padding: 0 6px 0 0; line-height: 1.45; border: 0; border-radius: 0; background: transparent; }
+.tgap:not(:has(.first)) input { padding-left: 0; }
+.tgap.wide input { width: 10em; }
+.tgap.xwide input { width: 13em; }
+.tgap input:focus, .tgap textarea:focus { outline: none; }
+.tgap.full { display: flex; width: 100%; white-space: normal; margin-top: 6px; border-radius: 8px 8px 0 0; }
+.tgap textarea { font: inherit; font-family: var(--f-body); font-weight: 700; color: var(--ink); width: 100%; line-height: 1.45; border: 0; background: transparent; resize: vertical; padding: 6px 6px 6px 0; }
+.tgap textarea:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
+.tgap:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, var(--cobalt)) 40%, transparent); }
+.tgap input:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
+.tgap.ok { background: var(--right-soft); border-bottom-color: var(--right); }
+.tgap.ok input, .tgap.ok .first { color: var(--right); }
+.tgap.no { background: var(--wrong-soft); border-bottom-color: var(--wrong); }
+.tgap.no input, .tgap.no .first { color: var(--wrong); }
+.q-extract { background: var(--soft); border: 1px solid var(--line); border-left: 4px solid var(--cobalt); border-radius: 8px; padding: 12px 14px; font-size: 1rem; line-height: 1.55; white-space: pre-line; }
+.q-extract .src { display: block; margin-top: 6px; font-family: var(--f-mono); font-size: .72rem; color: var(--muted); }
+.reads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 420px) { .reads { grid-template-columns: 1fr; } }
+.read-card { appearance: none; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0; box-shadow: var(--shadow); }
+button.read-card { cursor: pointer; }
+.read-card b { font-family: var(--f-display); font-size: 1.3rem; letter-spacing: .02em; }
+.read-card span { color: var(--muted); font-size: .92rem; }
+.story { font-size: 1.06rem; line-height: 1.7; display: flex; flex-direction: column; gap: 12px; max-width: 65ch; }
+.story .song { font-style: italic; padding-left: 16px; border-left: 3px solid var(--marker); }
+.story-head { display: flex; flex-direction: column; gap: 4px; }
+.story-head h2 { font-size: 2.2rem; text-transform: uppercase; }
+.story-head span { color: var(--muted); }
+.send { width: 100%; display: flex; flex-direction: column; gap: 10px; text-align: left; border-top: 1px dashed var(--line); padding-top: 14px; }
+.send h3 { font-size: 1.3rem; }
+.send .msg { font-size: .9rem; color: var(--right); font-weight: 700; min-height: 1.2em; }
+.chip.timer.out { color: var(--wrong); }
+.check-row { display: flex; }
+.check-row .btn { flex: 1; }
+
+.confetti { position: fixed; pointer-events: none; z-index: 50; width: 8px; height: 8px; border-radius: 50%; animation: fly .9s cubic-bezier(.2, .7, .4, 1) forwards; }
+@keyframes fly { 0% { transform: translate(0, 0); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cell.pop, .shake, .chip.hot, .mega-dots i.on, .tgap.shake, .stamp.thud { animation: none; }
+  .confetti { display: none; }
+  .btn, .opt, .lvl { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo"><img alt="Onur English" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCACnAPADASIAAhEBAxEB/8QAHAABAAIDAQEBAAAAAAAAAAAAAAQFAQMGBwII/8QARBAAAQMDAQUDBwoEBAcBAAAAAQACAwQFEQYSITFBUQcTYRQWIlVxgZMVMjNCUlaRobHRI2LB4SRDU4I0NUZUcnPC8P/EABkBAQADAQEAAAAAAAAAAAAAAAACAwQBBf/EACURAQACAQQBBAMBAQAAAAAAAAABAhEDEiExQQQTIjIzUYFCcf/aAAwDAQACEQMRAD8A9mREQEREBERAREQEREBERAREQEREBERARFrnmipoXzTPbHGwbTnOOAAgxUVEVJTvnmeGRsGSSqmj7+61pqJwWQxH0Y+h6Hx5n3Dqquoqqu91sLmNcyN7v8JC4cBzmeP0C6mmp46WnZDGPRaOJ4k8yVXW26eOk5jbHPbciIrEBERAREQEREBERAREQEREBERAREQEREBERAREQERfL3tjYXvcGtaMkk4ACDEsrIYnSyvDGMGXOccABchcLj8sPNROTFaqf02scMGYj6zh06DnxWa+4P1BPhoLbZGfRadxqXD6x/k6DmtlDSNvFyERGaOieHSnlJLyb7G8T4rJfUnUt7dP60VpFI3WW1ho5GxOr6lmzPUgEMP+Wzk3+p8VbrCytURERiFEzmciIi64IiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIsE4GSgOcGtLnEAAZJPJclcLg7UEphiJFrYd54eVEf/A/P2L7udwdfZXUtO4i3MOJZAf8AiCPqj+Xqea+ZHRU1O6SQtjiibkngGgLD6jX/AMVadLT8y01ckrBFTUjQaupd3cAxub1cfBo3rp7XbobVb4qODJbGN7jxe48XHxJVTpeikmDr1VxlstS3ZgY7jFDy954n3LoldoaWyuZ7V6t904ERFoVCIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgLlrtczeJZLdRSFtKw7NTOw/SdWNP6n3LTqPUXfzG1UM2ztejNM08uYB/qtFHG2mgbDGwBrRgALD6j1GPjVp0tL/UpsUbIo2xxtDWNGA0DcAoTafzhvQtzd9DRkSVjhwe7i2P+pWbpWSUtMyOlb3lZUu7qmj6vPM+A4ldHYbPHZLVHRsd3km980p4yPO9zj71D0+lundPUJat8RhYgADAGAFlEXosgiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiIC47WOrYrdAaSmkBlflu47z1A8Op9ymaw1PTWK2Pe+T0n5axjTh0h6DoOpXhtZdZ7lXSVVS7akcdwHBo5AeCza2pMRtr2v0tPPMuvttSdoyzHIkPpHoc/kuupJO8IGRjkvNqCvGAJM93jBAPNdTaa/Ye2N8hBHzHfaXlzEtvbqrFHB8oy3m5StieAYqSJ+4xszvcR1d+i6L5Ztv/AHkX4rmoazvGDLg4/it4LDxYw+4LXT1O2MRDNbRzOZl0LbrQvOGVLHHwyVvimjnbtRPDgDjIXC0cEup7mYaNxgtVM7FTUR+iZ3f6bD06ld1DDHTwtiiYGMYMNa0bgFt0rWvGZjCi9YrOIlsREVqsREQEREBERAREQEWHOaxpc4gAbyTyVNNrHTcE/cS3yhbJnBaZ27igukWqnqYKuETU00c0buD43BwPvCiS3+zwTPhludJHIw7LmOmaC09CEFgi+I5GTRtkje17HDLXNOQQoD9R2SKV0Ul1o2yNdsuaZmgg9EFkirZNQ2aKR0cl1pGvYcOaZmggqVS11JWwGelqYp4gSC+N4cMjxCCQirYtR2WeZsMV1o3yOOy1rZmkk9F8nU1iBIN4osjd9O1dxJlaKnvdyraRvd0dsqatxbnMQAHszyUinv8AZ6uQR090pJXng1kzSf1U9RmJdiXh+oLDqu+Vz6ystdQX8GtA9Fg5ADoqbzO1G07ZtFTkfyr9ErRW1TKGjlqZA5zYml2GgknwVHsR+18a89YfnqW23C2gOrqKWnGQMvGN6sqOdxe17t5ZxaOYUjU1Tc73c3TvpKswsOfoXYJ5nhw5ewKBbyWyNe1khxyawlefeOeGqs8cuwtk2THKxzi1xI2Sc4UwQVOpK91ooHuipWH/AB1S36g/02n7R/JVFqgrLrUC32zaimd9NI5hAgZ9o559F6VaqS2WKhZb6V7GNi+dl2XOdzLj1Kt9Pobp3W6V62rt4jtLoqKmt1HFSUkLYYIm7LGNG4BSFgOBbtAgg78qO+40cZw6pjGf5l6fTCkotbJ4pCAyRrieQO9fJq6cEjvmZG7ig3IvhkjJRljw4DduKxJPFEQ18jWkjIBKDYi1sqIZHbLJGuPQFfE1ZT0/00zGe0pkb0WqOphlAMcjXZGdxXyKymJwJmH2FBvRazPE1geZGhpOAc7ivkVdOTgTMz7UHjXaFqmu1DrCPStDUPgomTtgl2DgyvJGc+AzwXq1LpmzUlpba47dTmlDNgsdGDtdSep8V4Lc4pLF2sSGry0MuQl2nc2OdkH8Cv0cCC3IOQd4Vt+IjCFe5eDMulT2ado1TQ08rzbO9G1C52QY3bx7xnj4LoO1XTovl3tLbTTw+WVUM0m0G4MwaA4Anmei5TtNa669p09HSDvJXd1AA3fl2P7r1O4Qmm1ppOnccujp5mE+yMBSmcYnyjEdw4fst1661zt05eZCyBztmB8m7uXZ+Yegz+BXYXez22XtUssjqKBxko53vzGMOc3GCepGSue7V+z8y95qW0RfxGjaq4WD5w+2PHr+KhdnWpqvUGrrPBW+nLQUU8QlJ3vacYz4jCTEWjdBzHxlB7aaanp9WUjoYY4zLShz9hoG0dojJ8V7Jp+lp6WwUMVPBHFH5Ow7LGgDJaMleP8AbgCNVUBxuNHx/wB5XslkcHWGgcCCDTR7/wDaFG30hKPtLk6C026Ptar3sooGltujkbiMbnF2C4dD4rzntEp4IO1ERQwxxsc6Aua1oAJJGdy9RoSH9q902TnYtkIdjkS47l5h2mgu7US0OLSe4AcOI8VLT+38cv06jtjstro7HR3GkpoaasFQIw6FoYXtIJOcccYC6XstuFfctEU01we+R7XuZHI/i5g4b+fT3LzXW8NxsWtKQ6immvdtGJIROcBzPrDA3ZH57l7daKihqrTSz20MFI+MGIMGAG9MclG3FIh2Psmqs1HUS0mnq6ogeWSRwlzXA8Ctl5ukNotstXK4DYadkE8Sqerrpavs9nrXnMklK5+SFntaOYWxHl5tTazvrD3r66aSIbnb8jfyKiULZqjuzBkyF+y0B2NrdwUR9f5TbzAfQPeB+A0DgPBdZaNPvobTbLrO7ZfPWNAjx9XfgnxXlRuvOO3oTtrC30ffTQVD6CuaWyOdskvGHAj6p9nJXuoKSmlu9seGDFS8tlLTjvANnAOOKh610u6sabvbmf4qMfxY2/5rRzH8w/NVdlvZudRa4JXHvIJuJHzgcftvWuJnTn27deGfEX+df6tdS3p0dQbdSlrIoAA9oONo4yG+zgrW2abo46Nj66FlVVSNBkfIM4J5AcgFyF3a+HWVVFNkNfM17fFrgMH+i9EkMz6MmlcwSlvoF4JbnxU9L5alpt4Q1PjSsQp6e01Fvv8AH5M0ut7mFwBOe5fwwM78H8lAu4bSXyYQfwhJC17g04Bdl2/HVZotS19dOynY2NkzpCz0gC0EEg8N/JR9Tvey/NBI30zMnhvy5R1bVnSma/tLTraNSNzqLTBHBbKdsbA0OYHHHMkbyVC1M1raSCoAxLHOwNeOIBO8Kxt3/Lab/wBTf0VPqirilshfA9r9iojaSOR2lff8c/8AFVPvD5trwIK+ta3vJoY/QJ3keiTgKLZW0Na5tTXbM7nMBHebxk7ycdVv0zPHDR1s8xwxpaXHHLC1V2l358rss7Gtf6fk8nzN/wBkj5v6LPWL7K2rzjwtnbutErGmtJpruKijkYKFzCTEDua/h6PgeYVRX93T1ddTwtMbNv5rSQBlozhYtN+mgrRRzxubIJRE9jjvDs4x4+1aL098d6rWtcWFzm4OM49ELmpeLaeY45dpWYvif06q408Js08Xdt2GQktbjgQN2FRWYNqq+m74iXYYXDaOcHA34Uur08I6OaUXOtJbG47yzB3f+KrtLzOkucQcd/dE/kFZqfkohT6Wbdbdn1u1jGyV8hpa6IYjqGDOR0cOYWi3U2vrZbmW4m01ndN2I6uSR7XY5Etxvx7VOn1dVwzyRDS94kDHFoeyJuHeI3r488qz7p3r4Tf3W3M4wzcZQ9KdnUFlucl7ulV8o3eVxeZi3DGE8S0dfFfV9sWqK7VlDd6KW3Mht+2IY5NvLw4YO1jh7lK88qz7p3r4Tf3WPPKs+6d6+E390zOcnDp2hzoQJWt2i30gN4zz9y4e0dnTbF2gvvtvkjZQSRPzT79pj3ch4Ky88qz7p3r4Tf3WPPKt+6V6+G391yMw7wxrvQtNrOhiHfeTVlPnuZsZGDxa4dFR2Ww9pNloWWyG6Wt9NGNmOSZrnOY3w3fqr3zyrvujefht/dPPKu+6N5+G3913M4w5x2m6a038hRVE9RVOrbjWv7yqqnjBeeQA5NHILhNQ9mepr/qZ97krbbG8uaWMaH4Abwyuu88q77o3n4bf3Qaxrz/0jefht/dImYnJMRMYY1LpCTWGl4qK6PhhuEXpsmgBLGP4c9+COKh6C01qPScTqCurKOpt2S5uyXB8Z8M8ld2jUFXc6zuJrBcKFuyXd7UNaG+zcVF1xqCGy2aXadhzm7wDvI5D3nd7MqFr7a8pRXdPDhu0XVEFfcora2dzaYH03N34b1x4/phWNLrfT81h+QWx1T6fuTG6RzsO2epOMBeSzTz11bJPIdqSVxc48h/Zer9nehAY4rtc4iI9z4IHj555PcOnQe9Y43zbjy2WrSteW2j0BTz00dXTW6fDhtRsq6rHsJaG59y6Gsst6mordSxsoyylIkftPI2n79w3cN6trjen0FT3LbXW1I2QduCPab7FG85pvUNz+CrdlI4UbrzyuKU1Bp2eVNY2XHpBjshc3No/utVQ3eheyOFz9ueI8j1b7eimecsvqK5/C/us+csvqK5/CH7qc7bdoxFo6fWotNQ32Jj2ymnq4h/DmaM7uhHMKNRDU9BAKeWmpqvZ3CVk2zn2gjct/nLL6iufwR+6z5ySepLn8H+65iuc+XfljCssulbhTXVldVTQMa2Rz+7YC5xyScE7hxKXvT95utyNS1tIGhoY0GR3zQc9PFWnnHJ6lufwf7oNRv8AU1y+Ao+3p7dvhLffOUfudTNpRTRx0TGBmwCJXZAxjoo0lguxsLKBraTvHSd7I4vOAQdwG7grPzhf6nuXwU84Xep7l8BdmtZ7RibQr7bYbrFQVVBVGmZHUscDJG4kg43biFIom6it9OKd9NT1WyMCVkuyD44I3KT8vu9UXH4KyL8fVVw+CkVrEREE2tPaFb9OTuu5u9xdF3wJcyGPeA7GNonmcfgodZp+91l0fWO8jDXOBLdt28AY6K6+XT6quHwU+XXeqrh8FJ06TGHYvaJykVTa6W1ujZHD5Q9uy5pedkZ478Ln7JYr3a64TSikkZjZ3PcC0fhvVx8uu9VV/wAFfUd5fJKxgtla3aONp0eAPFSmtbTEz4Ri1oiYjys0WUViAsLKIMIsogwiyiDCLKINFXVR0VLJUSnDWDPiegC8A1vqCe/3t0Eb9qONx2sHcXc/cBu/Fdv2naudAW2qhdmVxLfR+1zPu4e32KB2fdnzazu7pc480wO0xjh9OfH+Ufms95m9tsNOnEUrvlt7O+z5k7YrtdIswAh0MTx9KeTiPs9Bz4r1gAAYCNaGtDWgADcAFlXVrFYxCi95tOZERFJEREQEREBERAREQEREBERAREQEREBERAREQEREBUuqL5HY7TJMX4leCI+vt/8A3PCuHvaxhe4hrWjJJ5BcGbZNrjUBq59plppXbLeXekch/UqF5nGI7TpEZzPSi0foyXUdzdfLu13k216EZ/zMfV9nU8yvWWMbGwMY0Na0YAAwAFiKKOCJkUTGsjYA1rWjAAX2lKRWMF7zaRERTQEREBERAREQEREBERAREQEREBERAREQEREBERAREQVl2p5riG29jzHDJvnkB37P2R4nqp1PTxUsDIII2xxxjDWtG4BETBltREQEREBERAREQEREBERAREQEREBERAREQf/Z"></div>
+    <div class="top-text">
+      <span class="top-title" id="top-title"></span>
+      <span class="top-sub" id="top-sub"></span>
+    </div>
+  </header>
+
+  <!-- WELCOME -->
+  <section id="screen-welcome" class="card hero" hidden aria-labelledby="welcome-h">
+    <span class="eyebrow">Grade 10 · Term 1 Exam 2 · Unit 2 Dystopian Societies</span>
+    <h1 id="welcome-h">The<br><span class="box">Black Box</span></h1>
+    <p class="sub">Study everything in the Unit 2 booklet for the exam: "The Lottery" and "2BR02B", dystopia, tone and mood, plot, irony and conflict, and the conditionals with I wish and If only. Missed questions come back until you get them right.</p>
+    <div class="claims" aria-hidden="true">
+      <div class="claim"><span class="v">Part 1</span><b>The two stories</b></div>
+      <div class="claim"><span class="v">Part 2</span><b>Literary tools</b></div>
+      <div class="claim"><span class="v">Part 3</span><b>Use of English</b></div>
+    </div>
+    <div class="field">
+      <label for="student-name">Your name</label>
+      <input id="student-name" type="text" autocomplete="given-name" maxlength="30" placeholder="Type your name">
+    </div>
+    <button class="btn" id="btn-welcome" type="button">Open the box</button>
+  </section>
+
+  <!-- MAP -->
+  <section id="screen-map" hidden>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="card player" id="player"></div>
+      <div class="map-title"><h2>Read the stories</h2></div>
+      <div class="reads">
+        <button class="read-card" id="btn-read" type="button"><b>2BR02B</b><span>Kurt Vonnegut · the full story, to read here</span></button>
+        <div class="read-card"><b>The Lottery</b><span>Shirley Jackson · read it in your booklet, pages 12–20</span></div>
+      </div>
+      <div class="map-title"><h2>Study levels</h2><small id="map-count"></small></div>
+      <div class="levels" id="levels"></div>
+      <div class="card how" style="gap:8px">
+        <h3 style="font-size:1.1rem">How it works</h3>
+        <p><b class="k">01</b><span>Answer every question in a level. Every level is open, so start anywhere. If you get one wrong, you see the right answer at once, and the question comes back in the next round until you get it right.</span></p>
+        <p><b class="k">02</b><span>In typing questions, check your spelling. Capital letters don't matter. Short forms like <b>hadn't</b> and long forms like <b>had not</b> are both fine.</span></p>
+        <p><b class="k">03</b><span>Your first-try score fills the dots: 90% or more = 3 dots, 70% or more = 2 dots, finished = 1 dot. Get 3 dots everywhere before the exam.</span></p>
+        <p><b class="k">04</b><span>Correct answers in a row build your streak and earn XP. When you finish a level, copy your report and send it to your teacher on WhatsApp.</span></p>
+      </div>
+      <div class="card confirm" id="confirm-reset" hidden>
+        <p><b>Reset all your dots, XP and progress?</b> This can't be undone.</p>
+        <div class="btn-row">
+          <button class="btn" id="btn-reset-yes" type="button">Yes, reset</button>
+          <button class="btn btn-ghost" id="btn-reset-no" type="button">Keep my progress</button>
+        </div>
+      </div>
+      <div class="tiny-links">
+        <button class="link" id="btn-rename" type="button">Change name</button>
+        <button class="link" id="btn-reset" type="button">Reset all progress</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- READ -->
+  <section id="screen-read" hidden>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="play-top"><button class="back" id="btn-read-back" type="button">← Study levels</button></div>
+      <article class="card">
+        <div class="story-head"><h2 id="read-title"></h2><span id="read-by"></span></div>
+        <div class="story" id="read-text"></div>
+      </article>
+      <button class="btn" id="btn-read-back2" type="button">Back to study levels</button>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section id="screen-play" hidden>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="play-top">
+        <button class="back" id="btn-back" type="button">← Study levels</button>
+        <div class="chips">
+          <span class="chip" id="streak-chip" title="Correct answers in a row">🔥 <span id="streak-n">0</span></span>
+          <span class="chip timer" id="timer-chip" title="Mock exam time left" hidden>⏱ <span id="timer-n"></span></span>
+          <span class="chip" title="XP">XP <span id="xp-n">0</span></span>
+        </div>
+      </div>
+      <div class="card" id="play-card">
+        <div class="lvl-banner">
+          <div class="lvl-icon" id="play-icon" aria-hidden="true"></div>
+          <div style="min-width:0">
+            <div class="lvl-name" id="play-name"></div>
+            <div class="r" id="play-round"></div>
+          </div>
+        </div>
+        <div class="board" id="board" aria-hidden="true"></div>
+        <div class="board-meta"><span id="progress-line"></span><span id="q-count"></span></div>
+        <span class="retry-tag" id="retry-tag" hidden></span>
+        <p class="q-note" id="q-note"></p>
+        <div class="q-fig" id="q-fig" hidden></div>
+        <div class="q-extract" id="q-extract" hidden></div>
+        <h2 class="q-text" id="q-text" tabindex="-1"></h2>
+        <div class="check-row" id="check-row" hidden><button class="btn" id="btn-tcheck" type="button">Check my answer</button></div>
+        <div class="opts" id="opts" role="group" aria-labelledby="q-text"></div>
+        <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
+        <button class="btn" id="btn-next" type="button" hidden>Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BETWEEN ROUNDS -->
+  <section id="screen-between" class="card center" hidden aria-labelledby="between-h">
+    <span class="eyebrow" id="between-eyebrow"></span>
+    <h2 id="between-h"></h2>
+    <div class="big-num" id="between-big"></div>
+    <p id="between-text"></p>
+    <div class="board" id="board-between" aria-hidden="true" style="width:100%"></div>
+    <div class="legend">
+      <span><i style="background:var(--marker)"></i>Right first time</span>
+      <span><i id="legend-later" style="background:var(--cobalt)"></i>Cleared later</span>
+      <span><i style="background:var(--wrong-soft);box-shadow:inset 0 0 0 2px var(--wrong)"></i>Still to clear</span>
+    </div>
+    <button class="btn" id="btn-next-round" type="button" style="width:100%"></button>
+  </section>
+
+  <!-- LEVEL COMPLETE -->
+  <section id="screen-done" class="card center" hidden aria-labelledby="done-h">
+    <span class="eyebrow" id="done-eyebrow"></span>
+    <h2 id="done-h" style="font-size:1.8rem"></h2>
+    <div class="mega-dots" id="done-dots" aria-hidden="true"></div>
+    <div>
+      <div style="color:var(--muted)">First-try score</div>
+      <div class="big-num" id="done-big"></div>
+    </div>
+    <p class="rank-up" id="rank-up" hidden></p>
+    <div class="stats" id="done-stats"></div>
+    <div id="tricky-block" style="width:100%;display:flex;flex-direction:column;gap:10px">
+      <h3 style="font-size:1.15rem;text-align:left">Questions to revise</h3>
+      <ul class="tricky" id="tricky"></ul>
+    </div>
+    <div class="who" id="who"></div>
+    <div class="send" id="send">
+      <h3>Send to my teacher</h3>
+      <p>First copy your report, then open WhatsApp and paste it.</p>
+      <div class="btn-row">
+        <button class="btn btn-marker" id="btn-copy" type="button">Copy my report</button>
+        <button class="btn btn-ghost" id="btn-wa" type="button" disabled>Open WhatsApp</button>
+      </div>
+      <p class="msg" id="copy-msg" role="status" aria-live="polite"></p>
+    </div>
+    <div class="btn-row" style="width:100%">
+      <button class="btn btn-marker" id="btn-practice" type="button">Practice the tricky ones</button>
+      <button class="btn" id="btn-map" type="button">Back to study levels</button>
+      <button class="btn btn-ghost" id="btn-replay" type="button">Play this level again</button>
+    </div>
+  </section>
+</div>
+
+
+
+<script>
+/* === CONSTANTS === */
+const TEACHER_WHATSAPP = "905053613335";
+const EXAM_MINUTES = 30; // Mock Exam clock (it only shows the time; nothing locks)
+
+/* === DATA ===
+   All content lives here, separate from the app logic.
+   texts: stories students can read in the app (public-domain only).
+   levels: { key, group, kind, name, icon, color, topic, note, questions }.
+   Each question has a stable id. Multiple choice: { id, q, answer, wrong: [3], why, lead? }.
+   Typing: { id, type: "type", q, why, lead? }. In q, {word|alt} = gap with the first letter shown; {=words|alt} = gap with no letter. */
+const APP = {
+ "id": "terakki10-unit2-v1",
+ "title": "The Black Box · Unit 2 Dystopian Societies",
+ "subtitle": "Grade 10 English · Term 1 Exam 2 study app",
+ "school": "Terakki",
+ "grade": 10,
+ "folder": "terakki-10-dystopia-black-box",
+ "texts": [
+  {
+   "id": "t01",
+   "title": "2BR02B",
+   "by": "Kurt Vonnegut (1962)",
+   "paragraphs": [
+    "Everything was perfectly swell.",
+    "There were no prisons, no slums, no insane asylums, no cripples, no poverty, no wars.",
+    "All diseases were conquered. So was old age.",
+    "Death, barring accidents, was an adventure for volunteers.",
+    "The population of the United States was stabilized at forty-million souls.",
+    "One bright morning in the Chicago Lying-in Hospital, a man named Edward K. Wehling, Jr., waited for his wife to give birth. He was the only man waiting. Not many people were born a day any more.",
+    "Wehling was fifty-six, a mere stripling in a population whose average age was one hundred and twenty-nine.",
+    "X-rays had revealed that his wife was going to have triplets. The children would be his first.",
+    "Young Wehling was hunched in his chair, his head in his hand. He was so rumpled, so still and colorless as to be virtually invisible. His camouflage was perfect, since the waiting room had a disorderly and demoralized air, too. Chairs and ashtrays had been moved away from the walls. The floor was paved with spattered dropcloths.",
+    "The room was being redecorated. It was being redecorated as a memorial to a man who had volunteered to die.",
+    "A sardonic old man, about two hundred years old, sat on a stepladder, painting a mural he did not like. Back in the days when people aged visibly, his age would have been guessed at thirty-five or so. Aging had touched him that much before the cure for aging was found.",
+    "The mural he was working on depicted a very neat garden. Men and women in white, doctors and nurses, turned the soil, planted seedlings, sprayed bugs, spread fertilizer.",
+    "Men and women in purple uniforms pulled up weeds, cut down plants that were old and sickly, raked leaves, carried refuse to trash-burners.",
+    "Never, never, never—not even in medieval Holland nor old Japan—had a garden been more formal, been better tended. Every plant had all the loam, light, water, air and nourishment it could use.",
+    "A hospital orderly came down the corridor, singing under his breath a popular song:",
+    "SONG:If you don't like my kisses, honey,|Here's what I will do:|I'll go see a girl in purple,|Kiss this sad world toodle-oo.|If you don't want my lovin',|Why should I take up all this space?|I'll get off this old planet,|Let some sweet baby have my place.",
+    "The orderly looked in at the mural and the muralist. \"Looks so real,\" he said, \"I can practically imagine I'm standing in the middle of it.\"",
+    "\"What makes you think you're not in it?\" said the painter. He gave a satiric smile. \"It's called 'The Happy Garden of Life,' you know.\"",
+    "\"That's good of Dr. Hitz,\" said the orderly.",
+    "He was referring to one of the male figures in white, whose head was a portrait of Dr. Benjamin Hitz, the hospital's Chief Obstetrician. Hitz was a blindingly handsome man.",
+    "\"Lot of faces still to fill in,\" said the orderly. He meant that the faces of many of the figures in the mural were still blank. All blanks were to be filled with portraits of important people on either the hospital staff or from the Chicago Office of the Federal Bureau of Termination.",
+    "\"Must be nice to be able to make pictures that look like something,\" said the orderly.",
+    "The painter's face curdled with scorn. \"You think I'm proud of this daub?\" he said. \"You think this is my idea of what life really looks like?\"",
+    "\"What's your idea of what life looks like?\" said the orderly.",
+    "The painter gestured at a foul dropcloth. \"There's a good picture of it,\" he said. \"Frame that, and you'll have a picture a damn sight more honest than this one.\"",
+    "\"You're a gloomy old duck, aren't you?\" said the orderly.",
+    "\"Is that a crime?\" said the painter.",
+    "The orderly shrugged. \"If you don't like it here, Grandpa—\" he said, and he finished the thought with the trick telephone number that people who didn't want to live any more were supposed to call. The zero in the telephone number he pronounced \"naught.\"",
+    "The number was: \"2 B R 0 2 B.\"",
+    "It was the telephone number of an institution whose fanciful sobriquets included: \"Automat,\" \"Birdland,\" \"Cannery,\" \"Catbox,\" \"De-louser,\" \"Easy-go,\" \"Good-by, Mother,\" \"Happy Hooligan,\" \"Kiss-me-quick,\" \"Lucky Pierre,\" \"Sheepdip,\" \"Waring Blendor,\" \"Weep-no-more\" and \"Why Worry?\"",
+    "\"To be or not to be\" was the telephone number of the municipal gas chambers of the Federal Bureau of Termination.",
+    "The painter thumbed his nose at the orderly. \"When I decide it's time to go,\" he said, \"it won't be at the Sheepdip.\"",
+    "\"A do-it-yourselfer, eh?\" said the orderly. \"Messy business, Grandpa. Why don't you have a little consideration for the people who have to clean up after you?\"",
+    "The painter expressed with an obscenity his lack of concern for the tribulations of his survivors. \"The world could do with a good deal more mess, if you ask me,\" he said.",
+    "The orderly laughed and moved on.",
+    "Wehling, the waiting father, mumbled something without raising his head. And then he fell silent again.",
+    "A coarse, formidable woman strode into the waiting room on spike heels. Her shoes, stockings, trench coat, bag and overseas cap were all purple, the purple the painter called \"the color of grapes on Judgment Day.\"",
+    "The medallion on her purple musette bag was the seal of the Service Division of the Federal Bureau of Termination, an eagle perched on a turnstile.",
+    "The woman had a lot of facial hair—an unmistakable mustache, in fact. A curious thing about gas-chamber hostesses was that, no matter how lovely and feminine they were when recruited, they all sprouted mustaches within five years or so.",
+    "\"Is this where I'm supposed to come?\" she said to the painter.",
+    "\"A lot would depend on what your business was,\" he said. \"You aren't about to have a baby, are you?\"",
+    "\"They told me I was supposed to pose for some picture,\" she said. \"My name's Leora Duncan.\" She waited.",
+    "\"And you dunk people,\" he said.",
+    "\"What?\" she said.",
+    "\"Skip it,\" he said.",
+    "\"That sure is a beautiful picture,\" she said. \"Looks just like heaven or something.\"",
+    "\"Or something,\" said the painter. He took a list of names from his smock pocket. \"Duncan, Duncan, Duncan,\" he said, scanning the list. \"Yes—here you are. You're entitled to be immortalized. See any faceless body here you'd like me to stick your head on? We've got a few choice ones left.\"",
+    "She studied the mural bleakly. \"Gee,\" she said, \"they're all the same to me. I don't know anything about art.\"",
+    "\"A body's a body, eh?\" he said. \"All righty. As a master of fine art, I recommend this body here.\" He indicated a faceless figure of a woman who was carrying dried stalks to a trash-burner.",
+    "\"Well,\" said Leora Duncan, \"that's more the disposal people, isn't it? I mean, I'm in service. I don't do any disposing.\"",
+    "The painter clapped his hands in mock delight. \"You say you don't know anything about art, and then you prove in the next breath that you know more about it than I do! Of course the sheave-carrier is wrong for a hostess! A snipper, a pruner—that's more your line.\" He pointed to a figure in purple who was sawing a dead branch from an apple tree. \"How about her?\" he said. \"You like her at all?\"",
+    "\"Gosh—\" she said, and she blushed and became humble—\"that—that puts me right next to Dr. Hitz.\"",
+    "\"That upsets you?\" he said.",
+    "\"Good gravy, no!\" she said. \"It's—it's just such an honor.\"",
+    "\"Ah, You... you admire him, eh?\" he said.",
+    "\"Who doesn't admire him?\" she said, worshiping the portrait of Hitz. It was the portrait of a tanned, white-haired, omnipotent Zeus, two hundred and forty years old. \"Who doesn't admire him?\" she said again. \"He was responsible for setting up the very first gas chamber in Chicago.\"",
+    "\"Nothing would please me more,\" said the painter, \"than to put you next to him for all time. Sawing off a limb—that strikes you as appropriate?\"",
+    "\"That is kind of like what I do,\" she said. She was demure about what she did. What she did was make people comfortable while she killed them.",
+    "And, while Leora Duncan was posing for her portrait, into the waiting room bounded Dr. Hitz himself. He was seven feet tall, and he boomed with importance, accomplishments, and the joy of living.",
+    "\"Well, Miss Duncan! Miss Duncan!\" he said, and he made a joke. \"What are you doing here?\" he said. \"This isn't where the people leave. This is where they come in!\"",
+    "\"We're going to be in the same picture together,\" she said shyly.",
+    "\"Good!\" said Dr. Hitz heartily. \"And, say, isn't that some picture?\"",
+    "\"I sure am honored to be in it with you,\" she said.",
+    "\"Let me tell you,\" he said, \"I'm honored to be in it with you. Without women like you, this wonderful world we've got wouldn't be possible.\"",
+    "He saluted her and moved toward the door that led to the delivery rooms. \"Guess what was just born,\" he said.",
+    "\"I can't,\" she said.",
+    "\"Triplets!\" he said.",
+    "\"Triplets!\" she said. She was exclaiming over the legal implications of triplets.",
+    "The law said that no newborn child could survive unless the parents of the child could find someone who would volunteer to die. Triplets, if they were all to live, called for three volunteers.",
+    "\"Do the parents have three volunteers?\" said Leora Duncan.",
+    "\"Last I heard,\" said Dr. Hitz, \"they had one, and were trying to scrape another two up.\"",
+    "\"I don't think they made it,\" she said. \"Nobody made three appointments with us. Nothing but singles going through today, unless somebody called in after I left. What's the name?\"",
+    "\"Wehling,\" said the waiting father, sitting up, red-eyed and frowzy. \"Edward K. Wehling, Jr., is the name of the happy father-to-be.\"",
+    "He raised his right hand, looked at a spot on the wall, gave a hoarsely wretched chuckle. \"Present,\" he said.",
+    "\"Oh, Mr. Wehling,\" said Dr. Hitz, \"I didn't see you.\"",
+    "\"The invisible man,\" said Wehling.",
+    "\"They just phoned me that your triplets have been born,\" said Dr. Hitz. \"They're all fine, and so is the mother. I'm on my way in to see them now.\"",
+    "\"Hooray,\" said Wehling emptily.",
+    "\"You don't sound very happy,\" said Dr. Hitz.",
+    "\"What man in my shoes wouldn't be happy?\" said Wehling. He gestured with his hands to symbolize care-free simplicity. \"All I have to do is pick out which one of the triplets is going to live, then deliver my maternal grandfather to the Happy Hooligan, and come back here with a receipt.\"",
+    "Dr. Hitz became rather severe with Wehling, towered over him. \"You don't believe in population control, Mr. Wehling?\" he said.",
+    "\"I think it's perfectly keen,\" said Wehling tautly.",
+    "\"Would you like to go back to the good old days, when the population of the Earth was twenty billion—about to become forty billion, then eighty billion, then one hundred and sixty billion? Do you know what a drupelet is, Mr. Wehling?\" said Hitz.",
+    "\"Nope,\" said Wehling sulkily.",
+    "\"A drupelet, Mr. Wehling, is one of the little knobs, one of the little pulpy grains of a blackberry,\" said Dr. Hitz. \"Without population control, human beings would now be packed on this surface of this old planet like drupelets on a blackberry! Think of it!\"",
+    "Wehling continued to stare at the same spot on the wall.",
+    "\"In the year 2000,\" said Dr. Hitz, \"before scientists stepped in and laid down the law, there wasn't even enough drinking water to go around, and nothing to eat but sea-weed—and still people insisted on their right to reproduce like jackrabbits. And their right, if possible, to live forever.\"",
+    "\"I want those kids,\" said Wehling quietly. \"I want all three of them.\"",
+    "\"Of course you do,\" said Dr. Hitz. \"That's only human.\"",
+    "\"I don't want my grandfather to die, either,\" said Wehling.",
+    "\"Nobody's really happy about taking a close relative to the Catbox,\" said Dr. Hitz gently, sympathetically.",
+    "\"I wish people wouldn't call it that,\" said Leora Duncan.",
+    "\"What?\" said Dr. Hitz.",
+    "\"I wish people wouldn't call it 'the Catbox,' and things like that,\" she said. \"It gives people the wrong impression.\"",
+    "\"You're absolutely right,\" said Dr. Hitz. \"Forgive me.\" He corrected himself, gave the municipal gas chambers their official title, a title no one ever used in conversation. \"I should have said, 'Ethical Suicide Studios,'\" he said.",
+    "\"That sounds so much better,\" said Leora Duncan.",
+    "\"This child of yours—whichever one you decide to keep, Mr. Wehling,\" said Dr. Hitz. \"He or she is going to live on a happy, roomy, clean, rich planet, thanks to population control. In a garden like that mural there.\" He shook his head. \"Two centuries ago, when I was a young man, it was a hell that nobody thought could last another twenty years. Now centuries of peace and plenty stretch before us as far as the imagination cares to travel.\"",
+    "He smiled luminously.",
+    "The smile faded as he saw that Wehling had just drawn a revolver.",
+    "Wehling shot Dr. Hitz dead. \"There's room for one—a great big one,\" he said.",
+    "And then he shot Leora Duncan. \"It's only death,\" he said to her as she fell. \"There! Room for two.\"",
+    "And then he shot himself, making room for all three of his children.",
+    "Nobody came running. Nobody, seemingly, heard the shots.",
+    "The painter sat on the top of his stepladder, looking down reflectively on the sorry scene.",
+    "The painter pondered the mournful puzzle of life demanding to be born and, once born, demanding to be fruitful... to multiply and to live as long as possible—to do all that on a very small planet that would have to last forever.",
+    "All the answers that the painter could think of were grim. Even grimmer, surely, than a Catbox, a Happy Hooligan, an Easy Go. He thought of war. He thought of plague. He thought of starvation.",
+    "He knew that he would never paint again. He let his paintbrush fall to the drop-cloths below. And then he decided he had had about enough of life in the Happy Garden of Life, too, and he came slowly down from the ladder.",
+    "He took Wehling's pistol, really intending to shoot himself.",
+    "But he didn't have the nerve.",
+    "And then he saw the telephone booth in the corner of the room. He went to it, dialed the well-remembered number: \"2 B R 0 2 B.\"",
+    "\"Federal Bureau of Termination,\" said the very warm voice of a hostess.",
+    "\"How soon could I get an appointment?\" he asked, speaking very carefully.",
+    "\"We could probably fit you in late this afternoon, sir,\" she said. \"It might even be earlier, if we get a cancellation.\"",
+    "\"All right,\" said the painter, \"fit me in, if you please.\" And he gave her his name, spelling it out.",
+    "\"Thank you, sir,\" said the hostess. \"Your city thanks you; your country thanks you; your planet thanks you. But the deepest thanks of all is from future generations.\""
+   ]
+  }
+ ],
+ "bossCount": 30,
+ "bossPer": 1,
+ "levels": [
+  {
+   "key": "s1",
+   "group": "Part 1 · The two stories",
+   "kind": "The Lottery",
+   "name": "The Lottery: Gathering",
+   "icon": "📦",
+   "color": "#5B2A86",
+   "topic": "The village, the black box, the rules and the people (booklet pp. 12–17)",
+   "note": "",
+   "questions": [
+    {
+     "q": "On what date does the village hold its lottery?",
+     "answer": "June 27th",
+     "wrong": [
+      "June 26th",
+      "July 27th",
+      "May 27th"
+     ],
+     "why": "The story opens on the morning of June 27th. Some bigger towns had to start on June 26th.",
+     "id": "q001"
+    },
+    {
+     "q": "When does the lottery begin in this village?",
+     "answer": "At about ten in the morning",
+     "wrong": [
+      "At about noon",
+      "Just after sunrise",
+      "At about four in the afternoon"
+     ],
+     "why": "It starts at about ten o'clock, so the villagers can get home in time for noon dinner.",
+     "id": "q002"
+    },
+    {
+     "q": "Why does the lottery take only about two hours in this village?",
+     "answer": "Only about 300 people live there",
+     "wrong": [
+      "Mr. Summers reads the names fast",
+      "The children help to run it",
+      "Some families stay at home"
+     ],
+     "why": "In bigger towns it can take two days, but this village has only about three hundred people.",
+     "id": "q003"
+    },
+    {
+     "q": "What are Bobby Martin and the other boys doing at the start of the story?",
+     "answer": "Making a pile of stones",
+     "wrong": [
+      "Playing a game of football",
+      "Carrying the black box",
+      "Picking flowers in the square"
+     ],
+     "why": "Bobby fills his pockets with stones, and the boys make a big pile and guard it. This prepares us for the ending.",
+     "id": "q004"
+    },
+    {
+     "q": "Who runs the lottery?",
+     "answer": "Mr. Summers",
+     "wrong": [
+      "Mr. Graves",
+      "Old Man Warner",
+      "Mr. Adams"
+     ],
+     "why": "Mr. Summers runs the lottery, just as he runs the square dances, the teen club and the Halloween program.",
+     "id": "q005"
+    },
+    {
+     "q": "What does Mr. Summers do for a living?",
+     "answer": "He runs the coal business",
+     "wrong": [
+      "He runs the post office",
+      "He owns the grocery store",
+      "He teaches at the school"
+     ],
+     "why": "Mr. Summers ran the coal business. Mr. Graves is the postmaster.",
+     "id": "q006"
+    },
+    {
+     "q": "Who carries the three-legged stool into the square?",
+     "answer": "Mr. Graves, the postmaster",
+     "wrong": [
+      "Mr. Martin, the grocer",
+      "Baxter, the oldest son",
+      "Old Man Warner"
+     ],
+     "why": "The postmaster, Mr. Graves, follows Mr. Summers with the stool.",
+     "id": "q007"
+    },
+    {
+     "q": "Why does nobody make a new black box?",
+     "answer": "No one wants to upset the tradition",
+     "wrong": [
+      "There is no wood in the village",
+      "Mr. Summers loves the old box",
+      "A new box would cost too much"
+     ],
+     "why": "Mr. Summers often talks about a new box, but no one wants to upset even as much tradition as the box represents.",
+     "id": "q008"
+    },
+    {
+     "q": "What did the villagers use in the lottery before slips of paper?",
+     "answer": "Chips of wood",
+     "wrong": [
+      "Small stones",
+      "Colored ribbons",
+      "Playing cards"
+     ],
+     "why": "Chips of wood were used for generations. Mr. Summers argued for paper because the village had grown.",
+     "id": "q009"
+    },
+    {
+     "q": "Where is the box kept on the night before the lottery?",
+     "answer": "In the safe of the coal company",
+     "wrong": [
+      "In Mr. Graves's barn",
+      "Under the post office floor",
+      "On a shelf in the grocery"
+     ],
+     "why": "The night before, the box is locked in the safe of Mr. Summers's coal company. During the rest of the year it moves from place to place.",
+     "id": "q010"
+    },
+    {
+     "q": "Why does Tessie Hutchinson arrive late?",
+     "answer": "She forgot what day it was",
+     "wrong": [
+      "She was looking after a sick child",
+      "She did not want to come",
+      "She was waiting for her daughter"
+     ],
+     "why": "Tessie says she forgot what day it was until she saw that the children were gone.",
+     "id": "q011"
+    },
+    {
+     "q": "Who draws for Clyde Dunbar, and why?",
+     "answer": "His wife, because he broke his leg",
+     "wrong": [
+      "His son, because he is away",
+      "Mr. Summers, because he is ill",
+      "Nobody, because he is too old"
+     ],
+     "why": "Clyde Dunbar has broken his leg, so his wife, Janey, draws for him.",
+     "id": "q012"
+    },
+    {
+     "q": "Why doesn't Horace Dunbar draw for his father?",
+     "answer": "He is only sixteen",
+     "wrong": [
+      "He is away at work",
+      "He refuses to take part",
+      "He is too ill to walk"
+     ],
+     "why": "Mrs. Dunbar says Horace is only sixteen, so she has to fill in for her husband this year.",
+     "id": "q013"
+    },
+    {
+     "q": "Who does the tall Watson boy draw for?",
+     "answer": "Himself and his mother",
+     "wrong": [
+      "His father and his sister",
+      "Old Man Warner",
+      "The Dunbar family"
+     ],
+     "why": "Jack Watson says he is drawing for his mother and himself, and people praise him for it.",
+     "id": "q014"
+    },
+    {
+     "q": "How many lotteries has Old Man Warner been in?",
+     "answer": "Seventy-seven",
+     "wrong": [
+      "Sixty-seven",
+      "Eighty-seven",
+      "Seventy"
+     ],
+     "why": "He says it is his seventy-seventh year in the lottery.",
+     "id": "q015"
+    },
+    {
+     "q": "What news does Mr. Adams tell Old Man Warner?",
+     "answer": "The north village may give up the lottery",
+     "wrong": [
+      "The lottery will move to July this year",
+      "The black box has finally been replaced",
+      "Mr. Summers wants to stop the lottery"
+     ],
+     "why": "Mr. Adams says the north village is talking of giving up the lottery. Mrs. Adams adds that some places have already stopped.",
+     "id": "q016"
+    },
+    {
+     "q": "What does Old Man Warner call the people who want to stop the lottery?",
+     "answer": "A pack of crazy fools",
+     "wrong": [
+      "A group of brave people",
+      "Clever young farmers",
+      "Honest neighbors"
+     ],
+     "why": "He calls them a pack of crazy fools and says next they will want to go back to living in caves.",
+     "id": "q017"
+    },
+    {
+     "q": "According to Old Man Warner's old saying, what does a June lottery bring?",
+     "answer": "A heavy corn harvest",
+     "wrong": [
+      "Rain for the whole summer",
+      "Peace between villages",
+      "Money for every family"
+     ],
+     "why": "His old saying links a lottery in June with corn that will soon be heavy, so the lottery is tied to the harvest.",
+     "id": "q018"
+    }
+   ]
+  },
+  {
+   "key": "s2",
+   "group": "Part 1 · The two stories",
+   "kind": "The Lottery",
+   "name": "The Lottery: The Draw",
+   "icon": "⚫",
+   "color": "#5B2A86",
+   "topic": "The Hutchinsons, the black spot and the ending (pp. 17–20)",
+   "note": "",
+   "questions": [
+    {
+     "q": "Which family is chosen in the first round of the draw?",
+     "answer": "The Hutchinsons",
+     "wrong": [
+      "The Dunbars",
+      "The Watsons",
+      "The Delacroixs"
+     ],
+     "why": "Bill Hutchinson's paper is the marked one, so the Hutchinson family is chosen.",
+     "id": "q019"
+    },
+    {
+     "q": "What does Tessie shout at Mr. Summers?",
+     "answer": "That Bill had no time to choose",
+     "wrong": [
+      "That the box was too old",
+      "That she wanted to go first",
+      "That Bill was not there"
+     ],
+     "why": "Tessie says Mr. Summers did not give Bill enough time to take any paper he wanted, so it wasn't fair.",
+     "id": "q020"
+    },
+    {
+     "q": "Who are Don and Eva?",
+     "answer": "Tessie's married daughter and her husband",
+     "wrong": [
+      "Tessie's parents from the north village",
+      "The Hutchinsons' next-door neighbors",
+      "Bill's brother and his wife"
+     ],
+     "why": "Eva is the Hutchinsons' married daughter and Don is her husband.",
+     "id": "q021"
+    },
+    {
+     "q": "Why does Tessie want Don and Eva to draw with her family?",
+     "answer": "More names give each person a smaller chance",
+     "wrong": [
+      "She misses her daughter very much",
+      "She wants Eva to see the lottery",
+      "Don is the head of the family"
+     ],
+     "why": "If more people draw in the second round, each Hutchinson has less chance of getting the black spot. She is trying to save herself.",
+     "id": "q022"
+    },
+    {
+     "q": "Why can't Don and Eva draw with the Hutchinsons?",
+     "answer": "Daughters draw with their husbands' families",
+     "wrong": [
+      "They live in the north village now",
+      "They arrived after the draw started",
+      "Only children under twelve can draw"
+     ],
+     "why": "Mr. Summers reminds Tessie that daughters draw with their husbands' families.",
+     "id": "q023"
+    },
+    {
+     "q": "How many Hutchinsons draw in the second round?",
+     "answer": "Five",
+     "wrong": [
+      "Three",
+      "Four",
+      "Six"
+     ],
+     "why": "Bill, Tessie, Bill Jr., Nancy and little Dave: five slips go into the box.",
+     "id": "q024"
+    },
+    {
+     "q": "How old is Nancy Hutchinson?",
+     "answer": "Twelve",
+     "wrong": [
+      "Sixteen",
+      "Ten",
+      "Eight"
+     ],
+     "why": "Nancy is twelve, and her school friends breathe heavily as she goes up.",
+     "id": "q025"
+    },
+    {
+     "q": "Who helps little Dave take his paper?",
+     "answer": "Mr. Graves",
+     "wrong": [
+      "Mr. Summers",
+      "His father, Bill",
+      "His mother, Tessie"
+     ],
+     "why": "Mr. Graves takes Dave's hand, removes the paper from his fist and holds it for him.",
+     "id": "q026"
+    },
+    {
+     "q": "Whose paper has the black spot?",
+     "answer": "Tessie's",
+     "wrong": [
+      "Bill's",
+      "Nancy's",
+      "Little Dave's"
+     ],
+     "why": "Dave's, Nancy's, Bill Jr.'s and Bill's papers are blank. Bill forces Tessie's paper out of her hand, and it has the black spot.",
+     "id": "q027"
+    },
+    {
+     "q": "Who made the black spot, and when?",
+     "answer": "Mr. Summers, the night before",
+     "wrong": [
+      "Mr. Graves, that morning",
+      "Old Man Warner, years ago",
+      "Bill Hutchinson, at the box"
+     ],
+     "why": "Mr. Summers made it the night before with a heavy pencil in the coal-company office.",
+     "id": "q028"
+    },
+    {
+     "q": "What happens to the person who \"wins\" the lottery?",
+     "answer": "The villagers stone them to death",
+     "wrong": [
+      "They win the coal business",
+      "They must leave the village",
+      "They run the next lottery"
+     ],
+     "why": "The winner is stoned by the whole village, including their own family. This is the shocking twist.",
+     "id": "q029"
+    },
+    {
+     "q": "The villagers have forgotten much of the old ritual. What do they still remember?",
+     "answer": "To use stones",
+     "wrong": [
+      "The tuneless chant",
+      "The ritual salute",
+      "The original box"
+     ],
+     "why": "The story says that although they forgot the ritual and lost the original box, they still remembered to use stones.",
+     "id": "q030"
+    },
+    {
+     "q": "Why does Mrs. Delacroix pick up a stone so large she needs both hands?",
+     "answer": "She is ready to join the stoning",
+     "wrong": [
+      "She wants to build a wall",
+      "She plans to protect Tessie",
+      "She is clearing the square"
+     ],
+     "why": "Earlier she chatted and laughed with Tessie. Now she picks the biggest stone to throw at her, which shows how the tradition turns friends into killers.",
+     "id": "q031"
+    },
+    {
+     "q": "What is given to little Davy Hutchinson at the end?",
+     "answer": "A few pebbles",
+     "wrong": [
+      "The black box",
+      "A slip of paper",
+      "His mother's hand"
+     ],
+     "why": "Someone gives little Davy a few pebbles, so even Tessie's own small son takes part.",
+     "id": "q032"
+    },
+    {
+     "q": "Who is at the front of the crowd at the end?",
+     "answer": "Steve Adams, with Mrs. Graves",
+     "wrong": [
+      "Mr. Summers, with Mr. Graves",
+      "Old Man Warner, alone",
+      "Bill Hutchinson, with Nancy"
+     ],
+     "why": "Steve Adams is at the front. Earlier he mentioned that other villages were giving up the lottery, but he still joins in.",
+     "id": "q033"
+    },
+    {
+     "q": "What does Tessie keep repeating at the end?",
+     "answer": "That it isn't fair",
+     "wrong": [
+      "That she wants to go home",
+      "That Bill should be chosen",
+      "That the box is broken"
+     ],
+     "why": "Tessie only complains that the lottery is unfair once she is chosen. Before that, she accepted it.",
+     "id": "q034"
+    },
+    {
+     "q": "Bill forces the paper out of Tessie's hand. What does this show?",
+     "answer": "He obeys the tradition, even against his wife",
+     "wrong": [
+      "He wants to protect Tessie from the crowd",
+      "He does not understand the rules",
+      "He hopes the paper is blank"
+     ],
+     "why": "Bill follows the rules of the lottery even when his own wife is chosen.",
+     "id": "q035"
+    }
+   ]
+  },
+  {
+   "key": "s3",
+   "group": "Part 1 · The two stories",
+   "kind": "2BR02B",
+   "name": "2BR02B: The Perfect World",
+   "icon": "🌍",
+   "color": "#2E6E8E",
+   "topic": "Population, the law, the Bureau of Termination (pp. 30–37)",
+   "note": "",
+   "questions": [
+    {
+     "q": "What is the population of the United States in \"2BR02B\"?",
+     "answer": "Forty million",
+     "wrong": [
+      "Four million",
+      "Forty billion",
+      "Twenty billion"
+     ],
+     "why": "\"The population of the United States was stabilized at forty-million souls.\"",
+     "id": "q036"
+    },
+    {
+     "q": "What is the average age of the population?",
+     "answer": "One hundred and twenty-nine",
+     "wrong": [
+      "One hundred and ninety-two",
+      "Two hundred and forty",
+      "Ninety-two"
+     ],
+     "why": "Wehling, at fifty-six, is \"a mere stripling in a population whose average age was one hundred and twenty-nine.\"",
+     "id": "q037"
+    },
+    {
+     "q": "How old is Edward K. Wehling, Jr.?",
+     "answer": "Fifty-six",
+     "wrong": [
+      "Twenty-nine",
+      "Thirty-five",
+      "One hundred"
+     ],
+     "why": "Wehling is fifty-six, which counts as very young in this society.",
+     "id": "q038"
+    },
+    {
+     "q": "According to the opening, what has been conquered?",
+     "answer": "All diseases and old age",
+     "wrong": [
+      "Poverty and hunger only",
+      "War and crime only",
+      "Death itself"
+     ],
+     "why": "\"All diseases were conquered. So was old age.\" Death still exists, but people volunteer for it.",
+     "id": "q039"
+    },
+    {
+     "q": "How do most people die in this society?",
+     "answer": "They volunteer for the gas chambers",
+     "wrong": [
+      "They die of old age",
+      "They die in wars",
+      "They die from new diseases"
+     ],
+     "why": "\"Death, barring accidents, was an adventure for volunteers.\" People call 2BR02B to book their own death.",
+     "id": "q040"
+    },
+    {
+     "q": "What does the law say about newborn babies?",
+     "answer": "Someone must volunteer to die for each baby",
+     "wrong": [
+      "Only one baby is allowed per family",
+      "Babies must be born in Chicago",
+      "Parents must be over one hundred"
+     ],
+     "why": "No newborn can survive unless the parents find someone who will volunteer to die.",
+     "id": "q041"
+    },
+    {
+     "q": "How many volunteers do the Wehlings need?",
+     "answer": "Three",
+     "wrong": [
+      "One",
+      "Two",
+      "Four"
+     ],
+     "why": "They are having triplets, and each baby needs a volunteer.",
+     "id": "q042"
+    },
+    {
+     "q": "How many volunteers have the Wehlings found?",
+     "answer": "One",
+     "wrong": [
+      "None",
+      "Two",
+      "Three"
+     ],
+     "why": "Dr. Hitz says they had one and were trying to find two more. The one is Wehling's grandfather.",
+     "id": "q043"
+    },
+    {
+     "q": "What does the phone number 2 B R 0 2 B stand for?",
+     "answer": "\"To be or not to be\"",
+     "wrong": [
+      "\"Two babies are born\"",
+      "\"To be or to bury\"",
+      "\"Two births or two deaths\""
+     ],
+     "why": "\"'To be or not to be' was the telephone number of the municipal gas chambers.\" It comes from Shakespeare's Hamlet.",
+     "id": "q044"
+    },
+    {
+     "q": "What is the official name of the gas chambers?",
+     "answer": "Ethical Suicide Studios",
+     "wrong": [
+      "The Happy Garden of Life",
+      "The Happy Hooligan",
+      "The Chicago Lying-in Hospital"
+     ],
+     "why": "Dr. Hitz corrects himself and gives the official title: \"Ethical Suicide Studios.\"",
+     "id": "q045"
+    },
+    {
+     "q": "Why do the gas chambers have so many nicknames, like \"Catbox\" and \"Easy-go\"?",
+     "answer": "Funny names make death sound less frightening",
+     "wrong": [
+      "Each nickname is a different building",
+      "The nicknames were chosen by Dr. Hitz",
+      "The government changes the name every year"
+     ],
+     "why": "The cheerful nicknames turn something terrible into a joke, so people don't think about what really happens there.",
+     "id": "q046"
+    },
+    {
+     "q": "Which government office controls who dies?",
+     "answer": "The Federal Bureau of Termination",
+     "wrong": [
+      "The Chicago Lying-in Hospital",
+      "The Service Division of Health",
+      "The Office of Population Growth"
+     ],
+     "why": "The gas chambers belong to the Federal Bureau of Termination. Leora Duncan works for its Service Division.",
+     "id": "q047"
+    },
+    {
+     "q": "What does Dr. Hitz say the Earth's population was in \"the good old days\"?",
+     "answer": "Twenty billion",
+     "wrong": [
+      "Forty million",
+      "Two billion",
+      "One hundred billion"
+     ],
+     "why": "He says it was twenty billion and about to become forty, eighty, then one hundred and sixty billion.",
+     "id": "q048"
+    },
+    {
+     "q": "Dr. Hitz says that without population control, people would be packed like what?",
+     "answer": "Drupelets on a blackberry",
+     "wrong": [
+      "Sardines in a small tin",
+      "Seeds inside a melon",
+      "Bees inside a beehive"
+     ],
+     "why": "He compares people to the little grains of a blackberry, called drupelets.",
+     "id": "q049"
+    },
+    {
+     "q": "What was life like in the year 2000, according to Dr. Hitz?",
+     "answer": "Not enough water and only seaweed to eat",
+     "wrong": [
+      "Peace and plenty for everyone",
+      "No one was allowed to have children",
+      "People lived for two hundred years"
+     ],
+     "why": "He says there wasn't enough drinking water and nothing to eat but seaweed.",
+     "id": "q050"
+    }
+   ]
+  },
+  {
+   "key": "s4",
+   "group": "Part 1 · The two stories",
+   "kind": "2BR02B",
+   "name": "2BR02B: The Waiting Room",
+   "icon": "🖌️",
+   "color": "#2E6E8E",
+   "topic": "The painter, the mural, Leora, Dr. Hitz and Wehling's choice",
+   "note": "",
+   "questions": [
+    {
+     "q": "Why is the waiting room being redecorated?",
+     "answer": "As a memorial to a man who volunteered to die",
+     "wrong": [
+      "To welcome the Wehling triplets",
+      "Because Dr. Hitz is retiring",
+      "Because the old paint was dangerous"
+     ],
+     "why": "\"It was being redecorated as a memorial to a man who had volunteered to die.\"",
+     "id": "q051"
+    },
+    {
+     "q": "What is the painter's mural called?",
+     "answer": "The Happy Garden of Life",
+     "wrong": [
+      "The Garden of Judgment Day",
+      "The Ethical Garden",
+      "The Purple Garden"
+     ],
+     "why": "The painter tells the orderly: \"It's called 'The Happy Garden of Life,' you know.\"",
+     "id": "q052"
+    },
+    {
+     "q": "In the mural, what do the people in purple uniforms do?",
+     "answer": "Pull up weeds and cut down old plants",
+     "wrong": [
+      "Plant seedlings and spread fertilizer",
+      "Paint portraits of Dr. Hitz",
+      "Water the flowers and trees"
+     ],
+     "why": "The purple figures remove old and sickly plants, just as the Bureau removes people. Doctors and nurses in white plant the seedlings.",
+     "id": "q053"
+    },
+    {
+     "q": "What does the painter say is a more honest picture of life?",
+     "answer": "A foul dropcloth",
+     "wrong": [
+      "His happy mural",
+      "A blank wall",
+      "A portrait of Dr. Hitz"
+     ],
+     "why": "He points at a dirty dropcloth and says framing it would give a picture \"a damn sight more honest\" than the mural.",
+     "id": "q054"
+    },
+    {
+     "q": "About how old is the painter?",
+     "answer": "About two hundred",
+     "wrong": [
+      "About thirty-five",
+      "About fifty-six",
+      "About one hundred and twenty-nine"
+     ],
+     "why": "He is about two hundred years old, though he looks about thirty-five because aging was cured.",
+     "id": "q055"
+    },
+    {
+     "q": "What is Leora Duncan's job?",
+     "answer": "Gas-chamber hostess",
+     "wrong": [
+      "Hospital nurse",
+      "Mural painter",
+      "Hospital orderly"
+     ],
+     "why": "She works for the Service Division of the Federal Bureau of Termination. She makes people comfortable while she kills them.",
+     "id": "q056"
+    },
+    {
+     "q": "What color is Leora Duncan's uniform?",
+     "answer": "Purple",
+     "wrong": [
+      "White",
+      "Black",
+      "Green"
+     ],
+     "why": "Her shoes, stockings, trench coat, bag and cap are all purple, like the figures who cut down plants in the mural.",
+     "id": "q057"
+    },
+    {
+     "q": "Why does the painter suggest Leora pose as \"a snipper, a pruner\"?",
+     "answer": "Her job is cutting lives short",
+     "wrong": [
+      "She is a good gardener",
+      "She wants to look beautiful",
+      "She knows a lot about art"
+     ],
+     "why": "The figure saws a dead branch from a tree. Leora's job is to end people's lives, so the painter mocks her with this choice.",
+     "id": "q058"
+    },
+    {
+     "q": "Whose portrait will be next to Leora's in the mural?",
+     "answer": "Dr. Hitz's",
+     "wrong": [
+      "The painter's",
+      "Wehling's",
+      "The orderly's"
+     ],
+     "why": "Leora is thrilled because the figure puts her right next to Dr. Hitz, whom she worships.",
+     "id": "q059"
+    },
+    {
+     "q": "What is Dr. Benjamin Hitz's job at the hospital?",
+     "answer": "Chief Obstetrician",
+     "wrong": [
+      "Chief Surgeon",
+      "Hospital Director",
+      "Head Nurse"
+     ],
+     "why": "He is the hospital's Chief Obstetrician, a doctor who delivers babies.",
+     "id": "q060"
+    },
+    {
+     "q": "Why does Leora admire Dr. Hitz so much?",
+     "answer": "He set up Chicago's first gas chamber",
+     "wrong": [
+      "He delivered her own children",
+      "He painted the hospital mural",
+      "He cured the disease of aging"
+     ],
+     "why": "She says he was responsible for setting up the very first gas chamber in Chicago.",
+     "id": "q061"
+    },
+    {
+     "q": "How old is Dr. Hitz?",
+     "answer": "Two hundred and forty",
+     "wrong": [
+      "One hundred and twenty-nine",
+      "Fifty-six",
+      "Two hundred"
+     ],
+     "why": "His portrait shows a white-haired \"omnipotent Zeus, two hundred and forty years old.\"",
+     "id": "q062"
+    },
+    {
+     "q": "How does Wehling feel about becoming a father?",
+     "answer": "Hopeless, because he must choose",
+     "wrong": [
+      "Proud, because triplets are rare",
+      "Calm, because the law is fair",
+      "Bored, because he wanted a son"
+     ],
+     "why": "He says \"Hooray\" emptily. He must choose which triplet lives and take his grandfather to die.",
+     "id": "q063"
+    },
+    {
+     "q": "Who is the Wehlings' one volunteer?",
+     "answer": "Wehling's maternal grandfather",
+     "wrong": [
+      "Wehling's own mother-in-law",
+      "The old painter on the ladder",
+      "A stranger from the hospital"
+     ],
+     "why": "Wehling says he must deliver his maternal grandfather to the Happy Hooligan.",
+     "id": "q064"
+    },
+    {
+     "q": "How does Wehling solve his problem?",
+     "answer": "He shoots Hitz, Leora and himself",
+     "wrong": [
+      "He chooses one baby to keep",
+      "He finds two new volunteers",
+      "He runs away with the triplets"
+     ],
+     "why": "Three deaths make room for all three of his children.",
+     "id": "q065"
+    },
+    {
+     "q": "What happens after the three shots?",
+     "answer": "Nobody comes running",
+     "wrong": [
+      "The police arrive at once",
+      "Dr. Hitz survives",
+      "The orderly calls for help"
+     ],
+     "why": "\"Nobody came running. Nobody, seemingly, heard the shots.\"",
+     "id": "q066"
+    },
+    {
+     "q": "Why doesn't the painter shoot himself with Wehling's pistol?",
+     "answer": "He doesn't have the nerve",
+     "wrong": [
+      "The pistol is empty",
+      "The orderly stops him",
+      "He wants to finish the mural"
+     ],
+     "why": "\"He took Wehling's pistol, really intending to shoot himself. But he didn't have the nerve.\"",
+     "id": "q067"
+    },
+    {
+     "q": "What does the painter do at the very end?",
+     "answer": "He books an appointment to die",
+     "wrong": [
+      "He finishes painting the mural",
+      "He reports the killings",
+      "He visits the triplets"
+     ],
+     "why": "He dials 2 B R 0 2 B and asks how soon he can get an appointment.",
+     "id": "q068"
+    },
+    {
+     "q": "Who says, \"Your city thanks you; your country thanks you; your planet thanks you\"?",
+     "answer": "The hostess on the phone",
+     "wrong": [
+      "Dr. Hitz to Wehling",
+      "Leora Duncan to the painter",
+      "The orderly to the painter"
+     ],
+     "why": "The hostess at the Federal Bureau of Termination says it to the painter after he books his death.",
+     "id": "q069"
+    }
+   ]
+  },
+  {
+   "key": "s5",
+   "group": "Part 1 · The two stories",
+   "kind": "Writers",
+   "name": "Jackson and Vonnegut",
+   "icon": "✒️",
+   "color": "#8A5A2B",
+   "topic": "The two writers' lives and how readers reacted (pp. 11, 30)",
+   "note": "",
+   "questions": [
+    {
+     "q": "When was \"The Lottery\" first published?",
+     "answer": "In 1948",
+     "wrong": [
+      "In 1919",
+      "In 1965",
+      "In 1962"
+     ],
+     "why": "It was published in 1948. Shirley Jackson lived from 1919 to 1965.",
+     "id": "q070"
+    },
+    {
+     "q": "Where was \"The Lottery\" first published?",
+     "answer": "In The New Yorker magazine",
+     "wrong": [
+      "In a school textbook",
+      "In a collection of fairy tales",
+      "In a daily newspaper"
+     ],
+     "why": "It appeared in The New Yorker magazine in 1948.",
+     "id": "q071"
+    },
+    {
+     "q": "How did many readers react to \"The Lottery\"?",
+     "answer": "They sent angry letters and cancelled subscriptions",
+     "wrong": [
+      "They asked Jackson to write a sequel",
+      "They voted it the best story of the year",
+      "They ignored it completely"
+     ],
+     "why": "It got more negative letters than any story the magazine had published before, and many people cancelled their subscriptions in protest.",
+     "id": "q072"
+    },
+    {
+     "q": "The booklet says the tone of most of Jackson's stories is…",
+     "answer": "odd and macabre",
+     "wrong": [
+      "light and funny",
+      "warm and hopeful",
+      "calm and scientific"
+     ],
+     "why": "Her stories are odd and macabre, with a sense of coming doom, often in very ordinary settings.",
+     "id": "q073"
+    },
+    {
+     "q": "What happened to Kurt Vonnegut in World War 2?",
+     "answer": "He was held as a prisoner in Dresden",
+     "wrong": [
+      "He was a pilot over Germany",
+      "He worked as a war reporter",
+      "He stayed in Chicago as a doctor"
+     ],
+     "why": "He was taken prisoner by the Germans and held in Dresden.",
+     "id": "q074"
+    },
+    {
+     "q": "How did Vonnegut survive the bombing of Dresden?",
+     "answer": "He hid in a slaughterhouse",
+     "wrong": [
+      "He escaped to the countryside",
+      "He hid in a church cellar",
+      "He was in hospital at the time"
+     ],
+     "why": "He survived the Allied bombing of the city by hiding in a slaughterhouse.",
+     "id": "q075"
+    },
+    {
+     "q": "Vonnegut was a life-long pacifist. What did he use to examine the big questions of life?",
+     "answer": "Humour",
+     "wrong": [
+      "Poetry",
+      "History books",
+      "Science reports"
+     ],
+     "why": "He used humour to examine the basic questions of existence and to show his despair at human cruelty and ignorance.",
+     "id": "q076"
+    },
+    {
+     "q": "Why did Vonnegut often imagine alien societies in his stories?",
+     "answer": "To criticise absurdities in our world",
+     "wrong": [
+      "To predict real space travel",
+      "To entertain young children",
+      "To avoid writing about people"
+     ],
+     "why": "The booklet says he imagined alien societies as a way to criticise absurdities in our world.",
+     "id": "q077"
+    },
+    {
+     "q": "When did Kurt Vonnegut live?",
+     "answer": "1922–2007",
+     "wrong": [
+      "1919–1965",
+      "1948–2000",
+      "1900–1962"
+     ],
+     "why": "Kurt Vonnegut lived from 1922 to 2007.",
+     "id": "q078"
+    }
+   ]
+  },
+  {
+   "key": "t1",
+   "group": "Part 2 · Literary tools",
+   "kind": "Dystopia",
+   "name": "Dystopia Spotter",
+   "icon": "👁️",
+   "color": "#B0306A",
+   "topic": "Features of a dystopia, types of control, the dystopian protagonist (p. 5)",
+   "note": "",
+   "questions": [
+    {
+     "q": "In a story, posters everywhere say the leader is always right and the country is the happiest on Earth. Which feature of a dystopia is this?",
+     "answer": "Propaganda controls the citizens",
+     "wrong": [
+      "Citizens fear the outside world",
+      "The natural world is banished",
+      "A figurehead is worshipped"
+     ],
+     "why": "The posters spread one-sided messages to control what people think. That is propaganda.",
+     "id": "q079"
+    },
+    {
+     "q": "Citizens believe that hidden cameras watch them at every moment. Which feature of a dystopia is this?",
+     "answer": "Citizens are under constant surveillance",
+     "wrong": [
+      "Citizens live in a dehumanized state",
+      "Citizens fear the outside world",
+      "Individuality and dissent are bad"
+     ],
+     "why": "Being watched all the time is constant surveillance, like Big Brother in Orwell's 1984.",
+     "id": "q080"
+    },
+    {
+     "q": "Books are banned, the internet is blocked and nobody may travel. Which feature of a dystopia is this?",
+     "answer": "Information and freedom are restricted",
+     "wrong": [
+      "Propaganda controls the citizens",
+      "A figurehead is worshipped",
+      "The natural world is distrusted"
+     ],
+     "why": "The booklet lists this feature: information, independent thought and freedom are restricted.",
+     "id": "q081"
+    },
+    {
+     "q": "Everyone must wear the same clothes, and anyone who disagrees is punished. Which feature of a dystopia is this?",
+     "answer": "Citizens conform to uniform expectations",
+     "wrong": [
+      "Citizens fear the outside world",
+      "The society is post-apocalyptic",
+      "The natural world is banished"
+     ],
+     "why": "Citizens must all be the same; individuality and dissent (disagreeing) are seen as bad.",
+     "id": "q082"
+    },
+    {
+     "q": "People are told that the land beyond the city walls is poisonous and full of monsters. Which feature of a dystopia is this?",
+     "answer": "Citizens fear the outside world",
+     "wrong": [
+      "Citizens are under surveillance",
+      "A figurehead is worshipped",
+      "Information is freely shared"
+     ],
+     "why": "Keeping people afraid of the outside world stops them leaving or asking questions.",
+     "id": "q083"
+    },
+    {
+     "q": "Every morning, citizens must bow before a giant statue of their leader. Which feature of a dystopia is this?",
+     "answer": "A figurehead is worshipped",
+     "wrong": [
+      "The natural world is banished",
+      "Citizens fear the outside world",
+      "Citizens live in a perfect utopia"
+     ],
+     "why": "Citizens worship a figurehead or concept, the way Leora Duncan worships the portrait of Dr. Hitz.",
+     "id": "q084"
+    },
+    {
+     "q": "All trees and parks have been replaced with concrete, and animals are seen as dangerous. Which feature of a dystopia is this?",
+     "answer": "The natural world is banished and distrusted",
+     "wrong": [
+      "Propaganda controls the citizens",
+      "Citizens are under constant surveillance",
+      "Freedom of travel is restricted"
+     ],
+     "why": "The booklet lists this feature: the natural world is banished and distrusted.",
+     "id": "q085"
+    },
+    {
+     "q": "\"2BR02B\" begins: \"Everything was perfectly swell.\" Which feature of a dystopia does this opening show?",
+     "answer": "The illusion of a perfect utopian world",
+     "wrong": [
+      "Citizens fear the outside world",
+      "Citizens are under surveillance",
+      "The natural world is banished"
+     ],
+     "why": "The society looks perfect (no prisons, no poverty, no wars), but people must die so babies can live. The perfection is an illusion.",
+     "id": "q086"
+    },
+    {
+     "q": "In \"2BR02B\", Leora Duncan worships the portrait of Dr. Hitz as \"an omnipotent Zeus.\" Which feature of a dystopia does this show?",
+     "answer": "A figurehead is worshipped",
+     "wrong": [
+      "Information is restricted",
+      "Citizens fear the outside world",
+      "The natural world is banished"
+     ],
+     "why": "Dr. Hitz is treated almost like a god, which is a typical dystopian feature.",
+     "id": "q087"
+    },
+    {
+     "q": "The booklet gives The Matrix, The Terminator and I, Robot as examples of which type of control?",
+     "answer": "Technological control",
+     "wrong": [
+      "Corporate control",
+      "Bureaucratic control",
+      "Religious control"
+     ],
+     "why": "In these stories, society is controlled by technology: computers, robots and science.",
+     "id": "q088"
+    },
+    {
+     "q": "The booklet gives Minority Report and The Running Man as examples of which type of control?",
+     "answer": "Corporate control",
+     "wrong": [
+      "Technological control",
+      "Bureaucratic control",
+      "Philosophical control"
+     ],
+     "why": "In corporate control, large companies control society through products, advertising and the media.",
+     "id": "q089"
+    },
+    {
+     "q": "A society is run by endless rules, forms, red tape and useless officials. Which type of control is this?",
+     "answer": "Bureaucratic control",
+     "wrong": [
+      "Corporate control",
+      "Technological control",
+      "Religious control"
+     ],
+     "why": "Bureaucratic control works through red tape, relentless regulations and incompetent government officials.",
+     "id": "q090"
+    },
+    {
+     "q": "A dictator forces everyone to follow one belief system and punishes anyone who questions it. Which type of control is this?",
+     "answer": "Philosophical/religious",
+     "wrong": [
+      "Corporate",
+      "Technological",
+      "Bureaucratic"
+     ],
+     "why": "Philosophical or religious control is ideology enforced through a dictatorship or a theocratic government.",
+     "id": "q091"
+    },
+    {
+     "q": "Which of these is typical of a dystopian protagonist?",
+     "answer": "Questions the society's rules and systems",
+     "wrong": [
+      "Enjoys every law of the society",
+      "Helps the leader stay in power",
+      "Never notices anything wrong"
+     ],
+     "why": "The dystopian protagonist often feels trapped, questions the social and political systems, and feels something is terribly wrong.",
+     "id": "q092"
+    },
+    {
+     "q": "In \"2BR02B\", which character acts most like a dystopian protagonist, breaking the society's rules?",
+     "answer": "Edward K. Wehling, Jr.",
+     "wrong": [
+      "Leora Duncan",
+      "Dr. Benjamin Hitz",
+      "The hospital orderly"
+     ],
+     "why": "Wehling feels trapped by the law, rebels against it and helps readers see how cruel the society is.",
+     "id": "q093"
+    }
+   ]
+  },
+  {
+   "key": "t2",
+   "group": "Part 2 · Literary tools",
+   "kind": "Tone & mood",
+   "name": "Tone and Mood",
+   "icon": "🌫️",
+   "color": "#B0306A",
+   "topic": "Poe, Dickens, The Lottery and 2BR02B (pp. 6–7, 23–24, 39–40)",
+   "note": "",
+   "questions": [
+    {
+     "q": "Which phrase best shows that the narrator is NERVOUS?",
+     "answer": "\"I gasped for breath\"",
+     "wrong": [
+      "\"enveloped in cotton\"",
+      "\"the observations of the men\"",
+      "\"upon the boards\""
+     ],
+     "why": "Gasping for breath, talking quickly and pacing the floor are all signs of nerves.",
+     "lead": {
+      "text": "\"It was a low, dull, quick sound — much such a sound as a watch makes when enveloped in cotton. I gasped for breath — and yet the officers heard it not. I talked more quickly — more vehemently; but the noise steadily increased. I arose and argued about trifles, in a high key and with violent gesticulations; but the noise steadily increased. Why would they not be gone? I paced the floor to and fro with heavy strides, as if excited to fury by the observations of the men — but the noise steadily increased. Oh God! what could I do? I foamed — I raved — I swore! I swung the chair upon which I had been sitting, and grated it upon the boards, but the noise arose over all and continually increased. It grew louder — louder — louder!\"",
+      "src": "The Tell-Tale Heart by Edgar Allan Poe (booklet p. 6)"
+     },
+     "id": "q094"
+    },
+    {
+     "q": "Which phrase best suggests that the narrator is losing his mind?",
+     "answer": "\"I foamed — I raved — I swore!\"",
+     "wrong": [
+      "\"a low, dull, quick sound\"",
+      "\"the officers heard it not\"",
+      "\"upon which I had been sitting\""
+     ],
+     "why": "Foaming, raving and swearing are wild, out-of-control actions that suggest insanity.",
+     "lead": {
+      "text": "\"It was a low, dull, quick sound — much such a sound as a watch makes when enveloped in cotton. I gasped for breath — and yet the officers heard it not. I talked more quickly — more vehemently; but the noise steadily increased. I arose and argued about trifles, in a high key and with violent gesticulations; but the noise steadily increased. Why would they not be gone? I paced the floor to and fro with heavy strides, as if excited to fury by the observations of the men — but the noise steadily increased. Oh God! what could I do? I foamed — I raved — I swore! I swung the chair upon which I had been sitting, and grated it upon the boards, but the noise arose over all and continually increased. It grew louder — louder — louder!\"",
+      "src": "The Tell-Tale Heart by Edgar Allan Poe (booklet p. 6)"
+     },
+     "id": "q095"
+    },
+    {
+     "q": "Which line best shows the narrator's GUILT: he wants the officers to leave before they find out?",
+     "answer": "\"Why would they not be gone?\"",
+     "wrong": [
+      "\"I talked more quickly\"",
+      "\"It grew louder\"",
+      "\"I swung the chair\""
+     ],
+     "why": "He is desperate for the officers to go, because he is afraid of being discovered.",
+     "lead": {
+      "text": "\"It was a low, dull, quick sound — much such a sound as a watch makes when enveloped in cotton. I gasped for breath — and yet the officers heard it not. I talked more quickly — more vehemently; but the noise steadily increased. I arose and argued about trifles, in a high key and with violent gesticulations; but the noise steadily increased. Why would they not be gone? I paced the floor to and fro with heavy strides, as if excited to fury by the observations of the men — but the noise steadily increased. Oh God! what could I do? I foamed — I raved — I swore! I swung the chair upon which I had been sitting, and grated it upon the boards, but the noise arose over all and continually increased. It grew louder — louder — louder!\"",
+      "src": "The Tell-Tale Heart by Edgar Allan Poe (booklet p. 6)"
+     },
+     "id": "q096"
+    },
+    {
+     "q": "What mood does Poe create in this extract?",
+     "answer": "Tense and panicked",
+     "wrong": [
+      "Calm and peaceful",
+      "Joyful and excited",
+      "Bored and sleepy"
+     ],
+     "why": "The repeated \"the noise steadily increased\" and \"louder — louder — louder!\" build tension and panic.",
+     "lead": {
+      "text": "\"It was a low, dull, quick sound — much such a sound as a watch makes when enveloped in cotton. I gasped for breath — and yet the officers heard it not. I talked more quickly — more vehemently; but the noise steadily increased. I arose and argued about trifles, in a high key and with violent gesticulations; but the noise steadily increased. Why would they not be gone? I paced the floor to and fro with heavy strides, as if excited to fury by the observations of the men — but the noise steadily increased. Oh God! what could I do? I foamed — I raved — I swore! I swung the chair upon which I had been sitting, and grated it upon the boards, but the noise arose over all and continually increased. It grew louder — louder — louder!\"",
+      "src": "The Tell-Tale Heart by Edgar Allan Poe (booklet p. 6)"
+     },
+     "id": "q097"
+    },
+    {
+     "q": "What tone is Dickens trying to convey in this extract?",
+     "answer": "Gloomy and threatening",
+     "wrong": [
+      "Bright and hopeful",
+      "Light and comic",
+      "Warm and romantic"
+     ],
+     "why": "The cold, clammy mist, \"like an evil spirit\", and the \"unwholesome sea\" create a dark, threatening feeling.",
+     "lead": {
+      "text": "\"There was a steaming mist in all the hollows, and it had roamed in its forlornness up the hill, like an evil spirit, seeking rest and finding none. A clammy and intensely cold mist, it made its slow way through the air in ripples that visibly followed and overspread one another, as the waves of an unwholesome sea might do. It was dense enough to shut out everything from the light of the coach-lamps but these its own workings, and a few yards of road; and the reek of the labouring horses steamed into it, as if they had made it all.\"",
+      "src": "A Tale of Two Cities by Charles Dickens (booklet p. 7)"
+     },
+     "id": "q098"
+    },
+    {
+     "q": "Which phrase makes the mist seem most threatening?",
+     "answer": "\"like an evil spirit\"",
+     "wrong": [
+      "\"the light of the coach-lamps\"",
+      "\"a few yards of road\"",
+      "\"in all the hollows\""
+     ],
+     "why": "Comparing the mist to an evil spirit makes it feel alive and dangerous.",
+     "lead": {
+      "text": "\"There was a steaming mist in all the hollows, and it had roamed in its forlornness up the hill, like an evil spirit, seeking rest and finding none. A clammy and intensely cold mist, it made its slow way through the air in ripples that visibly followed and overspread one another, as the waves of an unwholesome sea might do. It was dense enough to shut out everything from the light of the coach-lamps but these its own workings, and a few yards of road; and the reek of the labouring horses steamed into it, as if they had made it all.\"",
+      "src": "A Tale of Two Cities by Charles Dickens (booklet p. 7)"
+     },
+     "id": "q099"
+    },
+    {
+     "q": "\"The Lottery\" opens on a clear, sunny summer morning with flowers blossoming and rich green grass. What mood does this create?",
+     "answer": "Calm and pleasant",
+     "wrong": [
+      "Dark and frightening",
+      "Angry and tense",
+      "Sad and lonely"
+     ],
+     "why": "The beautiful weather makes readers expect a happy village event, which makes the ending more shocking.",
+     "id": "q100"
+    },
+    {
+     "q": "At the end of \"The Lottery\", the villagers close in on Tessie with stones. What is the mood now?",
+     "answer": "Horrifying and violent",
+     "wrong": [
+      "Peaceful and relaxed",
+      "Funny and light",
+      "Hopeful and warm"
+     ],
+     "why": "The mood changes from calm to horror as the friendly village turns on one woman.",
+     "id": "q101"
+    },
+    {
+     "q": "Jackson describes the stoning in a plain, matter-of-fact way, without telling readers how to feel. What is her tone?",
+     "answer": "Calm and detached",
+     "wrong": [
+      "Angry and emotional",
+      "Cheerful and excited",
+      "Sad and pleading"
+     ],
+     "why": "Her calm, flat tone makes the violence feel normal to the villagers, which makes it more disturbing for readers.",
+     "id": "q102"
+    },
+    {
+     "q": "What is Vonnegut's tone in this opening?",
+     "answer": "Ironic and mocking",
+     "wrong": [
+      "Sincere and admiring",
+      "Angry and shouting",
+      "Scared and nervous"
+     ],
+     "why": "He calls the world \"perfectly swell\", but it has gas chambers. He does not really mean it is perfect: the tone is ironic.",
+     "lead": {
+      "text": "Everything was perfectly swell.\nThere were no prisons, no slums, no insane asylums, no cripples, no poverty, no wars.\nAll diseases were conquered. So was old age.\nDeath, barring accidents, was an adventure for volunteers.",
+      "src": "2BR02B by Kurt Vonnegut, opening"
+     },
+     "id": "q103"
+    },
+    {
+     "q": "How does Wehling really feel here?",
+     "answer": "Bitter and hopeless",
+     "wrong": [
+      "Happy and proud",
+      "Calm and relaxed",
+      "Surprised and excited"
+     ],
+     "why": "\"Hooray\" said \"emptily\" shows he says the opposite of what he feels, because he must choose which baby lives.",
+     "lead": {
+      "text": "\"They just phoned me that your triplets have been born,\" said Dr. Hitz. \"They're all fine, and so is the mother. I'm on my way in to see them now.\"\n\"Hooray,\" said Wehling emptily.",
+      "src": "2BR02B by Kurt Vonnegut"
+     },
+     "id": "q104"
+    },
+    {
+     "q": "What mood does this passage create?",
+     "answer": "Eerie and cold",
+     "wrong": [
+      "Warm and joyful",
+      "Busy and noisy",
+      "Romantic and soft"
+     ],
+     "why": "Three people die and nobody comes. The silence makes the scene strange and chilling.",
+     "lead": {
+      "text": "And then he shot himself, making room for all three of his children.\nNobody came running. Nobody, seemingly, heard the shots.\nThe painter sat on the top of his stepladder, looking down reflectively on the sorry scene.",
+      "src": "2BR02B by Kurt Vonnegut"
+     },
+     "id": "q105"
+    },
+    {
+     "q": "What is the painter's attitude towards Leora Duncan here?",
+     "answer": "Mocking and sarcastic",
+     "wrong": [
+      "Respectful and kind",
+      "Frightened and shy",
+      "Romantic and admiring"
+     ],
+     "why": "\"Mock delight\" shows the painter is pretending to be pleased. He is making fun of her job of killing people.",
+     "lead": {
+      "text": "The painter clapped his hands in mock delight. \"You say you don't know anything about art, and then you prove in the next breath that you know more about it than I do! Of course the sheave-carrier is wrong for a hostess! A snipper, a pruner—that's more your line.\"",
+      "src": "2BR02B by Kurt Vonnegut"
+     },
+     "id": "q106"
+    }
+   ]
+  },
+  {
+   "key": "t3",
+   "group": "Part 2 · Literary tools",
+   "kind": "Plot",
+   "name": "Plot Mountain",
+   "icon": "⛰️",
+   "color": "#B0306A",
+   "topic": "Exposition, rising action, climax, falling action, resolution (p. 8)",
+   "note": "",
+   "questions": [
+    {
+     "q": "Which list shows the five parts of a plot in the right order?",
+     "answer": "Exposition, rising action, climax, falling action, resolution",
+     "wrong": [
+      "Rising action, exposition, climax, resolution, falling action",
+      "Exposition, climax, rising action, falling action, resolution",
+      "Climax, exposition, rising action, falling action, resolution"
+     ],
+     "why": "A plot climbs from the exposition through the rising action to the climax, then comes down through the falling action to the resolution.",
+     "id": "q107"
+    },
+    {
+     "q": "The booklet gives another name for the resolution. What is it?",
+     "answer": "Denouement",
+     "wrong": [
+      "Exposition",
+      "Prologue",
+      "Climax"
+     ],
+     "why": "The resolution is also known as the denouement.",
+     "id": "q108"
+    },
+    {
+     "q": "In which part of the plot are the characters, setting and main conflict usually introduced?",
+     "answer": "Exposition",
+     "wrong": [
+      "Rising action",
+      "Climax",
+      "Resolution"
+     ],
+     "why": "The exposition comes at the beginning and introduces who, when, where and the main conflict.",
+     "id": "q109"
+    },
+    {
+     "q": "In which part of the plot does the most tension and excitement happen?",
+     "answer": "Climax",
+     "wrong": [
+      "Exposition",
+      "Falling action",
+      "Resolution"
+     ],
+     "why": "At the climax, the main character faces the biggest challenge of the story.",
+     "id": "q110"
+    },
+    {
+     "q": "\"The Lottery\": villagers gather in the square on a sunny June morning, and we meet Mr. Summers and the families. Which part of the plot is this?",
+     "answer": "Exposition",
+     "wrong": [
+      "Rising action",
+      "Climax",
+      "Falling action"
+     ],
+     "why": "This is the beginning, where we meet the setting and the characters.",
+     "id": "q111"
+    },
+    {
+     "q": "\"The Lottery\": the names are called one by one, the men take their papers, and the crowd grows nervous. Which part of the plot is this?",
+     "answer": "Rising action",
+     "wrong": [
+      "Exposition",
+      "Resolution",
+      "Falling action"
+     ],
+     "why": "Events build towards the big moment and the tension grows.",
+     "id": "q112"
+    },
+    {
+     "q": "\"The Lottery\": Bill forces open Tessie's paper and it has the black spot. Which part of the plot is this?",
+     "answer": "Climax",
+     "wrong": [
+      "Exposition",
+      "Rising action",
+      "Resolution"
+     ],
+     "why": "This is the turning point: now we know who will be stoned.",
+     "id": "q113"
+    },
+    {
+     "q": "\"2BR02B\": we learn the world is \"perfectly swell\" and Wehling is waiting for his triplets. Which part of the plot is this?",
+     "answer": "Exposition",
+     "wrong": [
+      "Climax",
+      "Falling action",
+      "Resolution"
+     ],
+     "why": "The opening introduces the setting, the main character and his problem.",
+     "id": "q114"
+    },
+    {
+     "q": "\"2BR02B\": Leora arrives, Dr. Hitz announces the triplets, and Wehling must choose which baby will live. Which part of the plot is this?",
+     "answer": "Rising action",
+     "wrong": [
+      "Exposition",
+      "Climax",
+      "Resolution"
+     ],
+     "why": "The conflict grows more serious and the tension builds.",
+     "id": "q115"
+    },
+    {
+     "q": "\"2BR02B\": Wehling shoots Dr. Hitz, Leora Duncan and himself. Which part of the plot is this?",
+     "answer": "Climax",
+     "wrong": [
+      "Rising action",
+      "Falling action",
+      "Exposition"
+     ],
+     "why": "This is the peak of the story: Wehling faces the law and makes his terrible choice.",
+     "id": "q116"
+    },
+    {
+     "q": "\"2BR02B\": the painter looks down on the scene, thinks about grim answers, and cannot shoot himself. Which part of the plot is this?",
+     "answer": "Falling action",
+     "wrong": [
+      "Exposition",
+      "Climax",
+      "Rising action"
+     ],
+     "why": "After the climax the story slows down and moves towards its end.",
+     "id": "q117"
+    },
+    {
+     "q": "\"2BR02B\": the painter calls 2 B R 0 2 B and books his own appointment. Which part of the plot is this?",
+     "answer": "Resolution",
+     "wrong": [
+      "Rising action",
+      "Climax",
+      "Exposition"
+     ],
+     "why": "The final event ties up the story and ends it.",
+     "id": "q118"
+    }
+   ]
+  },
+  {
+   "key": "t4",
+   "group": "Part 2 · Literary tools",
+   "kind": "Irony",
+   "name": "Irony Detective",
+   "icon": "🎭",
+   "color": "#B0306A",
+   "topic": "Verbal, situational and dramatic irony in both stories",
+   "note": "",
+   "questions": [
+    {
+     "q": "A fire station burns down. What type of irony is this?",
+     "answer": "Situational irony",
+     "wrong": [
+      "Verbal irony",
+      "Dramatic irony",
+      "No irony at all"
+     ],
+     "why": "The opposite of what we expect happens: the place that fights fires catches fire.",
+     "id": "q119"
+    },
+    {
+     "q": "During a terrible thunderstorm, Ali looks outside and says, \"What lovely weather!\" What type of irony is this?",
+     "answer": "Verbal irony",
+     "wrong": [
+      "Situational irony",
+      "Dramatic irony",
+      "No irony at all"
+     ],
+     "why": "He says the opposite of what he means. That is verbal irony.",
+     "id": "q120"
+    },
+    {
+     "q": "The audience knows Juliet is only asleep, but Romeo believes she is dead. What type of irony is this?",
+     "answer": "Dramatic irony",
+     "wrong": [
+      "Verbal irony",
+      "Situational irony",
+      "No irony at all"
+     ],
+     "why": "The audience knows something the character does not know.",
+     "id": "q121"
+    },
+    {
+     "q": "In \"The Lottery\", the \"winner\" of the lottery is stoned to death. What type of irony is this?",
+     "answer": "Situational irony",
+     "wrong": [
+      "Verbal irony",
+      "Dramatic irony",
+      "No irony at all"
+     ],
+     "why": "We expect a lottery winner to get a prize, but here the winner is killed.",
+     "id": "q122"
+    },
+    {
+     "q": "\"The Lottery\" begins on a beautiful, sunny day, and readers expect a happy celebration, but it ends in a killing. What type of irony is this?",
+     "answer": "Situational irony",
+     "wrong": [
+      "Dramatic irony",
+      "Verbal irony",
+      "No irony at all"
+     ],
+     "why": "What happens is the opposite of what the opening makes us expect.",
+     "id": "q123"
+    },
+    {
+     "q": "Mrs. Delacroix laughs and chats with Tessie, then picks up the biggest stone to throw at her. What type of irony is this?",
+     "answer": "Situational irony",
+     "wrong": [
+      "Verbal irony",
+      "Dramatic irony",
+      "No irony at all"
+     ],
+     "why": "We expect a friend to protect Tessie, but she attacks her.",
+     "id": "q124"
+    },
+    {
+     "q": "In \"2BR02B\", Wehling says \"Hooray\" when he is completely miserable. What type of irony is this?",
+     "answer": "Verbal irony",
+     "wrong": [
+      "Situational irony",
+      "Dramatic irony",
+      "No irony at all"
+     ],
+     "why": "He says the opposite of what he really feels.",
+     "id": "q125"
+    },
+    {
+     "q": "The gas chambers in \"2BR02B\" are nicknamed \"Happy Hooligan\" and \"Weep-no-more\". What type of irony is this?",
+     "answer": "Verbal irony",
+     "wrong": [
+      "Dramatic irony",
+      "Situational irony",
+      "No irony at all"
+     ],
+     "why": "The cheerful names say the opposite of what really happens there.",
+     "id": "q126"
+    },
+    {
+     "q": "Dr. Hitz, who set up Chicago's first gas chamber, is himself killed in the hospital waiting room. What type of irony is this?",
+     "answer": "Situational irony",
+     "wrong": [
+      "Verbal irony",
+      "Dramatic irony",
+      "No irony at all"
+     ],
+     "why": "The man who decided who should die becomes a victim himself, which nobody expects.",
+     "id": "q127"
+    },
+    {
+     "q": "Wehling asks, \"What man in my shoes wouldn't be happy?\" What type of irony is this?",
+     "answer": "Verbal irony",
+     "wrong": [
+      "Situational irony",
+      "Dramatic irony",
+      "No irony at all"
+     ],
+     "why": "He means the opposite: no man in his position could be happy.",
+     "id": "q128"
+    }
+   ]
+  },
+  {
+   "key": "t5",
+   "group": "Part 2 · Literary tools",
+   "kind": "Conflict",
+   "name": "Types of Conflict",
+   "icon": "⚔️",
+   "color": "#B0306A",
+   "topic": "Person vs Self, Person, Society, Nature, Fate, Supernatural (pp. 51–53)",
+   "note": "",
+   "questions": [
+    {
+     "q": "Wehling must decide which one of his triplets will live. What type of conflict is this?",
+     "answer": "Person vs Self",
+     "wrong": [
+      "Person vs Nature",
+      "Person vs Fate",
+      "Person vs Supernatural"
+     ],
+     "why": "The struggle happens inside his mind: he faces a terrible decision.",
+     "id": "q129"
+    },
+    {
+     "q": "Tessie stands alone as the whole village turns on her. What type of conflict is this?",
+     "answer": "Person vs Society",
+     "wrong": [
+      "Person vs Nature",
+      "Person vs Self",
+      "Person vs Supernatural"
+     ],
+     "why": "One person struggles against a community that will not tolerate her.",
+     "id": "q130"
+    },
+    {
+     "q": "Wehling draws a revolver and shoots Dr. Hitz. What type of conflict is this?",
+     "answer": "Person vs Person",
+     "wrong": [
+      "Person vs Nature",
+      "Person vs Fate",
+      "Person vs Self"
+     ],
+     "why": "The protagonist fights directly against another person.",
+     "id": "q131"
+    },
+    {
+     "q": "Tessie's family is chosen purely by chance in the draw. What type of conflict is this?",
+     "answer": "Person vs Fate",
+     "wrong": [
+      "Person vs Nature",
+      "Person vs Self",
+      "Person vs Supernatural"
+     ],
+     "why": "Tessie struggles against bad luck she cannot control: her destiny is decided by chance.",
+     "id": "q132"
+    },
+    {
+     "q": "The painter wants to die but does not have the nerve to use the pistol. What type of conflict is this?",
+     "answer": "Person vs Self",
+     "wrong": [
+      "Person vs Person",
+      "Person vs Nature",
+      "Person vs Supernatural"
+     ],
+     "why": "The struggle is inside his own mind.",
+     "id": "q133"
+    },
+    {
+     "q": "Wehling refuses to accept the law that says someone must die for each baby. What type of conflict is this?",
+     "answer": "Person vs Society",
+     "wrong": [
+      "Person vs Nature",
+      "Person vs Self",
+      "Person vs Supernatural"
+     ],
+     "why": "He struggles against the rules of his whole society.",
+     "id": "q134"
+    },
+    {
+     "q": "A family fights to survive a hurricane on a small island. What type of conflict is this?",
+     "answer": "Person vs Nature",
+     "wrong": [
+      "Person vs Society",
+      "Person vs Self",
+      "Person vs Person"
+     ],
+     "why": "The characters struggle against a dangerous force of nature.",
+     "id": "q135"
+    },
+    {
+     "q": "A girl tries to escape a ghost that haunts her house. What type of conflict is this?",
+     "answer": "Person vs Supernatural",
+     "wrong": [
+      "Person vs Nature",
+      "Person vs Society",
+      "Person vs Self"
+     ],
+     "why": "Ghosts, monsters and witches are supernatural forces.",
+     "id": "q136"
+    },
+    {
+     "q": "Which type of conflict is internal?",
+     "answer": "Person vs Self",
+     "wrong": [
+      "Person vs Person",
+      "Person vs Society",
+      "Person vs Nature"
+     ],
+     "why": "The booklet lists Person vs Self as internal conflict; all the others are external.",
+     "id": "q137"
+    },
+    {
+     "q": "According to the booklet, which is probably the most common type of conflict in literature?",
+     "answer": "Person vs Person",
+     "wrong": [
+      "Person vs Nature",
+      "Person vs Fate",
+      "Person vs Supernatural"
+     ],
+     "why": "The booklet says Person vs Person is probably the most common type.",
+     "id": "q138"
+    }
+   ]
+  },
+  {
+   "key": "t6",
+   "group": "Part 2 · Literary tools",
+   "kind": "Your story",
+   "name": "Building a Dystopia",
+   "icon": "🏗️",
+   "color": "#B0306A",
+   "topic": "The five elements of a dystopian story and the writing tips (pp. 48–50)",
+   "note": "",
+   "questions": [
+    {
+     "q": "The Hunger Games was inspired by the Iraq war and reality TV. Which element of a dystopian story does this show?",
+     "answer": "Reflection of present-day anxieties",
+     "wrong": [
+      "Imaginative worldbuilding",
+      "A strong point of view",
+      "Themes of control and loss of individualism"
+     ],
+     "why": "The writer turned real worries from her own time into a dystopian story.",
+     "id": "q139"
+    },
+    {
+     "q": "George Orwell wrote 1984 to warn readers about totalitarian regimes. Which element of a dystopian story does this show?",
+     "answer": "A strong point of view",
+     "wrong": [
+      "Imaginative worldbuilding",
+      "Reflection of present-day anxieties",
+      "Satire"
+     ],
+     "why": "Orwell used the story to express his beliefs and warn readers.",
+     "id": "q140"
+    },
+    {
+     "q": "In Animal Farm, a group of pigs leads a rebellion against a farmer. Which element of a dystopian story does this show?",
+     "answer": "Imaginative worldbuilding",
+     "wrong": [
+      "Satire",
+      "A strong point of view",
+      "Themes of control and loss of individualism"
+     ],
+     "why": "Readers must believe events that could not happen in real life.",
+     "id": "q141"
+    },
+    {
+     "q": "The booklet says The Handmaid's Tale makes fun of patriarchal attitudes from a feminist viewpoint. Which element is this?",
+     "answer": "Satire",
+     "wrong": [
+      "Imaginative worldbuilding",
+      "Reflection of present-day anxieties",
+      "Themes of control and loss of individualism"
+     ],
+     "why": "The booklet says Atwood's novel satirises patriarchal attitudes.",
+     "id": "q142"
+    },
+    {
+     "q": "In 1984, Big Brother watches everyone 24 hours a day. Which element of a dystopian story does this show?",
+     "answer": "Themes of control and loss of individualism",
+     "wrong": [
+      "Reflection of present-day anxieties",
+      "Imaginative worldbuilding",
+      "A strong point of view"
+     ],
+     "why": "The government controls the population and people lose their freedom to decide.",
+     "id": "q143"
+    },
+    {
+     "q": "A writer describes \"the metallic taste of the food\" and \"the nauseating smell of the factories\". Which writing tip is this?",
+     "answer": "Use sensory details",
+     "wrong": [
+      "Create rules",
+      "Add conflict",
+      "A strong opening"
+     ],
+     "why": "Sensory details show how the world feels, smells, tastes, sounds and looks.",
+     "id": "q144"
+    },
+    {
+     "q": "A writer decides what is taboo in the society and how rule-breakers are punished. Which writing tip is this?",
+     "answer": "Create rules",
+     "wrong": [
+      "Use sensory details",
+      "A strong opening",
+      "Central main character"
+     ],
+     "why": "Deciding the laws of your society helps you plan the events of your story.",
+     "id": "q145"
+    },
+    {
+     "q": "A writer makes the hero a government worker who is secretly rebelling. Which writing tip is this?",
+     "answer": "Central main character",
+     "wrong": [
+      "Create rules",
+      "Use sensory details",
+      "A strong opening"
+     ],
+     "why": "The main character should take a central part and show the effects of living in the dystopia.",
+     "id": "q146"
+    },
+    {
+     "q": "A writer's characters try to escape a brutal regime to save their families. Which writing tip is this?",
+     "answer": "Add conflict",
+     "wrong": [
+      "Create rules",
+      "A strong opening",
+      "Use sensory details"
+     ],
+     "why": "Every story needs a conflict, a problem for the characters.",
+     "id": "q147"
+    },
+    {
+     "q": "Why does the booklet quote the first lines of Choke and Neuromancer?",
+     "answer": "As examples of a strong opening",
+     "wrong": [
+      "As examples of satire",
+      "As examples of a climax",
+      "As examples of sensory details"
+     ],
+     "why": "A strong opening line draws the reader in and makes them want to keep reading.",
+     "id": "q148"
+    },
+    {
+     "q": "In the summative assessment (the dystopian short story), how many points is the final draft worth?",
+     "answer": "50 points",
+     "wrong": [
+      "30 points",
+      "20 points",
+      "100 points"
+     ],
+     "why": "First draft 30 points, peer check 20 points, final draft 50 points.",
+     "id": "q149"
+    }
+   ]
+  },
+  {
+   "key": "u1",
+   "group": "Part 3 · Use of English",
+   "kind": "Grammar",
+   "name": "First Conditional",
+   "icon": "1️⃣",
+   "color": "#11845A",
+   "topic": "Telling a newcomer the lottery rules (p. 27)",
+   "note": "Complete with the correct form of the verbs in brackets.",
+   "questions": [
+    {
+     "type": "type",
+     "q": "If you {=are} (be) a village resident, you {=will have to|'ll have to} (have to) join the lottery.",
+     "why": "First conditional: If + present simple, will + base verb. (Booklet p. 27, no. 1)",
+     "id": "q150"
+    },
+    {
+     "type": "type",
+     "q": "If you {=are} (be) the head of the family, you {=will come|'ll come} (come) forward and pick a piece of paper.",
+     "why": "If + present simple, will + base verb. (Booklet p. 27, nos. 2–3)",
+     "id": "q151"
+    },
+    {
+     "type": "type",
+     "q": "If you {=have} (have) the paper with the black spot, each member of your family {=will pick|'ll pick} (pick) a piece of paper.",
+     "why": "If + present simple, will + base verb. (Booklet p. 27, no. 4)",
+     "id": "q152"
+    },
+    {
+     "type": "type",
+     "q": "If a family member {=is not able to|isn't able to} (not be able to) join the lottery, another family member {=will have to} (have to) pick for him.",
+     "why": "If + present simple (negative), will + base verb. (Booklet p. 27, no. 5)",
+     "id": "q153"
+    },
+    {
+     "type": "type",
+     "q": "If a daughter {=is} (be) married, she {=will draw} (draw) with her husband's family.",
+     "why": "If + present simple, will + base verb. In the story, daughters draw with their husbands' families.",
+     "id": "q154"
+    },
+    {
+     "type": "type",
+     "q": "If your name {=is called} (call), you {=will walk|will go|will come} (walk) up to the black box.",
+     "why": "The first verb is passive (is called) because someone else calls your name. Then will + base verb.",
+     "id": "q155"
+    },
+    {
+     "type": "type",
+     "q": "If the village {=grows} (grow) much bigger, the lottery {=will take} (take) two days.",
+     "why": "If + present simple (grows: he/she/it adds -s), will + base verb. In bigger towns the lottery takes two days.",
+     "id": "q156"
+    },
+    {
+     "type": "type",
+     "q": "If the lottery {=does not take|doesn't take} (not take) place, the villagers {=will worry} (worry) about the corn harvest.",
+     "why": "If + present simple negative (doesn't take), will + base verb. Old Man Warner links the lottery with the harvest.",
+     "id": "q157"
+    },
+    {
+     "type": "type",
+     "q": "If you {=open} (open) your paper too early, Mr. Summers {=will be} (be) angry.",
+     "why": "If + present simple, will + base verb. The rule is to keep the paper folded until everyone has a turn.",
+     "id": "q158"
+    },
+    {
+     "type": "type",
+     "q": "If Tessie {=draws} (draw) the black spot, the villagers {=will stone} (stone) her.",
+     "why": "If + present simple (draws), will + base verb.",
+     "id": "q159"
+    },
+    {
+     "type": "type",
+     "q": "If someone {=is} (be) ill, a family member {=will draw} (draw) for them.",
+     "why": "If + present simple, will + base verb. Mrs. Dunbar draws for her husband because he has a broken leg.",
+     "id": "q160"
+    },
+    {
+     "type": "type",
+     "q": "If people {=call} (call) 2 B R 0 2 B, the hostess {=will give} (give) them an appointment.",
+     "why": "If + present simple, will + base verb.",
+     "id": "q161"
+    }
+   ]
+  },
+  {
+   "key": "u2",
+   "group": "Part 3 · Use of English",
+   "kind": "Grammar",
+   "name": "Second Conditional",
+   "icon": "2️⃣",
+   "color": "#11845A",
+   "topic": "Unreal situations now: If Tessie believed… (p. 28)",
+   "note": "Complete with the correct form of the verbs in brackets.",
+   "questions": [
+    {
+     "type": "type",
+     "q": "If Tessie really {=believed} (believe) in the purpose of the lottery, she {=would not object|wouldn't object} (not object) to it.",
+     "why": "Second conditional (an unreal situation now): If + past simple, would + base verb. (Booklet p. 28, no. 1)",
+     "id": "q162"
+    },
+    {
+     "type": "type",
+     "q": "If Tessie {=were|was} (be) a good mother, she {=would not want|wouldn't want} (not want) her married daughter to join the lottery as well.",
+     "why": "If + past simple (were is best for all persons; was is also used), would + base verb. (Booklet p. 28, no. 2)",
+     "id": "q163"
+    },
+    {
+     "type": "type",
+     "q": "If the villagers {=questioned} (question) the tradition, they {=would stop} (stop) the lottery.",
+     "why": "If + past simple, would + base verb. (Booklet p. 28, no. 5)",
+     "id": "q164"
+    },
+    {
+     "type": "type",
+     "q": "If the villagers {=were not|weren't|was not|wasn't} (not be) so weak, they {=would resist} (resist) the tradition.",
+     "why": "If + past simple (were not), would + base verb. (Booklet p. 28, no. 4)",
+     "id": "q165"
+    },
+    {
+     "type": "type",
+     "q": "If I {=were|was} (be) a member of this village, I {=would refuse} (refuse) to join in.",
+     "why": "If + past simple (If I were…), would + base verb. (Booklet p. 28, no. 6)",
+     "id": "q166"
+    },
+    {
+     "type": "type",
+     "q": "If Wehling {=had} (have) three volunteers, all his triplets {=would live} (live).",
+     "why": "If + past simple (had), would + base verb. This is unreal: he has only one volunteer.",
+     "id": "q167"
+    },
+    {
+     "type": "type",
+     "q": "If people {=did not volunteer|didn't volunteer} (not volunteer) to die, the population {=would grow} (grow) again.",
+     "why": "If + past simple negative (didn't volunteer), would + base verb.",
+     "id": "q168"
+    },
+    {
+     "type": "type",
+     "q": "If the painter {=liked} (like) his mural, he {=would be} (be) proud of it.",
+     "why": "If + past simple, would + base verb. He does not like it: he calls it a daub.",
+     "id": "q169"
+    },
+    {
+     "type": "type",
+     "q": "If there {=were|was} (be) no population control, people {=would be} (be) packed like drupelets on a blackberry.",
+     "why": "If + past simple (were), would + base verb. This is Dr. Hitz's warning.",
+     "id": "q170"
+    },
+    {
+     "type": "type",
+     "q": "If Leora {=knew} (know) more about art, she {=would understand} (understand) the painter's jokes.",
+     "why": "If + past simple (knew), would + base verb.",
+     "id": "q171"
+    },
+    {
+     "type": "type",
+     "q": "If I {=lived} (live) in Wehling's world, I {=would feel} (feel) trapped.",
+     "why": "If + past simple, would + base verb: an imagined situation.",
+     "id": "q172"
+    },
+    {
+     "type": "type",
+     "q": "If the box {=were not|weren't|was not|wasn't} (not be) so important to the villagers, they {=would make} (make) a new one.",
+     "why": "If + past simple (were not), would + base verb.",
+     "id": "q173"
+    }
+   ]
+  },
+  {
+   "key": "u3",
+   "group": "Part 3 · Use of English",
+   "kind": "Grammar",
+   "name": "Third Conditional",
+   "icon": "3️⃣",
+   "color": "#11845A",
+   "topic": "The unreal past: If the villagers had never started… (p. 29)",
+   "note": "Complete with the correct form of the verbs in brackets.",
+   "questions": [
+    {
+     "type": "type",
+     "q": "If the villagers {=had never started} (never start) such a tradition, so many people {=would never have died|would not have died|wouldn't have died} (never die).",
+     "why": "Third conditional (an unreal past): If + past perfect, would have + past participle. (Booklet p. 29, no. 1)",
+     "id": "q174"
+    },
+    {
+     "type": "type",
+     "q": "If the mindless preservation of tradition {=had not been prioritized|hadn't been prioritized|had not been prioritised|hadn't been prioritised} (not prioritize), many people {=would have objected} (object) long ago.",
+     "why": "If + past perfect (passive: had not been prioritized), would have + past participle. (Booklet p. 29, no. 2)",
+     "id": "q175"
+    },
+    {
+     "type": "type",
+     "q": "If the Hutchinson family {=had moved} (move) away, Tessie {=would not have been|wouldn't have been} (not be) stoned.",
+     "why": "If + past perfect, would have + past participle. (Booklet p. 29, no. 3)",
+     "id": "q176"
+    },
+    {
+     "type": "type",
+     "q": "If Bill {=had not drawn|hadn't drawn} (not draw) the marked paper, the Hutchinsons {=would not have had|wouldn't have had} (not have) to draw again.",
+     "why": "If + past perfect, would have + past participle. 'Draw' is irregular: drew, drawn.",
+     "id": "q177"
+    },
+    {
+     "type": "type",
+     "q": "If Wehling {=had found} (find) three volunteers, he {=would not have shot|wouldn't have shot} (not shoot) anyone.",
+     "why": "If + past perfect, would have + past participle. 'Find' is irregular: found.",
+     "id": "q178"
+    },
+    {
+     "type": "type",
+     "q": "If Dr. Hitz {=had not come|hadn't come} (not come) into the waiting room, Wehling {=would not have killed|wouldn't have killed} (not kill) him.",
+     "why": "If + past perfect, would have + past participle.",
+     "id": "q179"
+    },
+    {
+     "type": "type",
+     "q": "If the painter {=had had} (have) the nerve, he {=would have shot} (shoot) himself.",
+     "why": "If + past perfect (had had), would have + past participle (shot).",
+     "id": "q180"
+    },
+    {
+     "type": "type",
+     "q": "If Leora Duncan {=had not posed|hadn't posed} (not pose) for the mural, she {=would not have been|wouldn't have been} (not be) in the waiting room.",
+     "why": "If + past perfect, would have + past participle.",
+     "id": "q181"
+    },
+    {
+     "type": "type",
+     "q": "If someone {=had stood} (stand) up for Tessie, the villagers {=might have stopped|would have stopped|could have stopped} (stop).",
+     "why": "If + past perfect, would / might have + past participle. 'Stand' is irregular: stood.",
+     "id": "q182"
+    },
+    {
+     "type": "type",
+     "q": "If Vonnegut {=had not hidden|hadn't hidden} (not hide) in a slaughterhouse, he {=would not have survived|wouldn't have survived} (not survive) the bombing of Dresden.",
+     "why": "If + past perfect, would have + past participle. 'Hide' is irregular: hid, hidden.",
+     "id": "q183"
+    },
+    {
+     "type": "type",
+     "q": "If \"The Lottery\" {=had not shocked|hadn't shocked} (not shock) its readers, they {=would not have cancelled|wouldn't have cancelled|would not have canceled|wouldn't have canceled} (not cancel) their subscriptions.",
+     "why": "If + past perfect, would have + past participle.",
+     "id": "q184"
+    },
+    {
+     "type": "type",
+     "q": "If Mrs. Dunbar's husband {=had not broken|hadn't broken} (not break) his leg, he {=would have drawn} (draw) for his family himself.",
+     "why": "If + past perfect, would have + past participle. 'Break' and 'draw' are irregular: broken, drawn.",
+     "id": "q185"
+    }
+   ]
+  },
+  {
+   "key": "u4",
+   "group": "Part 3 · Use of English",
+   "kind": "Grammar",
+   "name": "I Wish / If Only: Now",
+   "icon": "🌠",
+   "color": "#11845A",
+   "topic": "Wishes about the present and complaints (pp. 44–45)",
+   "note": "Complete with the correct form of the verbs in brackets.",
+   "questions": [
+    {
+     "type": "type",
+     "q": "I wish people {=would not throw|wouldn't throw} (not throw) trash everywhere.",
+     "why": "I wish + would / wouldn't: a complaint about something people keep doing. (Booklet p. 44)",
+     "id": "q186"
+    },
+    {
+     "type": "type",
+     "q": "I wish there {=were not|weren't|was not|wasn't} (not be) any slums.",
+     "why": "A wish about now uses the past simple: I wish there weren't… (Booklet p. 44)",
+     "id": "q187"
+    },
+    {
+     "type": "type",
+     "q": "I wish I {=lived} (live) by the sea.",
+     "why": "A wish about now: past simple (lived). (Booklet p. 44)",
+     "id": "q188"
+    },
+    {
+     "type": "type",
+     "q": "I wish I {=knew} (know) the answer.",
+     "why": "A wish about now: past simple (knew). (Booklet p. 44)",
+     "id": "q189"
+    },
+    {
+     "type": "type",
+     "q": "If only my students {=paid} (pay) more attention in class.",
+     "why": "If only + past simple for a wish about now. (Booklet p. 44)",
+     "id": "q190"
+    },
+    {
+     "type": "type",
+     "q": "If only people {=could live} (can live) together in peace.",
+     "why": "can → could after I wish / If only. (Booklet p. 44)",
+     "id": "q191"
+    },
+    {
+     "type": "type",
+     "q": "If only scientists {=were able to|was able to} (be able to) find a cure for cancer.",
+     "why": "be → were after If only. (Booklet p. 44)",
+     "id": "q192"
+    },
+    {
+     "type": "type",
+     "q": "If only I {=had} (have) enough money for a holiday.",
+     "why": "have → had for a wish about now. (Booklet p. 44)",
+     "id": "q193"
+    },
+    {
+     "type": "type",
+     "q": "Wehling: \"I wish I {=did not have to|didn't have to} (not have to) choose which baby lives.\"",
+     "why": "A wish about now: past simple (didn't have to).",
+     "id": "q194"
+    },
+    {
+     "type": "type",
+     "q": "Leora Duncan: \"I wish people {=would not call|wouldn't call} (not call) it 'the Catbox'.\"",
+     "why": "I wish + wouldn't for something annoying that people keep doing. Leora says this in the story.",
+     "id": "q195"
+    },
+    {
+     "type": "type",
+     "q": "The painter: \"If only my mural {=showed} (show) what life really looks like.\"",
+     "why": "A wish about now: past simple (showed).",
+     "id": "q196"
+    },
+    {
+     "type": "type",
+     "q": "Tessie: \"I wish the lottery {=were|was} (be) fair.\"",
+     "why": "A wish about now: be → were (was is also used).",
+     "id": "q197"
+    }
+   ]
+  },
+  {
+   "key": "u5",
+   "group": "Part 3 · Use of English",
+   "kind": "Grammar",
+   "name": "I Wish / If Only: Regrets",
+   "icon": "🕰️",
+   "color": "#11845A",
+   "topic": "Regrets about the past (pp. 46–47)",
+   "note": "Complete with the correct form of the verbs in brackets.",
+   "questions": [
+    {
+     "type": "type",
+     "q": "Robert Oppenheimer: \"If only I {=had not invented|hadn't invented} (not invent) the atomic bomb.\"",
+     "why": "A regret about the past: If only + past perfect. (Booklet p. 46)",
+     "id": "q198"
+    },
+    {
+     "type": "type",
+     "q": "Van Gogh: \"I wish I {=had not cut|hadn't cut} (not cut) off my ear.\"",
+     "why": "I wish + past perfect for a past regret. (Booklet p. 46)",
+     "id": "q199"
+    },
+    {
+     "type": "type",
+     "q": "Jesse Pinkman: \"If only I {=had stayed} (stay) away from Mr White.\"",
+     "why": "If only + past perfect. (Booklet p. 46)",
+     "id": "q200"
+    },
+    {
+     "type": "type",
+     "q": "John F Kennedy: \"I wish I {=had not gone|hadn't gone} (not go) to Dallas.\"",
+     "why": "I wish + past perfect. 'Go' is irregular: went, gone. (Booklet p. 46)",
+     "id": "q201"
+    },
+    {
+     "type": "type",
+     "q": "Edward Smith, captain of the Titanic: \"If only I {=had been} (be) more careful.\"",
+     "why": "If only + past perfect (had been). (Booklet p. 46)",
+     "id": "q202"
+    },
+    {
+     "type": "type",
+     "q": "Wehling: \"I wish I {=had found} (find) three volunteers.\"",
+     "why": "A regret about the past: past perfect (had found).",
+     "id": "q203"
+    },
+    {
+     "type": "type",
+     "q": "Tessie: \"If only Bill {=had not drawn|hadn't drawn} (not draw) the marked paper.\"",
+     "why": "If only + past perfect. 'Draw' is irregular: drawn.",
+     "id": "q204"
+    },
+    {
+     "type": "type",
+     "q": "The painter: \"I wish I {=had had} (have) the nerve to use the pistol.\"",
+     "why": "Past perfect of have: had had.",
+     "id": "q205"
+    },
+    {
+     "type": "type",
+     "q": "Leora Duncan: \"If only I {=had stayed} (stay) away from the waiting room that day.\"",
+     "why": "If only + past perfect for a past regret.",
+     "id": "q206"
+    },
+    {
+     "type": "type",
+     "q": "Mrs. Delacroix: \"I wish I {=had not picked|hadn't picked} (not pick) up that huge stone.\"",
+     "why": "I wish + past perfect (negative).",
+     "id": "q207"
+    },
+    {
+     "type": "type",
+     "q": "Bill Hutchinson: \"If only I {=had moved} (move) my family away from the village.\"",
+     "why": "If only + past perfect.",
+     "id": "q208"
+    },
+    {
+     "type": "type",
+     "q": "I'm so hungry now. I wish I {=had eaten} (eat) breakfast this morning.",
+     "why": "This morning is in the past, so use the past perfect: had eaten.",
+     "id": "q209"
+    }
+   ]
+  }
+ ]
+};
+
+/* No vocabulary list or devices in this app, so there are no animation slots to fill yet. */
+const ANIMATIONS = {};
+
+/* === APP LOGIC === */
+(function () {
+  "use strict";
+  var DATA = APP;
+  var KEY = "onur-terakki10u2:" + DATA.id;
+  var LETTERS = ["A", "B", "C", "D"];
+  var CHEERS = ["Full marks!", "Perfect!", "Correct!", "Exactly right!", "Nailed it!", "Exam-ready answer!", "Spot on!", "Great work!"];
+  var MAXDOTS = (DATA.levels.length + 1) * 3;
+  var RANKS = [
+    [0, "🏘️", "Villager"], [Math.round(MAXDOTS * 0.2), "❓", "Questioner"], [Math.round(MAXDOTS * 0.45), "📜", "Rule Breaker"],
+    [Math.round(MAXDOTS * 0.7), "🕊️", "Free Thinker"], [Math.round(MAXDOTS * 0.9), "🏆", "Exam Ready"]
+  ];
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- typed gaps ---------- */
+  // {word|alt} = gap with first letter shown; {=words|alt} = gap with no letter.
+  function parseGaps(text) {
+    var parts = [], re = /\{(=?)([^}]+)\}/g, last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) parts.push({ t: text.slice(last, m.index) });
+      var alts = m[2].split("|");
+      parts.push({ gap: true, letter: m[1] ? "" : alts[0].charAt(0), alts: alts });
+      last = re.lastIndex;
+    }
+    if (last < text.length) parts.push({ t: text.slice(last) });
+    return parts;
+  }
+  function tnorm(v) {
+    var s = " " + String(v || "").toLowerCase().replace(/[‘’ʼ`´]/g, "'").replace(/[.,!?;:"“”]+/g, " ").replace(/-/g, " ").replace(/\s+/g, " ").trim() + " ";
+    s = s.replace(/ won't /g, " will not ").replace(/ can't /g, " cannot ").replace(/ can not /g, " cannot ").replace(/ couldn't /g, " could not ")
+      .replace(/n't /g, " not ").replace(/'ve /g, " have ").replace(/'re /g, " are ").replace(/'m /g, " am ").replace(/'ll /g, " will ").replace(/'d /g, " had ");
+    return s.replace(/\s+/g, " ").trim();
+  }
+  function gapOk(p, v) {
+    var c = [tnorm(v)];
+    if (p.letter) c.push(tnorm(p.letter + v));
+    return p.alts.some(function (a) { return c.indexOf(tnorm(a)) >= 0; });
+  }
+
+  /* ---------- question index ---------- */
+  var Q = {}, LEVELS = [], BOSS = { key: "boss", name: "Mock Exam", icon: "📝", topic: "Exam rehearsal: " + DATA.bossCount + " mixed questions from every part", color: "#5B2A86", boss: true };
+  DATA.levels.forEach(function (lv, li) {
+    lv.ids = [];
+    lv.num = li + 1;
+    lv.questions.forEach(function (q, qi) {
+      var id = q.id || (lv.key + ":" + qi);
+      var item = { id: id, level: lv.key, levelName: lv.name, note: q.note || lv.note || "", type: q.type || "mcq", q: q.q, answer: q.answer, wrong: q.wrong,
+        hint: q.hint, why: q.why, lead: q.lead || "", fig: q.fig || "" };
+      if (item.type === "type") {
+        item.parts = parseGaps(q.q);
+        item.blank = item.parts.map(function (p) { return p.gap ? (p.letter ? p.letter + "_____" : "_______") : p.t; }).join("");
+        item.filled = item.parts.map(function (p) { return p.gap ? p.alts[0] : p.t; }).join("").replace(/\s\([^)]{1,24}\)/g, "");
+      }
+      Q[id] = item;
+      lv.ids.push(id);
+    });
+    LEVELS.push(lv);
+  });
+  var ALL_LEVELS = LEVELS.concat([BOSS]);
+  function levelByKey(k) { for (var i = 0; i < ALL_LEVELS.length; i++) if (ALL_LEVELS[i].key === k) return ALL_LEVELS[i]; return null; }
+
+  /* ---------- state ---------- */
+  var P = null, CUR = null;
+  function blank() { return { name: "", xp: 0, levels: {}, runs: {} }; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY); if (!raw) return null;
+      var p = JSON.parse(raw);
+      if (!p || typeof p !== "object" || !p.levels || !p.runs) return null;
+      for (var k in p.runs) {
+        var r = p.runs[k];
+        if (!r || !Array.isArray(r.ids) || !r.ids.every(function (i) { return Q[i]; })) delete p.runs[k];
+      }
+      return p;
+    } catch (e) { return null; }
+  }
+  function $(id) { return document.getElementById(id); }
+  function shuffle(a) {
+    var arr = a.slice();
+    for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
+    return arr;
+  }
+  function count(obj, val) { var n = 0; for (var k in obj) if (!val || obj[k] === val) n++; return n; }
+  function show(screen) {
+    ["welcome", "map", "read", "play", "between", "done"].forEach(function (n) { $("screen-" + n).hidden = n !== screen; });
+  }
+  function lvState(k) { if (!P.levels[k]) P.levels[k] = { stars: 0, best: 0, plays: 0 }; return P.levels[k]; }
+  function totalDots() { var n = 0; ALL_LEVELS.forEach(function (l) { n += (P.levels[l.key] && P.levels[l.key].stars) || 0; }); return n; }
+  function rankFor(d) { var r = RANKS[0]; RANKS.forEach(function (x) { if (d >= x[0]) r = x; }); return r; }
+  function nextRank(d) { for (var i = 0; i < RANKS.length; i++) if (RANKS[i][0] > d) return RANKS[i]; return null; }
+  function dotsEl(n, el) {
+    el.textContent = "";
+    for (var i = 0; i < 3; i++) { var s = document.createElement("i"); if (i < n) s.className = "on"; el.appendChild(s); }
+  }
+  function setColor(el, c) { el.style.setProperty("--c", c); }
+
+  function bossIds() {
+    var picked = [];
+    LEVELS.forEach(function (lv) { picked = picked.concat(shuffle(lv.ids).slice(0, DATA.bossPer || 1)); });
+    var rest = shuffle(Object.keys(Q).filter(function (id) { return picked.indexOf(id) < 0; }));
+    while (picked.length < DATA.bossCount && rest.length) picked.push(rest.shift());
+    return shuffle(picked).slice(0, Math.max(DATA.bossCount, picked.length));
+  }
+  function newRun(k, ids, practice) {
+    return { level: k, ids: ids.slice(), practice: !!practice, round: 1, queue: ids.slice(), pos: 0, next: [], wrong: {}, done: {},
+      opts: null, typed: null, answered: null, streak: 0, best: 0, xp: 0, screen: "play", started: Date.now() };
+  }
+
+  /* ---------- WELCOME ---------- */
+  function renderWelcome() {
+    $("student-name").value = P.name || "";
+    show("welcome");
+    setTimeout(function () { try { $("student-name").focus(); } catch (e) {} }, 50);
+  }
+  function submitName() {
+    var n = $("student-name").value.trim();
+    if (!n) { $("student-name").focus(); $("student-name").classList.add("shake"); setTimeout(function () { $("student-name").classList.remove("shake"); }, 400); return; }
+    P.name = n; save(); renderMap();
+  }
+  $("btn-welcome").onclick = submitName;
+  $("student-name").addEventListener("keydown", function (e) { if (e.key === "Enter") submitName(); });
+
+  /* ---------- MAP ---------- */
+  function renderMap() {
+    CUR = null;
+    $("confirm-reset").hidden = true;
+    var dots = totalDots(), max = ALL_LEVELS.length * 3, rank = rankFor(dots), nr = nextRank(dots);
+    var pl = $("player"); pl.textContent = "";
+    var av = document.createElement("div"); av.className = "avatar"; av.textContent = (P.name || "?").charAt(0).toUpperCase();
+    var mid = document.createElement("div"); mid.style.minWidth = "0";
+    var nm = document.createElement("div"); nm.className = "player-name"; nm.textContent = P.name;
+    var rk = document.createElement("span"); rk.className = "rank"; rk.textContent = rank[1] + " " + rank[2];
+    mid.appendChild(nm); mid.appendChild(rk);
+    var tot = document.createElement("div"); tot.className = "totals";
+    var st = document.createElement("span"); st.className = "stars-total"; st.textContent = "● " + dots + " / " + max;
+    var xp = document.createElement("span"); xp.className = "xp"; xp.textContent = P.xp + " XP";
+    tot.appendChild(st); tot.appendChild(xp);
+    var bar = document.createElement("div"); bar.className = "rank-bar";
+    var track = document.createElement("div"); track.className = "track";
+    var fill = document.createElement("div"); fill.className = "fill";
+    var lo = rank[0], hi = nr ? nr[0] : max;
+    fill.style.width = (nr ? Math.round((dots - lo) / (hi - lo) * 100) : 100) + "%";
+    track.appendChild(fill);
+    var sm = document.createElement("small");
+    sm.textContent = nr ? (hi - dots) + " more " + (hi - dots === 1 ? "dot" : "dots") + " to become " + nr[1] + " " + nr[2] : "Top rank reached: Exam Ready. Keep every dot filled before the exam.";
+    bar.appendChild(track); bar.appendChild(sm);
+    pl.appendChild(av); pl.appendChild(mid); pl.appendChild(tot); pl.appendChild(bar);
+
+    var total = 0; LEVELS.forEach(function (l) { total += l.ids.length; });
+    $("map-count").textContent = LEVELS.length + " levels · " + total + " questions + mock exam";
+
+    var box = $("levels"), lastGroup = null; box.textContent = "";
+    ALL_LEVELS.forEach(function (lv) {
+      var grp = lv.boss ? "Final challenge" : (lv.group || "");
+      if (grp && grp !== lastGroup) {
+        lastGroup = grp;
+        var gh = document.createElement("div"); gh.className = "group-h";
+        var gt = document.createElement("h3"); gt.textContent = grp;
+        var gs = document.createElement("small");
+        if (!lv.boss) { var gl = LEVELS.filter(function (l) { return l.group === grp; }), gq = 0; gl.forEach(function (l) { gq += l.ids.length; }); gs.textContent = gl.length + " levels · " + gq + " Qs"; }
+        gh.appendChild(gt); gh.appendChild(gs); box.appendChild(gh);
+      }
+      var s = lvState(lv.key), run = P.runs[lv.key];
+      var b = document.createElement("button"); b.type = "button"; b.className = "lvl" + (lv.boss ? " boss" : "");
+      setColor(b, lv.color);
+      var head = document.createElement("div"); head.className = "lvl-head";
+      var ic = document.createElement("div"); ic.className = "lvl-icon"; ic.textContent = lv.icon; ic.setAttribute("aria-hidden", "true");
+      var tx = document.createElement("div"); tx.style.minWidth = "0";
+      var num = document.createElement("div"); num.className = "lvl-num"; num.textContent = lv.boss ? "Exam rehearsal" : "Level " + lv.num + (lv.kind ? " · " + lv.kind : "");
+      var name = document.createElement("div"); name.className = "lvl-name"; name.textContent = lv.name;
+      tx.appendChild(num); tx.appendChild(name);
+      head.appendChild(ic); head.appendChild(tx);
+      var topic = document.createElement("div"); topic.className = "lvl-topic"; topic.textContent = lv.topic;
+      var foot = document.createElement("div"); foot.className = "lvl-foot";
+      var dEl = document.createElement("span"); dEl.className = "dots"; dotsEl(s.stars, dEl);
+      dEl.setAttribute("aria-label", s.stars + " of 3 dots");
+      var status = document.createElement("span"); status.className = "lvl-status";
+      if (run && run.screen !== "done") { status.textContent = "Continue · " + count(run.done) + "/" + run.ids.length; status.classList.add("go"); }
+      else if (s.plays) status.textContent = "Best " + s.best + "%";
+      else { status.textContent = lv.boss ? DATA.bossCount + " Qs" : lv.ids.length + " Qs"; status.classList.add("go"); }
+      foot.appendChild(dEl); foot.appendChild(status);
+      b.appendChild(head); b.appendChild(topic); b.appendChild(foot);
+      b.onclick = function () { openLevel(lv.key); };
+      box.appendChild(b);
+    });
+    show("map");
+  }
+  $("btn-rename").onclick = function () { renderWelcome(); };
+  $("btn-reset").onclick = function () { $("confirm-reset").hidden = false; $("confirm-reset").scrollIntoView({ block: "nearest" }); };
+  $("btn-reset-no").onclick = function () { $("confirm-reset").hidden = true; };
+  $("btn-reset-yes").onclick = function () { var name = P.name; P = blank(); P.name = name; save(); renderMap(); window.scrollTo(0, 0); };
+
+  function openLevel(k) {
+    var run = P.runs[k];
+    if (!run || run.screen === "done") {
+      var lv = levelByKey(k);
+      P.runs[k] = newRun(k, lv.boss ? bossIds() : lv.ids, false);
+      save();
+    }
+    CUR = k; route(); window.scrollTo(0, 0);
+  }
+
+  /* ---------- READ ---------- */
+  function renderRead(t) {
+    $("read-title").textContent = t.title;
+    $("read-by").textContent = t.by;
+    var box = $("read-text"); box.textContent = "";
+    t.paragraphs.forEach(function (para) {
+      var p = document.createElement("p");
+      if (para.indexOf("SONG:") === 0) {
+        p.className = "song";
+        para.slice(5).split("|").forEach(function (line, i) { if (i) p.appendChild(document.createElement("br")); p.appendChild(document.createTextNode(line)); });
+      } else p.textContent = para;
+      box.appendChild(p);
+    });
+    show("read"); window.scrollTo(0, 0);
+  }
+  $("btn-read").onclick = function () { renderRead(DATA.texts[0]); };
+  $("btn-read-back").onclick = $("btn-read-back2").onclick = function () { renderMap(); window.scrollTo(0, 0); };
+
+  /* ---------- PLAY ---------- */
+  function R() { return P.runs[CUR]; }
+  function currentQ() { var r = R(); return Q[r.queue[r.pos]]; }
+  function drawBoard(el, opts) {
+    var r = R(); el.textContent = "";
+    r.ids.forEach(function (id) {
+      var c = document.createElement("i"); c.className = "cell";
+      if (r.done[id]) c.className += " " + r.done[id];
+      else if (r.wrong[id]) c.className += " missed";
+      if (opts && opts.current === id) c.className += " now";
+      if (opts && opts.pop === id && !reduceMotion) c.className += " pop";
+      el.appendChild(c);
+    });
+  }
+  function richText(el, text) {
+    el.textContent = "";
+    var parts = String(text).split("**");
+    parts.forEach(function (part, i) {
+      if (i % 2 === 1) { var s = document.createElement("strong"); s.className = "hl"; s.textContent = part; el.appendChild(s); return; }
+      var bits = part.split("___");
+      bits.forEach(function (b, j) {
+        if (j > 0) { var g = document.createElement("span"); g.className = "gap"; g.setAttribute("aria-label", "blank"); el.appendChild(g); }
+        el.appendChild(document.createTextNode(b));
+      });
+    });
+  }
+  var timerId = null;
+  function tickTimer() {
+    var chip = $("timer-chip");
+    if (CUR !== "boss" || !R() || $("screen-play").hidden) { chip.hidden = true; return; }
+    var left = EXAM_MINUTES * 60 - Math.floor((Date.now() - (R().started || Date.now())) / 1000);
+    chip.hidden = false;
+    if (left <= 0) { chip.classList.add("out"); $("timer-n").textContent = "Time's up"; return; }
+    chip.classList.remove("out");
+    $("timer-n").textContent = Math.floor(left / 60) + ":" + ("0" + (left % 60)).slice(-2);
+  }
+  function startTimer() { if (!timerId) timerId = setInterval(tickTimer, 1000); tickTimer(); }
+  function updateChips(hot) {
+    var r = R();
+    $("streak-n").textContent = r.streak;
+    $("streak-chip").classList.toggle("cold", r.streak === 0);
+    $("xp-n").textContent = P.xp;
+    if (hot && !reduceMotion) { var c = $("streak-chip"); c.classList.remove("hot"); void c.offsetWidth; c.classList.add("hot"); }
+  }
+  function renderPlay() {
+    var r = R(), lv = levelByKey(CUR), q = currentQ();
+    setColor($("screen-play"), lv.boss ? "#5B2A86" : lv.color);
+    $("play-icon").textContent = lv.icon;
+    $("play-name").textContent = lv.name + (r.practice ? " · Tricky ones" : "");
+    $("play-round").textContent = "ROUND " + r.round + (CUR === "boss" ? " · FROM " + q.levelName.toUpperCase() : (r.round === 1 ? " · FIRST TRY" : " · CLEAR THE MISSED ONES"));
+    updateChips(false);
+    if (CUR === "boss" && EXAM_MINUTES > 0) startTimer(); else $("timer-chip").hidden = true;
+    drawBoard($("board"), { current: q.id });
+    $("progress-line").textContent = count(r.done) + " of " + r.ids.length + " cleared";
+    $("q-count").textContent = "Q " + (r.pos + 1) + " / " + r.queue.length;
+    var misses = r.wrong[q.id] || 0;
+    $("retry-tag").hidden = misses === 0;
+    $("retry-tag").textContent = misses === 1 ? "Missed once. Try again!" : "Missed " + misses + " times. You can do it!";
+    $("q-note").textContent = q.note;
+    $("q-note").hidden = !q.note;
+    var fig = $("q-fig");
+    if (q.fig && DATA.figs && DATA.figs[q.fig]) { fig.innerHTML = DATA.figs[q.fig]; fig.hidden = false; } else { fig.innerHTML = ""; fig.hidden = true; }
+    var ex = $("q-extract");
+    if (q.type !== "type" && q.lead) {
+      ex.textContent = q.lead.text || q.lead;
+      if (q.lead.src) { var src = document.createElement("span"); src.className = "src"; src.textContent = q.lead.src; ex.appendChild(src); }
+      ex.hidden = false;
+    } else { ex.textContent = ""; ex.hidden = true; }
+    $("q-text").classList.toggle("typed", q.type === "type");
+    $("check-row").hidden = true;
+    if (q.type === "type") renderTyped(q); else richText($("q-text"), q.q);
+    $("feedback").hidden = true; $("btn-next").hidden = true;
+
+    if (q.type === "type") {
+      $("opts").hidden = true; $("check-row").hidden = !!r.answered;
+    } else {
+      $("opts").hidden = false;
+      if (!r.opts) { r.opts = shuffle([q.answer].concat(q.wrong)); save(); }
+      var box = $("opts"); box.textContent = "";
+      var short = r.opts.every(function (t) { return t.length <= 9; });
+      box.className = "opts" + (short ? " two" : "");
+      r.opts.forEach(function (text, i) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "opt";
+        var k = document.createElement("span"); k.className = "key"; k.textContent = LETTERS[i];
+        var t = document.createElement("span"); t.className = "txt"; t.textContent = text;
+        b.appendChild(k); b.appendChild(t);
+        b.onclick = function () { pick(i, b); };
+        box.appendChild(b);
+      });
+    }
+    if (r.answered) paintAnswer(false);
+    show("play");
+  }
+
+  /* typed */
+  function renderTyped(q) {
+    var r = R(), h = $("q-text"); h.textContent = "";
+    if (q.lead) { var l = document.createElement("span"); l.className = "q-lead"; l.textContent = q.lead.text || q.lead; h.appendChild(l); }
+    var gi = 0, carry = "";
+    q.parts.forEach(function (p, pi) {
+      if (!p.gap) { h.appendChild(document.createTextNode(p.t.slice(carry.length))); carry = ""; return; }
+      var nxt = q.parts[pi + 1], tail = "";
+      if (nxt && !nxt.gap) { var mt = nxt.t.match(/^(\s?\([^)]{1,24}\))?[.,!?;:]*/); tail = mt ? mt[0] : ""; }
+      carry = tail;
+      var longest = 0; p.alts.forEach(function (a) { if (a.length > longest) longest = a.length; });
+      var isFull = longest > 28;
+      var w = document.createElement("span"); w.className = "tgap" + (isFull ? " full" : longest > 20 ? " xwide" : longest > 10 ? " wide" : "");
+      if (p.letter) { var f = document.createElement("span"); f.className = "first"; f.textContent = p.letter; w.appendChild(f); }
+      var inp = document.createElement(isFull ? "textarea" : "input");
+      if (isFull) inp.rows = 3; else inp.type = "text";
+      inp.spellcheck = false; inp.id = "gap-" + gi;
+      inp.setAttribute("autocomplete", "off"); inp.setAttribute("autocorrect", "off"); inp.setAttribute("autocapitalize", "off");
+      inp.setAttribute("enterkeyhint", "done");
+      inp.setAttribute("aria-label", p.letter ? "Missing word, starts with " + p.letter : "Missing words " + (gi + 1));
+      if (r.typed && r.typed[gi] != null) inp.value = r.typed[gi];
+      (function (idx) {
+        inp.addEventListener("input", function () { var rr = R(); if (!rr.typed) rr.typed = []; rr.typed[idx] = inp.value; save(); });
+      })(gi);
+      inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); if (!R().answered) checkTyped(); } });
+      w.appendChild(inp);
+      if (tail) { var glue = document.createElement("span"); glue.className = "tglue"; glue.appendChild(w); glue.appendChild(document.createTextNode(tail)); h.appendChild(glue); }
+      else h.appendChild(w);
+      gi++;
+    });
+  }
+  function checkTyped() {
+    var r = R(), q = currentQ(); if (r.answered) return;
+    var inputs = $("q-text").querySelectorAll("input, textarea"), vals = [], empty = null;
+    inputs.forEach(function (inp) { vals.push(inp.value); if (!inp.value.trim() && !empty) empty = inp; });
+    if (empty) {
+      empty.focus();
+      var g = empty.parentNode;
+      if (!reduceMotion) { g.classList.remove("shake"); void g.offsetWidth; g.classList.add("shake"); }
+      return;
+    }
+    var gaps = q.parts.filter(function (p) { return p.gap; });
+    var oks = gaps.map(function (p, i) { return gapOk(p, vals[i]); });
+    r.typed = vals; r.oks = oks;
+    grade(oks.every(Boolean), -1, $("q-text"));
+  }
+  $("btn-tcheck").onclick = checkTyped;
+  function paintTyped(fresh) {
+    var r = R();
+    $("check-row").hidden = true;
+    $("q-text").querySelectorAll("input, textarea").forEach(function (inp, i) {
+      inp.value = (r.typed && r.typed[i]) || ""; inp.disabled = true;
+      var ok = r.oks ? r.oks[i] : r.answered.correct;
+      inp.parentNode.classList.add(ok ? "ok" : "no");
+      if (fresh && !ok && !reduceMotion) inp.parentNode.classList.add("shake");
+    });
+  }
+  function focusTyped() {
+    var inp = $("q-text").querySelector("input:not([disabled]), textarea:not([disabled])");
+    if (inp) { try { inp.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  function pick(i) {
+    var r = R(); if (r.answered) return;
+    grade(r.opts[i] === currentQ().answer, i, $("opts").children[i]);
+  }
+  function grade(correct, pickIdx, srcEl) {
+    var r = R(), q = currentQ(), popId = null, gained = 0;
+    r.answered = { pick: pickIdx, correct: correct };
+    if (correct) {
+      r.done[q.id] = r.wrong[q.id] ? "later" : "first";
+      gained = r.wrong[q.id] ? 5 : 10;
+      r.streak += 1; if (r.streak > r.best) r.best = r.streak;
+      r.xp += gained; P.xp += gained;
+      popId = q.id;
+      r.cheer = CHEERS[Math.floor(Math.random() * CHEERS.length)];
+      r.gained = gained;
+    } else {
+      r.wrong[q.id] = (r.wrong[q.id] || 0) + 1;
+      r.streak = 0;
+      r.next.push(q.id);
+    }
+    save();
+    drawBoard($("board"), { current: q.id, pop: popId });
+    $("progress-line").textContent = count(r.done) + " of " + r.ids.length + " cleared";
+    updateChips(correct);
+    paintAnswer(true);
+    if (correct) confetti(srcEl);
+  }
+
+  function paintAnswer(fresh) {
+    var r = R(), q = currentQ(), a = r.answered;
+    var misses = r.wrong[q.id] || 0;
+    var reveal = !a.correct; // a wrong answer always shows the right one
+    if (q.type === "type") {
+      paintTyped(fresh);
+    } else {
+      var buttons = $("opts").querySelectorAll(".opt");
+      buttons.forEach(function (b, i) {
+        b.disabled = true;
+        var isAnswer = r.opts[i] === q.answer;
+        if (i === a.pick) b.classList.add(a.correct ? "is-right" : "is-wrong");
+        else if (isAnswer && reveal) b.classList.add("is-right");
+        else b.classList.add("is-dim");
+        if (fresh && i === a.pick && !a.correct && !reduceMotion) b.classList.add("shake");
+      });
+    }
+    var fb = $("feedback"); fb.textContent = ""; fb.className = "feedback";
+    var stamp = document.createElement("span"); stamp.className = "stamp" + (fresh && !reduceMotion ? " thud" : "");
+    var head = document.createElement("div"); head.className = "fb-head";
+    var body = document.createElement("p");
+    var note = document.createElement("p"); note.className = "fb-note";
+    if (a.correct) {
+      fb.classList.add("good");
+      stamp.textContent = "Correct ✓";
+      head.textContent = r.cheer || "Correct!";
+      body.textContent = q.why;
+      var xp = document.createElement("p"); xp.className = "fb-xp"; xp.textContent = "+" + (r.gained || 10) + " XP" + (misses ? " · square cleared" : "");
+      fb.appendChild(stamp); fb.appendChild(head); fb.appendChild(body); fb.appendChild(xp);
+    } else {
+      fb.classList.add("bad");
+      stamp.textContent = "Not yet ✗";
+      var ans = document.createElement("p"); ans.className = "fb-answer";
+      ans.textContent = "Correct answer: " + (q.type === "type" ? q.filled : q.answer);
+      body.textContent = q.why;
+      note.textContent = "Remember it. This question comes back in round " + (r.round + 1) + ".";
+      fb.appendChild(stamp); fb.appendChild(ans); fb.appendChild(body); fb.appendChild(note);
+    }
+    fb.hidden = false;
+    var last = r.pos + 1 >= r.queue.length;
+    $("btn-next").textContent = last ? (r.next.length ? "Finish round " + r.round + " →" : "See my result →") : "Next question →";
+    $("btn-next").hidden = false;
+    if (fresh) {
+      $("btn-next").focus({ preventScroll: true });
+      $("btn-next").scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
+    }
+  }
+
+  function next() {
+    var r = R(); if (!r.answered) return;
+    r.pos += 1; r.opts = null; r.typed = null; r.oks = null; r.answered = null; r.cheer = null;
+    if (r.pos >= r.queue.length) {
+      if (r.next.length) r.screen = "between";
+      else finishLevel();
+    }
+    save(); route();
+    if (r.screen === "play") {
+      var top = $("play-card").getBoundingClientRect().top;
+      if (top < 0) $("play-card").scrollIntoView({ block: "start", behavior: reduceMotion ? "auto" : "smooth" });
+      if (currentQ().type === "type") focusTyped(); else $("q-text").focus({ preventScroll: true });
+    } else window.scrollTo(0, 0);
+  }
+  $("btn-next").onclick = next;
+  $("btn-back").onclick = function () { save(); renderMap(); window.scrollTo(0, 0); };
+
+  /* ---------- BETWEEN ROUNDS ---------- */
+  function renderBetween() {
+    var r = R(), lv = levelByKey(CUR), left = r.next.length, col = lv.boss ? "#5B2A86" : lv.color;
+    setColor($("screen-between"), col);
+    $("legend-later").style.background = col;
+    $("between-eyebrow").textContent = lv.name;
+    if (r.round === 1) {
+      var first = count(r.done, "first");
+      $("between-h").textContent = "Round 1 done. Your first-try score:";
+      var big = $("between-big"); big.textContent = first;
+      var sm = document.createElement("small"); sm.textContent = " / " + r.ids.length; big.appendChild(sm);
+    } else {
+      $("between-h").textContent = "Round " + r.round + " done.";
+      $("between-big").textContent = "";
+    }
+    $("between-text").textContent = (left === 1 ? "1 question comes" : left + " questions come") + " back now. Clear " + (left === 1 ? "it" : "them all") + " to fill the board.";
+    drawBoard($("board-between"));
+    $("btn-next-round").textContent = "Start round " + (r.round + 1) + " →";
+    show("between");
+  }
+  $("btn-next-round").onclick = function () {
+    var r = R();
+    r.round += 1; r.queue = shuffle(r.next); r.next = []; r.pos = 0; r.opts = null; r.typed = null; r.oks = null; r.answered = null; r.screen = "play";
+    save(); route(); window.scrollTo(0, 0); $("q-text").focus({ preventScroll: true });
+  };
+
+  /* ---------- LEVEL COMPLETE ---------- */
+  function dotsFor(pct) { return pct >= 90 ? 3 : pct >= 70 ? 2 : 1; }
+  function finishLevel() {
+    var r = R(), first = count(r.done, "first"), pct = Math.round(first / r.ids.length * 100);
+    r.screen = "done"; r.pct = pct; r.earned = dotsFor(pct);
+    if (!r.practice) {
+      var s = lvState(CUR), before = totalDots();
+      s.plays += 1;
+      if (pct > s.best) s.best = pct;
+      if (r.earned > s.stars) s.stars = r.earned;
+      var rb = rankFor(before), ra = rankFor(totalDots());
+      r.rankUp = ra[2] !== rb[2] ? ra[1] + " New rank: " + ra[2] + "!" : "";
+    } else r.rankUp = "";
+  }
+  function renderDone() {
+    var r = R(), lv = levelByKey(CUR), total = r.ids.length, first = count(r.done, "first");
+    setColor($("screen-done"), lv.boss ? "#5B2A86" : lv.color);
+    $("done-eyebrow").textContent = lv.name + (r.practice ? " · Tricky ones" : "");
+    $("done-h").textContent = r.practice ? "Tricky ones cleared." : (r.earned === 3 ? "Top marks!" : r.earned === 2 ? "Strong work." : "Level cleared.");
+    var md = $("done-dots"); md.textContent = "";
+    for (var i = 0; i < 3; i++) {
+      var s = document.createElement("i");
+      if (i < r.earned) { s.className = "on"; s.style.animationDelay = (0.15 + i * 0.22) + "s"; }
+      md.appendChild(s);
+    }
+    md.hidden = !!r.practice;
+    var big = $("done-big"); big.textContent = first;
+    var sm = document.createElement("small"); sm.textContent = " / " + total + "  (" + r.pct + "%)"; big.appendChild(sm);
+    $("rank-up").hidden = !r.rankUp; $("rank-up").textContent = r.rankUp || "";
+    var stats = [[r.round, r.round === 1 ? "round" : "rounds"], ["🔥 " + r.best, "best streak"], ["+" + r.xp, "XP earned"]];
+    var box = $("done-stats"); box.textContent = "";
+    stats.forEach(function (x) {
+      var d = document.createElement("div"); d.className = "stat";
+      var b = document.createElement("b"); b.textContent = x[0];
+      var t = document.createElement("span"); t.textContent = x[1];
+      d.appendChild(b); d.appendChild(t); box.appendChild(d);
+    });
+    var tricky = r.ids.filter(function (id) { return r.wrong[id]; }).sort(function (a, b) { return r.wrong[b] - r.wrong[a]; });
+    var ul = $("tricky"); ul.textContent = "";
+    tricky.forEach(function (id) {
+      var q = Q[id], li = document.createElement("li");
+      var tq = document.createElement("span"); tq.className = "tq";
+      tq.textContent = q.type === "type" ? (q.lead ? (q.lead.text || q.lead) + "  →  " : "") + q.blank : q.q.replace(/\*\*/g, "");
+      var ta = document.createElement("span"); ta.className = "ta";
+      ta.textContent = "✔ " + (q.type === "type" ? q.filled : q.answer);
+      var tm = document.createElement("span"); tm.className = "tm";
+      tm.textContent = (CUR === "boss" ? q.levelName + " · " : "") + "missed " + (r.wrong[id] === 1 ? "once" : r.wrong[id] + " times");
+      li.appendChild(tq); li.appendChild(ta); li.appendChild(tm); ul.appendChild(li);
+    });
+    $("tricky-block").hidden = tricky.length === 0;
+    $("btn-practice").hidden = tricky.length === 0;
+    var who = $("who"); who.textContent = "";
+    var n = document.createElement("span"); n.textContent = "Name: "; var nb = document.createElement("b"); nb.textContent = P.name || "—"; n.appendChild(nb);
+    var d = document.createElement("span"); d.textContent = new Date().toLocaleDateString("en-US", { weekday: "short", year: "numeric", month: "short", day: "numeric" });
+    who.appendChild(n); who.appendChild(d);
+    r.copied = false;
+    $("btn-wa").disabled = true; $("btn-copy").textContent = "Copy my report"; $("copy-msg").textContent = "";
+    show("done");
+    if (!r.practice && r.earned === 3 && !r.celebrated) { r.celebrated = true; save(); setTimeout(function () { confetti(md, 50); }, 600); }
+  }
+  /* === REPORT === */
+  function buildReport() {
+    var r = R(), lv = levelByKey(CUR), total = r.ids.length, first = count(r.done, "first");
+    var date = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+    var lines = [DATA.title, "Name: " + (P.name || ""), "School: " + DATA.school + " · Grade " + DATA.grade, "Date: " + date,
+      "Level: " + lv.name + (r.practice ? " (tricky ones)" : ""), "Questions: " + total,
+      "Right on the first try: " + first + "/" + total + " (" + r.pct + "%)", "Rounds needed: " + r.round, "Result: every question cleared", ""];
+    var missed = r.ids.filter(function (id) { return r.wrong[id]; });
+    if (missed.length) {
+      lines.push("Questions I missed at least once (" + missed.length + "):");
+      missed.forEach(function (id) {
+        var q = Q[id];
+        var txt = q.type === "type" ? q.blank : q.q.replace(/\*\*/g, "");
+        lines.push("- " + (CUR === "boss" ? "[" + q.levelName + "] " : "") + txt.replace(/\s+/g, " ") + "  →  " + (q.type === "type" ? q.filled : q.answer));
+      });
+    } else lines.push("Questions I missed: none");
+    return lines.join("\n");
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy") ? resolve() : reject(); } catch (e) { reject(e); }
+      document.body.removeChild(ta);
+    });
+  }
+  $("btn-copy").onclick = function () {
+    var r = R(); if (!r) return;
+    var text = buildReport();
+    copyText(text).catch(function () { return copyFallback(text); }).then(function () {
+      r.copied = true; $("btn-copy").textContent = "Copied ✓"; $("btn-wa").disabled = false;
+      $("copy-msg").textContent = "Copied ✓ Now open WhatsApp and paste your report.";
+    }).catch(function () { $("copy-msg").textContent = "Copying did not work. Please try again."; });
+  };
+  function copyFallback(text) {
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy") ? resolve() : reject(); } catch (e) { reject(e); }
+      document.body.removeChild(ta);
+    });
+  }
+  $("btn-wa").onclick = function () {
+    var r = R(); if (!r || !r.copied) return;
+    var msg = "Hi! I finished " + levelByKey(CUR).name + " in " + DATA.title + ". My report is below.";
+    window.open("https://wa.me/" + TEACHER_WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+  };
+
+  $("btn-practice").onclick = function () {
+    var r = R(); var ids = r.ids.filter(function (id) { return r.wrong[id]; });
+    P.runs[CUR] = newRun(CUR, ids, true); save(); route(); window.scrollTo(0, 0);
+  };
+  $("btn-replay").onclick = function () {
+    var lv = levelByKey(CUR);
+    P.runs[CUR] = newRun(CUR, lv.boss ? bossIds() : lv.ids, false); save(); route(); window.scrollTo(0, 0);
+  };
+  $("btn-map").onclick = function () { renderMap(); window.scrollTo(0, 0); };
+
+  /* ---------- confetti ---------- */
+  function confetti(el, n) {
+    if (reduceMotion || !el) return;
+    var rect = el.getBoundingClientRect();
+    var x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
+    var colors = ["#5B2A86", "#C7A6EE", "#11845A", "#1C1826", "#8E5BC7"];
+    n = n || 22;
+    for (var i = 0; i < n; i++) {
+      var c = document.createElement("i"); c.className = "confetti";
+      c.style.left = x + "px"; c.style.top = y + "px";
+      c.style.background = colors[i % colors.length];
+      var ang = Math.random() * Math.PI * 2, dist = 60 + Math.random() * 120;
+      c.style.setProperty("--dx", Math.cos(ang) * dist + "px");
+      c.style.setProperty("--dy", (Math.sin(ang) * dist - 50 + Math.random() * 100) + "px");
+      document.body.appendChild(c);
+      (function (node) { setTimeout(function () { node.remove(); }, 950); })(c);
+    }
+  }
+
+  /* ---------- router + keys ---------- */
+  function route() {
+    if (!P.name) return renderWelcome();
+    if (!CUR || !R()) return renderMap();
+    var r = R();
+    if (r.screen === "play") renderPlay();
+    else if (r.screen === "between") renderBetween();
+    else renderDone();
+  }
+  document.addEventListener("keydown", function (e) {
+    if ($("screen-play").hidden || !CUR) return;
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    var r = R(), q = currentQ(), k = e.key.toLowerCase();
+    if (q.type === "mcq") {
+      var idx = ["1", "2", "3", "4"].indexOf(k); if (idx < 0) idx = ["a", "b", "c", "d"].indexOf(k);
+      if (idx >= 0 && r.opts && idx < r.opts.length && !r.answered) { e.preventDefault(); pick(idx); return; }
+    }
+    if ((k === "enter" || k === "arrowright") && r.answered && e.target.tagName !== "BUTTON") { e.preventDefault(); next(); }
+  });
+
+  $("top-title").textContent = DATA.title;
+  $("top-sub").textContent = DATA.subtitle;
+  P = load() || blank();
+  route();
+})();
+</script>
+
+</body>
+</html>
