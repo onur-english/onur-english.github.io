@@ -2319,12 +2319,17 @@ $("spot-sheet").addEventListener("click", (e) => {
 });
 
 /* === 3 · WRITE === */
-function structureGuide(set) {
+/* the frame for the chosen phrase's technique (Metaphor and Simile share one frame) */
+function frameFor(d) {
+  const f = APP.frames.find((x) => x[0].split(" / ").indexOf(d.type) >= 0);
+  return f ? f[1] : "";
+}
+function structureGuide(set, d) {
   return "<b>The structure (a guide; it is not marked)</b><ol>" + [
     "Topic sentence: In the extract, Orwell presents " + set.name + " as ___ through the use of (technique 1) and (technique 2).",
     "First, " + set.name + " says / Orwell describes " + set.name + " as “___.”",
     "Here, Orwell uses (technique) through the word “___,” which means ___.",
-    "The technique frame (see below), then: Orwell highlights ___.",
+    frameFor(d) + " Orwell highlights ___.",
     "The reader is ___ because ___. The reader realizes ___.",
     "Therefore, the (technique) presents " + set.name + " as ___.",
     "Through this, Orwell wants readers to realize that ___.",
@@ -2344,10 +2349,10 @@ function renderWrite() {
   const w = S.write[set.id] || (S.write[set.id] = { dev: set.devices[0].id, text: "" });
   sel.value = w.dev;
   $("write-text").value = w.text || "";
-  $("write-frame").innerHTML = structureGuide(set);
+  $("write-frame").innerHTML = structureGuide(set, BY[w.dev]);
   $("write-pic").dataset.id = "x"; updatePicture($("write-pic"), w.text || "", set); if (!String(w.text || "").trim()) showPicture($("write-pic"), null);
 }
-$("write-dev").onchange = () => { S.write[S.set].dev = $("write-dev").value; $("write-fb").innerHTML = ""; save(); };
+$("write-dev").onchange = () => { S.write[S.set].dev = $("write-dev").value; $("write-fb").innerHTML = ""; save(); $("write-frame").innerHTML = structureGuide(curSet(), BY[S.write[S.set].dev]); };
 $("write-text").addEventListener("input", () => { const set = curSet(); S.write[set.id].text = $("write-text").value; save(); updatePicture($("write-pic"), S.write[set.id].text, set); });
 $("btn-write-check").onclick = () => {
   const set = curSet(), d = BY[S.write[set.id].dev], text = $("write-text").value;
