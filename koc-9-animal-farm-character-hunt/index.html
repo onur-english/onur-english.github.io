@@ -86,6 +86,13 @@ textarea { scroll-margin-top: 84px; min-height: 300px; resize: vertical; line-he
 .sheet-text .ref { font-family: var(--f-body); font-size: .78rem; color: var(--muted); }
 .sheet-text ol.bank { margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 10px; }
 .sheet-text ol.bank .ref { margin-left: 6px; }
+/* === INTRODUCTION (model introduction paragraph with the thesis statement) === */
+.intro-box { font-family: var(--f-text); font-size: 1.04rem; line-height: 1.75; background: var(--neutral-soft); border-radius: 12px; padding: 10px 12px; }
+.intro-box .sec { font-family: var(--f-body); font-weight: 700; text-decoration: underline; font-size: .98rem; margin-bottom: 6px; }
+.intro-box mark.thesis { background: var(--hay-soft); color: inherit; border-radius: 4px; padding: 0 2px; box-shadow: inset 0 -2px 0 var(--hay); }
+.intro-box .thesis-note { font-family: var(--f-body); font-size: .78rem; color: var(--muted); margin-top: 6px; }
+#write-intro { margin-bottom: 12px; }
+
 /* Find: devices are marked and tappable */
 mark.dev { background: var(--hay-soft); color: inherit; border-radius: 4px; padding: 0 2px; box-shadow: inset 0 -2px 0 var(--hay); cursor: pointer; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 mark.dev.done-ok { background: var(--good-soft); box-shadow: inset 0 -2px 0 var(--good); }
@@ -256,6 +263,7 @@ details.frames ul { margin: 6px 0 0; padding-left: 18px; font-size: .9rem; }
       <details class="frames"><summary>Technique frames</summary><ul id="frame-list"></ul></details>
     </div>
     <div class="card">
+      <div class="intro-box" id="write-intro"></div>
       <div class="wr-grid">
         <textarea id="write-text" spellcheck="true" placeholder="First, …"></textarea>
         <aside class="pic-panel" id="write-pic" role="region" aria-label="Picture it"></aside>
@@ -292,6 +300,7 @@ details.frames ul { margin: 6px 0 0; padding-left: 18px; font-size: .9rem; }
     <div id="exam-live" hidden>
       <div class="exam-bar"><span class="time" id="exam-time">00:00</span><button type="button" id="btn-exam-finish">Finish</button></div>
       <div class="card" style="margin-top:12px"><div class="sheet-text" id="exam-sheet"></div></div>
+      <div class="card intro-box" id="exam-intro-box" style="margin-top:12px"></div>
       <div class="card" style="margin-top:12px">
         <span class="label">Body 1 · the extract</span>
         <div class="wr-grid">
@@ -780,7 +789,8 @@ const APP = {
      "paragraph": "Quote bank 6"
     }
    ],
-   "question": "How does Orwell use literary techniques to present the character of Old Major in the given extract?"
+   "question": "How does Orwell use literary techniques to present the character of Old Major in the given extract?",
+   "intro": {"text": "George Orwell’s Animal Farm (1945) is an allegory about power and exploitation. In this extract from Chapter I, the old boar Old Major gathers the animals in the barn at night and tells them how hard and unfair their lives are under human rule.", "thesis": "Orwell presents Old Major as a wise and persuasive leader who makes the animals see the injustice of their lives and calls on them to unite against Man."}
   },
   {
    "id": "mollie",
@@ -1094,7 +1104,8 @@ const APP = {
      "paragraph": "Quote bank 6"
     }
    ],
-   "question": "How does Orwell use literary techniques to present the character of Mollie in the given extract?"
+   "question": "How does Orwell use literary techniques to present the character of Mollie in the given extract?",
+   "intro": {"text": "George Orwell’s Animal Farm (1945) is an allegory about power and revolution. In this extract from Chapter V, as winter draws on, the pretty white mare Mollie avoids her work, denies that a man from Foxwood stroked her nose, and hides sugar and ribbons in her stall.", "thesis": "Orwell presents Mollie as a vain and selfish mare who cares more about her own comfort and appearance than about the work and freedom of Animal Farm."}
   },
   {
    "id": "snowball",
@@ -1412,7 +1423,8 @@ const APP = {
      "paragraph": "Quote bank 6"
     }
    ],
-   "question": "How does Orwell use literary techniques to present the character of Snowball in the given extract?"
+   "question": "How does Orwell use literary techniques to present the character of Snowball in the given extract?",
+   "intro": {"text": "George Orwell’s Animal Farm (1945) is an allegory about power and revolution. In this extract from Chapter IV, Mr Jones and other men try to take the farm back, and the pig Snowball leads the animals’ defence with a careful plan and a brave attack on Jones.", "thesis": "Orwell presents Snowball as a brave and intelligent leader whose clever planning and personal courage protect the farm."}
   },
   {
    "id": "squealer",
@@ -1733,7 +1745,8 @@ const APP = {
      "paragraph": "Quote bank 6"
     }
    ],
-   "question": "How does Orwell use literary techniques to present the character of Squealer in the given extract?"
+   "question": "How does Orwell use literary techniques to present the character of Squealer in the given extract?",
+   "intro": {"text": "George Orwell’s Animal Farm (1945) is an allegory about power and propaganda. In this extract from Chapter III, the pigs keep the milk and the windfall apples for themselves, and the pig Squealer is sent to explain this to the other animals.", "thesis": "Orwell presents Squealer as a clever and dishonest speaker who uses false arguments and fear to persuade the animals to accept the pigs’ greed."}
   },
   {
    "id": "boxer",
@@ -2052,7 +2065,8 @@ const APP = {
      "paragraph": "Quote bank 6"
     }
    ],
-   "question": "How does Orwell use literary techniques to present the character of Boxer in the given extract?"
+   "question": "How does Orwell use literary techniques to present the character of Boxer in the given extract?",
+   "intro": {"text": "George Orwell’s Animal Farm (1945) is an allegory about power and exploitation. In this extract from Chapter VI, the animals struggle to rebuild the windmill, and the cart-horse Boxer works harder than anyone, even when Clover warns him not to overstrain himself.", "thesis": "Orwell presents Boxer as a strong, hardworking and loyal horse who gives all his strength to the farm, even though his determination puts his own health at risk."}
   }
  ],
  "devices": [],
@@ -2312,6 +2326,18 @@ function resetPicture(panel, text, set) {
   showPicture(panel, ids.length ? ids[ids.length - 1] : null);
 }
 
+/* === INTRODUCTION (read-only model introduction; the thesis statement is highlighted) === */
+function renderIntro(el, set) {
+  const it = set.intro; el.innerHTML = "";
+  if (!it) { el.hidden = true; return; }
+  el.hidden = false;
+  const h = document.createElement("p"); h.className = "sec"; h.textContent = "Introduction:"; el.appendChild(h);
+  const p = document.createElement("p"); p.textContent = it.text + " ";
+  const m = document.createElement("mark"); m.className = "thesis"; m.textContent = it.thesis; p.appendChild(m);
+  el.appendChild(p);
+  const n = document.createElement("p"); n.className = "thesis-note"; n.textContent = "Highlighted: the thesis statement."; el.appendChild(n);
+}
+
 /* === SHEET RENDERING (guiding question, extract, quote bank — the exam layout) === */
 function pieces(set, sec, idx) {
   const t = sec === "e" ? set.extract[idx] : set.bank[idx];
@@ -2432,6 +2458,7 @@ function renderWrite() {
   const w = S.write[set.id] || (S.write[set.id] = { dev: set.devices[0].id, text: "" });
   sel.value = w.dev;
   $("write-text").value = w.text || "";
+  renderIntro($("write-intro"), set);
   $("write-frame").innerHTML = structureGuide(set, BY[w.dev]);
   resetPicture($("write-pic"), w.text || "", set);
 }
@@ -2459,6 +2486,7 @@ function renderExam() {
   if (live) {
     const set = SETS[ex.set];
     renderSheet($("exam-sheet"), set, plainFill);
+    renderIntro($("exam-intro-box"), set);
     $("exam-b1").value = ex.b1 || ""; $("exam-b2").value = ex.b2 || "";
     resetPicture($("exam-pic1"), ex.b1 || "", set); resetPicture($("exam-pic2"), ex.b2 || "", set);
     const step = () => { const left = examLeft(); $("exam-time").textContent = mmss(left); $("exam-time").classList.toggle("low", left <= 300); if (left <= 0) finishExam(true); };
