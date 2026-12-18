@@ -92,6 +92,9 @@ textarea { scroll-margin-top: 84px; min-height: 300px; resize: vertical; line-he
 .intro-box mark.thesis { background: var(--hay-soft); color: inherit; border-radius: 4px; padding: 0 2px; box-shadow: inset 0 -2px 0 var(--hay); }
 .intro-box .thesis-note { font-family: var(--f-body); font-size: .78rem; color: var(--muted); margin-top: 6px; }
 #write-intro { margin-bottom: 12px; }
+.qi-block { display: flex; flex-direction: column; gap: 10px; }
+.qi-block .q { font-family: var(--f-body); font-weight: 700; background: var(--green-soft); border-left: 5px solid var(--green); border-radius: 0 12px 12px 0; padding: 10px 12px; font-size: 1rem; line-height: 1.5; margin: 0; }
+#exam-start-qi { margin-top: 4px; }
 
 /* Find: devices are marked and tappable */
 mark.dev { background: var(--hay-soft); color: inherit; border-radius: 4px; padding: 0 2px; box-shadow: inset 0 -2px 0 var(--hay); cursor: pointer; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
@@ -230,6 +233,7 @@ details.frames ul { margin: 6px 0 0; padding-left: 18px; font-size: .9rem; }
 
   <!-- === 1 · FIND === -->
   <section id="lv-find" class="level" hidden>
+    <div class="card qi-block" id="find-qi"><p class="q" id="find-q"></p><div class="intro-box" id="find-intro"></div></div>
     <div class="card">
       <span class="label">1 · Find</span>
       <h2>The techniques are marked. Name each one.</h2>
@@ -292,6 +296,7 @@ details.frames ul { margin: 6px 0 0; padding-left: 18px; font-size: .9rem; }
       <h2>Timed essay</h2>
       <p class="small">Choose a character. You get the exam sheet: a guiding question, an extract and a quote bank.</p>
       <div class="chips" id="exam-chips"></div>
+      <div class="qi-block" id="exam-start-qi"><p class="q" id="exam-start-q"></p><div class="intro-box" id="exam-start-intro"></div></div>
       <div class="picture-first"><b>Picture it, then write it</b><p class="small">Before you write, picture what each technique shows about the character.</p></div>
       <p class="small"><b>Body 1:</b> analyze TWO techniques from the extract. <b>Body 2:</b> analyze TWO techniques from the quote bank. The practice levels are hidden while the exam runs. The timer keeps running if you leave the page.</p>
       <p class="small muted" id="exam-time-note"></p>
@@ -299,8 +304,8 @@ details.frames ul { margin: 6px 0 0; padding-left: 18px; font-size: .9rem; }
     </div>
     <div id="exam-live" hidden>
       <div class="exam-bar"><span class="time" id="exam-time">00:00</span><button type="button" id="btn-exam-finish">Finish</button></div>
+      <div class="card qi-block" id="exam-qi" style="margin-top:12px"><p class="q" id="exam-q"></p><div class="intro-box" id="exam-intro-box"></div></div>
       <div class="card" style="margin-top:12px"><div class="sheet-text" id="exam-sheet"></div></div>
-      <div class="card intro-box" id="exam-intro-box" style="margin-top:12px"></div>
       <div class="card" style="margin-top:12px">
         <span class="label">Body 1 · the extract</span>
         <div class="wr-grid">
@@ -2338,6 +2343,12 @@ function renderIntro(el, set) {
   const n = document.createElement("p"); n.className = "thesis-note"; n.textContent = "Highlighted: the thesis statement."; el.appendChild(n);
 }
 
+/* question + introduction together (Find, exam start screen, exam) */
+function renderQI(qEl, introEl, set) {
+  qEl.textContent = "Guiding Question: " + set.question;
+  renderIntro(introEl, set);
+}
+
 /* === SHEET RENDERING (guiding question, extract, quote bank — the exam layout) === */
 function pieces(set, sec, idx) {
   const t = sec === "e" ? set.extract[idx] : set.bank[idx];
@@ -2370,6 +2381,7 @@ function pickSet(id) { S.set = id; save(); $("find-namer-card").hidden = true; $
 /* === 1 · FIND === */
 function renderFind() {
   const set = curSet();
+  renderQI($("find-q"), $("find-intro"), set);
   renderSheet($("find-sheet"), set, (el, s, sec, idx) => {
     pieces(s, sec, idx).forEach((x) => {
       if (!x.d) { el.appendChild(document.createTextNode(x.t)); return; }
@@ -2379,6 +2391,7 @@ function renderFind() {
     });
   });
   $("find-progress").textContent = "Named: " + set.devices.filter((d) => S.find[d.id]).length + " of " + set.devices.length;
+  const sheetQ = $("find-sheet").querySelector(".q"); if (sheetQ) sheetQ.remove();
 }
 function openNamer(level, d) {
   const card = $(level + "-namer-card"), box = $(level + "-namer");
@@ -2482,11 +2495,13 @@ function renderExam() {
   $("tabs").hidden = live || !S.name; $("picker").hidden = live || S.tab === "exam" || !S.name;
   $("exam-time-note").textContent = "Time: " + EXAM_MINUTES + " minutes.";
   renderChips($("exam-chips"), S.examSet, (id) => { S.examSet = id; save(); renderExam(); });
+  renderQI($("exam-start-q"), $("exam-start-intro"), SETS[S.examSet] || APP.sets[0]);
   clearInterval(tick);
   if (live) {
     const set = SETS[ex.set];
     renderSheet($("exam-sheet"), set, plainFill);
-    renderIntro($("exam-intro-box"), set);
+    const sheetQ = $("exam-sheet").querySelector(".q"); if (sheetQ) sheetQ.remove();
+    renderQI($("exam-q"), $("exam-intro-box"), set);
     $("exam-b1").value = ex.b1 || ""; $("exam-b2").value = ex.b2 || "";
     resetPicture($("exam-pic1"), ex.b1 || "", set); resetPicture($("exam-pic2"), ex.b2 || "", set);
     const step = () => { const left = examLeft(); $("exam-time").textContent = mmss(left); $("exam-time").classList.toggle("low", left <= 300); if (left <= 0) finishExam(true); };
