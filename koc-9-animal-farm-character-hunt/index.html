@@ -70,7 +70,7 @@ textarea { scroll-margin-top: 84px; min-height: 300px; resize: vertical; line-he
 .cover .name-row button { background: var(--hay); border-color: var(--hay); color: var(--ink); }
 
 /* === TABS AND CHARACTER CHIPS === */
-.tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; position: sticky; top: 0; z-index: 20; background: var(--paper); padding: 6px 0; }
+.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; position: sticky; top: 0; z-index: 20; background: var(--paper); padding: 6px 0; }
 .tabs button { min-height: 50px; padding: 6px 4px; font-size: .92rem; flex-direction: column; gap: 0; }
 .tabs button small { font-weight: 400; font-size: .72rem; color: var(--muted); }
 .tabs button[aria-selected=true] { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
@@ -86,16 +86,6 @@ textarea { scroll-margin-top: 84px; min-height: 300px; resize: vertical; line-he
 .sheet-text .ref { font-family: var(--f-body); font-size: .78rem; color: var(--muted); }
 .sheet-text ol.bank { margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 10px; }
 .sheet-text ol.bank .ref { margin-left: 6px; }
-/* === INTRODUCTION (model introduction paragraph with the thesis statement) === */
-.intro-box { font-family: var(--f-text); font-size: 1.04rem; line-height: 1.75; background: var(--neutral-soft); border-radius: 12px; padding: 10px 12px; }
-.intro-box .sec { font-family: var(--f-body); font-weight: 700; text-decoration: underline; font-size: .98rem; margin-bottom: 6px; }
-.intro-box mark.thesis { background: var(--hay-soft); color: inherit; border-radius: 4px; padding: 0 2px; box-shadow: inset 0 -2px 0 var(--hay); }
-.intro-box .thesis-note { font-family: var(--f-body); font-size: .78rem; color: var(--muted); margin-top: 6px; }
-#write-intro { margin-bottom: 12px; }
-.qi-block { display: flex; flex-direction: column; gap: 10px; }
-.qi-block .q { font-family: var(--f-body); font-weight: 700; background: var(--green-soft); border-left: 5px solid var(--green); border-radius: 0 12px 12px 0; padding: 10px 12px; font-size: 1rem; line-height: 1.5; margin: 0; }
-#exam-start-qi { margin-top: 4px; }
-
 /* Find: devices are marked and tappable */
 mark.dev { background: var(--hay-soft); color: inherit; border-radius: 4px; padding: 0 2px; box-shadow: inset 0 -2px 0 var(--hay); cursor: pointer; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 mark.dev.done-ok { background: var(--good-soft); box-shadow: inset 0 -2px 0 var(--good); }
@@ -118,43 +108,17 @@ mark.dev.done-no { background: var(--bad-soft); box-shadow: inset 0 -2px 0 var(-
 .fb.neutral { background: var(--neutral-soft); }
 .progress-line { font-weight: 700; }
 
-/* === WRITING AREA: box on the left, picture on the right (never over the text) ===
-   Same look and sizes as Koç 10 In Translation: a 250px column on desktop, 150px on phones. */
-.wr-grid { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 10px; align-items: start; }
-.wr-grid textarea { min-width: 0; }
-.pic-panel { position: sticky; top: 70px; z-index: 3; align-self: start; width: 250px; box-sizing: border-box; border: 2px solid var(--green); border-radius: 12px; background: #FFFDF6; padding: 5px 6px 6px; display: flex; flex-direction: column; gap: 3px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
-#lv-exam .pic-panel { top: 74px; }
-.pp-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: nowrap; }
-.pp-lab { font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--green); }
-.pp-btns { display: flex; gap: 4px; align-items: center; margin-left: auto; }
-.pp-btn { appearance: none; border: 1.5px solid var(--ink); background: #FFFFFF; color: var(--ink); border-radius: 999px; padding: 2px 7px; font: 700 .7rem/1.2 var(--f-body); min-height: 26px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-.pp-btn[aria-pressed="false"] { background: #F1EEE8; color: var(--muted); border-color: var(--muted); }
-.pp-x { width: 26px; padding: 0; font-size: 1rem; }
+/* === WRITING AREA: box on the left, picture on the right (never over the text) === */
+.wr-grid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(112px, 32%, 250px); gap: 10px; align-items: start; }
+.pic-panel { position: sticky; top: 70px; border: 2px solid var(--rule); border-radius: 12px; background: #FFFFFF; padding: 6px; display: flex; flex-direction: column; gap: 6px; }
 .pic-panel .stage { width: 100%; aspect-ratio: 200 / 140; border-radius: 8px; background: var(--neutral-soft); overflow: hidden; display: grid; place-items: center; }
 .pic-panel .stage svg { width: 100%; height: 100%; display: block; }
-.pic-panel .cap { margin: 0; font-size: .78rem; font-weight: 700; line-height: 1.25; }
-.pic-panel .note { margin: 0; font-size: .7rem; color: var(--muted); }
-.pic-panel .cap:empty, .pic-panel .note:empty { display: none; }
-.pic-panel .empty { font-size: .78rem; line-height: 1.3; color: var(--muted); padding: 8px 6px; text-align: center; margin: 0; }
-/* before a technique quote is typed: a calm, empty frame */
-.pic-panel.idle { border: 2px dashed var(--rule); background: transparent; box-shadow: none; }
-.pic-panel.idle .pp-head { display: none; }
-.pic-panel.idle .stage { background: transparent; aspect-ratio: auto; min-height: 64px; }
-.pic-panel.flash .stage { animation: picin .4s ease-out; }
+.pic-panel .cap { font-size: .8rem; line-height: 1.3; min-height: 1em; }
+.pic-panel .empty { font-size: .78rem; line-height: 1.3; color: var(--muted); padding: 6px; text-align: center; }
+.pic-panel .motion { min-height: 34px; padding: 4px 8px; font-size: .75rem; border-width: 1.5px; }
+.pic-panel.show { border-color: var(--green); }
+.pic-panel.flash .stage { animation: picin .5s ease-out; }
 @keyframes picin { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
-@media (max-width: 520px) {
-  /* 150px picture; trim page and card padding so the writing box stays wide enough at 375px */
-  .wrap { padding-left: 12px; padding-right: 12px; }
-  .card { padding: 12px; }
-  .wr-grid { grid-template-columns: minmax(0, 1fr) 150px; gap: 6px; }
-  .pic-panel { width: 150px; padding: 3px; gap: 2px; }
-  /* the controls sit on top of the scene; the "Picture it" label is hidden */
-  .pp-head { position: absolute; top: 6px; right: 6px; z-index: 2; gap: 2px; }
-  .pp-lab { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
-  .pp-btn { font-size: .62rem; padding: 1px 5px; min-height: 22px; background: rgba(255, 253, 246, .92); }
-  .pp-x { width: 22px; padding: 0; }
-  .pic-panel .cap { font-size: .68rem; line-height: 1.2; }
-}
 
 /* === STRUCTURE GUIDE / FEEDBACK === */
 .frame { background: var(--neutral-soft); border-radius: 12px; padding: 10px 12px; font-size: .93rem; }
@@ -184,13 +148,12 @@ details.frames ul { margin: 6px 0 0; padding-left: 18px; font-size: .9rem; }
 .picture-first { background: var(--hay-soft); border-radius: 12px; padding: 10px 12px; }
 .picture-first b { font-family: var(--f-display); font-weight: 400; font-size: 1.1rem; }
 
-/* === ANSWER KEY === */
-.key-dev { border: 1px solid var(--rule); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
-.key-dev .quote { font-family: var(--f-text); font-style: italic; }
-.key-dev dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 10px; font-size: .92rem; }
-.key-dev dt { font-weight: 700; }
-.key-dev dd { margin: 0; }
-.key-sec { margin-top: 4px; }
+/* === INTRODUCTION (model introduction paragraph with the thesis statement) === */
+.intro-box { font-family: var(--f-text); font-size: 1.04rem; line-height: 1.75; background: var(--neutral-soft); border-radius: 12px; padding: 10px 12px; }
+.intro-box .sec { font-family: var(--f-body); font-weight: 700; text-decoration: underline; font-size: .98rem; margin-bottom: 6px; }
+.intro-box mark.thesis { background: var(--hay-soft); color: inherit; border-radius: 4px; padding: 0 2px; box-shadow: inset 0 -2px 0 var(--hay); }
+.intro-box .thesis-note { font-family: var(--f-body); font-size: .78rem; color: var(--muted); margin-top: 6px; }
+#write-intro { margin-bottom: 12px; }
 
 /* === REPORT === */
 .report-box { white-space: pre-wrap; font-size: .88rem; background: var(--neutral-soft); border-radius: 12px; padding: 12px; max-height: 320px; overflow: auto; }
@@ -198,10 +161,10 @@ details.frames ul { margin: 6px 0 0; padding-left: 18px; font-size: .9rem; }
 .toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); width: min(92vw, 520px); background: var(--ink); color: #FFFFFF; border-radius: 14px; padding: 12px 16px; z-index: 50; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
 
 /* === ANIMATIONS CSS (add one block per device id; base styles are the still frame) === */
-.anim * { transform-box: fill-box; }
+.anim *:not([transform]) { transform-box: fill-box; }
+.anim g[transform] { transform-box: view-box; }
 .motion-off .anim, .motion-off .anim * { animation: none !important; }
-/* still picture: Motion off, or the device asks for less motion (motionOn() in the script) */
-@media (max-width: 400px) { .tabs button { font-size: .8rem; } }
+@media (prefers-reduced-motion: reduce) { .anim, .anim * { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -212,7 +175,7 @@ details.frames ul { margin: 6px 0 0; padding-left: 18px; font-size: .9rem; }
     <svg class="barn" viewBox="0 0 120 96" aria-hidden="true"><path d="M10 40 L60 8 L110 40 V92 H10Z" fill="#F3EEE3" opacity=".18"/><path d="M44 92 V60 H76 V92" fill="none" stroke="#E9B949" stroke-width="4"/><path d="M44 60 L76 92 M76 60 L44 92" stroke="#E9B949" stroke-width="3"/><path d="M10 40 L60 8 L110 40" fill="none" stroke="#E9B949" stroke-width="4"/></svg>
     <span class="kicker">Koç 9 · Animal Farm</span>
     <h1 id="app-title"></h1>
-    <p>Five character sheets, exactly like the exam: a guiding question, an extract and a quote bank. Find, spot and write about Orwell's techniques, take a timed exam, then check the answer key.</p>
+    <p>Five character sheets, exactly like the exam: a guiding question, an extract and a quote bank. Find, spot and write about Orwell's techniques, then take a timed exam.</p>
     <div class="name-row"><input type="text" id="student-name" placeholder="Your name" autocomplete="name" aria-label="Your name"><button type="button" id="btn-start">Start</button></div>
   </section>
 
@@ -222,7 +185,6 @@ details.frames ul { margin: 6px 0 0; padding-left: 18px; font-size: .9rem; }
     <button type="button" role="tab" data-tab="spot" aria-selected="false">2 · Spot<small>warm-up</small></button>
     <button type="button" role="tab" data-tab="write" aria-selected="false">3 · Write<small>warm-up</small></button>
     <button type="button" role="tab" data-tab="exam" aria-selected="false">4 · Exam<small>timed</small></button>
-    <button type="button" role="tab" data-tab="key" aria-selected="false">5 · Key<small>answers</small></button>
   </nav>
 
   <!-- character picker for the warm-up levels -->
@@ -233,7 +195,7 @@ details.frames ul { margin: 6px 0 0; padding-left: 18px; font-size: .9rem; }
 
   <!-- === 1 · FIND === -->
   <section id="lv-find" class="level" hidden>
-    <div class="card qi-block" id="find-qi"><p class="q" id="find-q"></p><div class="intro-box" id="find-intro"></div></div>
+    <div class="card intro-box" id="find-intro"></div>
     <div class="card">
       <span class="label">1 · Find</span>
       <h2>The techniques are marked. Name each one.</h2>
@@ -270,23 +232,11 @@ details.frames ul { margin: 6px 0 0; padding-left: 18px; font-size: .9rem; }
       <div class="intro-box" id="write-intro"></div>
       <div class="wr-grid">
         <textarea id="write-text" spellcheck="true" placeholder="First, …"></textarea>
-        <aside class="pic-panel" id="write-pic" role="region" aria-label="Picture it"></aside>
+        <aside class="pic-panel" id="write-pic" aria-hidden="true"></aside>
       </div>
       <div class="row"><button class="primary" type="button" id="btn-write-check">Check my analysis</button><button type="button" id="btn-write-model">Show the model</button></div>
       <div id="write-fb"></div>
     </div>
-  </section>
-
-  <!-- === 5 · ANSWER KEY (practice only: hidden while the exam runs) === -->
-  <section id="lv-key" class="level" hidden>
-    <div class="card">
-      <span class="label">5 · Answer key</span>
-      <h2>Every technique on this sheet</h2>
-      <p class="small">For each phrase: the technique, the key word, the effect and a model sentence. Close quotes are fine in your writing: a small spelling slip or one missing word still counts as accurate. The answer key is hidden during the exam.</p>
-      <p class="small" id="key-question"></p>
-    </div>
-    <div id="key-list" class="col"></div>
-    <div class="card" id="key-worked"></div>
   </section>
 
   <!-- === 4 · EXAM === -->
@@ -296,7 +246,7 @@ details.frames ul { margin: 6px 0 0; padding-left: 18px; font-size: .9rem; }
       <h2>Timed essay</h2>
       <p class="small">Choose a character. You get the exam sheet: a guiding question, an extract and a quote bank.</p>
       <div class="chips" id="exam-chips"></div>
-      <div class="qi-block" id="exam-start-qi"><p class="q" id="exam-start-q"></p><div class="intro-box" id="exam-start-intro"></div></div>
+      <div class="intro-box" id="exam-start-intro"></div>
       <div class="picture-first"><b>Picture it, then write it</b><p class="small">Before you write, picture what each technique shows about the character.</p></div>
       <p class="small"><b>Body 1:</b> analyze TWO techniques from the extract. <b>Body 2:</b> analyze TWO techniques from the quote bank. The practice levels are hidden while the exam runs. The timer keeps running if you leave the page.</p>
       <p class="small muted" id="exam-time-note"></p>
@@ -304,20 +254,20 @@ details.frames ul { margin: 6px 0 0; padding-left: 18px; font-size: .9rem; }
     </div>
     <div id="exam-live" hidden>
       <div class="exam-bar"><span class="time" id="exam-time">00:00</span><button type="button" id="btn-exam-finish">Finish</button></div>
-      <div class="card qi-block" id="exam-qi" style="margin-top:12px"><p class="q" id="exam-q"></p><div class="intro-box" id="exam-intro-box"></div></div>
+      <div class="card intro-box" id="exam-intro-box" style="margin-top:12px"></div>
       <div class="card" style="margin-top:12px"><div class="sheet-text" id="exam-sheet"></div></div>
       <div class="card" style="margin-top:12px">
         <span class="label">Body 1 · the extract</span>
         <div class="wr-grid">
           <textarea id="exam-b1" spellcheck="true" placeholder="In the extract, Orwell presents …"></textarea>
-          <aside class="pic-panel" id="exam-pic1" role="region" aria-label="Picture it"></aside>
+          <aside class="pic-panel" id="exam-pic1" aria-hidden="true"></aside>
         </div>
       </div>
       <div class="card" style="margin-top:12px">
         <span class="label">Body 2 · the quote bank</span>
         <div class="wr-grid">
           <textarea id="exam-b2" spellcheck="true" placeholder="Elsewhere in the novel, Orwell also presents …"></textarea>
-          <aside class="pic-panel" id="exam-pic2" role="region" aria-label="Picture it"></aside>
+          <aside class="pic-panel" id="exam-pic2" aria-hidden="true"></aside>
         </div>
       </div>
     </div>
@@ -422,7 +372,7 @@ const APP = {
    "ref": "Chapter I",
    "extract": [
     "“Now, comrades, what is the nature of this life of ours? Let us face it: our lives are miserable, laborious, and short. We are born, we are given just so much food as will keep the breath in our bodies, and those of us who are capable of it are forced to work to the last atom of our strength; and the very instant that our usefulness has come to an end we are slaughtered with hideous cruelty. No animal in England knows the meaning of happiness or leisure after he is a year old. No animal in England is free. The life of an animal is misery and slavery: that is the plain truth.",
-    "“But is this simply part of the order of nature? Is it because this land of ours is so poor that it cannot afford a decent life to those who dwell upon it? No, comrades, a thousand times no! The soil of England is fertile, its climate is good, it is capable of affording food in abundance to an enormously greater number of animals than now inhabit it. This single farm of ours would support a dozen horses, twenty cows, hundreds of sheep-and all of them living in a comfort and a dignity that are now almost beyond our imagining. Why then do we continue in this miserable condition? Because nearly the whole of the produce of our labour is stolen from us by human beings. There, comrades, is the answer to all our problems. It is summed up in a single word-Man. Man is the only real enemy we have. Remove Man from the scene, and the root cause of hunger and overwork is abolished for ever."
+    "“But is this simply part of the order of nature? Is it because this land of ours is so poor that it cannot afford a decent life to those who dwell upon it? No, comrades, a thousand times no! The soil of England is fertile, its climate is good, it is capable of affording food in abundance to an enormously greater number of animals than now inhabit it. This single farm of ours would support a dozen horses, twenty cows, hundreds of sheep-and all of them living in a comfort and a dignity that are now almost beyond our imagining. Why then do we continue in this miserable condition? Because nearly the whole of the produce of our labour is stolen from us by human beings. There, comrades, is the answer to all our problems. It is summed up in a single word-Man. Man is the only real enemy we have. Remove Man from the scene, and the root cause of hunger and overwork is abolished forever."
    ],
    "bank": [
     "He does not give milk, he does not lay eggs, he is too weak to pull the plough, he cannot run fast enough to catch rabbits. Yet he is lord of all the animals.",
@@ -1452,7 +1402,7 @@ const APP = {
     "Chapter II",
     "Chapter V",
     "Chapter V",
-    "Chapter VIII",
+    "Chapter IX",
     "Chapter VIII",
     "Chapter IX"
    ],
@@ -2094,7 +2044,6 @@ const APP = {
 };
 
 /* === ANIMATIONS === (one slot per device id; null shows a calm fallback) */
-/* One looping (3 s) drawing per technique, keyed by the technique id. svg = keyframes + drawing in a 200 × 140 box; the resting frame is the still picture. */
 const ANIMATIONS = {
  "d01": {"svg": "<style>@keyframes afd01_0{0%{transform:translateY(-10px);opacity:0}15%{opacity:1}85%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:0}}@keyframes afd01_1{0%{transform:translateY(-10px);opacity:0}15%{opacity:1}85%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:0}}@keyframes afd01_2{0%{transform:translateY(-10px);opacity:0}15%{opacity:1}85%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:0}}@keyframes afd01_3{0%{transform:translateY(-10px);opacity:0}15%{opacity:1}85%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:0}}@keyframes afd01_4{0%{transform:translateY(-10px);opacity:0}15%{opacity:1}85%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:0}}@keyframes afd01_5{0%{transform:translateY(-10px);opacity:0}15%{opacity:1}85%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:0}}@keyframes afd01_6{0%,100%{transform:skewX(9deg)}50%{transform:skewX(-9deg)}}@keyframes afd01_7{0%,100%{transform:skewX(-9deg)}50%{transform:skewX(9deg)}}@keyframes afd01_8{0%,100%{transform:none}50%{transform:translateY(-1.5px)}}@keyframes afd01_9{0%{transform:translateY(-4px);opacity:0}15%{opacity:1}85%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:0}}@keyframes afd01_10{0%{transform:translateY(-4px);opacity:0}15%{opacity:1}85%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:0}}@keyframes afd01_11{0%{transform:scaleY(1)}90%,100%{transform:scaleY(.12)}}@keyframes afd01_12{0%{transform:scaleY(.15)}90%,100%{transform:scaleY(1)}}</style><defs><linearGradient id=\"gd01sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#AEB8BE\"/><stop offset=\"1\" stop-color=\"#DCE2E0\"/></linearGradient></defs><rect width=\"200\" height=\"140\" fill=\"url(#gd01sky)\"/><rect y=\"104\" width=\"200\" height=\"36\" fill=\"#9A7448\"/><path d=\"M0 110 Q100 107 200 110\" stroke=\"#7E5C36\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M0 118 Q100 115 200 118\" stroke=\"#7E5C36\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M0 126 Q100 123 200 126\" stroke=\"#7E5C36\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M0 134 Q100 131 200 134\" stroke=\"#7E5C36\" stroke-width=\"1.4\" fill=\"none\"/><g transform=\"translate(70 28) scale(1.6 1.6)\"><path d=\"M-18 6 Q-22 -4 -12 -6 Q-10 -16 0 -14 Q8 -20 14 -10 Q24 -10 22 0 Q24 6 16 6 Z\" fill=\"#8E9AA3\" stroke=\"#9FB3BC\" stroke-width=\"1\"/></g><g style=\"animation:afd01_0 1s ease-in 0s infinite;transform-box:fill-box;transform-origin:50% 50%;\"><path d=\"M48 36 l-2 6\" stroke=\"#5C8FB0\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></g><g style=\"animation:afd01_1 1s ease-in 0.17s infinite;transform-box:fill-box;transform-origin:50% 50%;\"><path d=\"M57 42 l-2 6\" stroke=\"#5C8FB0\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></g><g style=\"animation:afd01_2 1s ease-in 0.34s infinite;transform-box:fill-box;transform-origin:50% 50%;\"><path d=\"M66 36 l-2 6\" stroke=\"#5C8FB0\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></g><g style=\"animation:afd01_3 1s ease-in 0.51s infinite;transform-box:fill-box;transform-origin:50% 50%;\"><path d=\"M75 42 l-2 6\" stroke=\"#5C8FB0\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></g><g style=\"animation:afd01_4 1s ease-in 0.68s infinite;transform-box:fill-box;transform-origin:50% 50%;\"><path d=\"M84 36 l-2 6\" stroke=\"#5C8FB0\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></g><g style=\"animation:afd01_5 1s ease-in 0.8500000000000001s infinite;transform-box:fill-box;transform-origin:50% 50%;\"><path d=\"M93 42 l-2 6\" stroke=\"#5C8FB0\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></g><path d=\"M58 88 L38 110\" stroke=\"#3A2A20\" stroke-width=\"1.6\"/><path d=\"M26 112 L44 104 L50 110 L32 116Z\" fill=\"#7A7A7A\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 96 L48 108\" stroke=\"#6B4A2E\" stroke-width=\"3\" stroke-linecap=\"round\"/><g style=\"animation:afd01_8 1s ease-in-out 0s infinite;transform-box:fill-box;transform-origin:50% 50%;\"><g transform=\"translate(104 118) scale(0.72 0.72)\"><g style=\"animation:afd01_6 1s ease-in-out 0s infinite;transform-box:fill-box;transform-origin:50% 0%;\"><path d=\"M-26 -34 L-25 -4 h6 L-19 -34Z\" fill=\"#8E6646\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-26.5\" y=\"-4\" width=\"8\" height=\"4\" rx=\"1\" fill=\"#3A2A20\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 -34 L15 -4 h6 L21 -34Z\" fill=\"#8E6646\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"13.5\" y=\"-4\" width=\"8\" height=\"4\" rx=\"1\" fill=\"#3A2A20\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><g><path d=\"M-31 -44 Q-44 -38 -42 -14 Q-38 -24 -35 -20 Q-34 -30 -29 -38Z\" fill=\"#5B3E28\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><ellipse cx=\"0\" cy=\"-42\" rx=\"33\" ry=\"14.5\" fill=\"#B08560\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-24 -32 q24 8 48 0\" fill=\"none\" stroke=\"#8E6646\" stroke-width=\"1.2\" opacity=\".5\"/><g style=\"animation:afd01_7 1s ease-in-out 0s infinite;transform-box:fill-box;transform-origin:50% 0%;\"><path d=\"M-18 -34 L-17 -4 h6 L-11 -34Z\" fill=\"#B08560\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-18.5\" y=\"-4\" width=\"8\" height=\"4\" rx=\"1\" fill=\"#3A2A20\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M22 -34 L23 -4 h6 L29 -34Z\" fill=\"#B08560\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"21.5\" y=\"-4\" width=\"8\" height=\"4\" rx=\"1\" fill=\"#3A2A20\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><g><path d=\"M18 -44 Q22 -62 30 -74 L44 -66 Q38 -52 36 -38Z\" fill=\"#B08560\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29 -76 Q36 -84 44 -77 L59 -60 Q63 -53 57 -50 L47 -50 Q42 -56 30 -66Z\" fill=\"#B08560\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M33 -77 L33 -87 L39 -78Z\" fill=\"#B08560\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 -76 Q20 -62 16 -44 L23 -42 Q26 -58 34 -70Z\" fill=\"#5B3E28\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M31 -77 q2 6 8 7\" fill=\"none\" stroke=\"#5B3E28\" stroke-width=\"3\" stroke-linecap=\"round\"/><ellipse cx=\"56.5\" cy=\"-55\" rx=\"1.2\" ry=\"1.6\" fill=\"#3A2A20\"/><circle cx=\"42\" cy=\"-70\" r=\"2\" fill=\"#3A2A20\"/><circle cx=\"42.6\" cy=\"-70.6\" r=\".6\" fill=\"#FFF\"/><path d=\"M39 -74 L45 -76\" stroke=\"#3A2A20\" stroke-width=\"1.2\"/><path d=\"M52 -52 q3 1 6 -1\" fill=\"none\" stroke=\"#3A2A20\" stroke-width=\"1\"/></g></g><g style=\"animation:afd01_9 1.5s ease-in 0s infinite;transform-box:fill-box;transform-origin:50% 50%;\"><path d=\"M128 72 q-3 5 0 7 q3 -2 0 -7Z\" fill=\"#7EC8E3\" stroke=\"#3E8FB0\" stroke-width=\".8\"/></g><g style=\"animation:afd01_10 1.5s ease-in 0.7s infinite;transform-box:fill-box;transform-origin:50% 50%;\"><path d=\"M84 80 q-3 5 0 7 q3 -2 0 -7Z\" fill=\"#7EC8E3\" stroke=\"#3E8FB0\" stroke-width=\".8\"/></g></g><g transform=\"translate(172 52)\"><rect x=\"-13\" y=\"-30\" width=\"26\" height=\"4\" rx=\"1.5\" fill=\"#7A5230\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"-13\" y=\"26\" width=\"26\" height=\"4\" rx=\"1.5\" fill=\"#7A5230\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-10 -26 Q-10 -6 0 0 Q-10 6 -10 26 H10 Q10 6 0 0 Q10 -6 10 -26Z\" fill=\"#F4FAFC\" opacity=\".9\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><g style=\"animation:afd01_11 3s ease-in-out 0s infinite;transform-box:fill-box;transform-origin:50% 100%;\"><path d=\"M-8 -16 H8 Q6 -6 0 -1 Q-6 -6 -8 -16Z\" fill=\"#E2B34A\"/></g><g style=\"animation:afd01_12 3s ease-in-out 0s infinite;transform-box:fill-box;transform-origin:50% 100%;\"><path d=\"M-9 25 H9 Q6 12 0 9 Q-6 12 -9 25Z\" fill=\"#E2B34A\"/></g><path d=\"M0 0 V24\" stroke=\"#E2B34A\" stroke-width=\"1.4\" stroke-dasharray=\"2 2\"/></g>", "caption": ""},
  "d02": {"svg": "<style>@keyframes afd02_0{0%,40%{transform:none}55%{transform:translate(-26px,34px) rotate(-16deg)}62%{transform:translate(-24px,32px) rotate(-14deg)}80%,100%{transform:none}}@keyframes afd02_1{0%,52%{opacity:0}56%{opacity:1}70%,100%{opacity:0}}@keyframes afd02_2{0%,45%,100%{transform:translateX(0)}52%,60%{transform:translateX(-6px)}56%,64%{transform:translateX(-3px)}}@keyframes afd02_3{0%,100%{opacity:.3}50%{opacity:1}}</style><rect width=\"200\" height=\"140\" fill=\"#5B2A2A\"/><rect width=\"200\" height=\"140\" fill=\"#000\" opacity=\".15\"/><rect y=\"112\" width=\"200\" height=\"28\" fill=\"#3A1C1C\"/><path d=\"M110 112 l4 -26 h40 l4 26Z\" fill=\"#8A5A34\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"134\" cy=\"86\" rx=\"22\" ry=\"5\" fill=\"#B07A48\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M118 86 q16 4 32 0\" fill=\"none\" stroke=\"#7A4E2A\"/><g style=\"animation:afd02_0 3s ease-in-out 0s infinite;transform-box:fill-box;transform-origin:50% 50%;\"><path d=\"M200 6 L176 18\" stroke=\"#F0C49C\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M178 16 L168 30\" stroke=\"#6B4A2E\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M160 26 L182 40 L170 60 L148 46Z\" fill=\"#C9D1D6\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M150 46 L170 60\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"/></g><g style=\"animation:afd02_1 3s ease-in-out 0s infinite;transform-box:fill-box;transform-origin:50% 50%;\"><path d=\"M120 76 l-10 -8 M148 74 l10 -10 M134 70 v-12\" stroke=\"#FFD54F\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></g><g style=\"animation:afd02_2 3s ease-in-out 0s infinite;transform-box:fill-box;transform-origin:50% 50%;\"><g transform=\"translate(64 112) scale(-1 1)\"><g><rect x=\"-19\" y=\"-10\" width=\"6\" height=\"10\" rx=\"2\" fill=\"#D48C83\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"9\" y=\"-10\" width=\"6\" height=\"10\" rx=\"2\" fill=\"#D48C83\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><g><path d=\"M-24 -26 c-6 -3 -8 3 -4 5 c4 2 6 -4 1 -6\" fill=\"none\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><ellipse cx=\"0\" cy=\"-21\" rx=\"25\" ry=\"14.5\" fill=\"#F7C0B8\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-18 -12 q18 6 34 0\" fill=\"none\" stroke=\"#D48C83\" stroke-width=\"1.2\" opacity=\".6\"/><g><rect x=\"-12\" y=\"-10\" width=\"6\" height=\"10\" rx=\"2\" fill=\"#F7C0B8\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M-12 -2 h6\" stroke=\"#3A2A20\"/><rect x=\"16\" y=\"-10\" width=\"6\" height=\"10\" rx=\"2\" fill=\"#F7C0B8\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 -2 h6\" stroke=\"#3A2A20\"/></g><g><path d=\"M14 -37 L15 -48 L23 -40 Z\" fill=\"#D48C83\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"22\" cy=\"-28\" r=\"12\" fill=\"#F7C0B8\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 -38 L26 -49 L30 -37 Z\" fill=\"#F7C0B8\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"23\" cy=\"-23\" r=\"3.2\" fill=\"#F08F86\" opacity=\".45\"/><ellipse cx=\"33.5\" cy=\"-26\" rx=\"4.6\" ry=\"5.6\" fill=\"#EFA39A\" stroke=\"#3A2A20\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"33.2\" cy=\"-28\" rx=\".9\" ry=\"1.3\" fill=\"#3A2A20\"/><ellipse cx=\"33.2\" cy=\"-24\" rx=\".9\" ry=\"1.3\" fill=\"#3A2A20\"/><circle cx=\"25\" cy=\"-31\" r=\"3\" fill=\"#FFF\" stroke=\"#3A2A20\" stroke-width=\".9\"/><circle cx=\"25.6\" cy=\"-31\" r=\"1.5\" fill=\"#3A2A20\"/><path d=\"M22 -33.5 L28 -36\" stroke=\"#3A2A20\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><ellipse cx=\"30\" cy=\"-18\" rx=\"3.6\" ry=\"4.4\" fill=\"#6B1F22\" stroke=\"#3A2A20\" stroke-width=\"1\"/></g></g></g><g style=\"animation:afd02_3 0.5s ease-in-out 0s infinite;transform-box:fill-box;transform-origin:50% 50%;\"><path d=\"M30 70 l-8 -4 M28 80 h-9 M32 62 l-5 -7\" stroke=\"#FFFFFF\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></g>", "caption": ""},
@@ -2271,64 +2220,31 @@ function unmatchedQuotes(text, set) {
   return out;
 }
 
-/* === PICTURE PANEL (only while writing: typing a technique's quote shows its picture on the right of the box; never on click, pick or highlight) === */
-const reduceMQ = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
-function motionOn() { return S.motionSet ? !!S.motion : !(reduceMQ && reduceMQ.matches); }
+/* === PICTURE PANEL (only while writing, never on click or pick) === */
 function setupPanel(panel) {
-  panel.innerHTML = '<div class="pp-head"><span class="pp-lab">Picture it</span><div class="pp-btns"><button type="button" class="pp-btn pp-motion" aria-pressed="true">Motion on</button><button type="button" class="pp-btn pp-x" aria-label="Close the picture">×</button></div></div><div class="stage"></div><p class="cap"></p><p class="note"></p>';
-  panel.querySelector(".pp-motion").onclick = () => { S.motion = !motionOn(); S.motionSet = true; save(); applyMotion(); };
-  panel.querySelector(".pp-x").onclick = () => { showPicture(panel, null); };
-  panel._seen = {};
+  panel.innerHTML = '<div class="stage"></div><p class="cap"></p><button type="button" class="motion"></button>';
+  panel.querySelector(".motion").onclick = () => { S.motion = !S.motion; save(); applyMotion(); };
   showPicture(panel, null);
 }
 function applyMotion() {
-  const on = motionOn();
-  document.body.classList.toggle("motion-off", !on);
-  document.querySelectorAll(".pic-panel").forEach((p) => {
-    const b = p.querySelector(".pp-motion"); if (!b) return;
-    b.textContent = on ? "Motion on" : "Motion off"; b.setAttribute("aria-pressed", on ? "true" : "false");
-    p.querySelector(".note").textContent = !on && !S.motionSet ? "Still picture: your device asks for less motion." : "";
-  });
+  document.body.classList.toggle("motion-off", !S.motion);
+  document.querySelectorAll(".pic-panel .motion").forEach((b) => { b.textContent = S.motion ? "Motion on" : "Motion off"; b.setAttribute("aria-pressed", S.motion ? "true" : "false"); });
 }
-if (reduceMQ) { try { reduceMQ.addEventListener("change", applyMotion); } catch (e) { /* older browsers */ } }
 function showPicture(panel, id) {
-  const stage = panel.querySelector(".stage"), cap = panel.querySelector(".cap");
-  if (panel.dataset.id === (id || "") && stage.childNodes.length) return;
+  if (panel.dataset.id === (id || "")) return;
   panel.dataset.id = id || "";
-  const A = id ? ANIMATIONS[id] : null;
-  panel.classList.toggle("idle", !id); panel.classList.toggle("show", !!id);
-  if (!id) { stage.innerHTML = '<p class="empty">Picture it, then write it.</p>'; cap.textContent = ""; return; }
-  if (!A) { stage.innerHTML = '<p class="empty">Picture what these words show about the character.</p>'; cap.textContent = ""; return; }
-  stage.innerHTML = '<svg class="anim" viewBox="0 0 200 140" aria-hidden="true" focusable="false">' + A.svg + "</svg>";
+  const stage = panel.querySelector(".stage"), cap = panel.querySelector(".cap"), A = id ? ANIMATIONS[id] : null;
+  if (!id) { stage.innerHTML = '<p class="empty">Picture it, then write it.</p>'; cap.textContent = ""; panel.classList.remove("show"); return; }
+  if (!A) { stage.innerHTML = '<p class="empty">Picture what these words show about the character.</p>'; cap.textContent = ""; panel.classList.add("show"); return; }
+  stage.innerHTML = '<svg class="anim" viewBox="0 0 200 140" aria-hidden="true">' + A.svg + "</svg>";
   cap.textContent = A.caption || "";
-  panel.classList.remove("flash"); void panel.offsetWidth; panel.classList.add("flash");
+  panel.classList.add("show"); panel.classList.remove("flash"); void panel.offsetWidth; panel.classList.add("flash");
 }
-/* a quote with a spelling slip or two: most of its words (allowing small typos) belong to one technique */
-function nearDevice(q, set) {
-  const qw = words(q); if (qw.length < 3) return null;
-  const near = (w, dw) => dw.some((x) => x === w || (w.length >= 5 && Math.abs(x.length - w.length) <= 2 && lev(x, w) <= 2));
-  let best = null, bestR = 0;
-  set.devices.forEach((d) => { const dw = words(d.quote), r = qw.filter((w) => near(w, dw)).length / qw.length; if (r > bestR) { bestR = r; best = d; } });
-  return bestR >= .66 ? best : null;
-}
-/* technique quotes in a box: "id|typed words" -> id */
-function picHits(text, set) {
-  const h = {};
-  quotesIn(text, true).forEach((x) => { const d = matchDevice(x.q, set) || nearDevice(x.q, set); if (d) h[d.id + "|" + norm(x.q)] = d.id; });
-  return h;
-}
-/* while typing: a newly typed (or changed) technique quote decides the picture; it stays until another one is typed */
+/* the newest technique quote in the box decides the picture; it stays until another technique is quoted */
 function updatePicture(panel, text, set) {
-  const h = picHits(text, set), old = panel._seen || {}; let fresh = null;
-  Object.keys(h).forEach((k) => { if (!old[k]) fresh = h[k]; });
-  panel._seen = h;
-  if (fresh) showPicture(panel, fresh); else if (!String(text).trim()) showPicture(panel, null);
-}
-/* when a box is filled again (back to a level, page reload): show the picture of the last quote in it */
-function resetPicture(panel, text, set) {
-  const h = picHits(text, set), ids = Object.keys(h).map((k) => h[k]);
-  panel._seen = h; panel.dataset.id = "x";
-  showPicture(panel, ids.length ? ids[ids.length - 1] : null);
+  let id = null;
+  quotesIn(text, true).forEach((x) => { const d = matchDevice(x.q, set); if (d) id = d.id; });
+  if (id) showPicture(panel, id); else if (!String(text).trim()) showPicture(panel, null);
 }
 
 /* === INTRODUCTION (read-only model introduction; the thesis statement is highlighted) === */
@@ -2341,12 +2257,6 @@ function renderIntro(el, set) {
   const m = document.createElement("mark"); m.className = "thesis"; m.textContent = it.thesis; p.appendChild(m);
   el.appendChild(p);
   const n = document.createElement("p"); n.className = "thesis-note"; n.textContent = "Highlighted: the thesis statement."; el.appendChild(n);
-}
-
-/* question + introduction together (Find, exam start screen, exam) */
-function renderQI(qEl, introEl, set) {
-  qEl.textContent = "Guiding Question: " + set.question;
-  renderIntro(introEl, set);
 }
 
 /* === SHEET RENDERING (guiding question, extract, quote bank — the exam layout) === */
@@ -2381,7 +2291,7 @@ function pickSet(id) { S.set = id; save(); $("find-namer-card").hidden = true; $
 /* === 1 · FIND === */
 function renderFind() {
   const set = curSet();
-  renderQI($("find-q"), $("find-intro"), set);
+  renderIntro($("find-intro"), set);
   renderSheet($("find-sheet"), set, (el, s, sec, idx) => {
     pieces(s, sec, idx).forEach((x) => {
       if (!x.d) { el.appendChild(document.createTextNode(x.t)); return; }
@@ -2391,7 +2301,6 @@ function renderFind() {
     });
   });
   $("find-progress").textContent = "Named: " + set.devices.filter((d) => S.find[d.id]).length + " of " + set.devices.length;
-  const sheetQ = $("find-sheet").querySelector(".q"); if (sheetQ) sheetQ.remove();
 }
 function openNamer(level, d) {
   const card = $(level + "-namer-card"), box = $(level + "-namer");
@@ -2416,7 +2325,6 @@ $("find-sheet").addEventListener("click", (e) => { const m = e.target.closest("m
 $("find-sheet").addEventListener("keydown", (e) => { const m = e.target.closest("mark.dev"); if (m && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openNamer("find", BY[m.dataset.id]); } });
 
 /* === 2 · SPOT === */
-const SPOT_ID = new WeakMap();
 function renderSpot() {
   const set = curSet();
   renderSheet($("spot-sheet"), set, (el, s, sec, idx) => {
@@ -2425,7 +2333,7 @@ function renderSpot() {
         if (!w) return;
         if (/^\s+$/.test(w)) { el.appendChild(document.createTextNode(w)); return; }
         const sp = document.createElement("span"); sp.className = "w"; sp.textContent = w;
-        if (x.d) { SPOT_ID.set(sp, x.d.id); const r = S.spot[x.d.id]; if (r) sp.classList.add(r === "ok" ? "found-ok" : "found-no"); }
+        if (x.d) { sp.dataset.id = x.d.id; const r = S.spot[x.d.id]; if (r) sp.classList.add(r === "ok" ? "found-ok" : "found-no"); }
         el.appendChild(sp);
       });
     });
@@ -2434,7 +2342,7 @@ function renderSpot() {
 }
 $("spot-sheet").addEventListener("click", (e) => {
   const w = e.target.closest(".w"); if (!w) return;
-  const id = SPOT_ID.get(w);
+  const id = w.dataset.id;
   if (!id) { toast("No technique in these words. Read the whole sentence again."); return; }
   if (S.spot[id]) { toast("You already found this one."); return; }
   openNamer("spot", BY[id]);
@@ -2473,7 +2381,7 @@ function renderWrite() {
   $("write-text").value = w.text || "";
   renderIntro($("write-intro"), set);
   $("write-frame").innerHTML = structureGuide(set, BY[w.dev]);
-  resetPicture($("write-pic"), w.text || "", set);
+  $("write-pic").dataset.id = "x"; updatePicture($("write-pic"), w.text || "", set); if (!String(w.text || "").trim()) showPicture($("write-pic"), null);
 }
 $("write-dev").onchange = () => { S.write[S.set].dev = $("write-dev").value; $("write-fb").innerHTML = ""; save(); $("write-frame").innerHTML = structureGuide(curSet(), BY[S.write[S.set].dev]); };
 $("write-text").addEventListener("input", () => { const set = curSet(); S.write[set.id].text = $("write-text").value; save(); updatePicture($("write-pic"), S.write[set.id].text, set); });
@@ -2495,15 +2403,14 @@ function renderExam() {
   $("tabs").hidden = live || !S.name; $("picker").hidden = live || S.tab === "exam" || !S.name;
   $("exam-time-note").textContent = "Time: " + EXAM_MINUTES + " minutes.";
   renderChips($("exam-chips"), S.examSet, (id) => { S.examSet = id; save(); renderExam(); });
-  renderQI($("exam-start-q"), $("exam-start-intro"), SETS[S.examSet] || APP.sets[0]);
+  renderIntro($("exam-start-intro"), SETS[S.examSet] || APP.sets[0]);
   clearInterval(tick);
   if (live) {
     const set = SETS[ex.set];
     renderSheet($("exam-sheet"), set, plainFill);
-    const sheetQ = $("exam-sheet").querySelector(".q"); if (sheetQ) sheetQ.remove();
-    renderQI($("exam-q"), $("exam-intro-box"), set);
+    renderIntro($("exam-intro-box"), set);
     $("exam-b1").value = ex.b1 || ""; $("exam-b2").value = ex.b2 || "";
-    resetPicture($("exam-pic1"), ex.b1 || "", set); resetPicture($("exam-pic2"), ex.b2 || "", set);
+    updatePicture($("exam-pic1"), ex.b1 || "", set); updatePicture($("exam-pic2"), ex.b2 || "", set);
     const step = () => { const left = examLeft(); $("exam-time").textContent = mmss(left); $("exam-time").classList.toggle("low", left <= 300); if (left <= 0) finishExam(true); };
     step(); tick = setInterval(step, 1000);
   }
@@ -2563,9 +2470,9 @@ function renderResult() {
   renderWorked();
   renderReport(fb);
 }
-function renderWorked(target) {
+function renderWorked() {
   const W = APP.worked, d = BY[W.device], li = (L) => L.map((x) => "<li>" + esc(x) + "</li>").join("");
-  (target || $("worked")).innerHTML = '<span class="label">Worked example: a weak and a strong analysis</span><p class="small">The same technique, the same structure. Only the analysis makes the difference.</p><div class="wk-grid">' +
+  $("worked").innerHTML = '<span class="label">Worked example: a weak and a strong analysis</span><p class="small">The same technique, the same structure. Only the analysis makes the difference.</p><div class="wk-grid">' +
     '<div class="wk weak"><b>✗ Weak</b><p>' + esc(W.weak) + "</p><ul>" + li(W.weakNotes) + "</ul></div>" +
     '<div class="wk strong"><b>✓ Strong</b><p>' + esc("First, " + d.modelSentence) + "</p><ul>" + li(W.strongNotes) + "</ul></div></div>";
 }
@@ -2576,8 +2483,8 @@ function reportText(fb) {
   L.push("Name: " + (S.name || "-"));
   L.push("App: " + APP.title + " (Koç 9, Animal Farm)");
   L.push("Date: " + new Date().toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }));
-  L.push("Find: named " + Object.keys(S.find).length + " of " + all + " techniques");
-  L.push("Spot: found " + Object.keys(S.spot).length + " of " + all + " techniques");
+  L.push("Find: named " + Object.keys(S.find).length + " of " + all + " techniques (" + Object.keys(S.find).filter((k) => S.find[k] === "ok").length + " right first time)");
+  L.push("Spot: found " + Object.keys(S.spot).length + " of " + all + " techniques (" + Object.keys(S.spot).filter((k) => S.spot[k] === "ok").length + " named right first time)");
   L.push("Exam character: " + set.name + " · time used " + mmss(S.exam.used || 0) + (S.exam.timeUp ? " (time up)" : ""));
   [["Body 1 (extract)", fb.b1, S.exam.b1], ["Body 2 (quote bank)", fb.b2, S.exam.b2]].forEach(([title, b, text]) => {
     L.push(""); L.push(title + " — techniques:");
@@ -2608,36 +2515,13 @@ $("btn-copy").onclick = () => {
 };
 $("btn-restart").onclick = () => { if (confirm("Start a new exam attempt? Your current essay will be deleted from this device.")) { S.exam = null; save(); renderExam(); window.scrollTo(0, 0); } };
 
-/* === ANSWER KEY (practice only) === */
-function renderKey() {
-  const set = curSet(), list = $("key-list"); list.innerHTML = "";
-  $("key-question").innerHTML = "<b>" + esc(set.name) + " · " + esc(set.ref) + ".</b> " + esc(set.question);
-  [["e", "The extract"], ["b", "The quote bank"]].forEach(([sec, title]) => {
-    const card = document.createElement("div"); card.className = "card";
-    card.innerHTML = '<span class="label">' + title + "</span>";
-    set.devices.filter((d) => d.section === sec).forEach((d) => {
-      const div = document.createElement("div"); div.className = "key-dev";
-      const also = (d.altTypes || []).length ? " <span class=\"muted\">(also accepted: " + d.altTypes.map((t) => esc(t.toLowerCase())).join(", ") + ")</span>" : "";
-      div.innerHTML = "<b>" + esc(d.paragraph) + '</b><p class="quote">“' + esc(d.quote) + "”</p><dl>" +
-        "<dt>Technique</dt><dd>" + esc(d.type) + also + "</dd>" +
-        "<dt>Key word</dt><dd>“" + esc(d.word) + "” means " + esc(d.mean) + "</dd>" +
-        "<dt>Effect</dt><dd>" + esc(d.effect) + "</dd></dl>" +
-        '<details><summary>Model sentence</summary><p class="model">' + esc(d.modelSentence) + "</p></details>";
-      card.appendChild(div);
-    });
-    list.appendChild(card);
-  });
-  renderWorked($("key-worked"));
-}
-
 /* === NAVIGATION === */
 function showTab(tab) {
   if (S.exam && !S.exam.done && tab !== "exam") tab = "exam";
   S.tab = tab; save();
   document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === tab ? "true" : "false"));
-  ["find", "spot", "write", "exam", "key"].forEach((t) => { $("lv-" + t).hidden = t !== tab; });
+  ["find", "spot", "write", "exam"].forEach((t) => { $("lv-" + t).hidden = t !== tab; });
   renderChips($("chips"), S.set, pickSet);
-  if (tab === "key") renderKey();
   if (tab === "find") renderFind();
   if (tab === "spot") renderSpot();
   if (tab === "write") renderWrite();
