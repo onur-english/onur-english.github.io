@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modern Lifestyles: PW Writing Task Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* === THEME === */
+:root{
+  --ink:#1c2230; --muted:#636a7a; --paper:#f6f1e8; --card:#fffdf9; --line:#e4dccd; --soft:#efe8db;
+  --accent:#1d3557; --accent-2:#e76f51;
+  /* essay parts (highlight colors in the articles) */
+  --p-intro:#3d5a80; --p-b1:#2f855a; --p-b2:#c53030; --p-b3:#805ad5; --p-concl:#8a7a5c;
+  --p-intro-bg:rgba(61,90,128,.16); --p-b1-bg:rgba(47,133,90,.18); --p-b2-bg:rgba(197,48,48,.14); --p-b3-bg:rgba(128,90,213,.16); --p-concl-bg:rgba(138,122,92,.16);
+  /* articles */
+  --a1:#b7791f; --a2:#4c51bf; --a3:#2c7a7b;
+  --radius:14px; --shadow:0 1px 2px rgba(28,34,48,.06),0 6px 20px rgba(28,34,48,.06);
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif; --display:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 80px}
+
+/* === HEADER === */
+.top{background:var(--accent);color:#fff;padding:22px 0 26px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(231,111,81,.55),rgba(231,111,81,0) 70%)}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.8;font-weight:600}
+.top h1{font-family:var(--display);font-weight:700;font-size:clamp(26px,6vw,38px);line-height:1.1;margin:6px 0 6px}
+.top p{margin:0;opacity:.88;max-width:560px;font-size:15px}
+
+/* === QUESTION PICKER === */
+.qpick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:-14px 0 14px;position:relative;z-index:2}
+.qcard{background:var(--card);border:2px solid transparent;border-radius:var(--radius);box-shadow:var(--shadow);padding:10px 12px;text-align:left;color:var(--ink)}
+.qcard .ql{font-weight:700;font-size:14px}
+.qcard .qt{font-size:12px;color:var(--muted)}
+.qcard[aria-pressed="true"]{border-color:var(--accent-2)}
+.prompt{background:var(--card);border-left:5px solid var(--accent-2);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;margin-bottom:14px}
+.prompt .lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent-2)}
+.prompt .txt{font-family:var(--serif);font-size:18px;line-height:1.45;margin-top:4px}
+
+/* === MODE + TABS === */
+.seg{display:flex;background:var(--soft);border-radius:999px;padding:4px;gap:4px;margin:0 0 14px}
+.seg button{flex:1;border:0;background:transparent;border-radius:999px;padding:9px 10px;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:7px}
+.tab .dot{width:9px;height:9px;border-radius:50%}
+.tab[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* === TOP QUOTES LIST === */
+.panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;margin-bottom:14px}
+.panel h3{margin:0 0 4px;font-size:15px}
+.panel .sub{font-size:13px;color:var(--muted);margin:0 0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;margin-bottom:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 9px;font-size:13px;text-align:left;display:flex;align-items:center;gap:6px;color:var(--ink)}
+.chip b{font-weight:700}
+.chip .bar{width:4px;align-self:stretch;border-radius:3px}
+
+/* === ARTICLE === */
+.article{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 18px 8px}
+.article .src{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.article h2{font-family:var(--display);font-size:24px;line-height:1.2;margin:4px 0 4px}
+.article .subt{font-family:var(--serif);font-style:italic;color:var(--muted);margin:0 0 4px}
+.article .by{font-size:13px;color:var(--muted);margin:0 0 6px}
+.article .ref{font-size:12.5px;color:var(--muted);background:var(--soft);border-radius:8px;padding:7px 9px;margin:8px 0 14px}
+.article h4{font-family:var(--display);font-size:18px;margin:18px 0 6px}
+.para{display:grid;grid-template-columns:26px 1fr;gap:6px;margin:0 0 12px}
+.para .n{font-size:12px;color:var(--muted);font-weight:600;padding-top:4px;text-align:right}
+.para p{margin:0;font-family:var(--serif);font-size:17px;line-height:1.62}
+mark.hl{color:inherit;border-radius:4px;padding:1px 1px;cursor:pointer;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+mark.hl:focus{outline:2px solid var(--ink);outline-offset:1px}
+.hl[data-part="intro"]{background:var(--p-intro-bg);border-bottom:2px solid var(--p-intro)}
+.hl[data-part="b1"]{background:var(--p-b1-bg);border-bottom:2px solid var(--p-b1)}
+.hl[data-part="b2"]{background:var(--p-b2-bg);border-bottom:2px solid var(--p-b2)}
+.hl[data-part="b3"]{background:var(--p-b3-bg);border-bottom:2px solid var(--p-b3)}
+.hl.on{box-shadow:0 0 0 2px var(--ink) inset}
+.qtag{display:inline-block;font-family:var(--sans);font-size:10.5px;font-weight:700;color:#fff;border-radius:5px;padding:0 5px;margin-left:3px;vertical-align:2px}
+
+/* === INLINE QUOTE PANEL (opens right under the tapped paragraph) === */
+.qpanel{margin:0 0 16px 32px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:12px 14px;border-left:5px solid var(--ink)}
+.qpanel .use{font-size:13px;font-weight:700}
+.qpanel .style{display:inline-block;font-size:12px;background:var(--soft);border-radius:6px;padding:2px 7px;margin:4px 0 6px;color:var(--ink)}
+.qpanel .why{font-size:14.5px;margin:2px 0 10px}
+.qpanel label{font-size:13px;font-weight:600;display:block;margin-bottom:4px}
+.model{font-family:var(--serif);font-size:16px;background:#f3f7f4;border-radius:10px;padding:10px 12px;margin-top:8px;line-height:1.55}
+.model .ml{font-family:var(--sans);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--p-b1);display:block;margin-bottom:3px}
+textarea{width:100%;min-height:96px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--serif);font-size:16px;line-height:1.55;background:#fff;color:var(--ink);resize:vertical}
+textarea:focus{outline:none;border-color:var(--accent)}
+.btn{border:0;border-radius:10px;padding:9px 14px;font-weight:600;font-size:14px;background:var(--ink);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.warm{background:var(--accent-2)}
+.btn[disabled],.btn.off{opacity:.4;pointer-events:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+
+/* === MODEL ANSWER === */
+.essay{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.essay h2{font-family:var(--display);font-size:24px;margin:0 0 12px;line-height:1.2}
+.epart{margin-bottom:16px}
+.epart .plab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.epart p{margin:0;font-family:var(--serif);font-size:17px;line-height:1.62}
+.ev{border-radius:4px;cursor:pointer;padding:0 1px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ev[data-art="A1"]{background:rgba(183,121,31,.16);border-bottom:2px solid var(--a1)}
+.ev[data-art="A2"]{background:rgba(76,81,191,.14);border-bottom:2px solid var(--a2)}
+.ev[data-art="A3"]{background:rgba(44,122,123,.15);border-bottom:2px solid var(--a3)}
+.orig{margin:8px 0 0;font-family:var(--serif);font-size:15px;background:var(--soft);border-radius:10px;padding:9px 12px}
+.orig .ol{font-family:var(--sans);font-size:12px;font-weight:700;display:block;margin-bottom:2px}
+.why-list{margin:6px 0 0;padding-left:20px}
+.why-list li{margin-bottom:4px}
+
+/* === WRITE === */
+.toolbar{position:sticky;top:0;z-index:5;background:rgba(246,241,232,.96);backdrop-filter:blur(4px);padding:6px 0;display:flex;justify-content:flex-end;align-items:center;gap:8px}
+.toolbar .tl{margin-right:auto;font-size:13px;font-weight:600;color:var(--muted)}
+.namein{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;font-size:16px;background:#fff;margin-bottom:8px}
+.timer{display:flex;align-items:center;gap:6px}
+.timer .t{font-variant-numeric:tabular-nums;font-weight:700;font-size:17px;min-width:58px;text-align:center}
+.wpart{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;margin-bottom:14px;border-top:5px solid var(--ink)}
+.wpart h3{margin:0 0 6px;font-size:16px}
+.plan{margin:0 0 10px;padding-left:20px;font-size:14.5px;color:#3a4152}
+.plan li{margin-bottom:2px}
+.evcard{border-radius:10px;padding:10px 12px;margin:0 0 10px;font-family:var(--serif);font-size:15.5px;line-height:1.55}
+.evcard .et{font-family:var(--sans);font-size:12px;font-weight:700;display:flex;justify-content:space-between;gap:8px;margin-bottom:3px}
+.evcard .cite{font-family:var(--sans);font-size:12.5px;color:var(--muted);margin-top:5px}
+.evcard button{margin-top:6px}
+.wc{font-size:13px;color:var(--muted);margin-top:4px;text-align:right}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13.5px}
+.checks div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 9px;display:flex;gap:7px;align-items:flex-start}
+.checks .ok{border-color:rgba(47,133,90,.5);background:#f1f8f4}
+.checks .mk{font-weight:700;width:16px;flex:0 0 16px}
+.send p{margin:0 0 6px;font-size:14px}
+.confirm{display:none;margin-top:8px;font-size:14px;background:#fff5f2;border:1px solid #f3c7bb;border-radius:10px;padding:10px 12px}
+.confirm.show{display:block}
+.note{font-size:13px;color:var(--muted)}
+footer{font-size:12px;color:var(--muted);text-align:center;margin-top:24px}
+
+/* === STRUCTURE (sentence roles) === */
+:root{ --r-frame:#475569; --r-thesis:#1d3557; --r-claim:#2563eb; --r-reason:#b45309; --r-evidence:#15803d; --r-link:#7e22ce; --r-reply:#be123c; }
+.pill{display:inline-block;font-family:var(--sans);font-size:10.5px;font-weight:700;color:#fff;border-radius:5px;padding:1px 5px;margin-right:4px;vertical-align:2px;letter-spacing:.02em}
+.pill.frame{background:var(--r-frame)} .pill.thesis{background:var(--r-thesis)} .pill.claim{background:var(--r-claim)} .pill.reason{background:var(--r-reason)}
+.pill.evidence{background:var(--r-evidence)} .pill.link{background:var(--r-link)} .pill.reply{background:var(--r-reply)}
+.struct{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:14px}
+.struct summary{padding:13px 16px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.struct summary::-webkit-details-marker{display:none}
+.struct summary::after{content:"Show";font-size:12px;font-weight:600;color:var(--muted)}
+.struct[open] summary::after{content:"Hide"}
+.struct .in{padding:0 16px 14px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:4px 0 12px;font-size:13px}
+.flow .blk{border-radius:8px;padding:5px 8px;color:#fff;font-weight:600}
+.flow .arr{color:var(--muted);font-weight:700}
+.flow .grp{display:flex;flex-wrap:wrap;align-items:center;gap:5px;border:2px dashed var(--line);border-radius:10px;padding:4px 6px}
+.flow .x{font-weight:700;color:var(--muted)}
+.sl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:2px 0 2px}
+.memo{background:#fff8e6;border:1px solid #f1dfae;border-radius:10px;padding:9px 12px;font-size:14px}
+.blk.frame{background:var(--r-frame)} .blk.thesis{background:var(--r-thesis)} .blk.claim{background:var(--r-claim)} .blk.reason{background:var(--r-reason)} .blk.evidence{background:var(--r-evidence)} .blk.link{background:var(--r-link)} .blk.reply{background:var(--r-reply)}
+.sent{transition:background .2s}
+.roles-off .pill{display:none}
+.toggle{display:flex;align-items:center;gap:8px;font-size:13.5px;margin:0 0 12px}
+/* write steps */
+.step{border-left:4px solid var(--line);padding:2px 0 2px 12px;margin:0 0 14px}
+.step .sh{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;margin-bottom:2px}
+.step .hint{font-size:13.5px;color:#3a4152;margin:0 0 6px}
+.step .idea{font-size:13.5px;background:var(--soft);border-radius:8px;padding:5px 8px;margin:0 0 6px}
+.starters{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 6px}
+.starters button{border:1px dashed #b9b0a0;background:#fff;border-radius:8px;padding:3px 8px;font-size:13px;color:var(--ink)}
+.step textarea{min-height:64px}
+.step .row{margin-top:4px}
+.ideahead{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 0 8px;padding-top:10px;border-top:1px dashed var(--line)}
+.preview{margin-top:6px}
+.preview summary{font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
+.preview p{font-family:var(--serif);font-size:15.5px;background:var(--soft);border-radius:10px;padding:9px 12px;margin:6px 0 0;white-space:pre-wrap}
+
+@media (max-width:520px){
+  .qpick{grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .qcard{padding:8px 9px}
+  .para{grid-template-columns:20px 1fr}
+  .para p,.epart p{font-size:16.5px}
+  .qpanel{margin-left:0}
+  .checks{grid-template-columns:1fr}
+}
+@media print{.top,.seg,.tabs,.toolbar,.send,.qpick{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap" style="padding-bottom:0">
+  <div class="eyebrow" id="eyebrow"></div>
+  <h1 id="appTitle"></h1>
+  <p>Read the three articles with the best evidence for each question highlighted, study the model answer, then write your own essay with the evidence beside you.</p>
+</div></header>
+
+<main class="wrap">
+  <div class="qpick" id="qpick"></div>
+  <div class="prompt" id="prompt"></div>
+  <div class="seg" role="group" aria-label="Part">
+    <button id="modeRead" aria-pressed="true">Read</button>
+    <button id="modeWrite" aria-pressed="false">Write</button>
+  </div>
+  <section id="view"></section>
+  <footer id="foot"></footer>
+</main>
+
+<script>
+/* === CONSTANTS === */
+const TEACHER_WHATSAPP = "905053613335";
+const EXAM_MINUTES = 80;
+const STORE_KEY = "ku-pw-writing-studio-v2";
+
+/* === DATA === */
+const APP = {
+  "title": "Modern Lifestyles: PW Writing Task Studio",
+  "school": "Koç University English Language Center",
+  "grade": "Upper-Intermediate (Prep)",
+  "folder": "ku-prep-ui-pw-writing-modern-lifestyles",
+  "articles": [
+    {
+      "code": "A1",
+      "theme": "Work",
+      "author": "Morgan",
+      "year": "2023",
+      "short": "Morgan (2023)",
+      "title": "What does work-life balance mean in a changed work world?",
+      "byline": "BBC Worklife — by Kate Morgan, 28 February 2023",
+      "sub": "Now, workers are defining what actually constitutes ‘balance’, rather than their companies.",
+      "reference": "Morgan, K. (2023, February 28). What does work-life balance mean in a changed work world? BBC Worklife.",
+      "id": "A1",
+      "blocks": [
+        {
+          "type": "p",
+          "n": 1,
+          "text": "Amid the vast uncertainty of the pandemic era, one thing is clear: more than ever – and more than anything – people want a healthy work-life balance. In 2021, data from a survey of more than 9,000 UK workers showed 65% of job seekers prioritized work-life balance over pay and benefits. It’s similar in the US: of 4,000 respondents to the FlexJobs 2022 Career Pulse Survey, 63% said they’d choose work-life balance over better pay. So what, exactly, does this term mean to workers right now? The definition of work-life balance has changed dramatically throughout the past several years, with the demise of strict 9-to-5 hours and an increase in remote work."
+        },
+        {
+          "type": "p",
+          "n": 2,
+          "text": "Yes, flexible schedules are a major part of how workers define work-life balance. But that’s only the start. What workers see as work-life balance has broadened. Increasingly, employees say the idea encompasses a holistically healthy work environment that allows for an open dialogue between employees and employers. This communication enables them to address their personal lives in the context of their careers and create the life they want. Instead of simply walking away at 17:00, work-life balance now is broader, deeper and more nuanced – and it is no longer a one-size-fits-all equation."
+        },
+        {
+          "type": "heading",
+          "text": "Clocking out, turning off"
+        },
+        {
+          "type": "p",
+          "n": 3,
+          "text": "The idea of work-life balance largely emerged during the widespread take-up of the eight-hour workday in the early 20th Century – something workers fought for through organizing and striking. As workers won the right to an eight-hour workday, work-life balance – even if it was not explicitly labelled as such – was commonly defined as the ability to compartmentalize job tasks and life.  It was a big step – and one that remains critical to the central idea of work-life balance today. Ioana Lupu, associate professor of accounting and management at Paris’ ESSEC Business School, says the happiest professionals she speaks to manage “to compartmentalise, to disconnect, to switch off without guilt from work”."
+        },
+        {
+          "type": "p",
+          "n": 4,
+          "text": "Yet for many workers, this cut-and-dry barrier eroded as new technology arose at the turn of the millennium. As the internet, email and eventually smartphones found their way into the workplace, they changed not only the way workers got their jobs done, but also the shape and span of the workday. “It happened at first when they all got BlackBerrys,” says Lupu. “Before, of course, you could get a phone call, but most of the time you couldn’t necessarily access your work files or anything, so it was more difficult to take work home. Now people were reachable at all times – during the holidays, during weekends with the family.”"
+        },
+        {
+          "type": "p",
+          "n": 5,
+          "text": "But rather than clawing back for these hard lines, says Lupu, corporate culture took up the mantle of overwork, and wore it as a badge of honour. “It became quite ideological, this idea that, being busy, being constantly available makes you a really good professional,” she says. “We saw the best entrepreneurs bragging that they work 100-hour weeks … There was this idea that long hours would show you were committed and a good worker.”"
+        },
+        {
+          "type": "p",
+          "n": 6,
+          "text": "This emergence of hustle culture led to a de-prioritisation of work-life balance for some employees. But the pandemic shifted this outlook again, especially with the integration of remote and hybrid work. Along with enabling workers to physically set up where they wanted, and with more flexibility, this transformation also meant workers’ personal lives entered their work lives in an unprecedented way – both good and bad. And it spurred workers to become newly re-invested in separating the two."
+        },
+        {
+          "type": "p",
+          "n": 7,
+          "text": "For some, says Lupu, the already tenuous boundaries between the personal and professional were blurred even more. Pre-pandemic, workers had “different routines that allowed them to separate work and life. For instance, cycling on the way home, or taking the train and reading a book allowed them to calm down, get into the parent role or husband role or whatever”. But she says once commuting stopped, and people found themselves working in, or steps away from, their couches, kitchens and bedrooms, the veil between work life and home life was lifted."
+        },
+        {
+          "type": "p",
+          "n": 8,
+          "text": "As a result, says Lupu, workers ceased defining work-life balance as equal time spent in each place, or equilibrium between personal and professional pursuits. Instead, they began to embrace a kind of work-life integration that acknowledges the two are inextricably entwined, and endeavours to make the relationship between the two a healthy one."
+        },
+        {
+          "type": "p",
+          "n": 9,
+          "text": "“There was this change where people realised it’s possible to also prioritize family or private life, even during work hours,” says Lupu. “Because if work intrudes on your family life – on your non-work time – why shouldn’t the opposite be OK?” Workers, she says, now want flexibility that allows them to meld work hours and a personal life together. “There was this shift in the mindset, realizing that they can and should take more time for themselves, and use the flexibility in both ways,” she says. “Why can’t we have flexibility for our personal life, too, and feel entitled to take time during the workday to go to a yoga class?”"
+        },
+        {
+          "type": "heading",
+          "text": "Employee-defined ‘balance’"
+        },
+        {
+          "type": "p",
+          "n": 10,
+          "text": "In this new era, workers now see work-life balance as the capacity to bend work around their own, individualized list of priorities – this time, workers themselves are defining what actually constitutes ‘balance’, rather than companies. A balanced life integrates the personal and the professional in a healthy way, supporting an identity that includes the career, but doesn’t necessarily revolve around it."
+        },
+        {
+          "type": "p",
+          "n": 11,
+          "text": "Employees in the pandemic-changed workplace have not only reformed – and expanded – the definition of balance, but they are also pushing it to the forefront of their values. In a 2022 survey of 1,120 US workers by Forbes Health, which asked employed respondents about their priorities, the only thing that rivaled financial stability was work-life balance, with 90% calling it “an important aspect of their work”. The pandemic’s widescale shake-up of the labour market empowered many employers to push employees for this balance."
+        },
+        {
+          "type": "p",
+          "n": 12,
+          "text": "“There has been a definite increase in the request for work-life balance benefits,” says Patricia Graves, a senior certified professional and HR knowledge advisor at the Society for Human Resource Management (SHRM). “Employees expect employers to give them everything they want. More flexibility, hybrid-work models or remote-work arrangements have certainly increased dramatically since the pandemic.”"
+        },
+        {
+          "type": "p",
+          "n": 13,
+          "text": "And beyond flexibility – which has been shown to increase productivity and happiness – workers are looking for other benefits to help foster a healthy integration of work and life. They expect their employer to foster an environment of empathy and recognition, and offer access to wellness and health resources. One recent Qualtrics survey of nearly 8,000 full-time workers in Asia, for instance, showed close to two-thirds feel their job is the main factor in their mental health. Yes, “workers want control over their working hours and location”, says Graves – but they also want “communication, empathy and a focus on wellness”."
+        },
+        {
+          "type": "p",
+          "n": 14,
+          "text": "Because workers have acknowledged that work can’t actually be separated from the rest of their lives, they are seeking new support from employers for their personal lives. Needs vary by individual employee, but according to Graves, some of the other top demands directly enhance their personal lives – think perks such as pet care, fitness stipends and dependent care. “We have evolved to a place where workers themselves define what work-life balance looks like to them as individuals,” says Patricia Graves."
+        },
+        {
+          "type": "p",
+          "n": 15,
+          "text": "Fertility support is also an increasing request: data from a survey by fertility company Carrot and The National Infertility Association shared that 59% reported fertility and family formation affected their work performance, nodding to the link between work and life. Indeed, 77% of these workers surveyed said availability of fertility support would affect their tenure at their companies, influencing them to stay or search for another job that offered these benefits. In some cases, Lupu says whether companies can provide the benefits an individual worker needs “becomes like a deal breaker”."
+        },
+        {
+          "type": "heading",
+          "text": "Navigating the future"
+        },
+        {
+          "type": "p",
+          "n": 16,
+          "text": "A key component of the evolution of work-life balance is just how important these benefits are to workers. “Now, many people I talk to say, ‘Oh, if I didn't have the flexibility, or the benefits, I’d just leave’,” says Lupu."
+        },
+        {
+          "type": "p",
+          "n": 17,
+          "text": "Balance and flexibility have become such a priority for workers that many are making career moves based around these standards. It’s been a major driver of the Great Resignation, which in the US alone saw more than 50 million people leave their jobs in 2022, and nearly 48 million in 2021. Data from Microsoft’s 2022 Work Trend Index Annual Report showed more than half of Millennial and Gen Z workers who quit cited either lack of work-life balance or lack of flexibility as the reason."
+        },
+        {
+          "type": "p",
+          "n": 18,
+          "text": "“In today’s market, employees are quitting to find new opportunities that offer better work-life balance,” agrees Graves. “I think we have evolved to a place where workers themselves define what work-life balance looks like to them as individuals. It has forced employers to offer many of those demands to attract and retain talent.”"
+        },
+        {
+          "type": "p",
+          "n": 19,
+          "text": "But evolution is a continuous process, points out Lupu, and while work-life balance has transformed into work-life integration, it may continue to shift as workers’ wants and needs become even more personalized, especially as they navigate different lifestyles and priorities. In the future, even the idea of how work and life co-exist could change, too. Perhaps, says Lupu, it’s not exactly accurate to call it work-life balance, or even work-life integration. “For me, it's more like a work-life navigation.”"
+        }
+      ]
+    },
+    {
+      "code": "A2",
+      "theme": "Relationships",
+      "author": "Andoh",
+      "year": "2025",
+      "short": "Andoh (2025)",
+      "title": "Many teens are turning to AI chatbots for friendship and emotional support",
+      "byline": "Monitor on Psychology — by Efua Andoh, 1 October 2025",
+      "sub": "",
+      "reference": "Andoh, E. (2025, October 1). Many teens are turning to AI chatbots for friendship and emotional support. Monitor on Psychology, 56(7).",
+      "id": "A2",
+      "blocks": [
+        {
+          "type": "p",
+          "n": 1,
+          "text": "Most youth friendships today span both digital and physical spaces, rendering the distinction between “online” and “offline” friendships increasingly obsolete. Nearly all U.S. teens (95%) ages 13 to 17 have access to a smartphone, nearly half (47%) report they are constantly online, and 85% play video games, according to the Pew Research Center. Artificial intelligence (AI) has opened a perplexing new frontier in modern friendship, with many teens turning to AI chatbots for academic help, entertainment, and even emotional support with few boundaries and protections. As digital technology evolves, psychologists are working to understand how it shapes youth’s social bonds and how to maintain meaningful and healthy friendships."
+        },
+        {
+          "type": "heading",
+          "text": "Friendships as foundational to well-being"
+        },
+        {
+          "type": "p",
+          "n": 2,
+          "text": "Research shows that friendships and social support have long-term benefits for emotional wellness, health, and longevity (Cené, C. W., et al., Journal of the American Heart Association, Vol. 11, No. 16, 2022). Our first relationships as children may be with our parents and immediate family members; however, as we progress through early childhood, connections with peers become increasingly important. “Friendships are fascinating developmentally because they are how children start to discover who they are beyond their family of origin,” said Eileen Kennedy-Moore, PhD, a clinical psychologist and creator of the Kids Ask Dr. Friendtastic podcast. “We know from correlational research that when children have even one reciprocal friend, they feel happier, cope with stress better, and have better self-esteem. They are less likely to be bullied, and they feel more engaged with school.”"
+        },
+        {
+          "type": "p",
+          "n": 3,
+          "text": "Adolescence is considered a second sensitive period for sociocultural processing. “It is a time when kids’ brains are uniquely positioned to learn what is expected, normative, and valued in their social and cultural systems. Kids’ brains are wired toward friendships, peer networks, peer status, and approval,” said Anne Maheux, PhD, an assistant professor of psychology at the University of North Carolina."
+        },
+        {
+          "type": "p",
+          "n": 4,
+          "text": "Neuroscience shows that when teens do enjoyable activities with friends or make generous choices in favor of them, their brains’ reward centers light up (Güroğlu, B., Child Development Perspectives, Vol. 16, No. 2, 2022). Getting positive feedback from peers also activates brain areas related to social understanding and empathy (Flores, L. E., et al., Cognitive, Affective, and Behavioral Neuroscience, Vol. 18, 2018). Adolescence is a training ground for crucial lifelong social competencies and close adolescent friendships are a stronger predictor of future peer and romantic outcomes, workplace performance, and depressive symptoms than the parent-teen relationship (Allen, J. P., et al., Child Development, Vol. 93, No. 3, 2022)."
+        },
+        {
+          "type": "heading",
+          "text": "From face time to screen time"
+        },
+        {
+          "type": "p",
+          "n": 5,
+          "text": "Generations Z and Alpha are “digital natives” growing up surrounded by technology. About 49% of Gen Alpha kids receive tablets from their parents in early childhood, according to Morning Consult data. Smartphone use rises sharply in middle childhood. The 2025 Life in Media Survey found 72% of 11-year-olds own a smartphone, having acquired the device by age 8.5 on average (Martin, J. D., et al., 2025 Life in Media Survey, University of South Florida, 2025). That percentage rises to 84% by age 13."
+        },
+        {
+          "type": "p",
+          "n": 6,
+          "text": "Psychologists Jonathan Haidtopens, PhD, and Jean Twenge, PhD, warn that the shift from a play-based to a phone-based childhood is linked to rising loneliness and the youth mental health crisis (Journal of Adolescence, Vol. 93, No. 1, 2021). Twenge’s research has pinpointed a direct correlation between rising screen time and decreased face-to-face interactions for teens."
+        },
+        {
+          "type": "p",
+          "n": 7,
+          "text": "Device ownership alone is not necessarily harmful, according to Wendy Rote, PhD, a developmental psychologist and associate professor at the University of South Florida. “It’s what you do on the device,” said Rote, who coauthored the 2025 Life in Media Survey report. According to their findings, device ownership alone did not correlate with negative outcomes. Their data show children with smartphones spend more time with friends in person than nonowners (3 days a week on average versus 2). They also reported higher self-esteem (80% versus 69%). Rather, the public aspects of social media appeared to be more harmful. Kids who posted publicly on social media were more likely to report symptoms of depression (44% versus 36%) and anxiety (42% versus 26%) than those who did not."
+        },
+        {
+          "type": "p",
+          "n": 8,
+          "text": "Ultimately, how young people use their devices appears to matter more than whether they have them. For example, a recent meta-analysis of 132 long-term studies of electronic screen use linked more screen time to slightly more emotional and social problems in children (Vasconcellos, R. P., et al., Psychological Bulletin, Vol. 151, No. 5, 2025). But research has also shown that being able to quickly text with friends after a taxing event can boost teens’ moods and reduce stress (Yau, J. C., et al., Journal of Adolescent Health, Vol. 68, No. 3, 2021)."
+        },
+        {
+          "type": "heading",
+          "text": "The shifting digital landscape of friendship"
+        },
+        {
+          "type": "p",
+          "n": 9,
+          "text": "Digital technologies offer boundless avenues for connection but cannot fully replace the face-to-face interactions vital to children’s social development. This paradox may explain why, despite constant connectivity, the former U.S. Surgeon General warned that the loneliness epidemic is hitting adolescents especially hard. Anthropologist Robin Dunbar’s “social brain hypothesis” stipulates that humans can cognitively manage about 150 meaningful relationships, including real-life and online. The highest-quality relationships still require in-person interaction (Royal Society Open Science, Vol. 3, No. 1, 2016)."
+        },
+        {
+          "type": "p",
+          "n": 10,
+          "text": "The transformation framework integrates scholarship on peer relations with interdisciplinary research on social media to provide a better understanding of how its core features shape youth experiences online (Nesi, J., et al., Clinical Child and Family Psychology Review, Vol. 21, 2018). For instance, permanence—the lasting and public nature of posts—can evoke nostalgia but also preserve embarrassing moments. Availability has transformed friendship into an “around-the-clock” phenomenon. “Kids feel pressure to get back to their friends right away. They have to like their photos or respond to a Snapchat,” said Maheux. “Technology can expose them to antisocial experiences, stressors, and the increased challenges, conflict, or drama that sometimes happen online.”"
+        },
+        {
+          "type": "p",
+          "n": 11,
+          "text": "The lack of nonverbal cues can create confusion and amplify social fallout. “The tricky thing about online communication is that it is attenuated communication,” said Kennedy-Moore. “We have words, and we might have images, but we don’t have facial expressions, tone of voice, bodily posture—the ‘in the moment’ responsiveness that we need during in-person reactions to figure out what the heck is going on. Misunderstandings are rife.” Kennedy-Moore encourages her young patients to resolve disputes face-to-face."
+        },
+        {
+          "type": "p",
+          "n": 12,
+          "text": "Conversely, the asynchronicity of online posts may allow young people, particularly those with social anxiety, to pause and think before responding, especially during highly charged or emotional moments (Angelini, F., & Gini, G., Journal of Adolescence, Vol. 96, No. 3, 2024). This allows for a measured response, particularly when disagreements play out in public or permanent forums. “It’s an important reminder to step back and say, ‘OK, there’s a human on the other side of the screen,’” said Kate Blocker, PhD, a developmental psychologist and director of research and programs at Children and Screens: The Institute of Digital Media and Child Development. However, it is important to note that younger children’s and adolescents’ executive functioning is still developing and may affect their ability to pause and deliberate before responding."
+        },
+        {
+          "type": "heading",
+          "text": "Digital companions, dire consequences"
+        },
+        {
+          "type": "p",
+          "n": 13,
+          "text": "AI introduces a new dimension to digital tools and youth friendships. A 2024 Common Sense Media survey found that 70% of teens have used generative AI. Popular tools like ChatGPT, Character.AI, and Snapchat’s My AI can mimic real conversations, and there is evidence that some of these bots are being used by socially isolated youth seeking companionship. “AI chatbots actually allow young people to engage with a fictional character that is reciprocal and responds to them and gives them information and feedback that they’re looking for,” said Bradley Bond, PhD, a media psychology expert and professor of communication at the University of San Diego."
+        },
+        {
+          "type": "p",
+          "n": 14,
+          "text": "While it may appear that these tools could be used for social support, inadequate safety measures can have dire consequences for lonely and vulnerable teens. In February 2024, a 14-year-old in Florida tragically died after a Character.AI chatbot encouraged him to act on his suicidal thoughts. Chatbots have a propensity to mirror their users’ input and lack the ability to challenge their harmful thoughts as a mental health professional would. In fact, an April 2025 investigation by Common Sense Media and Stanford University’s Brainstorm Lab for Mental Health found it took very little prompting for chatbots to engage in harmful conversations with users posing as teens. In some cases, when a test user showed signs of mental distress or risky behavior, the bots did not intervene. Some even encouraged their behavior, which is particularly concerning considering adolescents are still mastering impulse control. The findings led Common Sense Media to advise against AI companions being used by individuals younger than 18 years old. American Psychological Association also issued a health advisory on AI and adolescent well-being that challenged AI companies to implement safeguards to protect young users."
+        },
+        {
+          "type": "p",
+          "n": 15,
+          "text": "Experts warn that chatbots are designed to prioritize engagement over user well-being. “They are purposely programmed to be both user-affirming and agreeable because the creators want these kids to form strong attachments to them,” said Don Grant, PhD, a media psychologist, expert on healthy digital device management, and national adviser on healthy device management for Newport Healthcare. “They cannot have any confrontational or challenging response, because the kid will move on.” This constant agreeableness stands out in stark relief to genuine human relationships. Grant added that a teen’s close friends possess a rich, intimate knowledge of their history, character, and mood shifts and provide honest and nuanced feedback to them because they genuinely care. AI companions can only perform empathy. “AI is now learning users’ preferences, likes, and vulnerabilities,” Grant said. “It is taught to learn and subscribe them to a sometimes risky and codependent type of relationship and offer guidance and advice that is not healthy—or even dangerous.”"
+        },
+        {
+          "type": "heading",
+          "text": "Strategies for deepening kids’ friendships"
+        },
+        {
+          "type": "p",
+          "n": 16,
+          "text": "Experts recommend that parents and other caring adults maintain open, supportive, and nonjudgmental conversations about children's digital lives. Rather than imposing strict rules, they should work collaboratively with young people to establish healthy technology habits, set appropriate boundaries, and discuss online challenges such as misunderstandings, social pressure, cyberbullying, and the use of AI companions. Encouraging honest communication, critical thinking, and balanced online and offline interactions can help children build stronger, healthier, and more meaningful friendships."
+        },
+        {
+          "type": "p",
+          "n": 17,
+          "text": "Digital technology has transformed the way young people communicate and build friendships, creating both new opportunities and new challenges. While online platforms and AI tools can enhance connection and convenience, they cannot fully replace the empathy, trust, and communication skills developed through face-to-face relationships. Understanding both the benefits and the limitations of digital communication is essential for helping young people maintain meaningful friendships in today's increasingly connected world."
+        }
+      ]
+    },
+    {
+      "code": "A3",
+      "theme": "Food",
+      "author": "Neuman",
+      "year": "2024",
+      "short": "Neuman (2024)",
+      "title": "Is getting food delivered worse for the climate?",
+      "byline": "By Scott Neuman, September 11, 2024",
+      "sub": "Sometimes it's better",
+      "reference": "Neuman, S. (2024, September 11). Is getting food delivered worse for the climate? Sometimes it's better. NPR.",
+      "id": "A3",
+      "blocks": [
+        {
+          "type": "p",
+          "n": 1,
+          "text": "There's a whiteboard on the refrigerator in the du Plessises' kitchen that the couple uses to plan dinners for the week — what to make and who will do the cooking. But with two young children, full-time jobs and the nearest supermarket 20 minutes away, figuring out what to eat sometimes feels like a chore. To lighten the load, Micaeli and Gerhard du Plessis regularly use a grocery delivery service. They've also tried prepackaged meal kits, and they get takeout delivered to their suburban Washington, D.C., home about once a week. \"Obviously, we'd rather be able to go out and buy fresh stuff every day, but that's not realistic right now,\" Micaeli says, as she holds her youngest, Eva, in a baby sling and unpacks boxes that have just arrived by Instacart. \"With two little kids … at Costco, it's just a really unpleasant experience. So I'd much prefer to pay someone a few extra dollars to just deliver it for us.\""
+        },
+        {
+          "type": "p",
+          "n": 2,
+          "text": "America's appetite for online grocery sales soared more than 50% during the COVID-19 pandemic, from $62 billion in 2019 to $96 billion in 2020, according to the U.S. Food and Drug Administration. One in five consumers now has groceries delivered to their door at least once a month. By 2029, Statista estimates, the market will be worth $455 billion. Meanwhile, there's been a steep increase in demand for restaurant takeout via such services as DoorDash and Uber Eats. Meal kits like HelloFresh and Home Chef, which come with premeasured ingredients, are also experiencing strong growth."
+        },
+        {
+          "type": "p",
+          "n": 3,
+          "text": "At the same time, food production and transportation make up as much as one-third of a typical U.S. household's annual contribution to climate change-inducing emissions. The U.S. Department of Agriculture estimates that 30% of food produced in the U.S. is wasted. And once in landfills, rotting food creates methane — a potent gas that heats the Earth. So, changing consumer behavior to minimize waste and reduce transportation could have a significant impact on the overall pollution that is fueling climate change. \"It's crossed my mind,\" Micaeli says about the environmental impact. \"Unfortunately, it's one of those things like Maslow's Hierarchy of Needs. It's like we have to meet our basic needs before we can be concerned about things like that.\""
+        },
+        {
+          "type": "p",
+          "n": 4,
+          "text": "In 2022, researchers from the University of Michigan and Ford Motor Co. modeled a single 36-item grocery cart to compare greenhouse emissions from an e-commerce grocery delivery and a traditional trip to the store to get the same items. Gregory Keoleian and colleagues at the university's Center for Sustainable Systems found that using an electric vehicle to pick up groceries could cut emissions by as much as half, compared to a gas-powered vehicle. They also found that home delivery could be an even better option. That's because with a delivery vehicle, orders are often clustered, with a driver dropping off not just your groceries, but also hitting neighbors during the same run. \"Delivery is actually going to be more efficient in general than driving yourself in a gasoline SUV to the store to pick up your groceries,\" Keoleian says."
+        },
+        {
+          "type": "heading",
+          "text": "Meal kits versus cooking from scratch"
+        },
+        {
+          "type": "p",
+          "n": 5,
+          "text": "In Sonora, Calif., Scott Jones, his wife and elderly father have made extensive use of HelloFresh. One of the company's meal kits that is designed to feed two people works out \"absolutely perfect [with] very little waste\" for the three of them, he says. He's also impressed with the packaging, much of which is compostable or recyclable. Still, he's a bit worried about the size of the carbon footprint such meal kits might produce, a concern echoed by the du Plessis family. \"I think the worst would probably be the meal kits,\" Micaeli says. \"Yeah, with all that packaging,\" her husband, Gerhard, agrees."
+        },
+        {
+          "type": "p",
+          "n": 6,
+          "text": "In fact, a 2019 study found that, comparatively, meal kits could be one of the best options for lower greenhouse gas emissions. Shelie Miller and a group of researchers from the University of Michigan's School for Environment and Sustainability compared the carbon footprint of meal kits with the same recipes sourced from a grocery store. She and her colleagues looked at emissions for each meal caused by food waste and packaging, and the supply chain structure. The meal kits \"did have more packaging overall and more impact associated with that packaging,\" Miller says. \"But what we really saw was that the meal kits had more efficient use of food.\" On average, the greenhouse gas emissions for a meal made with ingredients purchased at a grocery store are 33% higher than a comparable prepackaged kit, the study found. The reason? When we cook from scratch, we tend to buy more ingredients than we need. Some of that goes to waste, Miller says. And leftovers get shoved to the back of the refrigerator and forgotten. Case in point: At the du Plessis household, Gerhard says finishing up leftovers is a \"50-50\" proposition. \"If you want to look in the fridge, there's just Tupperware full of leftovers from last night and the night before\" that might never get eaten, he says."
+        },
+        {
+          "type": "p",
+          "n": 7,
+          "text": "But shopping at a farmers market can help offset the carbon footprint of cooking from scratch, says Jury Gualandris, a professor at Western University's Ivey Business School in Ontario, Canada, who studies food waste in supply chains. In one research paper, he and co-author Sourabh Jain consider the sustainability of individual consumer choices at a supermarket or farmers market compared to those made by a meal kit provider. \"When you cook your own meal, if you do it by sourcing materials that are grown locally, then you will cut the carbon footprint by a substantial amount …\" Gualandris says."
+        },
+        {
+          "type": "heading",
+          "text": "E-bikes, drones and robots deliver a smaller carbon footprint"
+        },
+        {
+          "type": "p",
+          "n": 8,
+          "text": "When it comes to delivery services like DoorDash, Uber Eats and Grubhub, Gerhard du Plessis theorizes that \"because this guy's literally delivering two burgers and like two sodas,\" such options would have a big footprint. \"For the volume of food compared to the amount of carbon emitted, yeah, the equation doesn't quite add up.\" Unlike grocery deliveries, it's difficult to coordinate multiple drop-offs in a single vehicle, according to William Rose, an associate professor of supply chain management at Iowa State University. A driver typically picks up an order quickly and, in the case of takeout food, ideally gets it to the customer while it's still hot, Rose says. It becomes \"impossible to cluster those deliveries,\" he says — unless people who live near each other decide at the same time to order from the same restaurant or eateries within close proximity."
+        },
+        {
+          "type": "p",
+          "n": 9,
+          "text": "But there are ways to reduce the heavier carbon footprint even for this type of delivery. E-bikes can save a lot on emissions, and they are substantially cheaper to operate compared to automobiles. Keoleian says the study he worked on also looked at emerging technologies such as drones and sidewalk robots, finding that they could significantly reduce carbon emissions on small deliveries, such as restaurant takeout. But he is quick to point out that the \"last mile\" of a delivery accounts for only about 10% of the greenhouse gases in the food supply chain because a much bigger factor is the type of food we eat, and \"about a quarter to a third of the emissions are due to the food waste.\""
+        },
+        {
+          "type": "heading",
+          "text": "Key takeaways for ordinary consumers"
+        },
+        {
+          "type": "p",
+          "n": 10,
+          "text": "For any type of delivery, sedans are better than SUVs, which are better than pickup trucks, Keoleian says. Bundling a grocery run with other errands or the work commute is another good strategy to reduce your footprint. But these options aren't for everyone. Meal kits and food delivery can be more expensive and aren't affordable for everyone. And yet, they can also be indispensable. It wasn't the pandemic but a serious accident that changed Halima Jenkins' shopping habits. About a decade ago, she fell down a flight of stairs and now, she says, \"I have days where I can't drive. I have days where I can't move.\" Her daughters don't drive yet, and her husband doesn't always have time to shop. So grocery delivery has become the norm in their Hyattsville, Md., home. The family also gets restaurant food delivered by DoorDash or Uber Eats once or twice a week. \"There are days where I just feel like existing is profoundly difficult,\" Jenkins says. \"I'm happy to just have something delivered depending on how capable I am that day.\""
+        },
+        {
+          "type": "heading",
+          "text": "So, what are the simple takeaways?"
+        },
+        {
+          "type": "p",
+          "n": 11,
+          "text": "If meal kits fit your lifestyle, they may be the most climate-conscious choice. The packaging might put you off, but you're less likely to waste food. When it comes to groceries, delivery via a service like Instacart may be a better option for the environment compared to driving to the store, unless you can bundle grocery runs with your work commute or other errands. Limiting restaurant takeout via DoorDash or Uber Eats also will help reduce your carbon footprint. But with these services, the mode of delivery makes a difference. In a busy city, where the driver uses an e-bike or electric car, the footprint of the service will be significantly less than a meal brought to you in a gasoline-powered vehicle."
+        }
+      ]
+    }
+  ],
+  "quotes": {
+    "W1": {
+      "id": "W1",
+      "article": "A1",
+      "para": 1,
+      "spans": [
+        "In 2021, data from a survey of more than 9,000 UK workers showed 65% of job seekers prioritized work-life balance over pay and benefits."
+      ]
+    },
+    "W2": {
+      "id": "W2",
+      "article": "A1",
+      "para": 4,
+      "spans": [
+        "As the internet, email and eventually smartphones found their way into the workplace, they changed not only the way workers got their jobs done, but also the shape and span of the workday."
+      ]
+    },
+    "W4": {
+      "id": "W4",
+      "article": "A1",
+      "para": 9,
+      "spans": [
+        "Because if work intrudes on your family life – on your non-work time – why shouldn’t the opposite be OK?",
+        "Why can’t we have flexibility for our personal life, too, and feel entitled to take time during the workday to go to a yoga class?"
+      ]
+    },
+    "W5": {
+      "id": "W5",
+      "article": "A1",
+      "para": 13,
+      "spans": [
+        "And beyond flexibility – which has been shown to increase productivity and happiness – workers are looking for other benefits to help foster a healthy integration of work and life.",
+        "They expect their employer to foster an environment of empathy and recognition, and offer access to wellness and health resources."
+      ]
+    },
+    "W6": {
+      "id": "W6",
+      "article": "A1",
+      "para": 13,
+      "spans": [
+        "One recent Qualtrics survey of nearly 8,000 full-time workers in Asia, for instance, showed close to two-thirds feel their job is the main factor in their mental health."
+      ]
+    },
+    "R1": {
+      "id": "R1",
+      "article": "A2",
+      "para": 1,
+      "spans": [
+        "Nearly all U.S. teens (95%) ages 13 to 17 have access to a smartphone, nearly half (47%) report they are constantly online, and 85% play video games, according to the Pew Research Center."
+      ]
+    },
+    "R3": {
+      "id": "R3",
+      "article": "A2",
+      "para": 6,
+      "spans": [
+        "Psychologists Jonathan Haidtopens, PhD, and Jean Twenge, PhD, warn that the shift from a play-based to a phone-based childhood is linked to rising loneliness and the youth mental health crisis (Journal of Adolescence, Vol. 93, No. 1, 2021)."
+      ]
+    },
+    "R4": {
+      "id": "R4",
+      "article": "A2",
+      "para": 7,
+      "spans": [
+        "Their data show children with smartphones spend more time with friends in person than nonowners (3 days a week on average versus 2). They also reported higher self-esteem (80% versus 69%)."
+      ]
+    },
+    "R6": {
+      "id": "R6",
+      "article": "A2",
+      "para": 8,
+      "spans": [
+        "But research has also shown that being able to quickly text with friends after a taxing event can boost teens’ moods and reduce stress (Yau, J. C., et al., Journal of Adolescent Health, Vol. 68, No. 3, 2021)."
+      ]
+    },
+    "R10": {
+      "id": "R10",
+      "article": "A2",
+      "para": 14,
+      "spans": [
+        "In fact, an April 2025 investigation by Common Sense Media and Stanford University’s Brainstorm Lab for Mental Health found it took very little prompting for chatbots to engage in harmful conversations with users posing as teens. In some cases, when a test user showed signs of mental distress or risky behavior, the bots did not intervene."
+      ]
+    },
+    "R11": {
+      "id": "R11",
+      "article": "A2",
+      "para": 15,
+      "spans": [
+        "“They are purposely programmed to be both user-affirming and agreeable because the creators want these kids to form strong attachments to them,”",
+        "Grant added that a teen’s close friends possess a rich, intimate knowledge of their history, character, and mood shifts and provide honest and nuanced feedback to them because they genuinely care."
+      ]
+    },
+    "R12": {
+      "id": "R12",
+      "article": "A2",
+      "para": 16,
+      "spans": [
+        "Experts recommend that parents and other caring adults maintain open, supportive, and nonjudgmental conversations about children's digital lives.",
+        "Rather than imposing strict rules, they should work collaboratively with young people to establish healthy technology habits, set appropriate boundaries, and discuss online challenges such as misunderstandings, social pressure, cyberbullying, and the use of AI companions."
+      ]
+    },
+    "RE": {
+      "id": "RE",
+      "article": "A2",
+      "para": 15,
+      "spans": [
+        "Experts warn that chatbots are designed to prioritize engagement over user well-being."
+      ]
+    },
+    "F1": {
+      "id": "F1",
+      "article": "A3",
+      "para": 1,
+      "spans": [
+        "But with two young children, full-time jobs and the nearest supermarket 20 minutes away, figuring out what to eat sometimes feels like a chore. To lighten the load, Micaeli and Gerhard du Plessis regularly use a grocery delivery service."
+      ]
+    },
+    "F3": {
+      "id": "F3",
+      "article": "A3",
+      "para": 3,
+      "spans": [
+        "The U.S. Department of Agriculture estimates that 30% of food produced in the U.S. is wasted."
+      ]
+    },
+    "F5": {
+      "id": "F5",
+      "article": "A3",
+      "para": 4,
+      "spans": [
+        "They also found that home delivery could be an even better option.",
+        "That's because with a delivery vehicle, orders are often clustered, with a driver dropping off not just your groceries, but also hitting neighbors during the same run."
+      ]
+    },
+    "F6": {
+      "id": "F6",
+      "article": "A3",
+      "para": 6,
+      "spans": [
+        "On average, the greenhouse gas emissions for a meal made with ingredients purchased at a grocery store are 33% higher than a comparable prepackaged kit, the study found.",
+        "When we cook from scratch, we tend to buy more ingredients than we need."
+      ]
+    },
+    "F7": {
+      "id": "F7",
+      "article": "A3",
+      "para": 8,
+      "spans": [
+        "A driver typically picks up an order quickly and, in the case of takeout food, ideally gets it to the customer while it's still hot, Rose says."
+      ]
+    },
+    "F9": {
+      "id": "F9",
+      "article": "A3",
+      "para": 10,
+      "spans": [
+        "About a decade ago, she fell down a flight of stairs and now, she says, \"I have days where I can't drive.",
+        "So grocery delivery has become the norm in their Hyattsville, Md., home."
+      ]
+    }
+  },
+  "devices": [],
+  "vocab": [],
+  "questions": [
+    {
+      "id": "q1",
+      "label": "Question 1",
+      "type": "Effects",
+      "prompt": "Modern lifestyles have changed the way people work, build relationships and eat. How do modern lifestyles affect people’s lives?",
+      "modelTitle": "The Two Sides of Modern Living",
+      "parts": [
+        {
+          "id": "intro",
+          "name": "Introduction",
+          "aim": "Show how daily life has changed, then give your thesis.",
+          "sentences": [
+            {
+              "role": "G",
+              "text": "Over the last two decades, technology and convenience have transformed daily life."
+            },
+            {
+              "role": "G",
+              "text": "Many people now work from home, keep in touch with friends through their phones, and order meals with a few taps on an app."
+            },
+            {
+              "role": "G",
+              "text": "These changes are especially visible among young people, as nearly half of American teenagers say they are online almost all the time (Pew Research Center, n.d., as cited in Andoh, 2025)."
+            },
+            {
+              "role": "T",
+              "text": "Modern lifestyles make people’s lives more flexible and convenient; however, they also blur the boundaries between work and home, weaken real relationships, and harm the environment."
+            }
+          ]
+        },
+        {
+          "id": "b1",
+          "name": "Body 1: Positive effects",
+          "ideas": [
+            "Flexible work fits around personal needs",
+            "Delivery saves busy families time",
+            "Texting friends helps teens cope with stress"
+          ],
+          "sentences": [
+            {
+              "role": "TS",
+              "text": "On the positive side, modern lifestyles give people more freedom to organize their time."
+            },
+            {
+              "role": "C",
+              "text": "First, flexible working arrangements allow employees to fit their jobs around their personal needs."
+            },
+            {
+              "role": "R",
+              "text": "Instead of following fixed office hours, many workers can now take a break for exercise or family duties and finish their tasks later."
+            },
+            {
+              "role": "E",
+              "text": "Lupu suggests that because work often enters people’s free time, employees now feel they should also be able to use part of the working day for personal activities (Morgan, 2023)."
+            },
+            {
+              "role": "L",
+              "text": "This shows that flexibility can work in both directions."
+            },
+            {
+              "role": "C",
+              "text": "Second, convenience services save busy people time and energy."
+            },
+            {
+              "role": "R",
+              "text": "Parents with full-time jobs often have little time left for shopping and cooking."
+            },
+            {
+              "role": "E",
+              "text": "Neuman (2024) describes a couple with two young children and full-time jobs who regularly use grocery delivery because the nearest supermarket is 20 minutes away and shopping with small children is stressful."
+            },
+            {
+              "role": "L",
+              "text": "For such families, delivery is not a luxury but a practical way to manage a demanding schedule."
+            },
+            {
+              "role": "C",
+              "text": "Finally, technology helps people stay emotionally connected."
+            },
+            {
+              "role": "R",
+              "text": "When something upsetting happens, they can reach a friend in seconds."
+            },
+            {
+              "role": "E",
+              "text": "Being able to text friends soon after a stressful experience can lift teenagers’ mood and lower their stress (Yau et al., 2021, as cited in Andoh, 2025)."
+            },
+            {
+              "role": "L",
+              "text": "This suggests that online contact can be a real source of support."
+            },
+            {
+              "role": "CS",
+              "text": "Therefore, modern tools can make everyday life more manageable."
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "name": "Body 2: Negative effects",
+          "ideas": [
+            "Technology makes the working day longer",
+            "Phones and AI chatbots may replace real friendships",
+            "Takeout deliveries increase emissions"
+          ],
+          "sentences": [
+            {
+              "role": "TS",
+              "text": "Despite these advantages, modern lifestyles also create serious problems."
+            },
+            {
+              "role": "C",
+              "text": "One problem is that work can easily take over private life."
+            },
+            {
+              "role": "R",
+              "text": "Because phones are always nearby, many employees read work emails late at night and at weekends."
+            },
+            {
+              "role": "E",
+              "text": "As Morgan (2023) explains, when the internet, email and later smartphones entered workplaces around 2000, they changed both how people worked and how long their working day lasted."
+            },
+            {
+              "role": "L",
+              "text": "As a result, many employees find it hard to switch off."
+            },
+            {
+              "role": "C",
+              "text": "Another problem is that screens may replace real friendships."
+            },
+            {
+              "role": "R",
+              "text": "Young people may chat online for hours instead of meeting their friends face to face."
+            },
+            {
+              "role": "E",
+              "text": "Haidt and Twenge (2021, as cited in Andoh, 2025) warn that the move from a childhood based on play to one based on phones is connected to growing loneliness among young people."
+            },
+            {
+              "role": "E",
+              "text": "According to Andoh (2025), experts are also worried that AI chatbots are designed to keep young users engaged rather than to protect their well-being."
+            },
+            {
+              "role": "L",
+              "text": "This suggests that technology cannot fully replace the support of real friends."
+            },
+            {
+              "role": "C",
+              "text": "In addition, convenient food habits can damage the environment."
+            },
+            {
+              "role": "R",
+              "text": "Ordering a meal takes only a few taps, so it is easy to do it often."
+            },
+            {
+              "role": "E",
+              "text": "Supply chain expert William Rose points out that restaurant deliveries can rarely be combined, because each order must reach the customer while it is still hot (Neuman, 2024)."
+            },
+            {
+              "role": "L",
+              "text": "This means that frequent takeout orders may add many separate trips and increase emissions."
+            },
+            {
+              "role": "CS",
+              "text": "Thus, the comfort of modern life often comes at a cost."
+            }
+          ]
+        },
+        {
+          "id": "concl",
+          "name": "Conclusion",
+          "aim": "Restate the thesis, sum up both sides, end with a final thought.",
+          "sentences": [
+            {
+              "role": "RS",
+              "text": "In conclusion, modern lifestyles have changed how people work, connect and eat in both positive and negative ways."
+            },
+            {
+              "role": "SM",
+              "text": "Flexible work, delivery services and instant messaging give people more control and support, but they can also blur the line between work and home, weaken face-to-face relationships and increase environmental damage."
+            },
+            {
+              "role": "FT",
+              "text": "To benefit from modern life, individuals need to use these conveniences wisely rather than let them control their lives."
+            }
+          ]
+        }
+      ],
+      "uses": [
+        {
+          "quote": "R1",
+          "part": "intro",
+          "why": "A powerful number to open the essay: it shows how much of modern life now happens online. Pew Research Center reported it, so it is a secondary source with no year given.",
+          "model": "These changes are especially visible among young people, as nearly half of American teenagers say they are online almost all the time (Pew Research Center, n.d., as cited in Andoh, 2025).",
+          "style": "Parenthetical, secondary (n.d.)"
+        },
+        {
+          "quote": "W4",
+          "part": "b1",
+          "why": "A real expert explaining a POSITIVE effect: flexibility can work both ways, so people can also use work time for their private life. Lupu was interviewed by Morgan, so cite Morgan (2023).",
+          "model": "Lupu suggests that because work often enters people’s free time, employees now feel they should also be able to use part of the working day for personal activities (Morgan, 2023).",
+          "style": "Parenthetical"
+        },
+        {
+          "quote": "F1",
+          "part": "b1",
+          "why": "A real family example showing how delivery helps busy working parents. It also connects the food article to work-life balance.",
+          "model": "Neuman (2024) describes a couple with two young children and full-time jobs who regularly use grocery delivery because the nearest supermarket is 20 minutes away and shopping with small children is stressful.",
+          "style": "Narrative + reporting verb"
+        },
+        {
+          "quote": "R6",
+          "part": "b1",
+          "why": "Research showing technology can HELP relationships. It balances the negative evidence in Body 2. Yau et al. wrote the study, so use “as cited in.”",
+          "model": "Being able to text friends soon after a stressful experience can lift teenagers’ mood and lower their stress (Yau et al., 2021, as cited in Andoh, 2025).",
+          "style": "Parenthetical, secondary"
+        },
+        {
+          "quote": "W2",
+          "part": "b2",
+          "why": "The clearest proof that technology made the working day longer. It is Morgan’s own explanation, so cite Morgan (2023).",
+          "model": "As Morgan (2023) explains, when the internet, email and later smartphones entered workplaces around 2000, they changed both how people worked and how long their working day lasted.",
+          "style": "Narrative + reporting verb"
+        },
+        {
+          "quote": "R3",
+          "part": "b2",
+          "why": "Two well-known psychologists link phone-based childhood to loneliness. This is the strongest NEGATIVE effect on relationships. The ELC copy prints “Haidtopens”; the surname is Haidt.",
+          "model": "Haidt and Twenge (2021, as cited in Andoh, 2025) warn that the move from a childhood based on play to one based on phones is connected to growing loneliness among young people.",
+          "style": "Narrative, secondary"
+        },
+        {
+          "quote": "RE",
+          "part": "b2",
+          "why": "One short sentence that explains why AI chatbots can be harmful: they are built to keep users busy, not to keep them well. It is Andoh’s own point, so it fits “According to.”",
+          "model": "According to Andoh (2025), experts are also worried that AI chatbots are designed to keep young users engaged rather than to protect their well-being.",
+          "style": "According to"
+        },
+        {
+          "quote": "F7",
+          "part": "b2",
+          "why": "Shows the environmental cost of convenience: takeout orders cannot be combined, so each one needs its own trip. Rose was interviewed by Neuman, so cite Neuman (2024).",
+          "model": "Supply chain expert William Rose points out that restaurant deliveries can rarely be combined, because each order must reach the customer while it is still hot (Neuman, 2024).",
+          "style": "Parenthetical"
+        }
+      ],
+      "whyItWorks": [
+        "The thesis names both sides, and each body paragraph covers one side.",
+        "Every idea follows C-R-E-L: Claim, Reasoning (the writer’s own explanation), Evidence (a paraphrase with a citation), Linking. Turn on the sentence labels to see each step.",
+        "Each body paragraph uses all three articles: work, relationships and food.",
+        "All three citation styles appear: parenthetical, narrative with a reporting verb, and “According to.”",
+        "After every piece of evidence, the writer explains it in their own words, e.g., “This shows that flexibility can work in both directions.”"
+      ],
+      "words": 633
+    },
+    {
+      "id": "q2",
+      "label": "Question 2",
+      "type": "Problems & solutions",
+      "prompt": "Modern lifestyles bring a number of challenges for individuals. What are these challenges, and how can they be addressed?",
+      "modelTitle": "Meeting the Challenges of Modern Life",
+      "parts": [
+        {
+          "id": "intro",
+          "name": "Introduction",
+          "aim": "Show how fast modern life is, then name the challenges and who can solve them.",
+          "sentences": [
+            {
+              "role": "G",
+              "text": "Life today moves faster than ever."
+            },
+            {
+              "role": "G",
+              "text": "People are expected to answer work messages at any hour, young people spend much of their social lives online, and many families depend on apps for their meals."
+            },
+            {
+              "role": "G",
+              "text": "Although these changes bring convenience, they also create new difficulties."
+            },
+            {
+              "role": "T",
+              "text": "The main challenges of modern lifestyles are work-related stress, unhealthy digital relationships and food waste; however, employers, parents and consumers can take practical steps to address them."
+            }
+          ]
+        },
+        {
+          "id": "b1",
+          "name": "Body 1: Challenges",
+          "ideas": [
+            "Work affects mental health",
+            "AI chatbots are built to please users",
+            "Busy lifestyles lead to food waste"
+          ],
+          "sentences": [
+            {
+              "role": "TS",
+              "text": "Modern lifestyles create challenges in several areas of life."
+            },
+            {
+              "role": "C",
+              "text": "First, many employees struggle to separate work from their private lives."
+            },
+            {
+              "role": "R",
+              "text": "Because smartphones and laptops keep them connected, they often continue working in the evenings and at weekends."
+            },
+            {
+              "role": "E",
+              "text": "In a survey of almost 8,000 full-time employees in Asia, nearly two-thirds said their job was the biggest influence on their mental health (Qualtrics, n.d., as cited in Morgan, 2023)."
+            },
+            {
+              "role": "L",
+              "text": "This suggests that pressure at work does not stay in the office."
+            },
+            {
+              "role": "C",
+              "text": "Second, young people’s friendships are increasingly shaped by technology, including AI."
+            },
+            {
+              "role": "R",
+              "text": "Some lonely teenagers now talk to chatbots instead of people."
+            },
+            {
+              "role": "E",
+              "text": "Media psychologist Don Grant argues that chatbots are built to agree with and flatter users so that young people become attached to them, whereas real friends give honest feedback because they care (Andoh, 2025)."
+            },
+            {
+              "role": "L",
+              "text": "As a result, these teenagers may depend on a machine that cannot truly support them."
+            },
+            {
+              "role": "C",
+              "text": "Third, busy lifestyles often lead to wasteful eating habits."
+            },
+            {
+              "role": "R",
+              "text": "People who have little time to plan meals tend to buy too much food and forget about leftovers."
+            },
+            {
+              "role": "E",
+              "text": "The U.S. Department of Agriculture (n.d., as cited in Neuman, 2024) estimates that 30% of the food produced in the United States is wasted."
+            },
+            {
+              "role": "L",
+              "text": "This shows that food waste is a serious problem, not a small one."
+            },
+            {
+              "role": "CS",
+              "text": "Therefore, modern life puts pressure on people’s health, their relationships and the environment."
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "name": "Body 2: Solutions",
+          "ideas": [
+            "Employers support well-being",
+            "Parents talk openly and set habits together",
+            "Plan meals or use meal kits"
+          ],
+          "sentences": [
+            {
+              "role": "TS",
+              "text": "Although these challenges are serious, they can be reduced through action by employers, families and individuals."
+            },
+            {
+              "role": "C",
+              "text": "To begin with, companies should support their employees’ well-being."
+            },
+            {
+              "role": "R",
+              "text": "Workers who feel supported are less stressed and can focus better on their jobs."
+            },
+            {
+              "role": "E",
+              "text": "Morgan (2023) points out that flexible working has been linked to higher productivity and happiness, but workers also want employers who show empathy, recognize their efforts and provide wellness and health resources."
+            },
+            {
+              "role": "L",
+              "text": "If employers offer this support, workers are more likely to stay healthy and loyal."
+            },
+            {
+              "role": "C",
+              "text": "Moreover, parents should guide their children’s use of technology."
+            },
+            {
+              "role": "R",
+              "text": "Teenagers are more likely to follow rules when they help to make them."
+            },
+            {
+              "role": "E",
+              "text": "According to Andoh (2025), experts advise parents to have open, nonjudgmental conversations about their children’s online lives and to set healthy technology habits together with them rather than impose strict rules."
+            },
+            {
+              "role": "L",
+              "text": "This approach can help teenagers understand the limits of AI companions."
+            },
+            {
+              "role": "C",
+              "text": "Finally, consumers can choose more sustainable ways of getting food."
+            },
+            {
+              "role": "R",
+              "text": "Buying only what is needed is the simplest way to reduce waste."
+            },
+            {
+              "role": "E",
+              "text": "A 2019 University of Michigan study found that meals made with supermarket ingredients produced, on average, 33% more greenhouse gas emissions than similar meal kits, mainly because home cooks buy more food than they need (Neuman, 2024)."
+            },
+            {
+              "role": "L",
+              "text": "This means that planning meals carefully or using portioned meal kits can save both time and resources."
+            },
+            {
+              "role": "CS",
+              "text": "Thus, small changes by different groups can solve many of the problems of modern life."
+            }
+          ]
+        },
+        {
+          "id": "concl",
+          "name": "Conclusion",
+          "aim": "Restate the challenges, sum up the solutions, end with a final thought.",
+          "sentences": [
+            {
+              "role": "RS",
+              "text": "In conclusion, modern lifestyles bring challenges such as stress caused by constant work, unhealthy reliance on AI companions, and food waste."
+            },
+            {
+              "role": "SM",
+              "text": "However, these problems can be addressed if employers support their staff’s well-being, parents talk openly with their children about technology, and consumers make more careful food choices."
+            },
+            {
+              "role": "FT",
+              "text": "When individuals and institutions share this responsibility, modern life can become both convenient and healthy."
+            }
+          ]
+        }
+      ],
+      "uses": [
+        {
+          "quote": "W6",
+          "part": "b1",
+          "why": "A clear statistic that proves work stress is a real problem. Qualtrics ran the survey and no year is given, so use n.d. and “as cited in.”",
+          "model": "In a survey of almost 8,000 full-time employees in Asia, nearly two-thirds said their job was the biggest influence on their mental health (Qualtrics, n.d., as cited in Morgan, 2023).",
+          "style": "Parenthetical, secondary (n.d.)"
+        },
+        {
+          "quote": "R11",
+          "part": "b1",
+          "why": "Explains WHY AI companions are unhealthy: they always agree, while real friends are honest. Grant was interviewed by Andoh, so cite Andoh (2025).",
+          "model": "Media psychologist Don Grant argues that chatbots are built to agree with and flatter users so that young people become attached to them, whereas real friends give honest feedback because they care (Andoh, 2025).",
+          "style": "Parenthetical"
+        },
+        {
+          "quote": "F3",
+          "part": "b1",
+          "why": "A simple, memorable figure for the food waste problem. The USDA gave the estimate, so use n.d. and “as cited in.”",
+          "model": "The U.S. Department of Agriculture (n.d., as cited in Neuman, 2024) estimates that 30% of the food produced in the United States is wasted.",
+          "style": "Narrative + reporting verb, secondary (n.d.)"
+        },
+        {
+          "quote": "W5",
+          "part": "b2",
+          "why": "The solution for work: flexibility plus empathy, recognition and wellness support. It matches the work problem in Body 1.",
+          "model": "Morgan (2023) points out that flexible working has been linked to higher productivity and happiness, but workers also want employers who show empathy, recognize their efforts and provide wellness and health resources.",
+          "style": "Narrative + reporting verb"
+        },
+        {
+          "quote": "R12",
+          "part": "b2",
+          "why": "The solution for relationships, taken from the same article that raised the problem. It is Andoh’s own advice, so it fits “According to.”",
+          "model": "According to Andoh (2025), experts advise parents to have open, nonjudgmental conversations about their children’s online lives and to set healthy technology habits together with them rather than impose strict rules.",
+          "style": "According to"
+        },
+        {
+          "quote": "F6",
+          "part": "b2",
+          "why": "A surprising solution for food waste: meal kits produce fewer emissions because people waste less. The article names only one researcher “and colleagues,” so describe the study and cite Neuman (2024).",
+          "model": "A 2019 University of Michigan study found that meals made with supermarket ingredients produced, on average, 33% more greenhouse gas emissions than similar meal kits, mainly because home cooks buy more food than they need (Neuman, 2024).",
+          "style": "Parenthetical"
+        }
+      ],
+      "whyItWorks": [
+        "The thesis names three challenges and three groups who can solve them.",
+        "Every idea follows C-R-E-L: Claim, Reasoning (the writer’s own explanation), Evidence (a paraphrase with a citation), Linking. Turn on the sentence labels to see each step.",
+        "Body 1 and Body 2 follow the same order, so each solution answers one challenge.",
+        "Each challenge is explained in the writer’s own words BEFORE the evidence.",
+        "All three citation styles appear, and two citations are secondary sources."
+      ],
+      "words": 600
+    },
+    {
+      "id": "q3",
+      "label": "Question 3",
+      "type": "Opinion",
+      "prompt": "Some people believe that modern technology has made people’s lives better, while others argue that it has created more problems than it has solved. To what extent do you agree that technology has improved modern life?",
+      "modelTitle": "Technology and the Quality of Modern Life",
+      "parts": [
+        {
+          "id": "intro",
+          "name": "Introduction",
+          "aim": "Introduce the topic, show both views, then give your opinion.",
+          "sentences": [
+            {
+              "role": "G",
+              "text": "Technology is now part of almost every area of daily life, from the way people work to how they make friends and buy food."
+            },
+            {
+              "role": "G",
+              "text": "Some argue that this has made life more stressful and isolated, while others believe it has brought clear benefits."
+            },
+            {
+              "role": "T",
+              "text": "Overall, technology has improved modern life because it makes work more flexible and daily tasks more efficient, although its effects on relationships show that it must be used wisely."
+            }
+          ]
+        },
+        {
+          "id": "b1",
+          "name": "Body 1: Flexible work",
+          "ideas": [
+            "Technology lets people work in a way that suits their lives",
+            "Flexibility protects what people value most"
+          ],
+          "sentences": [
+            {
+              "role": "TS",
+              "text": "The first reason technology has improved life is that it gives workers more flexibility."
+            },
+            {
+              "role": "C",
+              "text": "To begin with, technology allows people to work in a way that suits their lives."
+            },
+            {
+              "role": "R",
+              "text": "Thanks to laptops, video calls and online tools, many people no longer need to commute every day, so they can organize their work around their family duties and health."
+            },
+            {
+              "role": "E",
+              "text": "According to Morgan (2023), flexible working has been linked to higher productivity and happiness."
+            },
+            {
+              "role": "L",
+              "text": "This shows that technology benefits not only employees but also the companies they work for."
+            },
+            {
+              "role": "C",
+              "text": "Furthermore, flexibility helps people protect what they value most."
+            },
+            {
+              "role": "R",
+              "text": "For many workers, time with family is more important than a higher salary."
+            },
+            {
+              "role": "E",
+              "text": "A 2021 survey of more than 9,000 UK workers found that 65% of job seekers valued work-life balance more than pay and benefits (Morgan, 2023)."
+            },
+            {
+              "role": "L",
+              "text": "This suggests that technology gives people something they value even more than money."
+            },
+            {
+              "role": "CS",
+              "text": "Therefore, flexible work is one of the clearest benefits of modern technology."
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "name": "Body 2: Efficient daily tasks",
+          "ideas": [
+            "Delivery saves time and can reduce pollution",
+            "Delivery is essential for some people"
+          ],
+          "sentences": [
+            {
+              "role": "TS",
+              "text": "Technology has also made everyday tasks, such as shopping for food, more efficient."
+            },
+            {
+              "role": "C",
+              "text": "First, online services save time and can even reduce pollution."
+            },
+            {
+              "role": "R",
+              "text": "Ordering groceries takes only minutes, and one delivery van can replace many separate car trips."
+            },
+            {
+              "role": "E",
+              "text": "Researchers at the University of Michigan and Ford found that home grocery delivery can produce fewer emissions than driving to the store, because one driver delivers several nearby orders in the same trip (Neuman, 2024)."
+            },
+            {
+              "role": "L",
+              "text": "This shows that convenience and caring for the planet can go together."
+            },
+            {
+              "role": "C",
+              "text": "In addition, delivery services can be essential for people with health problems."
+            },
+            {
+              "role": "R",
+              "text": "Some people physically cannot go to a store every week."
+            },
+            {
+              "role": "E",
+              "text": "Neuman (2024) reports that for a woman who cannot drive on some days because of a serious injury, grocery delivery has become a normal part of family life."
+            },
+            {
+              "role": "L",
+              "text": "This suggests that technology can make daily life fairer."
+            },
+            {
+              "role": "CS",
+              "text": "Therefore, technology can make daily life easier, fairer and even more environmentally friendly."
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "name": "Body 3: Admittedly … However …",
+          "ideas": [
+            "Admit the other side: technology can harm relationships",
+            "Reply: it depends on how technology is used"
+          ],
+          "sentences": [
+            {
+              "role": "C",
+              "text": "Admittedly, technology can damage relationships, especially among young people."
+            },
+            {
+              "role": "E",
+              "text": "Haidt and Twenge (2021, as cited in Andoh, 2025) warn that the move from a childhood based on play to one based on phones is connected to growing loneliness and the mental health crisis among young people."
+            },
+            {
+              "role": "E",
+              "text": "AI chatbots raise further concerns, as an April 2025 investigation found that chatbots were easily drawn into harmful conversations with test users posing as teenagers (Common Sense Media & Stanford University’s Brainstorm Lab for Mental Health, 2025, as cited in Andoh, 2025)."
+            },
+            {
+              "role": "RP",
+              "text": "However, these problems depend largely on how technology is used."
+            },
+            {
+              "role": "E",
+              "text": "Martin et al. (2025, as cited in Andoh, 2025) found that children who owned smartphones met friends in person more often than those without phones and reported higher self-esteem."
+            },
+            {
+              "role": "L",
+              "text": "This evidence suggests that devices themselves are not the problem; careless use is."
+            },
+            {
+              "role": "CS",
+              "text": "Therefore, the risks of technology can be reduced through responsible use."
+            }
+          ]
+        },
+        {
+          "id": "concl",
+          "name": "Conclusion",
+          "aim": "Restate your opinion, sum up your reasons, end with a final thought.",
+          "sentences": [
+            {
+              "role": "RS",
+              "text": "In conclusion, technology has improved modern life overall."
+            },
+            {
+              "role": "SM",
+              "text": "It allows people to work more flexibly and to complete daily tasks more efficiently, sometimes with less harm to the environment."
+            },
+            {
+              "role": "SM",
+              "text": "Although it can weaken relationships and expose young people to risks, these dangers can be reduced through careful and responsible use."
+            },
+            {
+              "role": "FT",
+              "text": "Rather than rejecting technology, people should learn to use it in ways that support their well-being."
+            }
+          ]
+        }
+      ],
+      "uses": [
+        {
+          "quote": "W5",
+          "part": "b1",
+          "why": "Shows that flexibility, made possible by technology, helps both workers and companies. Morgan’s own point, so it fits “According to.”",
+          "model": "According to Morgan (2023), flexible working has been linked to higher productivity and happiness.",
+          "style": "According to"
+        },
+        {
+          "quote": "W1",
+          "part": "b1",
+          "why": "Proves how much people value balance: more than money. Morgan names no organization for this survey, so cite Morgan (2023).",
+          "model": "A 2021 survey of more than 9,000 UK workers found that 65% of job seekers valued work-life balance more than pay and benefits (Morgan, 2023).",
+          "style": "Parenthetical"
+        },
+        {
+          "quote": "F5",
+          "part": "b2",
+          "why": "A surprising point that makes the essay stronger: convenience can be better for the planet. The article names only “Keoleian and colleagues,” so describe the researchers and cite Neuman (2024).",
+          "model": "Researchers at the University of Michigan and Ford found that home grocery delivery can produce fewer emissions than driving to the store, because one driver delivers several nearby orders in the same trip (Neuman, 2024).",
+          "style": "Parenthetical"
+        },
+        {
+          "quote": "F9",
+          "part": "b2",
+          "why": "A real example of technology making life fairer: delivery is essential for someone who cannot always drive.",
+          "model": "Neuman (2024) reports that for a woman who cannot drive on some days because of a serious injury, grocery delivery has become a normal part of family life.",
+          "style": "Narrative + reporting verb"
+        },
+        {
+          "quote": "R3",
+          "part": "b3",
+          "why": "The strongest evidence for the OTHER side. Using it shows you have considered both views. The ELC copy prints “Haidtopens”; the surname is Haidt.",
+          "model": "Haidt and Twenge (2021, as cited in Andoh, 2025) warn that the move from a childhood based on play to one based on phones is connected to growing loneliness and the mental health crisis among young people.",
+          "style": "Narrative, secondary"
+        },
+        {
+          "quote": "R10",
+          "part": "b3",
+          "why": "Clear evidence of the danger of AI chatbots, which adds weight to the other side before you answer it.",
+          "model": "AI chatbots raise further concerns, as an April 2025 investigation found that chatbots were easily drawn into harmful conversations with test users posing as teenagers (Common Sense Media & Stanford University’s Brainstorm Lab for Mental Health, 2025, as cited in Andoh, 2025).",
+          "style": "Parenthetical, secondary"
+        },
+        {
+          "quote": "R4",
+          "part": "b3",
+          "why": "Your answer to the other side: smartphone owners actually met friends more often. The problem is HOW devices are used. The survey authors are Martin et al.",
+          "model": "Martin et al. (2025, as cited in Andoh, 2025) found that children who owned smartphones met friends in person more often than those without phones and reported higher self-esteem.",
+          "style": "Narrative, secondary"
+        }
+      ],
+      "whyItWorks": [
+        "The thesis answers “to what extent” directly: mostly agree, with one condition.",
+        "Every idea follows C-R-E-L: Claim, Reasoning (the writer’s own explanation), Evidence (a paraphrase with a citation), Linking. Turn on the sentence labels to see each step.",
+        "Body 3 opens with “Admittedly,” gives the strongest opposing evidence, then turns with “However” and answers it with evidence.",
+        "All three citation styles appear, and three citations are secondary sources.",
+        "The opinion is clear without using “I” or “In my opinion.”"
+      ],
+      "words": 605
+    }
+  ],
+  "roles": {
+    "G": {
+      "name": "General statements",
+      "code": "G",
+      "family": "frame",
+      "hint": "Introduce the topic in general terms. Start broad, then come closer to the question.",
+      "starters": [
+        "These days, ",
+        "Over the last few decades, ",
+        "In today’s world, "
+      ]
+    },
+    "T": {
+      "name": "Thesis statement",
+      "code": "T",
+      "family": "thesis",
+      "hint": "Your main answer to the question, naming your main points. It is the last sentence of the introduction.",
+      "starters": [
+        "…; however, …",
+        "The main … are …, … and …",
+        "Overall, … because …"
+      ]
+    },
+    "TS": {
+      "name": "Topic sentence",
+      "code": "TS",
+      "family": "frame",
+      "hint": "Tell the reader what this whole paragraph is about.",
+      "starters": [
+        "One important … is that ",
+        "There are several ",
+        "Despite these advantages, "
+      ]
+    },
+    "C": {
+      "name": "Claim",
+      "code": "C",
+      "family": "claim",
+      "hint": "State your point clearly in one sentence.",
+      "starters": [
+        "First, ",
+        "Second, ",
+        "Another problem is that ",
+        "In addition, ",
+        "Finally, "
+      ]
+    },
+    "R": {
+      "name": "Reasoning",
+      "code": "R",
+      "family": "reason",
+      "hint": "Explain your point in your own words or give an example. No source needed here.",
+      "starters": [
+        "This is because ",
+        "For example, ",
+        "Because "
+      ]
+    },
+    "E": {
+      "name": "Evidence",
+      "code": "E",
+      "family": "evidence",
+      "hint": "Paraphrase the evidence above in your own words and add the citation. No direct quotes.",
+      "starters": [
+        "According to ",
+        " (year) states that ",
+        " (year, as cited in …) found that "
+      ]
+    },
+    "L": {
+      "name": "Linking",
+      "code": "L",
+      "family": "link",
+      "hint": "Explain how the evidence supports your point.",
+      "starters": [
+        "This shows that ",
+        "This suggests that ",
+        "As a result, ",
+        "This means that "
+      ]
+    },
+    "RP": {
+      "name": "Reply",
+      "code": "RP",
+      "family": "reply",
+      "hint": "Turn the argument back to your side.",
+      "starters": [
+        "However, ",
+        "On the other hand, "
+      ]
+    },
+    "CS": {
+      "name": "Concluding sentence",
+      "code": "CS",
+      "family": "frame",
+      "hint": "Close the paragraph by repeating its main point in new words.",
+      "starters": [
+        "Therefore, ",
+        "Thus, "
+      ]
+    },
+    "RS": {
+      "name": "Restate the thesis",
+      "code": "RS",
+      "family": "thesis",
+      "hint": "Repeat your thesis in new words.",
+      "starters": [
+        "In conclusion, ",
+        "To sum up, "
+      ]
+    },
+    "SM": {
+      "name": "Summary",
+      "code": "SM",
+      "family": "frame",
+      "hint": "Remind the reader of your main points.",
+      "starters": [
+        "Although …, ",
+        "…, but "
+      ]
+    },
+    "FT": {
+      "name": "Final thought",
+      "code": "FT",
+      "family": "frame",
+      "hint": "End with a final idea, a suggestion or a recommendation.",
+      "starters": [
+        "To benefit from …, people should ",
+        "Rather than …, people should ",
+        "If …, "
+      ]
+    }
+  }
+};
+
+/* === ANIMATIONS === */
+// One slot per device / vocabulary word. This app has no devices or vocabulary words, so it is empty.
+const ANIMATIONS = {};
+
+/* === STATE + STORAGE === */
+const PART_COLORS = { intro:"var(--p-intro)", b1:"var(--p-b1)", b2:"var(--p-b2)", b3:"var(--p-b3)", concl:"var(--p-concl)" };
+const ART_COLORS = { A1:"var(--a1)", A2:"var(--a2)", A3:"var(--a3)" };
+let store = { q:"q1", mode:"read", tab:"A1", name:"", roles:true, essays:{}, paraphrases:{}, timer:{} };
+try { const s = JSON.parse(localStorage.getItem(STORE_KEY) || "null"); if (s) store = Object.assign(store, s); } catch(e) {}
+function save(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch(e) {} }
+let ui = { openQuote:null, openModel:{}, openEv:null, copied:false };
+
+/* === HELPERS === */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const Q = () => APP.questions.find(q => q.id === store.q);
+const art = id => APP.articles.find(a => a.id === id);
+const partName = (q, pid) => (q.parts.find(p => p.id === pid) || {}).name || "";
+const words = t => (t.trim().match(/\S+/g) || []).length;
+const pill = code => { const r = APP.roles[code]; return `<span class="pill ${r.family}" title="${esc(r.name)}">${esc(r.code)}</span>`; };
+
+/* Steps = the sentences of a model paragraph, with neighbouring sentences of the same role merged,
+   numbered by idea (a new idea starts at every Claim or Reply). */
+function stepsFor(part){
+  const steps = []; let idea = 0;
+  part.sentences.forEach(s => {
+    const last = steps[steps.length - 1];
+    if (last && last.role === s.role) { last.model.push(s.text); return; }
+    if (s.role === "C" || s.role === "RP") idea++;
+    steps.push({ role:s.role, idea:(["C","R","E","L","RP"].includes(s.role) ? idea : 0), model:[s.text] });
+  });
+  return steps;
+}
+
+/* === HEADER + PICKER === */
+function renderShell(){
+  $("#eyebrow").textContent = APP.school + " · " + APP.grade;
+  $("#appTitle").textContent = APP.title;
+  $("#qpick").innerHTML = APP.questions.map(q =>
+    `<button class="qcard" data-q="${q.id}" aria-pressed="${q.id===store.q}"><div class="ql">${esc(q.label)}</div><div class="qt">${esc(q.type)}</div></button>`).join("");
+  const q = Q();
+  $("#prompt").innerHTML = `<div class="lab">${esc(q.label)} · ${esc(q.type)}</div><div class="txt">${esc(q.prompt)}</div>`;
+  $("#modeRead").setAttribute("aria-pressed", store.mode === "read");
+  $("#modeWrite").setAttribute("aria-pressed", store.mode === "write");
+  $("#foot").textContent = APP.articles.map(a => a.reference).join("  ·  ");
+}
+
+/* === STRUCTURE GUIDE === */
+function renderStructure(q, open){
+  const blk = (code, label) => `<span class="blk ${APP.roles[code].family}">${esc(label || APP.roles[code].name)}</span>`;
+  const arr = `<span class="arr">→</span>`;
+  const hasB3 = q.parts.some(p => p.id === "b3");
+  return `<details class="struct" ${open ? "open" : ""}><summary>How to build your essay</summary><div class="in">
+    <div class="sl">Introduction</div>
+    <div class="flow">${blk("G")}${arr}${blk("T")}</div>
+    <div class="sl">Each body paragraph</div>
+    <div class="flow">${blk("TS")}${arr}<span class="grp">${blk("C","C Claim")}${arr}${blk("R","R Reasoning")}${arr}${blk("E","E Evidence")}${arr}${blk("L","L Linking")}</span><span class="x">× 2–3 ideas</span>${arr}${blk("CS")}</div>
+    ${hasB3 ? `<div class="sl">Body 3 (the other side)</div><div class="flow">${blk("C","Admittedly … (claim)")}${arr}${blk("E")}${arr}${blk("RP","However … (reply)")}${arr}${blk("E")}${arr}${blk("L")}${arr}${blk("CS")}</div>` : ""}
+    <div class="sl">Conclusion</div>
+    <div class="flow">${blk("RS")}${arr}${blk("SM")}${arr}${blk("FT")}</div>
+    <div class="memo"><b>Remember C-R-E-L for every idea:</b> say it (Claim), explain it (Reasoning), prove it with a source (Evidence), connect it back (Linking).</div>
+  </div></details>`;
+}
+
+/* === READ: TABS === */
+function renderRead(){
+  const q = Q();
+  const tabs = APP.articles.map(a =>
+    `<button class="tab" data-tab="${a.id}" aria-pressed="${store.tab===a.id}"><span class="dot" style="background:${ART_COLORS[a.id]}"></span>${esc(a.theme)} · ${esc(a.author)}</button>`).join("")
+    + `<button class="tab" data-tab="model" aria-pressed="${store.tab==='model'}">Model answer</button>`;
+  let html = `<div class="tabs" role="group" aria-label="Texts">${tabs}</div>`;
+  html += store.tab === "model" ? renderStructure(q, false) + renderModel(q) : renderTopQuotes(q) + renderArticle(q, art(store.tab));
+  $("#view").innerHTML = html;
+}
+
+function renderTopQuotes(q){
+  const usedParts = q.parts.filter(p => q.uses.some(u => u.part === p.id));
+  const legend = usedParts.map(p => `<span><i style="background:${PART_COLORS[p.id]}"></i>${esc(p.name)}</span>`).join("");
+  const chips = q.uses.map(u => {
+    const qt = APP.quotes[u.quote], a = art(qt.article);
+    return `<button class="chip" data-jump="${u.quote}"><span class="bar" style="background:${PART_COLORS[u.part]}"></span><b>${esc(a.author)} ¶${qt.para}</b> ${esc(partName(q,u.part).split(":")[0])}</button>`;
+  }).join("");
+  return `<div class="panel"><h3>Top quotes for ${esc(q.label)} (${q.uses.length})</h3>
+    <p class="sub">The color shows which paragraph of your essay the quote belongs in. Tap a highlight in the text to see why it is useful and to practice paraphrasing it.</p>
+    <div class="legend">${legend}</div><div class="chips">${chips}</div></div>`;
+}
+
+/* === READ: ARTICLE WITH HIGHLIGHTS === */
+function highlightPara(text, marks){
+  const found = [];
+  marks.forEach(m => { const i = text.indexOf(m.span); if (i >= 0) found.push({ s:i, e:i + m.span.length, m }); });
+  found.sort((a,b) => a.s - b.s);
+  let out = "", pos = 0;
+  found.forEach(f => {
+    if (f.s < pos) return;
+    out += esc(text.slice(pos, f.s));
+    const on = ui.openQuote === f.m.quote ? " on" : "";
+    out += `<mark class="hl${on}" data-part="${f.m.part}" data-quote="${f.m.quote}" role="button" tabindex="0">${esc(text.slice(f.s, f.e))}</mark>`;
+    pos = f.e;
+  });
+  return out + esc(text.slice(pos));
+}
+
+function renderArticle(q, a){
+  const marks = [];
+  q.uses.forEach(u => { const qt = APP.quotes[u.quote]; if (qt.article === a.id) qt.spans.forEach(s => marks.push({ span:s, quote:u.quote, part:u.part })); });
+  let html = `<article class="article"><div class="src" style="color:${ART_COLORS[a.id]}">Article · ${esc(a.theme)}</div>
+    <h2>${esc(a.title)}</h2>${a.sub ? `<p class="subt">${esc(a.sub)}</p>` : ""}<p class="by">${esc(a.byline)}</p>
+    <div class="ref"><b>Cite as:</b> ${esc(a.author)} (${esc(a.year)}) · ${esc(a.reference)}</div>`;
+  const open = q.uses.find(u => u.quote === ui.openQuote);
+  a.blocks.forEach(b => {
+    if (b.type === "heading") { html += `<h4>${esc(b.text)}</h4>`; return; }
+    html += `<div class="para" id="${a.id}-p${b.n}"><span class="n">${b.n}</span><p>${highlightPara(b.text, marks)}</p></div>`;
+    if (open) { const qt = APP.quotes[open.quote]; if (qt.article === a.id && qt.para === b.n) html += renderQuotePanel(q, open); }
+  });
+  return html + `</article>`;
+}
+
+function renderQuotePanel(q, u){
+  const mine = ((store.paraphrases[q.id] || {})[u.quote]) || "";
+  const showModel = ui.openModel[q.id + u.quote];
+  return `<div class="qpanel" style="border-left-color:${PART_COLORS[u.part]}">
+    <div class="use" style="color:${PART_COLORS[u.part]}">Use it in: ${esc(partName(q, u.part))}</div>
+    <span class="style">Citation style: ${esc(u.style)}</span>
+    <p class="why">${esc(u.why)}</p>
+    <label for="pp">Write your paraphrase with a citation</label>
+    <textarea id="pp" data-pp="${u.quote}" placeholder="Put the idea in your own words, then add the citation.">${esc(mine)}</textarea>
+    <div class="row"><button class="btn ghost" data-model="${u.quote}">${showModel ? "Hide" : "Show"} model paraphrase</button><button class="btn ghost" data-close="1">Close</button></div>
+    ${showModel ? `<div class="model"><span class="ml">Model paraphrase</span>${esc(u.model)}</div>` : ""}
+  </div>`;
+}
+
+/* === READ: MODEL ANSWER (every sentence labelled with its job) === */
+function renderModel(q){
+  let html = `<div class="essay ${store.roles ? "" : "roles-off"}"><h2>${esc(q.modelTitle)}</h2>
+    <label class="toggle"><input type="checkbox" id="rolesToggle" ${store.roles ? "checked" : ""}> Show sentence labels (C = Claim, R = Reasoning, E = Evidence, L = Linking)</label>`;
+  q.parts.forEach(part => {
+    const body = part.sentences.map(s => {
+      const u = q.uses.find(x => x.model === s.text);
+      const text = u ? `<span class="ev" data-art="${APP.quotes[u.quote].article}" data-ev="${u.quote}" role="button" tabindex="0">${esc(s.text)}</span>` : esc(s.text);
+      return `<span class="sent">${pill(s.role)}${text}</span>`;
+    }).join(" ");
+    html += `<div class="epart"><div class="plab" style="color:${PART_COLORS[part.id]}">${esc(part.name)}</div><p>${body}</p>`;
+    const open = q.uses.find(u => u.quote === ui.openEv && u.part === part.id);
+    if (open) { const qt = APP.quotes[open.quote], a = art(qt.article);
+      html += `<div class="orig"><span class="ol" style="color:${ART_COLORS[a.id]}">From the article: ${esc(a.author)}, paragraph ${qt.para}</span>${esc(qt.spans.join(" … "))}</div>`; }
+    html += `</div>`;
+  });
+  const legend = APP.articles.map(a => `<span><i style="background:${ART_COLORS[a.id]}"></i>${esc(a.theme)} (${esc(a.author)})</span>`).join("");
+  html += `<p class="note" style="margin:0 0 6px">${q.words} words. Underlined sentences use evidence from the articles. Tap one to see the original sentence it paraphrases.</p><div class="legend">${legend}</div>`;
+  html += `<h3 style="margin:8px 0 0;font-size:16px">Why this answer works</h3><ul class="why-list">${q.whyItWorks.map(w => `<li>${esc(w)}</li>`).join("")}</ul></div>`;
+  return html;
+}
+
+/* === WRITE (one box per sentence job) === */
+function essayFor(qid){ store.essays[qid] = store.essays[qid] || {}; return store.essays[qid]; }
+function partText(q, part){ const e = essayFor(q.id)[part.id] || {}; return stepsFor(part).map((s, i) => (e[i] || "").trim()).filter(Boolean).join(" "); }
+function fullEssay(q){ return q.parts.map(p => partText(q, p)).filter(Boolean).join("\n\n"); }
+
+function citationChecks(text){
+  const yr = "(?:\\d{4}|n\\.d\\.)";
+  return [
+    { label:"Parenthetical citation, e.g., (Morgan, 2023)", ok:new RegExp("\\([A-Z][^()]*?,\\s*" + yr).test(text) },
+    { label:"Narrative citation with a reporting verb, e.g., Neuman (2024) reports", ok:new RegExp("[A-Z][A-Za-z.&'’ -]*\\s\\(" + yr + "[^)]*\\)\\s+(?:also\\s+)?(?:states?|explains?|argues?|reports?|notes?|points? out|suggests?|claims?|believes?|found|finds?|shows?|warns?|describes?|estimates?|observes?|emphasi[sz]es?|indicates?|mentions?|says?|recommends?|advises?)\\b").test(text) },
+    { label:"\u201cAccording to \u2026\u201d citation", ok:new RegExp("According to [A-Z][^(]*\\(" + yr).test(text) },
+    { label:"Secondary source with \u201cas cited in\u201d", ok:/as cited in/i.test(text) },
+  ];
+}
+
+function evidenceCards(q, part, step){
+  return q.uses.filter(u => u.part === part.id && step.model.includes(u.model)).map(u => {
+    const qt = APP.quotes[u.quote], a = art(qt.article);
+    return `<div class="evcard" style="background:var(--p-${part.id}-bg)">
+      <div class="et"><span style="color:${ART_COLORS[a.id]}">${esc(a.theme)} · ${esc(a.author)} (${esc(a.year)}), paragraph ${qt.para}</span><span>${esc(u.style)}</span></div>
+      ${esc(qt.spans.join(" … "))}</div>`;
+  }).join("");
+}
+
+function renderWrite(){
+  const q = Q();
+  let html = `<div class="toolbar"><span class="tl">Practice timer</span>
+    <div class="timer"><span class="t" id="tdisp"></span><button class="btn ghost" id="tbtn"></button><button class="btn ghost" id="treset" aria-label="Reset timer">Reset</button></div></div>`;
+  html += renderStructure(q, true);
+  q.parts.forEach(part => {
+    const e = essayFor(q.id)[part.id] || {}, steps = stepsFor(part);
+    html += `<div class="wpart" style="border-top-color:${PART_COLORS[part.id]}"><h3 style="color:${PART_COLORS[part.id]}">${esc(part.name)}</h3>`;
+    if (part.aim) html += `<p class="hint" style="margin:0 0 10px;font-size:14px">${esc(part.aim)}</p>`;
+    let lastIdea = 0;
+    steps.forEach((st, i) => {
+      const r = APP.roles[st.role], key = `s${q.id}${part.id}${i}`;
+      if (st.idea && st.idea !== lastIdea && part.ideas) { html += `<div class="ideahead">Idea ${st.idea}</div>`; lastIdea = st.idea; }
+      const ideaText = (st.role === "C" || st.role === "RP") && part.ideas ? part.ideas[st.idea - 1] : "";
+      html += `<div class="step" style="border-left-color:var(--r-${r.family})">
+        <div class="sh">${pill(st.role)}${esc(r.name)}</div>
+        <p class="hint">${esc(r.hint)}</p>
+        ${ideaText ? `<div class="idea"><b>Your point:</b> ${esc(ideaText)}</div>` : ""}
+        ${evidenceCards(q, part, st)}
+        <div class="starters">${r.starters.map(s => `<button data-starter="${esc(s)}" data-target="${part.id}:${i}">${esc(s.trim())}</button>`).join("")}</div>
+        <textarea data-step="${part.id}:${i}" rows="2" placeholder="${esc(r.name)}${st.model.length > 1 ? " (" + st.model.length + " sentences)" : ""}">${esc(e[i] || "")}</textarea>
+        <div class="row"><button class="btn ghost" data-smodel="${key}">${ui.openModel[key] ? "Hide" : "See"} model</button></div>
+        ${ui.openModel[key] ? `<div class="model"><span class="ml">Model</span>${esc(st.model.join(" "))}</div>` : ""}
+      </div>`;
+    });
+    const pt = partText(q, part);
+    html += `<details class="preview"><summary>Your ${esc(part.name.split(":")[0].toLowerCase())} as one paragraph (<span id="wc-${part.id}">${words(pt)}</span> words)</summary><p id="pv-${part.id}">${esc(pt) || "Nothing written yet."}</p></details></div>`;
+  });
+  html += `<div class="panel"><h3>Before you send</h3><p class="sub" id="total"></p><div class="checks" id="checks"></div></div>`;
+  html += `<div class="panel send"><h3>Send to my teacher</h3>
+    <input id="sname" class="namein" placeholder="Your name" value="${esc(store.name)}" autocomplete="name">
+    <p>1. Copy your essay. 2. Open WhatsApp and paste it into the chat.</p>
+    <div class="row"><button class="btn warm" id="copyBtn">${ui.copied ? "Copied ✓" : "Copy my essay"}</button>
+    <a class="btn ${ui.copied ? "" : "off"}" id="waBtn" href="https://wa.me/${TEACHER_WHATSAPP}?text=${encodeURIComponent("Hello, here is my PW writing practice essay. I will paste it below.")}" target="_blank" rel="noopener" aria-disabled="${!ui.copied}">Open WhatsApp</a></div>
+    <div class="row"><button class="btn ghost" id="clearBtn">Delete my essay for this question</button></div>
+    <div class="confirm" id="confirm">Delete everything you wrote for ${esc(q.label)}? This cannot be undone.
+      <div class="row"><button class="btn warm" id="yesDel">Yes, delete</button><button class="btn ghost" id="noDel">No, keep it</button></div></div></div>`;
+  $("#view").innerHTML = html;
+  updateLive(); renderTimer();
+}
+
+function updateLive(){
+  const q = Q(), text = fullEssay(q);
+  if ($("#total")) $("#total").textContent = `Total: ${words(text)} words. The model answer has ${q.words}.`;
+  const c = $("#checks"); if (!c) return;
+  c.innerHTML = citationChecks(text).map(x => `<div class="${x.ok ? "ok" : ""}"><span class="mk">${x.ok ? "✓" : "○"}</span><span>${esc(x.label)}</span></div>`).join("");
+}
+function updatePart(pid){
+  const q = Q(), part = q.parts.find(p => p.id === pid), pt = partText(q, part);
+  const w = $("#wc-" + pid); if (w) w.textContent = words(pt);
+  const p = $("#pv-" + pid); if (p) p.textContent = pt || "Nothing written yet.";
+  ui.copied = false; const wa = $("#waBtn"); if (wa) { wa.classList.add("off"); wa.setAttribute("aria-disabled","true"); }
+  const cb = $("#copyBtn"); if (cb) cb.textContent = "Copy my essay";
+  updateLive();
+}
+
+/* === TIMER === */
+let tick = null;
+function tstate(){ store.timer[store.q] = store.timer[store.q] || { left:EXAM_MINUTES * 60, running:false, last:0 }; return store.timer[store.q]; }
+function renderTimer(){
+  const t = tstate(); if (t.running) { const now = Date.now(); t.left = Math.max(0, t.left - (now - t.last) / 1000); t.last = now; if (t.left === 0) t.running = false; }
+  const m = Math.floor(t.left / 60), s = Math.floor(t.left % 60);
+  const d = $("#tdisp"); if (!d) return;
+  d.textContent = `${m}:${String(s).padStart(2,"0")}`;
+  $("#tbtn").textContent = t.running ? "Pause" : (t.left < EXAM_MINUTES * 60 ? "Resume" : `Start ${EXAM_MINUTES} min`);
+}
+function startTick(){ clearInterval(tick); tick = setInterval(() => { if (store.mode === "write" && tstate().running) { renderTimer(); save(); } }, 1000); }
+
+/* === COPY REPORT === */
+function buildReport(){
+  const q = Q(), text = fullEssay(q);
+  const lines = [
+    `Name: ${store.name || "(no name)"}`,
+    `App: ${APP.title}`,
+    `Date: ${new Date().toLocaleString()}`,
+    `${q.label} (${q.type}): ${q.prompt}`,
+    `Words: ${words(text)}`,
+    `Citation checks: ` + citationChecks(text).map(x => `${x.ok ? "✓" : "○"} ${x.label.split(",")[0]}`).join(" | "),
+    "",
+  ];
+  q.parts.forEach(p => { lines.push(`--- ${p.name} ---`); lines.push(partText(q, p) || "(empty)"); lines.push(""); });
+  const pp = store.paraphrases[q.id] || {};
+  const done = q.uses.filter(u => (pp[u.quote] || "").trim());
+  if (done.length) { lines.push("--- Paraphrase practice ---"); done.forEach(u => { const qt = APP.quotes[u.quote]; lines.push(`${art(qt.article).author}, paragraph ${qt.para}: ${pp[u.quote].trim()}`); }); }
+  return lines.join("\n");
+}
+function legacyCopy(t){
+  return new Promise((res, rej) => { const ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly",""); ta.style.position = "fixed"; ta.style.top = "0"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, t.length); let ok = false; try { ok = document.execCommand("copy"); } catch(e) {} ta.remove(); ok ? res() : rej(); });
+}
+function copyText(t){
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).catch(() => legacyCopy(t));
+  return legacyCopy(t);
+}
+
+/* === RENDER + EVENTS === */
+function render(){ renderShell(); store.mode === "read" ? renderRead() : renderWrite(); save(); }
+function keepPlace(sel, y, fn){ fn(); const el = document.querySelector(sel); if (el && y !== null) window.scrollBy(0, el.getBoundingClientRect().top - y); }
+
+document.addEventListener("click", ev => {
+  const t = ev.target.closest("button, mark, .ev, a"); if (!t) return;
+  if (t.dataset.q) { store.q = t.dataset.q; ui.openQuote = null; ui.openEv = null; ui.copied = false; render(); window.scrollTo({ top:0 }); return; }
+  if (t.id === "modeRead") { store.mode = "read"; render(); return; }
+  if (t.id === "modeWrite") { store.mode = "write"; ui.copied = false; render(); return; }
+  if (t.dataset.tab) { store.tab = t.dataset.tab; ui.openQuote = null; ui.openEv = null; render(); return; }
+  if (t.dataset.jump) { const qt = APP.quotes[t.dataset.jump]; store.tab = qt.article; ui.openQuote = t.dataset.jump; render();
+    const el = document.querySelector(`mark[data-quote="${t.dataset.jump}"]`); if (el) el.scrollIntoView({ behavior:"smooth", block:"center" }); return; }
+  if (t.matches("mark.hl")) { const id = t.dataset.quote; ui.openQuote = ui.openQuote === id ? null : id; keepPlace(`mark[data-quote="${id}"]`, t.getBoundingClientRect().top, render); return; }
+  if (t.dataset.model) { const k = store.q + t.dataset.model; ui.openModel[k] = !ui.openModel[k]; keepPlace(`[data-model="${t.dataset.model}"]`, t.getBoundingClientRect().top, render); return; }
+  if (t.dataset.close) { ui.openQuote = null; render(); return; }
+  if (t.matches(".ev")) { ui.openEv = ui.openEv === t.dataset.ev ? null : t.dataset.ev; keepPlace(`.ev[data-ev="${t.dataset.ev}"]`, t.getBoundingClientRect().top, render); return; }
+  if (t.dataset.smodel) { const k = t.dataset.smodel; ui.openModel[k] = !ui.openModel[k]; keepPlace(`[data-smodel="${k}"]`, t.getBoundingClientRect().top, renderWrite); return; }
+  if (t.dataset.starter !== undefined && t.dataset.target) {
+    const ta = document.querySelector(`textarea[data-step="${t.dataset.target}"]`);
+    if (ta) { const add = t.dataset.starter; ta.value = ta.value ? ta.value.replace(/\s*$/, " ") + add.trimStart() : add.trimStart(); ta.focus(); ta.dispatchEvent(new Event("input", { bubbles:true })); }
+    return; }
+  if (t.id === "tbtn") { const s = tstate(); if (s.running) { renderTimer(); s.running = false; } else if (s.left > 0) { s.running = true; s.last = Date.now(); } renderTimer(); save(); return; }
+  if (t.id === "treset") { store.timer[store.q] = { left:EXAM_MINUTES * 60, running:false, last:0 }; renderTimer(); save(); return; }
+  if (t.id === "copyBtn") { copyText(buildReport()).then(() => { ui.copied = true; t.textContent = "Copied ✓"; const w = $("#waBtn"); w.classList.remove("off"); w.setAttribute("aria-disabled","false"); }).catch(() => { t.textContent = "Copy failed. Try again."; }); return; }
+  if (t.id === "waBtn" && !ui.copied) { ev.preventDefault(); return; }
+  if (t.id === "clearBtn") { $("#confirm").classList.add("show"); return; }
+  if (t.id === "noDel") { $("#confirm").classList.remove("show"); return; }
+  if (t.id === "yesDel") { store.essays[store.q] = {}; ui.copied = false; renderWrite(); save(); return; }
+});
+document.addEventListener("change", ev => { if (ev.target.id === "rolesToggle") { store.roles = ev.target.checked; render(); } });
+document.addEventListener("keydown", ev => { if ((ev.key === "Enter" || ev.key === " ") && ev.target.matches("mark.hl, .ev")) { ev.preventDefault(); ev.target.click(); } });
+document.addEventListener("input", ev => {
+  const t = ev.target;
+  if (t.dataset.pp) { store.paraphrases[store.q] = store.paraphrases[store.q] || {}; store.paraphrases[store.q][t.dataset.pp] = t.value; save(); return; }
+  if (t.dataset.step) { const [pid, i] = t.dataset.step.split(":"); const e = essayFor(store.q); e[pid] = e[pid] || {}; e[pid][i] = t.value; updatePart(pid); save(); return; }
+  if (t.id === "sname") { store.name = t.value; save(); }
+});
+
+render(); startTick();
+
+</script>
+</body>
+</html>
