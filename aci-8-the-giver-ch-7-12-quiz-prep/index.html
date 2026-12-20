@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Giver · Chapters 7–12 Quiz Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,500&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* === THEME ===
+   The Receiver's Annex: walls of books, warm lamplight, parchment pages.
+   The color red (the first color Jonas sees) marks progress. */
+:root {
+  --wood: #23170f;
+  --wood-2: #3a271b;
+  --shelf: rgba(0, 0, 0, .28);
+  --spine-1: rgba(168, 50, 42, .10);
+  --spine-2: rgba(195, 154, 62, .08);
+  --card: #fffdf8;
+  --paper: #fbf5e9;
+  --ink: #2a211c;
+  --muted: #6d6157;
+  --line: #e7dcc9;
+  --soft: #f6efe2;
+  --gold: #c39a3e;
+  --gold-soft: #f4e8c9;
+  --red: #a8322a;
+  --red-soft: #f6e1dd;
+  --on-wood: #f5ecdc;
+  --on-wood-muted: #c7b59c;
+  --good: #2b7a4b;
+  --good-bg: #e3f2e8;
+  --bad: #b4352b;
+  --bad-bg: #f8e2df;
+  --radius: 18px;
+  --shadow: 0 2px 4px rgba(0, 0, 0, .25), 0 18px 40px rgba(0, 0, 0, .35);
+
+  /* animation colors */
+  --a-ink: #3b2a20;
+  --a-paper: #fffdf8;
+  --a-gray: #b9b0a5;
+  --a-red: #b3362c;
+  --a-gold: #c9a13f;
+  --a-sky: #2c3e5a;
+  --a-snow: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--wood); }
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: "Nunito Sans", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  line-height: 1.5;
+  min-height: 100vh;
+  background-color: var(--wood);
+  background-image:
+    repeating-linear-gradient(180deg, transparent 0 150px, var(--shelf) 150px 162px),
+    repeating-linear-gradient(90deg, var(--spine-1) 0 14px, transparent 14px 22px, var(--spine-2) 22px 40px, transparent 40px 46px, rgba(255,255,255,.03) 46px 58px, transparent 58px 64px),
+    linear-gradient(180deg, var(--wood-2), var(--wood));
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 22px 16px 56px;
+}
+
+/* === HEADER === */
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.kicker {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 4px;
+}
+
+.title {
+  font-family: "Lora", Georgia, serif;
+  font-size: 42px;
+  line-height: 1.05;
+  font-weight: 700;
+  margin: 0;
+  color: var(--on-wood);
+}
+
+.title .dot { color: var(--red); }
+
+.subtitle {
+  font-family: "Lora", Georgia, serif;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--on-wood-muted);
+  margin: 4px 0 0;
+}
+
+.btn-ghost {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .25);
+  color: var(--on-wood);
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* === CARDS & BUTTONS === */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 20px;
+}
+
+.btn {
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 20px;
+  cursor: pointer;
+  background: var(--wood-2);
+  color: #fff;
+  width: 100%;
+}
+
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+
+.btn-secondary {
+  background: var(--soft);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.btn + .btn { margin-top: 10px; }
+
+.hidden { display: none !important; }
+
+/* === START SCREEN === */
+.lead {
+  font-size: 16px;
+  margin: 0 0 16px;
+}
+
+.sections {
+  display: grid;
+  gap: 10px;
+}
+
+.section-btn {
+  font: inherit;
+  text-align: left;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.section-btn .num {
+  flex: 0 0 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-family: "Lora", Georgia, serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--red);
+  background: var(--red-soft);
+}
+
+.section-btn b {
+  display: block;
+  font-size: 16px;
+}
+
+.section-btn span.sub {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.section-btn.full { background: var(--gold-soft); border-color: #e6d29f; }
+.section-btn.full .num { color: var(--wood-2); background: #ead597; }
+
+/* === QUIZ SCREEN === */
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--on-wood-muted);
+  margin-bottom: 10px;
+}
+
+.pill {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 999px;
+  padding: 4px 10px;
+  color: var(--on-wood);
+}
+
+.mastery { margin-bottom: 16px; }
+
+.mastery-track {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .14);
+  overflow: hidden;
+}
+
+.mastery-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold), var(--red));
+  transition: width .5s ease;
+}
+
+.mastery-label {
+  font-size: 13px;
+  color: var(--on-wood-muted);
+  margin-top: 6px;
+}
+
+.q-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--red);
+  background: var(--red-soft);
+  border-radius: 6px;
+  padding: 3px 8px;
+  margin-bottom: 12px;
+}
+
+.q-tag.vocab { color: #7a5a12; background: var(--gold-soft); }
+
+.instruction {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+
+.question {
+  font-family: "Lora", Georgia, serif;
+  font-size: 22px;
+  line-height: 1.4;
+  font-weight: 500;
+  margin: 0 0 18px;
+}
+
+.gap {
+  display: inline-block;
+  min-width: 90px;
+  border-bottom: 3px solid var(--gold);
+  margin: 0 3px;
+  transform: translateY(-4px);
+}
+
+/* Picture panel for vocabulary words (shown before answering) */
+.picture {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 8px;
+  margin: 0 0 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.picture svg {
+  width: 100%;
+  max-width: 260px;
+  max-height: 130px;
+  height: auto;
+  display: block;
+}
+
+.options {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.option {
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.option:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.option .letter {
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 800;
+  background: var(--soft);
+  border: 1px solid var(--line);
+}
+
+.option .text { padding-top: 2px; }
+.option.is-locked { cursor: default; }
+.option.is-correct { border-color: var(--good); background: var(--good-bg); }
+.option.is-correct .letter { background: var(--good); border-color: var(--good); color: #fff; }
+.option.is-wrong { border-color: var(--bad); background: var(--bad-bg); }
+.option.is-wrong .letter { background: var(--bad); border-color: var(--bad); color: #fff; }
+.option.is-faded { opacity: .5; }
+
+.tag {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  margin-top: 4px;
+}
+
+.is-correct .tag { color: var(--good); }
+.is-wrong .tag { color: var(--bad); }
+
+/* Typed gap (first letter given) */
+.type-sentence {
+  font-family: "Lora", Georgia, serif;
+  font-size: 22px;
+  line-height: 2.1;
+  margin: 0 0 16px;
+}
+
+.tgap {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  background: var(--gold-soft);
+  border-bottom: 3px solid var(--gold);
+  border-radius: 8px 8px 0 0;
+  padding: 0 4px 0 8px;
+  margin: 0 2px;
+}
+
+.tgap .first {
+  font-family: "Nunito Sans", sans-serif;
+  font-weight: 800;
+  color: #7a5a12;
+}
+
+.tgap input {
+  font-family: "Nunito Sans", sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink);
+  width: 8.5em;
+  max-width: 55vw;
+  border: 0;
+  background: transparent;
+  padding: 0 2px;
+  line-height: 1.4;
+}
+
+.tgap input:focus { outline: none; }
+.tgap:focus-within { box-shadow: 0 0 0 3px rgba(195, 154, 62, .45); }
+.tgap input:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
+.tgap.ok { background: var(--good-bg); border-bottom-color: var(--good); }
+.tgap.ok .first, .tgap.ok input { color: var(--good); }
+.tgap.no { background: var(--bad-bg); border-bottom-color: var(--bad); }
+.tgap.no .first, .tgap.no input { color: var(--bad); }
+
+.feedback {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.feedback.good { background: var(--good-bg); color: var(--good); }
+.feedback.bad { background: var(--bad-bg); color: var(--bad); }
+
+.next-wrap { margin-top: 14px; }
+
+/* === ROUND & FINISH SCREENS === */
+.big {
+  font-family: "Lora", Georgia, serif;
+  font-size: 30px;
+  line-height: 1.15;
+  margin: 0 0 8px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 18px 0 20px;
+}
+
+.stat {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 10px;
+  text-align: center;
+}
+
+.stat b { display: block; font-size: 24px; line-height: 1.1; }
+.stat span { font-size: 12px; color: var(--muted); }
+
+.label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+
+.field {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  margin-bottom: 12px;
+}
+
+.send-note { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+
+.copied {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--good);
+  margin: 8px 0 0;
+  min-height: 20px;
+}
+
+.foot {
+  text-align: center;
+  font-size: 12px;
+  color: var(--on-wood-muted);
+  margin-top: 26px;
+}
+
+/* === ANIMATIONS CSS (one block per word; the base styles are the still frame) === */
+.anim .fig { fill: none; stroke: var(--a-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.anim .fig circle { fill: var(--a-paper); }
+.anim .ground { stroke: var(--a-gray); stroke-width: 2; }
+.anim .soft { fill: var(--a-gray); }
+.anim .red { fill: var(--a-red); }
+.anim .gold { fill: var(--a-gold); }
+.anim .line-ink { fill: none; stroke: var(--a-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.anim .line-thin { fill: none; stroke: var(--a-ink); stroke-width: 2; stroke-linecap: round; }
+.anim * { transform-box: fill-box; }
+
+/* v01 acknowledge: one person waves, the other nods back */
+.av01 .wave { transform-origin: 0% 100%; animation: av01w .6s ease-in-out infinite alternate; }
+.av01 .nod { animation: av01n 1.5s ease-in-out infinite; }
+@keyframes av01w { from { transform: rotate(-15deg); } to { transform: rotate(20deg); } }
+@keyframes av01n { 0%, 40%, 100% { transform: translateY(0); } 55% { transform: translateY(4px); } 70% { transform: translateY(0); } 85% { transform: translateY(4px); } }
+
+/* v02 obvious: one big red shape stands out clearly */
+.av02 .big-one { transform-origin: 50% 50%; animation: av02p 1.5s ease-in-out infinite; }
+.av02 .ring { transform-origin: 50% 50%; animation: av02r 1.5s ease-out infinite; }
+@keyframes av02p { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@keyframes av02r { 0% { opacity: .7; transform: scale(.9); } 100% { opacity: 0; transform: scale(1.5); } }
+
+/* v03 approach: a person walks toward a door */
+.av03 .walker { animation: av03 3s ease-in-out infinite; }
+.av03 .legs { transform-origin: 50% 0%; animation: av03l .3s ease-in-out infinite alternate; }
+@keyframes av03 { 0% { transform: translateX(0); } 80%, 100% { transform: translateX(95px); } }
+@keyframes av03l { from { transform: skewX(-12deg); } to { transform: skewX(12deg); } }
+
+/* v04 unusual: one shape is different from all the others */
+.av04 .odd { transform-origin: 50% 50%; animation: av04 1.5s ease-in-out infinite; }
+@keyframes av04 { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-10px) rotate(20deg); } }
+
+/* v05 observe: an eye watches carefully */
+.av05 .pupil { animation: av05 3s ease-in-out infinite; }
+.av05 .walker { animation: av05w 3s ease-in-out infinite; }
+@keyframes av05 { 0%, 100% { transform: translateX(-10px); } 50% { transform: translateX(10px); } }
+@keyframes av05w { 0%, 100% { transform: translateX(-30px); } 50% { transform: translateX(30px); } }
+
+/* v06 require: items on a list must be ticked */
+.av06 .tick { opacity: 0; animation: av06 3s ease-in-out infinite; }
+.av06 .tick.t2 { animation-delay: .5s; }
+.av06 .tick.t3 { animation-delay: 1s; }
+@keyframes av06 { 0%, 10% { opacity: 0; transform: scale(.4); } 20%, 85% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
+
+/* v07 integrity: the scale stays level; honesty holds */
+.av07 .beam { transform-origin: 50% 50%; animation: av07 3s ease-in-out infinite; }
+.av07 .star { transform-origin: 50% 50%; animation: av07s 3s ease-in-out infinite; }
+@keyframes av07 { 0% { transform: rotate(-8deg); } 30%, 100% { transform: rotate(0); } }
+@keyframes av07s { 0%, 30% { opacity: 0; transform: scale(.5); } 45%, 90% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
+
+/* v08 puzzled: a question mark over a tilted head */
+.av08 .head { transform-origin: 50% 100%; animation: av08h 3s ease-in-out infinite; }
+.av08 .qm { transform-origin: 50% 100%; animation: av08q 1.5s ease-in-out infinite; }
+@keyframes av08h { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+@keyframes av08q { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-6px) rotate(6deg); } }
+
+/* v09 hesitate: a person steps forward, stops, steps back */
+.av09 .walker { animation: av09 3s ease-in-out infinite; }
+@keyframes av09 { 0% { transform: translateX(0); } 30% { transform: translateX(34px); } 45% { transform: translateX(28px); } 60% { transform: translateX(36px); } 75% { transform: translateX(26px); } 100% { transform: translateX(0); } }
+
+/* v10 honor: a medal shines */
+.av10 .medal { transform-origin: 50% 0%; animation: av10 3s ease-in-out infinite; }
+.av10 .spark { transform-origin: 50% 50%; animation: av10s 1.5s ease-in-out infinite; }
+.av10 .spark.s2 { animation-delay: .75s; }
+@keyframes av10 { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes av10s { 0%, 100% { opacity: 0; transform: scale(.3); } 50% { opacity: 1; transform: scale(1); } }
+
+/* v11 prohibit: a "no" sign appears over the thing */
+.av11 .no { transform-origin: 50% 50%; animation: av11 3s ease-in-out infinite; }
+@keyframes av11 { 0%, 15% { opacity: 0; transform: scale(1.6); } 30%, 85% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
+
+/* v12 hasty: a person rushes past */
+.av12 .runner { animation: av12 1.5s linear infinite; }
+.av12 .speed { animation: av12s .5s linear infinite alternate; }
+@keyframes av12 { from { transform: translateX(-60px); } to { transform: translateX(160px); } }
+@keyframes av12s { from { opacity: .2; } to { opacity: 1; } }
+
+/* v13 drape: a cloth falls softly over a chair */
+.av13 .cloth { animation: av13 3s ease-in-out infinite; }
+@keyframes av13 { 0% { transform: translateY(-50px); opacity: 0; } 15% { opacity: 1; } 45%, 90% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(0); opacity: 0; } }
+
+/* v14 exhilarating: a sled flies down a snowy hill */
+.av14 .sled { animation: av14 3s ease-in infinite; }
+.av14 .arms { transform-origin: 50% 100%; animation: av14a .4s ease-in-out infinite alternate; }
+@keyframes av14 { 0% { transform: translate(0, 0); } 75%, 100% { transform: translate(120px, 58px); } }
+@keyframes av14a { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }
+
+/* v15 sensation: cold flakes land on a face; a shiver */
+.av15 .flake { animation: av15 3s linear infinite; }
+.av15 .flake.f2 { animation-delay: .7s; }
+.av15 .flake.f3 { animation-delay: 1.4s; }
+.av15 .flake.f4 { animation-delay: 2.1s; }
+.av15 .shiver { animation: av15s .25s linear infinite alternate; }
+@keyframes av15 { from { transform: translateY(-40px); opacity: 0; } 20% { opacity: 1; } to { transform: translateY(70px); opacity: 0; } }
+@keyframes av15s { from { opacity: .2; transform: translateX(-2px); } to { opacity: 1; transform: translateX(2px); } }
+
+/* v16 perceive: as the eye opens, the gray apple turns red */
+.av16 .lid { transform-origin: 50% 50%; animation: av16e 3s ease-in-out infinite; }
+.av16 .apple { animation: av16a 3s ease-in-out infinite; }
+@keyframes av16e { 0%, 15% { transform: scaleY(.1); } 35%, 100% { transform: scaleY(1); } }
+@keyframes av16a { 0%, 35% { fill: var(--a-gray); } 60%, 100% { fill: var(--a-red); } }
+
+/* v17 eager: a person bounces, hand up, ready to go */
+.av17 .jumper { animation: av17 .6s ease-in-out infinite alternate; }
+@keyframes av17 { from { transform: translateY(0); } to { transform: translateY(-12px); } }
+
+/* v18 destination: a dot travels the path to the flag */
+.av18 .traveler { animation: av18 3s ease-in-out infinite; }
+.av18 .flag { transform-origin: 0% 50%; animation: av18f .6s ease-in-out infinite alternate; }
+@keyframes av18 { 0% { transform: translate(0, 0); } 80%, 100% { transform: translate(130px, -50px); } }
+@keyframes av18f { from { transform: skewY(-6deg); } to { transform: skewY(6deg); } }
+
+/* v19 phenomenon: strange lights move across the night sky */
+.av19 .band { animation: av19 3s ease-in-out infinite; }
+.av19 .band.b2 { animation-delay: .5s; }
+.av19 .band.b3 { animation-delay: 1s; }
+@keyframes av19 { 0%, 100% { opacity: .2; transform: translateX(-8px); } 50% { opacity: 1; transform: translateX(8px); } }
+
+/* v20 impression: a picture forms in someone's mind */
+.av20 .bubble { transform-origin: 0% 100%; animation: av20 3s ease-in-out infinite; }
+@keyframes av20 { 0%, 15% { opacity: 0; transform: scale(.3); } 35%, 85% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
+
+/* === PHONE === */
+@media (max-width: 420px) {
+  .title { font-size: 36px; }
+  .question, .type-sentence { font-size: 20px; }
+  .card { padding: 18px 16px; }
+  .big { font-size: 26px; }
+  .stat b { font-size: 20px; }
+  .tgap input { font-size: 18px; width: 7.5em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  .anim *, .anim { animation: none !important; }
+  .av06 .tick, .av07 .star, .av11 .no, .av20 .bubble { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div>
+      <p class="kicker">ACI · Grade 8 · Quiz prep</p>
+      <h1 class="title">The Giver<span class="dot">.</span></h1>
+      <p class="subtitle">Chapters 7–12 · Comprehension &amp; Vocabulary</p>
+    </div>
+    <button class="btn-ghost hidden" id="menuBtn" type="button">Menu</button>
+  </header>
+
+  <!-- === START === -->
+  <section id="startScreen" class="card">
+    <p class="lead">Choose a part. Every question you miss comes back in the next round until you get it right.</p>
+    <div class="sections" id="sectionList"></div>
+  </section>
+
+  <!-- === QUIZ === -->
+  <section id="quizScreen" class="hidden">
+    <div class="status">
+      <span class="pill" id="roundPill">Round 1</span>
+      <span id="qCounter"></span>
+    </div>
+    <div class="mastery">
+      <div class="mastery-track"><div class="mastery-fill" id="masteryFill"></div></div>
+      <div class="mastery-label" id="masteryLabel"></div>
+    </div>
+    <div class="card">
+      <span class="q-tag" id="qTag"></span>
+      <div class="picture hidden" id="picture" aria-hidden="true"></div>
+      <p class="instruction hidden" id="instruction"></p>
+      <div id="qBody"></div>
+      <div id="feedback" aria-live="polite"></div>
+      <div class="next-wrap hidden" id="nextWrap">
+        <button class="btn" id="nextBtn" type="button">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- === ROUND COMPLETE === -->
+  <section id="roundScreen" class="card hidden">
+    <h2 class="big" id="roundTitle">Round 1 complete</h2>
+    <p class="lead" id="roundText"></p>
+    <div class="stats">
+      <div class="stat"><b id="rsRight">0</b><span>right this round</span></div>
+      <div class="stat"><b id="rsLeft">0</b><span>to practice again</span></div>
+      <div class="stat"><b id="rsMastered">0</b><span>mastered</span></div>
+    </div>
+    <button class="btn" id="nextRoundBtn" type="button">Start the next round</button>
+  </section>
+
+  <!-- === FINISH / REPORT === -->
+  <section id="finishScreen" class="card hidden">
+    <h2 class="big" id="finishTitle">All questions mastered</h2>
+    <p class="lead" id="finishText"></p>
+    <div class="stats">
+      <div class="stat"><b id="fsFirst">0</b><span>right first time</span></div>
+      <div class="stat"><b id="fsRounds">0</b><span>rounds</span></div>
+      <div class="stat"><b id="fsTotal">0</b><span>questions</span></div>
+    </div>
+
+    <p class="label">Send to my teacher</p>
+    <p class="send-note">Type your name, copy your report, then open WhatsApp and paste it.</p>
+    <input class="field" id="studentName" type="text" placeholder="Your full name" autocomplete="name">
+    <button class="btn" id="copyBtn" type="button">Copy my report</button>
+    <button class="btn btn-secondary" id="waBtn" type="button" disabled>Open WhatsApp</button>
+    <p class="copied" id="copiedMsg" aria-live="polite"></p>
+
+    <button class="btn btn-secondary" id="againBtn" type="button" style="margin-top:14px">Choose another part</button>
+  </section>
+
+  <p class="foot">Based on <i>The Giver</i> by Lois Lowry</p>
+</div>
+
+<script>
+/* === CONSTANTS === */
+const TEACHER_WHATSAPP = "905053613335";
+const EXAM_MINUTES = 0; // no timer in this app
+
+/* === DATA ===
+   All content lives here.
+   questions: comprehension { id, chapter, question, answer, wrong: [3] }
+   vocab: { id, word, chapter, partOfSpeech, meaning (not shown to students),
+            example: gap sentence for "choose the word", answer, distractors: [3],
+            write: { sentence: gap sentence for "write the word", answers: [accepted spellings] } }
+   In sentences, ___ marks the gap. */
+const APP = {
+  title: "The Giver — Chapters 7–12 Quiz Prep",
+  school: "ACI",
+  grade: 8,
+  folder: "aci-8-the-giver-ch-7-12-quiz-prep",
+  book: "The Giver by Lois Lowry",
+  chapters: [7, 8, 9, 10, 11, 12],
+
+  questions: [
+    /* --- Chapter 7 --- */
+    { id: "c01", chapter: 7,
+      question: "What happened when Asher, as a Three, asked for a “smack” instead of a “snack”?",
+      answer: "He was punished with the discipline wand",
+      wrong: ["He was sent home from school early", "He had to apologize to the whole group", "He was given no snack for a whole week"] },
+    { id: "c02", chapter: 7,
+      question: "What Assignment does Asher receive?",
+      answer: "Assistant Director of Recreation",
+      wrong: ["Instructor of Threes", "Fish Hatchery Attendant", "Assistant to the Speaker"] },
+    { id: "c03", chapter: 7,
+      question: "What Assignment does Fiona receive?",
+      answer: "Caretaker of the Old",
+      wrong: ["Nurturer", "Birthmother", "Instructor of Sixes"] },
+    { id: "c04", chapter: 7,
+      question: "What happens when it should be Jonas's turn?",
+      answer: "The Chief Elder skips him and calls Twenty",
+      wrong: ["The Chief Elder gives him Fiona's job", "The Chief Elder calls him up first of all", "The Chief Elder asks him to leave the stage"] },
+    { id: "c05", chapter: 7,
+      question: "When Jonas is skipped, he first thinks it is a mistake. Why does he quickly decide it is not?",
+      answer: "The Chief Elder never makes mistakes at the Ceremony",
+      wrong: ["His parents had warned him that it would happen", "Asher whispered to him that it was all planned", "The audience did not seem surprised at all"] },
+
+    /* --- Chapter 8 --- */
+    { id: "c06", chapter: 8,
+      question: "Why did the Chief Elder skip Jonas when she gave out the Assignments?",
+      answer: "He had been chosen as the next Receiver of Memory",
+      wrong: ["He had not finished all of his volunteer hours", "The Committee could not agree on a job for him", "He was being punished for taking the apple home"] },
+    { id: "c07", chapter: 8,
+      question: "What happened the last time a Receiver was chosen, ten years earlier?",
+      answer: "The selection was a failure",
+      wrong: ["No one was chosen that year", "Two Twelves shared the training", "The Receiver chose his own trainee"] },
+    { id: "c08", chapter: 8,
+      question: "Which ability does the Chief Elder say Jonas has that she and the rest of the community do not have?",
+      answer: "The Capacity to See Beyond",
+      wrong: ["The gift of perfect language", "The patience to train newchildren", "The strength to work without rest"] },
+    { id: "c09", chapter: 8,
+      question: "Which list names qualities the Chief Elder says a Receiver must have?",
+      answer: "Intelligence, integrity, courage and wisdom",
+      wrong: ["Kindness, patience, obedience and calm", "Strength, speed, honesty and humor", "Loyalty, precision, calm and good manners"] },
+    { id: "c10", chapter: 8,
+      question: "What does the Chief Elder warn Jonas that he will have to face in his training?",
+      answer: "Pain",
+      wrong: ["Hunger", "Danger", "Boredom"] },
+
+    /* --- Chapter 9 --- */
+    { id: "c11", chapter: 9,
+      question: "How do Jonas's friends act toward him after the Ceremony?",
+      answer: "They hesitate and seem unsure what to say",
+      wrong: ["They cheer and lift him onto their shoulders", "They ignore him and walk away at once", "They ask him to show them his folder"] },
+    { id: "c12", chapter: 9,
+      question: "What happened to the name of the Receiver who was chosen ten years earlier?",
+      answer: "It must never be spoken or used again",
+      wrong: ["It was given to Jonas's sister Lily", "It was carved above the Annex door", "It is read aloud at every Ceremony"] },
+    { id: "c13", chapter: 9,
+      question: "How is Jonas's folder different from the folders the other Twelves received?",
+      answer: "It holds only one sheet of paper",
+      wrong: ["It is sealed and must stay closed", "It is written in a secret code", "It is twice as thick as theirs"] },
+    { id: "c14", chapter: 9,
+      question: "Which rule on Jonas's instruction sheet troubles him the most?",
+      answer: "He is allowed to lie",
+      wrong: ["He may not tell his dreams", "He may not apply for release", "He may ask anyone anything"] },
+    { id: "c15", chapter: 9,
+      question: "Which of these is one of the rules on Jonas's instruction sheet?",
+      answer: "He may not discuss his training with anyone",
+      wrong: ["He must bathe the Old every single afternoon", "He must eat all of his meals at the Annex", "He may ride home only with the other Twelves"] },
+
+    /* --- Chapter 10 --- */
+    { id: "c16", chapter: 10,
+      question: "What surprises Jonas about the door to the Receiver's rooms in the Annex?",
+      answer: "It is kept locked",
+      wrong: ["It has no handle", "It is made of glass", "It faces the river"] },
+    { id: "c17", chapter: 10,
+      question: "What fills the walls of the Receiver's living area?",
+      answer: "Shelves of books, thousands of them",
+      wrong: ["Maps of the community and Elsewhere", "Pictures of all the earlier Receivers", "Screens that show every Ceremony"] },
+    { id: "c18", chapter: 10,
+      question: "Whose memories does the Receiver say he will pass on to Jonas?",
+      answer: "The memories of the whole world",
+      wrong: ["Only the memories of his own life", "The memories of the Committee of Elders", "The memories of Jonas's own parents"] },
+    { id: "c19", chapter: 10,
+      question: "What does the Receiver do to the speaker on the wall that shocks Jonas?",
+      answer: "He turns it off",
+      wrong: ["He covers it up", "He speaks into it", "He turns it up"] },
+
+    /* --- Chapter 11 --- */
+    { id: "c20", chapter: 11,
+      question: "What is the first memory the Receiver gives Jonas?",
+      answer: "Riding a sled down a snowy hill",
+      wrong: ["Sitting in warm, bright sunshine", "Seeing a rainbow across the sky", "Watching an elephant in the wild"] },
+    { id: "c21", chapter: 11,
+      question: "Why does the community no longer have snow or hills?",
+      answer: "They made farming and transport harder",
+      wrong: ["A great storm long ago destroyed them", "The Elders thought they hurt children", "People simply forgot how to find them"] },
+    { id: "c22", chapter: 11,
+      question: "What is the second, pleasant memory the Receiver gives Jonas?",
+      answer: "Warm sunshine",
+      wrong: ["A rainbow", "A sled ride", "A birthday"] },
+    { id: "c23", chapter: 11,
+      question: "Jonas asks why the Receiver doesn't bring snow and hills back. What does the Receiver say?",
+      answer: "He has honor, but not power",
+      wrong: ["He is too old and tired to try", "The Elders have forbidden him to", "Snow would make people too sick"] },
+    { id: "c24", chapter: 11,
+      question: "What is Jonas's first memory of pain?",
+      answer: "A sunburn",
+      wrong: ["A broken leg", "A bee sting", "A cut finger"] },
+    { id: "c25", chapter: 11,
+      question: "As Jonas leaves, what does the old Receiver tell Jonas to call him?",
+      answer: "The Giver",
+      wrong: ["The Elder", "The Keeper", "The Teacher"] },
+
+    /* --- Chapter 12 --- */
+    { id: "c26", chapter: 12,
+      question: "What does Jonas dream about after his first memories?",
+      answer: "The snowy hill, and something welcoming beyond it",
+      wrong: ["Bathing Fiona at the House of the Old again", "Flying over the community in an aircraft", "Getting lost on the way to the Annex door"] },
+    { id: "c27", chapter: 12,
+      question: "In the morning, why doesn't Jonas tell his family about his dream?",
+      answer: "He is no longer allowed to tell his dreams",
+      wrong: ["He has forgotten the dream completely", "Lily is not allowed to hear his dreams", "His parents are too busy with Gabriel"] },
+    { id: "c28", chapter: 12,
+      question: "What does Jonas notice about Fiona's hair as she goes into the House of the Old?",
+      answer: "It changes the way the apple did",
+      wrong: ["It has been cut short like a Ten's", "It is tied back with new ribbons", "It looks gray like the hair of the Old"] },
+    { id: "c29", chapter: 12,
+      question: "What does the Giver explain that Jonas is beginning to see?",
+      answer: "The color red",
+      wrong: ["The future", "Other people's dreams", "His friends' thoughts"] },
+    { id: "c30", chapter: 12,
+      question: "Why are Fiona's hair and Jonas's eyes different from other people's?",
+      answer: "Sameness has not been made complete yet",
+      wrong: ["They were both born in another community", "Their family units broke an important rule", "They both took special pills as newchildren"] },
+    { id: "c31", chapter: 12,
+      question: "Which memory does the Giver give Jonas to show him more colors?",
+      answer: "A rainbow",
+      wrong: ["A sunset", "A snowstorm", "A birthday"] }
+  ],
+
+  vocab: [
+    /* --- Chapter 7 --- */
+    { id: "v01", word: "acknowledge", chapter: 7, partOfSpeech: "verb",
+      meaning: "to accept or admit that something is true; to show you have noticed someone",
+      example: "The Community in The Giver does not like to ___ change.",
+      answer: "acknowledge", distractors: ["approach", "observe", "perceive"],
+      write: { sentence: "When his number was skipped, Jonas wanted the Chief Elder to ___ that he was still standing there.", answers: ["acknowledge"] } },
+    { id: "v02", word: "obvious", chapter: 7, partOfSpeech: "adjective",
+      meaning: "easy to see or understand",
+      example: "One received her Assignment as Fish Hatchery Attendant, with praise for her ___ interest in providing nourishment for the community.",
+      answer: "obvious", distractors: ["puzzled", "hasty", "prohibited"],
+      write: { sentence: "It was ___ to everyone in the Auditorium that something unusual had happened.", answers: ["obvious"] } },
+    { id: "v03", word: "approach", chapter: 7, partOfSpeech: "verb / noun",
+      meaning: "to come near; a way of doing something",
+      example: "Jonas finds it easier to adapt to the Giver's ___ to transmitting memories as he gains more experience.",
+      answer: "approach", distractors: ["integrity", "sensation", "destination"],
+      write: { sentence: "Jonas felt nervous as he ___ the door of the Annex for the first time.", answers: ["approached"] } },
+    { id: "v04", word: "unusual", chapter: 7, partOfSpeech: "adjective",
+      meaning: "different from what is normal or expected",
+      example: "Jonas has pale eyes, which are ___ in a community where most people have dark eyes.",
+      answer: "unusual", distractors: ["eager", "hasty", "puzzled"],
+      write: { sentence: "Being skipped at the Ceremony of Twelve was so ___ that the audience grew uncomfortable.", answers: ["unusual"] } },
+
+    /* --- Chapter 8 --- */
+    { id: "v05", word: "observe", chapter: 8, partOfSpeech: "verb (observation: noun)",
+      meaning: "to watch carefully",
+      example: "Jonas is ___ the Giver carefully because he wants to learn his techniques.",
+      answer: "observing", distractors: ["hesitating", "prohibiting", "requiring"],
+      write: { sentence: "The Elders chose each Assignment after a year of careful ___ of every Eleven.", answers: ["observation"] } },
+    { id: "v06", word: "require", chapter: 8, partOfSpeech: "verb (requirement: noun)",
+      meaning: "to need; something that must be done",
+      example: "It is a ___ to take a pill every day in the Community.",
+      answer: "requirement", distractors: ["sensation", "destination", "phenomenon"],
+      write: { sentence: "The job of Receiver ___ great courage.", answers: ["requires"] } },
+    { id: "v07", word: "integrity", chapter: 8, partOfSpeech: "noun",
+      meaning: "being honest and having strong moral principles",
+      example: "The Chief Elder said that the Receiver must be honest and do what is right; he must have ___.",
+      answer: "integrity", distractors: ["hesitation", "sensation", "destination"],
+      write: { sentence: "An honorable person who always tells the truth is a person of ___.", answers: ["integrity"] } },
+    { id: "v08", word: "puzzled", chapter: 8, partOfSpeech: "adjective",
+      meaning: "confused because you cannot understand something",
+      example: "Jonas was ___ when the apple seemed to change in the air, because he could not understand what had happened.",
+      answer: "puzzled", distractors: ["eager", "hasty", "obvious"],
+      write: { sentence: "When his number was skipped, Jonas felt ___ and wondered what he had done wrong.", answers: ["puzzled"] } },
+
+    /* --- Chapter 9 --- */
+    { id: "v09", word: "hesitate", chapter: 9, partOfSpeech: "verb (hesitation: noun)",
+      meaning: "to pause before you do or say something because you are unsure",
+      example: "After the Ceremony, Jonas's friends ___ before speaking to him, as if they did not know what to say.",
+      answer: "hesitated", distractors: ["prohibited", "required", "draped"],
+      write: { sentence: "There was a moment of ___ before Jonas's friends began to talk to him.", answers: ["hesitation"] } },
+    { id: "v10", word: "honor", chapter: 9, partOfSpeech: "noun / verb",
+      meaning: "great respect; to show great respect",
+      example: "Jonas's mother told him that he had been greatly ___ by being chosen as the Receiver.",
+      answer: "honored", distractors: ["prohibited", "required", "draped"],
+      write: { sentence: "Being the Receiver brings ___, but it does not bring power.", answers: ["honor", "honour"] } },
+    { id: "v11", word: "prohibit", chapter: 9, partOfSpeech: "verb",
+      meaning: "to officially stop something from being done",
+      example: "Jonas's instructions ___ him from discussing his training with anyone.",
+      answer: "prohibit", distractors: ["require", "perceive", "acknowledge"],
+      write: { sentence: "Lying had always been ___ in the community, so Jonas was shocked that he was now allowed to lie.", answers: ["prohibited"] } },
+
+    /* --- Chapter 10 --- */
+    { id: "v12", word: "hasty", chapter: 10, partOfSpeech: "adjective (hastily: adverb)",
+      meaning: "done too quickly, without enough thought",
+      example: "Jonas did not want to make a ___ decision, so he thought carefully before asking a question.",
+      answer: "hasty", distractors: ["unusual", "obvious", "puzzled"],
+      write: { sentence: "Jonas did not want to give a ___ answer, so he took his time before he spoke.", answers: ["hasty"] } },
+    { id: "v13", word: "drape", chapter: 10, partOfSpeech: "verb",
+      meaning: "to put cloth loosely over something",
+      example: "He ___ his jacket over the back of the chair and sat down.",
+      answer: "draped", distractors: ["prohibited", "acknowledged", "required"],
+      write: { sentence: "She ___ a warm blanket over her shoulders before she went outside.", answers: ["draped"] } },
+    { id: "v14", word: "exhilarating", chapter: 10, partOfSpeech: "adjective (exhilarate: verb)",
+      meaning: "making you feel very happy and excited",
+      example: "Sliding fast down the snowy hill on the sled was an ___ experience for Jonas.",
+      answer: "exhilarating", distractors: ["puzzled", "hasty", "obvious"],
+      write: { sentence: "The speed of the sled ___ Jonas, and he felt pure joy.", answers: ["exhilarated"] } },
+
+    /* --- Chapter 11 --- */
+    { id: "v15", word: "sensation", chapter: 11, partOfSpeech: "noun",
+      meaning: "a feeling in your body",
+      example: "Jonas felt a cold ___ on his face as the snow fell in his first memory.",
+      answer: "sensation", distractors: ["impression", "destination", "phenomenon"],
+      write: { sentence: "Sunburn was a painful new ___ for Jonas.", answers: ["sensation"] } },
+    { id: "v16", word: "perceive", chapter: 11, partOfSpeech: "verb",
+      meaning: "to notice or become aware of something",
+      example: "Jonas began to ___ the color red in the apple, in Fiona's hair and in the faces of the crowd.",
+      answer: "perceive", distractors: ["acknowledge", "approach", "require"],
+      write: { sentence: "Most people in the community cannot ___ colors at all.", answers: ["perceive"] } },
+    { id: "v17", word: "eager", chapter: 11, partOfSpeech: "adjective",
+      meaning: "wanting very much to do or have something",
+      example: "Lily was ___ to start her volunteer hours at the Nurturing Center.",
+      answer: "eager", distractors: ["puzzled", "hasty", "obvious"],
+      write: { sentence: "After the joy of the sled ride, Jonas was ___ to receive more memories.", answers: ["eager"] } },
+
+    /* --- Chapter 12 --- */
+    { id: "v18", word: "destination", chapter: 12, partOfSpeech: "noun",
+      meaning: "the place someone is going to",
+      example: "In his dream, Jonas felt there was a ___ beyond the snowy hill, but he did not know how to reach it.",
+      answer: "destination", distractors: ["sensation", "impression", "observation"],
+      write: { sentence: "Every day after school, the Annex was Jonas's ___.", answers: ["destination"] } },
+    { id: "v19", word: "phenomenon", chapter: 12, partOfSpeech: "noun",
+      meaning: "something that happens or exists, especially something unusual",
+      example: "The way the apple seemed to change in the air was a strange ___ that Jonas could not explain.",
+      answer: "phenomenon", distractors: ["requirement", "destination", "hesitation"],
+      write: { sentence: "Snow was a natural ___ that no longer happened in the community.", answers: ["phenomenon"] } },
+    { id: "v20", word: "impression", chapter: 12, partOfSpeech: "noun",
+      meaning: "an idea or opinion of what something or someone is like",
+      example: "Jonas's first ___ of the Giver was that he looked very old and tired.",
+      answer: "impression", distractors: ["destination", "requirement", "phenomenon"],
+      write: { sentence: "The Giver's room full of books made a strong ___ on Jonas.", answers: ["impression"] } }
+  ]
+};
+
+/* === ANIMATIONS ===
+   One looping SVG picture per vocabulary word, keyed by id.
+   Shown in the question box before the student answers. */
+function person(x, y, cls, arms) {
+  const a = arms || "M0 -20L-9 -10M0 -20L9 -10";
+  return `<g class="fig ${cls || ""}" transform="translate(${x} ${y})"><circle cx="0" cy="-34" r="7"/><path d="M0 -27V-6${a}M0 -6L-7 8M0 -6L7 8"/></g>`;
+}
+const GROUND = `<line class="ground" x1="8" y1="104" x2="192" y2="104"/>`;
+
+const ANIMATIONS = {
+  v01: `<svg class="anim av01" viewBox="0 0 200 120">${GROUND}
+    <g class="fig" transform="translate(60 96)"><circle cx="0" cy="-34" r="7"/><path d="M0 -27V-6M0 -20L-9 -10M0 -6L-7 8M0 -6L7 8"/><path class="wave" d="M0 -20L10 -34"/></g>
+    <g class="fig" transform="translate(140 96)"><circle class="nod" cx="0" cy="-34" r="7"/><path d="M0 -27V-6M0 -20L-9 -10M0 -20L9 -10M0 -6L-7 8M0 -6L7 8"/></g>
+  </svg>`,
+
+  v02: `<svg class="anim av02" viewBox="0 0 200 120">
+    <g class="soft"><circle cx="30" cy="25" r="5"/><circle cx="55" cy="25" r="5"/><circle cx="145" cy="25" r="5"/><circle cx="170" cy="25" r="5"/>
+    <circle cx="30" cy="60" r="5"/><circle cx="55" cy="60" r="5"/><circle cx="145" cy="60" r="5"/><circle cx="170" cy="60" r="5"/>
+    <circle cx="30" cy="95" r="5"/><circle cx="55" cy="95" r="5"/><circle cx="145" cy="95" r="5"/><circle cx="170" cy="95" r="5"/></g>
+    <circle class="ring" cx="100" cy="60" r="30" fill="none" stroke="var(--a-red)" stroke-width="3"/>
+    <circle class="big-one red" cx="100" cy="60" r="26"/>
+  </svg>`,
+
+  v03: `<svg class="anim av03" viewBox="0 0 200 120">${GROUND}
+    <rect x="160" y="44" width="28" height="60" rx="2" fill="var(--a-gold)" opacity=".35" stroke="var(--a-ink)" stroke-width="3"/>
+    <circle cx="181" cy="76" r="2.5" fill="var(--a-ink)"/>
+    <g class="walker"><g class="fig" transform="translate(40 96)"><circle cx="0" cy="-34" r="7"/><path d="M0 -27V-6M0 -20L-9 -10M0 -20L9 -10"/><path class="legs" d="M0 -6L-7 8M0 -6L7 8"/></g></g>
+  </svg>`,
+
+  v04: `<svg class="anim av04" viewBox="0 0 200 120">
+    <g class="soft"><circle cx="30" cy="60" r="13"/><circle cx="65" cy="60" r="13"/><circle cx="100" cy="60" r="13"/><circle cx="170" cy="60" r="13"/></g>
+    <rect class="odd red" x="122" y="47" width="26" height="26" rx="3"/>
+  </svg>`,
+
+  v05: `<svg class="anim av05" viewBox="0 0 200 120">${GROUND}
+    <g transform="translate(20 -8) scale(.8)">
+      <path d="M40 40 Q100 0 160 40 Q100 80 40 40 Z" fill="var(--a-paper)" stroke="var(--a-ink)" stroke-width="3.5"/>
+      <g class="pupil"><circle cx="100" cy="40" r="12" fill="var(--a-ink)"/><circle cx="104" cy="36" r="3" fill="var(--a-paper)"/></g>
+    </g>
+    <g class="walker">${person(100, 96, "", "M0 -20L-9 -10M0 -20L9 -10")}</g>
+  </svg>`,
+
+  v06: `<svg class="anim av06" viewBox="0 0 200 120">
+    <rect x="55" y="10" width="90" height="104" rx="6" fill="var(--a-paper)" stroke="var(--a-ink)" stroke-width="3"/>
+    <rect x="82" y="4" width="36" height="12" rx="3" fill="var(--a-gold)"/>
+    <g class="line-thin"><rect x="68" y="30" width="14" height="14" rx="2"/><rect x="68" y="58" width="14" height="14" rx="2"/><rect x="68" y="86" width="14" height="14" rx="2"/>
+    <path d="M92 37H130M92 65H130M92 93H130"/></g>
+    <path class="tick t1" d="M69 36L74 42L84 28" fill="none" stroke="var(--a-red)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="tick t2" d="M69 64L74 70L84 56" fill="none" stroke="var(--a-red)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="tick t3" d="M69 92L74 98L84 84" fill="none" stroke="var(--a-red)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`,
+
+  v07: `<svg class="anim av07" viewBox="0 0 200 120">
+    <path class="line-ink" d="M100 40V104M80 104H120"/>
+    <g class="beam"><path class="line-ink" d="M50 40H150"/>
+      <path class="line-thin" d="M55 40L45 70M55 40L65 70M145 40L135 70M145 40L155 70"/>
+      <path d="M40 70H70Q55 82 40 70Z" fill="var(--a-gold)"/><path d="M130 70H160Q145 82 130 70Z" fill="var(--a-gold)"/></g>
+    <path class="star gold" d="M100 6L104 16L114 16L106 22L109 32L100 26L91 32L94 22L86 16L96 16Z"/>
+  </svg>`,
+
+  v08: `<svg class="anim av08" viewBox="0 0 200 120">
+    <g class="head"><circle cx="90" cy="70" r="26" fill="var(--a-paper)" stroke="var(--a-ink)" stroke-width="3"/>
+      <circle cx="81" cy="66" r="3" fill="var(--a-ink)"/><circle cx="99" cy="66" r="3" fill="var(--a-ink)"/>
+      <path class="line-thin" d="M80 82Q90 78 100 84"/></g>
+    <path d="M90 96V112" class="line-ink"/>
+    <g class="qm"><path d="M132 30Q132 14 146 14Q160 14 160 28Q160 38 148 42V52" fill="none" stroke="var(--a-red)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="148" cy="62" r="3.5" fill="var(--a-red)"/></g>
+  </svg>`,
+
+  v09: `<svg class="anim av09" viewBox="0 0 200 120">${GROUND}
+    <path d="M120 40V104" stroke="var(--a-red)" stroke-width="3" stroke-dasharray="6 6"/>
+    <g class="walker">${person(70, 96)}</g>
+  </svg>`,
+
+  v10: `<svg class="anim av10" viewBox="0 0 200 120">
+    <g class="medal"><path d="M86 4L100 44L114 4" fill="none" stroke="var(--a-red)" stroke-width="8" stroke-linejoin="round"/>
+      <circle cx="100" cy="70" r="28" fill="var(--a-gold)" stroke="var(--a-ink)" stroke-width="3"/>
+      <path d="M100 52L105 64L118 64L108 72L112 85L100 77L88 85L92 72L82 64L95 64Z" fill="var(--a-paper)"/></g>
+    <path class="spark gold" d="M150 40L153 48L161 51L153 54L150 62L147 54L139 51L147 48Z"/>
+    <path class="spark s2 gold" d="M48 80L51 88L59 91L51 94L48 102L45 94L37 91L45 88Z"/>
+  </svg>`,
+
+  v11: `<svg class="anim av11" viewBox="0 0 200 120">
+    <g>${person(100, 100, "", "M0 -20L-12 -28M0 -20L12 -28")}</g>
+    <g class="no"><circle cx="100" cy="62" r="44" fill="none" stroke="var(--a-red)" stroke-width="7"/>
+      <path d="M69 31L131 93" stroke="var(--a-red)" stroke-width="7" stroke-linecap="round"/></g>
+  </svg>`,
+
+  v12: `<svg class="anim av12" viewBox="0 0 200 120">${GROUND}
+    <g class="runner"><g class="speed"><path class="line-thin" d="M0 60H18M-6 72H14M2 84H20"/></g>
+      <g class="fig" transform="translate(40 96) skewX(-18)"><circle cx="0" cy="-34" r="7"/><path d="M0 -27V-6M0 -20L-11 -14M0 -20L11 -26M0 -6L-10 8M0 -6L10 4"/></g></g>
+  </svg>`,
+
+  v13: `<svg class="anim av13" viewBox="0 0 200 120">${GROUND}
+    <path class="line-ink" d="M80 104V70H120V104M80 70V30"/>
+    <g class="cloth"><path d="M72 28H96Q100 50 94 74Q86 80 78 74Q72 50 72 28Z" fill="var(--a-red)" opacity=".85"/></g>
+  </svg>`,
+
+  v14: `<svg class="anim av14" viewBox="0 0 200 120">
+    <path d="M0 40 L200 112 L200 120 L0 120 Z" fill="var(--a-snow)" stroke="var(--a-gray)" stroke-width="2"/>
+    <g class="sled"><g transform="translate(36 34) rotate(20)">
+      <path d="M-14 6H14Q20 6 20 0" fill="none" stroke="var(--a-red)" stroke-width="4" stroke-linecap="round"/>
+      <g class="fig"><circle cx="0" cy="-20" r="6"/><path d="M0 -14V2"/><path class="arms" d="M-8 -26L0 -12L8 -26"/></g></g></g>
+  </svg>`,
+
+  v15: `<svg class="anim av15" viewBox="0 0 200 120">
+    <circle cx="90" cy="70" r="30" fill="var(--a-paper)" stroke="var(--a-ink)" stroke-width="3"/>
+    <path class="line-thin" d="M78 64V68M102 64V68M80 84Q90 80 100 84"/>
+    <g class="shiver"><path class="line-thin" d="M50 60L46 66L50 72M130 60L134 66L130 72"/></g>
+    <g fill="var(--a-sky)"><circle class="flake f1" cx="70" cy="10" r="3"/><circle class="flake f2" cx="95" cy="10" r="3"/>
+      <circle class="flake f3" cx="115" cy="10" r="3"/><circle class="flake f4" cx="82" cy="10" r="3"/></g>
+  </svg>`,
+
+  v16: `<svg class="anim av16" viewBox="0 0 200 120">
+    <g class="lid"><path d="M20 60 Q60 30 100 60 Q60 90 20 60 Z" fill="var(--a-paper)" stroke="var(--a-ink)" stroke-width="3"/>
+      <circle cx="60" cy="60" r="10" fill="var(--a-ink)"/></g>
+    <path class="apple" d="M150 46 C130 38 118 56 124 74 C128 88 140 96 150 90 C160 96 172 88 176 74 C182 56 170 38 150 46 Z" fill="var(--a-gray)"/>
+    <path class="line-thin" d="M150 46 Q152 36 158 32"/>
+  </svg>`,
+
+  v17: `<svg class="anim av17" viewBox="0 0 200 120">${GROUND}
+    <g class="jumper">${person(100, 96, "", "M0 -20L-9 -10M0 -20L8 -44")}</g>
+  </svg>`,
+
+  v18: `<svg class="anim av18" viewBox="0 0 200 120">
+    <path d="M30 90 L160 40" stroke="var(--a-gray)" stroke-width="3" stroke-dasharray="6 7" fill="none"/>
+    <path class="line-ink" d="M164 40V8"/>
+    <path class="flag red" d="M164 8H190L182 16L190 24H164Z"/>
+    <circle class="traveler red" cx="30" cy="90" r="8"/>
+  </svg>`,
+
+  v19: `<svg class="anim av19" viewBox="0 0 200 120">
+    <rect x="0" y="0" width="200" height="120" rx="10" fill="var(--a-sky)"/>
+    <path class="band b1" d="M0 40 Q50 15 100 40 T200 40" fill="none" stroke="#7ee0b0" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+    <path class="band b2" d="M0 58 Q50 33 100 58 T200 58" fill="none" stroke="#8fb8ff" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+    <path class="band b3" d="M0 74 Q50 52 100 74 T200 74" fill="none" stroke="#d6a6ff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+    <path d="M0 104 L200 104 L200 120 L0 120 Z" fill="#1b2638"/>
+  </svg>`,
+
+  v20: `<svg class="anim av20" viewBox="0 0 200 120">${GROUND}
+    ${person(46, 96)}
+    <g class="bubble"><circle cx="66" cy="48" r="4" fill="var(--a-paper)" stroke="var(--a-ink)" stroke-width="2"/>
+      <rect x="76" y="8" width="104" height="56" rx="18" fill="var(--a-paper)" stroke="var(--a-ink)" stroke-width="3"/>
+      <g><rect x="98" y="20" width="14" height="34" fill="var(--a-red)"/><rect x="114" y="24" width="12" height="30" fill="var(--a-gold)"/>
+      <rect x="128" y="18" width="14" height="36" fill="var(--a-sky)"/><rect x="144" y="26" width="12" height="28" fill="var(--a-red)" opacity=".7"/></g></g>
+  </svg>`
+};
+
+/* === SECTIONS (all open from the start) === */
+const SECTIONS = [
+  { key: "comp", name: "Comprehension", sub: "Chapters 7–12" },
+  { key: "vmc", name: "Vocabulary: choose the word", sub: "Booklet words, Chapters 7–12" },
+  { key: "vwr", name: "Vocabulary: write the word", sub: "First letter given" },
+  { key: "all", name: "Full quiz practice", sub: "Everything, in that order", full: true }
+];
+
+/* === STATE === */
+const state = {
+  section: null,
+  pool: [],
+  round: 0,
+  queue: [],
+  index: 0,
+  answered: false,
+  roundRight: 0,
+  mastered: new Set(),
+  firstTry: {},
+  missedEver: new Set(),
+  copied: false
+};
+
+/* === HELPERS === */
+const $ = (id) => document.getElementById(id);
+const LETTERS = ["A", "B", "C", "D"];
+const KIND_ORDER = { comp: 0, vmc: 1, vwr: 2 };
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+function norm(s) {
+  return String(s).toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z']/g, "").trim();
+}
+
+function show(screenId) {
+  ["startScreen", "quizScreen", "roundScreen", "finishScreen"].forEach((id) => {
+    $(id).classList.toggle("hidden", id !== screenId);
+  });
+  $("menuBtn").classList.toggle("hidden", screenId === "startScreen");
+  window.scrollTo({ top: 0 });
+}
+
+/* Build the list of items for a section */
+function itemsFor(key) {
+  const comp = APP.questions.map((q) => ({
+    id: q.id, kind: "comp", tag: "Chapter " + q.chapter,
+    q: q.question, answer: q.answer, wrong: q.wrong
+  }));
+  const vmc = APP.vocab.map((v) => ({
+    id: v.id + "-mc", kind: "vmc", tag: "Vocabulary · Chapter " + v.chapter, anim: v.id,
+    q: v.example, answer: v.answer, wrong: v.distractors
+  }));
+  const vwr = APP.vocab.map((v) => ({
+    id: v.id + "-w", kind: "vwr", tag: "Vocabulary · Chapter " + v.chapter, anim: v.id,
+    q: v.write.sentence, answers: v.write.answers
+  }));
+  if (key === "comp") return comp;
+  if (key === "vmc") return vmc;
+  if (key === "vwr") return vwr;
+  return comp.concat(vmc, vwr);
+}
+
+function sectionByKey(key) {
+  return SECTIONS.find((s) => s.key === key);
+}
+
+/* === START SCREEN === */
+function buildSections() {
+  const list = $("sectionList");
+  list.innerHTML = "";
+  SECTIONS.forEach((s, i) => {
+    const n = itemsFor(s.key).length;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "section-btn" + (s.full ? " full" : "");
+    b.innerHTML = '<span class="num">' + (i + 1) + '</span><span><b></b><span class="sub"></span></span>';
+    b.querySelector("b").textContent = s.name;
+    b.querySelector(".sub").textContent = s.sub + " · " + n + " questions";
+    b.addEventListener("click", () => startSection(s.key));
+    list.appendChild(b);
+  });
+}
+
+function startSection(key) {
+  state.section = key;
+  state.pool = itemsFor(key);
+  state.round = 0;
+  state.mastered = new Set();
+  state.firstTry = {};
+  state.missedEver = new Set();
+  state.copied = false;
+  startRound(state.pool);
+}
+
+/* === ROUNDS (mastery loop) === */
+function startRound(items) {
+  state.round += 1;
+  state.index = 0;
+  state.roundRight = 0;
+
+  // Keep the order comprehension → choose the word → write the word; shuffle inside each group.
+  const ordered = shuffle(items).sort((a, b) => KIND_ORDER[a.kind] - KIND_ORDER[b.kind]);
+
+  // Balanced answer positions (A–D) for multiple-choice items.
+  const mcCount = ordered.filter((it) => it.kind !== "vwr").length;
+  const positions = shuffle(Array.from({ length: mcCount }, (_, i) => i % 4));
+  let p = 0;
+
+  state.queue = ordered.map((it) => {
+    if (it.kind === "vwr") return { item: it };
+    const pos = positions[p++];
+    const opts = shuffle(it.wrong);
+    opts.splice(pos, 0, it.answer);
+    return { item: it, options: opts, correctIndex: pos };
+  });
+
+  show("quizScreen");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const entry = state.queue[state.index];
+  const it = entry.item;
+  state.answered = false;
+
+  $("roundPill").textContent = state.round === 1 ? "Round 1" : "Round " + state.round + " · Practice";
+  $("qCounter").textContent = "Question " + (state.index + 1) + " of " + state.queue.length;
+  $("qTag").textContent = it.tag;
+  $("qTag").classList.toggle("vocab", it.kind !== "comp");
+  updateMastery();
+
+  // Picture first (vocabulary only)
+  const pic = $("picture");
+  const svg = it.anim ? ANIMATIONS[it.anim] : null;
+  if (svg) {
+    pic.innerHTML = svg;
+    pic.classList.remove("hidden");
+  } else {
+    pic.innerHTML = "";
+    pic.classList.add("hidden");
+  }
+
+  const ins = $("instruction");
+  if (it.kind === "vmc") { ins.textContent = "Choose the word that completes the sentence."; ins.classList.remove("hidden"); }
+  else if (it.kind === "vwr") { ins.textContent = "Write the missing word from your vocabulary list. The first letter is given."; ins.classList.remove("hidden"); }
+  else { ins.classList.add("hidden"); }
+
+  const body = $("qBody");
+  body.innerHTML = "";
+
+  if (it.kind === "vwr") {
+    renderTyped(body, it);
+  } else {
+    const h = document.createElement("h2");
+    h.className = "question";
+    h.innerHTML = esc(it.q).replace("___", '<span class="gap"></span>');
+    body.appendChild(h);
+
+    const list = document.createElement("ul");
+    list.className = "options";
+    list.id = "options";
+    entry.options.forEach((text, i) => {
+      const li = document.createElement("li");
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "option";
+      b.innerHTML = '<span class="letter">' + LETTERS[i] + '</span><span class="text"></span>';
+      b.querySelector(".text").textContent = text;
+      b.addEventListener("click", () => choose(i));
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+    body.appendChild(list);
+  }
+
+  $("feedback").innerHTML = "";
+  $("nextWrap").classList.add("hidden");
+}
+
+function renderTyped(body, it) {
+  const first = it.answers[0].charAt(0);
+  const parts = it.q.split("___");
+  const p = document.createElement("p");
+  p.className = "type-sentence";
+  p.innerHTML = esc(parts[0]) +
+    '<span class="tgap" id="tgap"><span class="first">' + esc(first) + '</span>' +
+    '<input id="typeInput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Missing word, starting with ' + esc(first) + '"></span>' +
+    esc(parts[1] || "");
+  body.appendChild(p);
+
+  const btn = document.createElement("button");
+  btn.className = "btn";
+  btn.type = "button";
+  btn.id = "checkBtn";
+  btn.textContent = "Check";
+  btn.addEventListener("click", checkTyped);
+  body.appendChild(btn);
+
+  const input = p.querySelector("#typeInput");
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); checkTyped(); }
+  });
+  setTimeout(() => input.focus({ preventScroll: true }), 50);
+}
+
+function checkTyped() {
+  if (state.answered) return;
+  const entry = state.queue[state.index];
+  const it = entry.item;
+  const input = $("typeInput");
+  const raw = input.value.trim();
+  if (!raw) { input.focus(); return; }
+
+  const first = it.answers[0].charAt(0);
+  const typed = norm(raw);
+  const withFirst = norm(first + raw);
+  const ok = it.answers.some((a) => norm(a) === withFirst || norm(a) === typed);
+
+  state.answered = true;
+  input.disabled = true;
+  $("checkBtn").classList.add("hidden");
+  $("tgap").classList.add(ok ? "ok" : "no");
+  record(it, ok, it.answers[0]);
+}
+
+function choose(i) {
+  if (state.answered) return;
+  state.answered = true;
+
+  const entry = state.queue[state.index];
+  const correct = i === entry.correctIndex;
+  const buttons = $("options").querySelectorAll(".option");
+
+  buttons.forEach((b, k) => {
+    b.classList.add("is-locked");
+    b.setAttribute("aria-disabled", "true");
+    if (k === entry.correctIndex) {
+      b.classList.add("is-correct");
+      if (!correct) addTag(b, "Correct answer");
+    } else if (k === i) {
+      b.classList.add("is-wrong");
+      addTag(b, "Your answer");
+    } else {
+      b.classList.add("is-faded");
+    }
+  });
+
+  record(entry.item, correct, LETTERS[entry.correctIndex] + ": " + entry.options[entry.correctIndex]);
+}
+
+function record(it, correct, correctText) {
+  if (!(it.id in state.firstTry)) state.firstTry[it.id] = correct;
+
+  const fb = $("feedback");
+  fb.innerHTML = "";
+  const d = document.createElement("div");
+  if (correct) {
+    state.mastered.add(it.id);
+    state.roundRight += 1;
+    d.className = "feedback good";
+    d.textContent = "Correct!";
+  } else {
+    state.missedEver.add(it.id);
+    d.className = "feedback bad";
+    d.textContent = "Not quite. The correct answer is " + correctText;
+  }
+  fb.appendChild(d);
+
+  updateMastery();
+  $("nextBtn").textContent = state.index === state.queue.length - 1 ? "Finish round" : "Next";
+  $("nextWrap").classList.remove("hidden");
+  $("nextBtn").focus({ preventScroll: true });
+  $("nextWrap").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function addTag(btn, text) {
+  const t = document.createElement("span");
+  t.className = "tag";
+  t.textContent = text;
+  btn.querySelector(".text").appendChild(t);
+}
+
+function next() {
+  if (!state.answered) return;
+  if (state.index < state.queue.length - 1) {
+    state.index += 1;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else {
+    endRound();
+  }
+}
+
+function updateMastery() {
+  const total = state.pool.length;
+  const m = state.mastered.size;
+  $("masteryFill").style.width = (total ? (m / total) * 100 : 0) + "%";
+  $("masteryLabel").textContent = "Mastered " + m + " of " + total;
+}
+
+function endRound() {
+  const left = state.pool.filter((it) => !state.mastered.has(it.id));
+  if (!left.length) { finish(); return; }
+  $("roundTitle").textContent = "Round " + state.round + " complete";
+  $("roundText").textContent = left.length === 1
+    ? "One question needs another try. Here it comes again."
+    : left.length + " questions need another try. They come back in a new order.";
+  $("rsRight").textContent = state.roundRight;
+  $("rsLeft").textContent = left.length;
+  $("rsMastered").textContent = state.mastered.size + "/" + state.pool.length;
+  $("nextRoundBtn").textContent = left.length === 1 ? "Practice 1 question" : "Practice " + left.length + " questions";
+  show("roundScreen");
+}
+
+function nextRound() {
+  startRound(state.pool.filter((it) => !state.mastered.has(it.id)));
+}
+
+/* === REPORT === */
+function finish() {
+  const total = state.pool.length;
+  const first = state.pool.filter((it) => state.firstTry[it.id]).length;
+  $("finishTitle").textContent = "All " + total + " questions mastered";
+  $("finishText").textContent = sectionByKey(state.section).name + (state.round === 1
+    ? ": every question right in one round."
+    : ": you kept going until every question was right.");
+  $("fsFirst").textContent = first + "/" + total;
+  $("fsRounds").textContent = state.round;
+  $("fsTotal").textContent = total;
+  state.copied = false;
+  $("waBtn").disabled = true;
+  $("copiedMsg").textContent = "";
+  $("copyBtn").textContent = "Copy my report";
+  show("finishScreen");
+}
+
+function buildReport() {
+  const name = $("studentName").value.trim();
+  const total = state.pool.length;
+  const first = state.pool.filter((it) => state.firstTry[it.id]).length;
+  const date = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const missed = state.pool.filter((it) => state.missedEver.has(it.id));
+
+  const lines = [
+    APP.title,
+    "Name: " + name,
+    "School: " + APP.school + " · Grade " + APP.grade,
+    "Date: " + date,
+    "Part: " + sectionByKey(state.section).name,
+    "Questions: " + total,
+    "Right on the first try: " + first + "/" + total,
+    "Rounds needed: " + state.round,
+    "Result: all questions mastered",
+    ""
+  ];
+  if (missed.length) {
+    lines.push("Questions I missed at least once (" + missed.length + "):");
+    missed.forEach((it) => {
+      const answer = it.kind === "vwr" ? it.answers[0] : it.answer;
+      lines.push("- " + it.tag + " · " + it.q.replace("___", "_____") + " → " + answer);
+    });
+  } else {
+    lines.push("Questions I missed: none");
+  }
+  return lines.join("\n");
+}
+
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise((resolve, reject) => {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy") ? resolve() : reject(); } catch (e) { reject(e); }
+    document.body.removeChild(ta);
+  });
+}
+
+function copyReport() {
+  if (!$("studentName").value.trim()) {
+    $("copiedMsg").textContent = "Please type your name first.";
+    $("studentName").focus();
+    return;
+  }
+  copyText(buildReport()).then(() => {
+    state.copied = true;
+    $("copyBtn").textContent = "Copied ✓";
+    $("copiedMsg").textContent = "Copied ✓ Now open WhatsApp and paste your report.";
+    $("waBtn").disabled = false;
+  }).catch(() => {
+    $("copiedMsg").textContent = "Copying did not work. Please try again.";
+  });
+}
+
+function openWhatsApp() {
+  if (!state.copied) return;
+  const msg = "Hi! I finished The Giver Chapters 7–12 quiz prep. My report is below.";
+  window.open("https://wa.me/" + TEACHER_WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+}
+
+/* === NAVIGATION === */
+function goMenu() {
+  const inProgress = !$("quizScreen").classList.contains("hidden") || !$("roundScreen").classList.contains("hidden");
+  if (inProgress && !confirm("Go back to the menu? Your progress in this part will be lost.")) return;
+  show("startScreen");
+}
+
+/* === EVENTS === */
+$("nextBtn").addEventListener("click", next);
+$("nextRoundBtn").addEventListener("click", nextRound);
+$("copyBtn").addEventListener("click", copyReport);
+$("waBtn").addEventListener("click", openWhatsApp);
+$("againBtn").addEventListener("click", () => show("startScreen"));
+$("menuBtn").addEventListener("click", goMenu);
+$("studentName").addEventListener("input", () => {
+  state.copied = false;
+  $("waBtn").disabled = true;
+  $("copyBtn").textContent = "Copy my report";
+  $("copiedMsg").textContent = "";
+});
+
+document.addEventListener("keydown", (e) => {
+  if ($("quizScreen").classList.contains("hidden")) return;
+  if (e.target && e.target.tagName === "INPUT") return;
+  const entry = state.queue[state.index];
+  if (!entry) return;
+  const k = e.key.toUpperCase();
+  const map = { "1": 0, "2": 1, "3": 2, "4": 3, A: 0, B: 1, C: 2, D: 3 };
+  if (!state.answered && entry.item.kind !== "vwr" && k in map) {
+    e.preventDefault();
+    choose(map[k]);
+  } else if (state.answered && e.key === "Enter" && document.activeElement !== $("nextBtn")) {
+    e.preventDefault();
+    next();
+  }
+});
+
+/* === INIT === */
+buildSections();
+</script>
+</body>
+</html>
