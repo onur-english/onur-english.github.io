@@ -34,7 +34,7 @@ button{font:inherit;cursor:pointer}
 .top p{margin:0;opacity:.88;max-width:560px;font-size:15px}
 
 /* === QUESTION PICKER === */
-.qpick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:-14px 0 14px;position:relative;z-index:2}
+.qpick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:-14px 0 14px;position:relative;z-index:2}
 .qcard{background:var(--card);border:2px solid transparent;border-radius:var(--radius);box-shadow:var(--shadow);padding:10px 12px;text-align:left;color:var(--ink)}
 .qcard .ql{font-weight:700;font-size:14px}
 .qcard .qt{font-size:12px;color:var(--muted)}
@@ -178,7 +178,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;margin-top:24px}
 .preview p{font-family:var(--serif);font-size:15.5px;background:var(--soft);border-radius:10px;padding:9px 12px;margin:6px 0 0;white-space:pre-wrap}
 
 @media (max-width:520px){
-  .qpick{grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .qpick{grid-template-columns:1fr 1fr;gap:6px}
   .qcard{padding:8px 9px}
   .para{grid-template-columns:20px 1fr}
   .para p,.epart p{font-size:16.5px}
@@ -192,7 +192,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;margin-top:24px}
 <header class="top"><div class="wrap" style="padding-bottom:0">
   <div class="eyebrow" id="eyebrow"></div>
   <h1 id="appTitle"></h1>
-  <p>Read the three articles with the best evidence for each question highlighted, study the model answer, then write your own essay with the evidence beside you.</p>
+  <p>Four likely questions. Read the three articles with the best quotations for each question highlighted, study the model answer, then write your own essay with the evidence beside you.</p>
 </div></header>
 
 <main class="wrap">
@@ -210,7 +210,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;margin-top:24px}
 /* === CONSTANTS === */
 const TEACHER_WHATSAPP = "905053613335";
 const EXAM_MINUTES = 80;
-const STORE_KEY = "ku-pw-writing-studio-v2";
+const STORE_KEY = "ku-pw-writing-studio-v3";
 
 /* === DATA === */
 const APP = {
@@ -552,7 +552,11 @@ const APP = {
       "para": 1,
       "spans": [
         "In 2021, data from a survey of more than 9,000 UK workers showed 65% of job seekers prioritized work-life balance over pay and benefits."
-      ]
+      ],
+      "code": "M1",
+      "worksFor": "Q1, Q3, Q4",
+      "paraphrase": "According to Morgan (2023), a 2021 survey of more than 9,000 UK workers found that 65% of job seekers valued work-life balance more than pay and benefits.",
+      "style": "According to"
     },
     "W2": {
       "id": "W2",
@@ -560,16 +564,11 @@ const APP = {
       "para": 4,
       "spans": [
         "As the internet, email and eventually smartphones found their way into the workplace, they changed not only the way workers got their jobs done, but also the shape and span of the workday."
-      ]
-    },
-    "W4": {
-      "id": "W4",
-      "article": "A1",
-      "para": 9,
-      "spans": [
-        "Because if work intrudes on your family life – on your non-work time – why shouldn’t the opposite be OK?",
-        "Why can’t we have flexibility for our personal life, too, and feel entitled to take time during the workday to go to a yoga class?"
-      ]
+      ],
+      "code": "M2",
+      "worksFor": "Q1, Q2, Q4",
+      "paraphrase": "As Morgan (2023) explains, when the internet, email and later smartphones entered workplaces around 2000, they changed both how people worked and how long their working day lasted.",
+      "style": "Narrative + reporting verb"
     },
     "W5": {
       "id": "W5",
@@ -578,7 +577,11 @@ const APP = {
       "spans": [
         "And beyond flexibility – which has been shown to increase productivity and happiness – workers are looking for other benefits to help foster a healthy integration of work and life.",
         "They expect their employer to foster an environment of empathy and recognition, and offer access to wellness and health resources."
-      ]
+      ],
+      "code": "M3",
+      "worksFor": "Q1, Q2, Q3, Q4",
+      "paraphrase": "Morgan (2023) points out that flexible working has been linked to higher productivity and happiness, but workers also want employers who show empathy, recognize their efforts and provide wellness and health resources.",
+      "style": "Narrative + reporting verb"
     },
     "W6": {
       "id": "W6",
@@ -586,15 +589,11 @@ const APP = {
       "para": 13,
       "spans": [
         "One recent Qualtrics survey of nearly 8,000 full-time workers in Asia, for instance, showed close to two-thirds feel their job is the main factor in their mental health."
-      ]
-    },
-    "R1": {
-      "id": "R1",
-      "article": "A2",
-      "para": 1,
-      "spans": [
-        "Nearly all U.S. teens (95%) ages 13 to 17 have access to a smartphone, nearly half (47%) report they are constantly online, and 85% play video games, according to the Pew Research Center."
-      ]
+      ],
+      "code": "M4",
+      "worksFor": "Q1, Q2, Q4",
+      "paraphrase": "In a survey of almost 8,000 full-time employees in Asia, nearly two-thirds said their job was the biggest influence on their mental health (Qualtrics, n.d., as cited in Morgan, 2023).",
+      "style": "Parenthetical, secondary (n.d.)"
     },
     "R3": {
       "id": "R3",
@@ -602,7 +601,11 @@ const APP = {
       "para": 6,
       "spans": [
         "Psychologists Jonathan Haidtopens, PhD, and Jean Twenge, PhD, warn that the shift from a play-based to a phone-based childhood is linked to rising loneliness and the youth mental health crisis (Journal of Adolescence, Vol. 93, No. 1, 2021)."
-      ]
+      ],
+      "code": "A1",
+      "worksFor": "Q1, Q2, Q3, Q4",
+      "paraphrase": "Haidt and Twenge (2021, as cited in Andoh, 2025) warn that the move from a childhood based on play to one based on phones is connected to growing loneliness and the mental health crisis among young people.",
+      "style": "Narrative, secondary"
     },
     "R4": {
       "id": "R4",
@@ -610,23 +613,11 @@ const APP = {
       "para": 7,
       "spans": [
         "Their data show children with smartphones spend more time with friends in person than nonowners (3 days a week on average versus 2). They also reported higher self-esteem (80% versus 69%)."
-      ]
-    },
-    "R6": {
-      "id": "R6",
-      "article": "A2",
-      "para": 8,
-      "spans": [
-        "But research has also shown that being able to quickly text with friends after a taxing event can boost teens’ moods and reduce stress (Yau, J. C., et al., Journal of Adolescent Health, Vol. 68, No. 3, 2021)."
-      ]
-    },
-    "R10": {
-      "id": "R10",
-      "article": "A2",
-      "para": 14,
-      "spans": [
-        "In fact, an April 2025 investigation by Common Sense Media and Stanford University’s Brainstorm Lab for Mental Health found it took very little prompting for chatbots to engage in harmful conversations with users posing as teens. In some cases, when a test user showed signs of mental distress or risky behavior, the bots did not intervene."
-      ]
+      ],
+      "code": "A2",
+      "worksFor": "Q1, Q3, Q4",
+      "paraphrase": "Martin et al. (2025, as cited in Andoh, 2025) found that children who owned smartphones met friends in person more often than those without phones (three days a week compared with two) and reported higher self-esteem (80% compared with 69%).",
+      "style": "Narrative, secondary"
     },
     "R11": {
       "id": "R11",
@@ -635,7 +626,11 @@ const APP = {
       "spans": [
         "“They are purposely programmed to be both user-affirming and agreeable because the creators want these kids to form strong attachments to them,”",
         "Grant added that a teen’s close friends possess a rich, intimate knowledge of their history, character, and mood shifts and provide honest and nuanced feedback to them because they genuinely care."
-      ]
+      ],
+      "code": "A3",
+      "worksFor": "Q1, Q2, Q3, Q4",
+      "paraphrase": "Media psychologist Don Grant argues that chatbots are built to agree with and flatter users so that young people become attached to them, whereas real friends give honest feedback because they care (Andoh, 2025).",
+      "style": "Parenthetical"
     },
     "R12": {
       "id": "R12",
@@ -644,15 +639,11 @@ const APP = {
       "spans": [
         "Experts recommend that parents and other caring adults maintain open, supportive, and nonjudgmental conversations about children's digital lives.",
         "Rather than imposing strict rules, they should work collaboratively with young people to establish healthy technology habits, set appropriate boundaries, and discuss online challenges such as misunderstandings, social pressure, cyberbullying, and the use of AI companions."
-      ]
-    },
-    "RE": {
-      "id": "RE",
-      "article": "A2",
-      "para": 15,
-      "spans": [
-        "Experts warn that chatbots are designed to prioritize engagement over user well-being."
-      ]
+      ],
+      "code": "A4",
+      "worksFor": "Q2, Q4",
+      "paraphrase": "According to Andoh (2025), experts advise parents to have open, nonjudgmental conversations about their children’s online lives and to set healthy technology habits together with them rather than impose strict rules.",
+      "style": "According to"
     },
     "F1": {
       "id": "F1",
@@ -660,7 +651,11 @@ const APP = {
       "para": 1,
       "spans": [
         "But with two young children, full-time jobs and the nearest supermarket 20 minutes away, figuring out what to eat sometimes feels like a chore. To lighten the load, Micaeli and Gerhard du Plessis regularly use a grocery delivery service."
-      ]
+      ],
+      "code": "N1",
+      "worksFor": "Q1, Q3, Q4",
+      "paraphrase": "Neuman (2024) describes a couple with two young children and full-time jobs who regularly use grocery delivery because the nearest supermarket is 20 minutes away and deciding what to eat can feel like a tiring task.",
+      "style": "Narrative + reporting verb"
     },
     "F3": {
       "id": "F3",
@@ -668,7 +663,11 @@ const APP = {
       "para": 3,
       "spans": [
         "The U.S. Department of Agriculture estimates that 30% of food produced in the U.S. is wasted."
-      ]
+      ],
+      "code": "N2",
+      "worksFor": "Q1, Q2, Q4",
+      "paraphrase": "The U.S. Department of Agriculture (n.d., as cited in Neuman, 2024) estimates that 30% of the food produced in the United States is wasted.",
+      "style": "Narrative + reporting verb, secondary (n.d.)"
     },
     "F5": {
       "id": "F5",
@@ -677,7 +676,11 @@ const APP = {
       "spans": [
         "They also found that home delivery could be an even better option.",
         "That's because with a delivery vehicle, orders are often clustered, with a driver dropping off not just your groceries, but also hitting neighbors during the same run."
-      ]
+      ],
+      "code": "N3",
+      "worksFor": "Q2, Q3, Q4",
+      "paraphrase": "Researchers at the University of Michigan and Ford found that home grocery delivery can produce fewer emissions than driving to the store, because one driver delivers several nearby orders in the same trip (Neuman, 2024).",
+      "style": "Parenthetical"
     },
     "F6": {
       "id": "F6",
@@ -686,24 +689,11 @@ const APP = {
       "spans": [
         "On average, the greenhouse gas emissions for a meal made with ingredients purchased at a grocery store are 33% higher than a comparable prepackaged kit, the study found.",
         "When we cook from scratch, we tend to buy more ingredients than we need."
-      ]
-    },
-    "F7": {
-      "id": "F7",
-      "article": "A3",
-      "para": 8,
-      "spans": [
-        "A driver typically picks up an order quickly and, in the case of takeout food, ideally gets it to the customer while it's still hot, Rose says."
-      ]
-    },
-    "F9": {
-      "id": "F9",
-      "article": "A3",
-      "para": 10,
-      "spans": [
-        "About a decade ago, she fell down a flight of stairs and now, she says, \"I have days where I can't drive.",
-        "So grocery delivery has become the norm in their Hyattsville, Md., home."
-      ]
+      ],
+      "code": "N4",
+      "worksFor": "Q2, Q3, Q4",
+      "paraphrase": "A 2019 University of Michigan study found that meals made with supermarket ingredients produced, on average, 33% more greenhouse gas emissions than similar meal kits, mainly because home cooks buy more food than they need (Neuman, 2024).",
+      "style": "Parenthetical"
     }
   },
   "devices": [],
@@ -714,255 +704,259 @@ const APP = {
       "label": "Question 1",
       "type": "Effects",
       "prompt": "Modern lifestyles have changed the way people work, build relationships and eat. How do modern lifestyles affect people’s lives?",
-      "modelTitle": "The Two Sides of Modern Living",
+      "modelTitle": "The Good and Bad Effects of Modern Lifestyles",
       "parts": [
         {
           "id": "intro",
           "name": "Introduction",
-          "aim": "Show how daily life has changed, then give your thesis.",
+          "aim": "General statements first, then a thesis that names your three points.",
           "sentences": [
             {
               "role": "G",
-              "text": "Over the last two decades, technology and convenience have transformed daily life."
+              "text": "Over the last two decades, technology and convenience have changed almost every part of daily life.",
+              "idea": 0
             },
             {
               "role": "G",
-              "text": "Many people now work from home, keep in touch with friends through their phones, and order meals with a few taps on an app."
+              "text": "Many people now work from home, keep in touch with friends through their phones and order meals with a few taps on an app.",
+              "idea": 0
             },
             {
               "role": "G",
-              "text": "These changes are especially visible among young people, as nearly half of American teenagers say they are online almost all the time (Pew Research Center, n.d., as cited in Andoh, 2025)."
+              "text": "These changes bring clear benefits, but they also create new difficulties.",
+              "idea": 0
             },
             {
               "role": "T",
-              "text": "Modern lifestyles make people’s lives more flexible and convenient; however, they also blur the boundaries between work and home, weaken real relationships, and harm the environment."
+              "text": "Modern lifestyles affect people’s lives in mixed ways: they make work more flexible but harder to switch off from, they keep young people connected but can increase loneliness, and they make eating easier but lead to more food waste.",
+              "idea": 0
             }
           ]
         },
         {
           "id": "b1",
-          "name": "Body 1: Positive effects",
+          "name": "Point 1: Work is more flexible, but harder to switch off from",
           "ideas": [
-            "Flexible work fits around personal needs",
-            "Delivery saves busy families time",
-            "Texting friends helps teens cope with stress"
+            "Work is more flexible (good effect)",
+            "Work is harder to switch off from (bad effect)"
           ],
           "sentences": [
             {
-              "role": "TS",
-              "text": "On the positive side, modern lifestyles give people more freedom to organize their time."
-            },
-            {
               "role": "C",
-              "text": "First, flexible working arrangements allow employees to fit their jobs around their personal needs."
+              "text": "First, modern lifestyles have changed the way people work, both positively and negatively.",
+              "idea": 1
             },
             {
               "role": "R",
-              "text": "Instead of following fixed office hours, many workers can now take a break for exercise or family duties and finish their tasks later."
+              "text": "Many employees can now choose where and when they work, so they can fit their jobs around their family and health.",
+              "idea": 1
             },
             {
               "role": "E",
-              "text": "Lupu suggests that because work often enters people’s free time, employees now feel they should also be able to use part of the working day for personal activities (Morgan, 2023)."
+              "text": "According to Morgan (2023), flexible working has been linked to higher productivity and happiness, and workers also want employers who show empathy, recognize their efforts and provide wellness and health resources.",
+              "idea": 1
             },
             {
               "role": "L",
-              "text": "This shows that flexibility can work in both directions."
-            },
-            {
-              "role": "C",
-              "text": "Second, convenience services save busy people time and energy."
+              "text": "This shows that flexible work benefits not only employees but also the companies they work for.",
+              "idea": 1
             },
             {
               "role": "R",
-              "text": "Parents with full-time jobs often have little time left for shopping and cooking."
+              "text": "However, the same technology that gives workers freedom also keeps them connected to their jobs.",
+              "idea": 2
             },
             {
               "role": "E",
-              "text": "Neuman (2024) describes a couple with two young children and full-time jobs who regularly use grocery delivery because the nearest supermarket is 20 minutes away and shopping with small children is stressful."
+              "text": "As Morgan (2023) explains, when the internet, email and later smartphones entered workplaces around 2000, they changed both how people worked and how long their working day lasted.",
+              "idea": 2
             },
             {
               "role": "L",
-              "text": "For such families, delivery is not a luxury but a practical way to manage a demanding schedule."
-            },
-            {
-              "role": "C",
-              "text": "Finally, technology helps people stay emotionally connected."
-            },
-            {
-              "role": "R",
-              "text": "When something upsetting happens, they can reach a friend in seconds."
-            },
-            {
-              "role": "E",
-              "text": "Being able to text friends soon after a stressful experience can lift teenagers’ mood and lower their stress (Yau et al., 2021, as cited in Andoh, 2025)."
-            },
-            {
-              "role": "L",
-              "text": "This suggests that online contact can be a real source of support."
+              "text": "As a result, many employees answer messages late at night and find it difficult to switch off.",
+              "idea": 2
             },
             {
               "role": "CS",
-              "text": "Therefore, modern tools can make everyday life more manageable."
+              "text": "Therefore, modern work brings freedom, but also longer working days with no clear end.",
+              "idea": 0
             }
           ]
         },
         {
           "id": "b2",
-          "name": "Body 2: Negative effects",
+          "name": "Point 2: Young people are more connected, but can feel lonelier",
           "ideas": [
-            "Technology makes the working day longer",
-            "Phones and AI chatbots may replace real friendships",
-            "Takeout deliveries increase emissions"
+            "Phones help young people meet (good effect)",
+            "Screens can increase loneliness (bad effect)"
           ],
           "sentences": [
             {
-              "role": "TS",
-              "text": "Despite these advantages, modern lifestyles also create serious problems."
-            },
-            {
               "role": "C",
-              "text": "One problem is that work can easily take over private life."
+              "text": "Second, technology has changed the way young people build relationships.",
+              "idea": 1
             },
             {
               "role": "R",
-              "text": "Because phones are always nearby, many employees read work emails late at night and at weekends."
+              "text": "Phones make it easy to plan meetings and to stay in touch with friends.",
+              "idea": 1
             },
             {
               "role": "E",
-              "text": "As Morgan (2023) explains, when the internet, email and later smartphones entered workplaces around 2000, they changed both how people worked and how long their working day lasted."
+              "text": "Martin et al. (2025, as cited in Andoh, 2025) found that children who owned smartphones met friends in person more often than those without phones (three days a week compared with two) and reported higher self-esteem (80% compared with 69%).",
+              "idea": 1
             },
             {
               "role": "L",
-              "text": "As a result, many employees find it hard to switch off."
-            },
-            {
-              "role": "C",
-              "text": "Another problem is that screens may replace real friendships."
+              "text": "This suggests that smartphones can support real friendships when they are used to arrange time together.",
+              "idea": 1
             },
             {
               "role": "R",
-              "text": "Young people may chat online for hours instead of meeting their friends face to face."
+              "text": "On the other hand, many young people spend hours on screens instead of playing and talking face to face.",
+              "idea": 2
             },
             {
               "role": "E",
-              "text": "Haidt and Twenge (2021, as cited in Andoh, 2025) warn that the move from a childhood based on play to one based on phones is connected to growing loneliness among young people."
-            },
-            {
-              "role": "E",
-              "text": "According to Andoh (2025), experts are also worried that AI chatbots are designed to keep young users engaged rather than to protect their well-being."
+              "text": "The move from a childhood based on play to one based on phones is connected to growing loneliness and the mental health crisis among young people (Haidt & Twenge, 2021, as cited in Andoh, 2025).",
+              "idea": 2
             },
             {
               "role": "L",
-              "text": "This suggests that technology cannot fully replace the support of real friends."
-            },
-            {
-              "role": "C",
-              "text": "In addition, convenient food habits can damage the environment."
-            },
-            {
-              "role": "R",
-              "text": "Ordering a meal takes only a few taps, so it is easy to do it often."
-            },
-            {
-              "role": "E",
-              "text": "Supply chain expert William Rose points out that restaurant deliveries can rarely be combined, because each order must reach the customer while it is still hot (Neuman, 2024)."
-            },
-            {
-              "role": "L",
-              "text": "This means that frequent takeout orders may add many separate trips and increase emissions."
+              "text": "This means that too much screen time can leave young people feeling more alone, even though they are always connected.",
+              "idea": 2
             },
             {
               "role": "CS",
-              "text": "Thus, the comfort of modern life often comes at a cost."
+              "text": "Thus, technology can both strengthen and weaken young people’s relationships.",
+              "idea": 0
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "name": "Point 3: Food is more convenient, but more is wasted",
+          "ideas": [
+            "Delivery saves busy families time (good effect)",
+            "More food is wasted (bad effect)"
+          ],
+          "sentences": [
+            {
+              "role": "C",
+              "text": "Finally, modern lifestyles have changed the way people buy and eat food.",
+              "idea": 1
+            },
+            {
+              "role": "R",
+              "text": "Busy families often have little time or energy left for shopping after work.",
+              "idea": 1
+            },
+            {
+              "role": "E",
+              "text": "Neuman (2024) describes a couple with two young children and full-time jobs who regularly use grocery delivery because the nearest supermarket is 20 minutes away and deciding what to eat can feel like a tiring task.",
+              "idea": 1
+            },
+            {
+              "role": "L",
+              "text": "This shows that delivery services can save working parents valuable time and reduce their stress.",
+              "idea": 1
+            },
+            {
+              "role": "R",
+              "text": "However, busy people also tend to shop quickly without planning, and much of the food they buy is never eaten.",
+              "idea": 2
+            },
+            {
+              "role": "E",
+              "text": "The U.S. Department of Agriculture (n.d., as cited in Neuman, 2024) estimates that 30% of the food produced in the United States is wasted.",
+              "idea": 2
+            },
+            {
+              "role": "L",
+              "text": "This suggests that the speed of modern life can lead to a large amount of wasted food, which harms the environment.",
+              "idea": 2
+            },
+            {
+              "role": "CS",
+              "text": "Therefore, convenient food habits save time but can create waste.",
+              "idea": 0
             }
           ]
         },
         {
           "id": "concl",
           "name": "Conclusion",
-          "aim": "Restate the thesis, sum up both sides, end with a final thought.",
+          "aim": "Restate your thesis, sum up the three points, end with a final thought.",
           "sentences": [
             {
               "role": "RS",
-              "text": "In conclusion, modern lifestyles have changed how people work, connect and eat in both positive and negative ways."
+              "text": "In conclusion, modern lifestyles have both positive and negative effects on people’s lives.",
+              "idea": 0
             },
             {
               "role": "SM",
-              "text": "Flexible work, delivery services and instant messaging give people more control and support, but they can also blur the line between work and home, weaken face-to-face relationships and increase environmental damage."
+              "text": "They make work more flexible, keep young people connected and make food easier to get, but they can also lengthen the working day, increase loneliness and create waste.",
+              "idea": 0
             },
             {
               "role": "FT",
-              "text": "To benefit from modern life, individuals need to use these conveniences wisely rather than let them control their lives."
+              "text": "To enjoy the benefits of modern life, people need to use its conveniences wisely.",
+              "idea": 0
             }
           ]
         }
       ],
       "uses": [
         {
-          "quote": "R1",
-          "part": "intro",
-          "why": "A powerful number to open the essay: it shows how much of modern life now happens online. Pew Research Center reported it, so it is a secondary source with no year given.",
-          "model": "These changes are especially visible among young people, as nearly half of American teenagers say they are online almost all the time (Pew Research Center, n.d., as cited in Andoh, 2025).",
-          "style": "Parenthetical, secondary (n.d.)"
-        },
-        {
-          "quote": "W4",
+          "quote": "W5",
           "part": "b1",
-          "why": "A real expert explaining a POSITIVE effect: flexibility can work both ways, so people can also use work time for their private life. Lupu was interviewed by Morgan, so cite Morgan (2023).",
-          "model": "Lupu suggests that because work often enters people’s free time, employees now feel they should also be able to use part of the working day for personal activities (Morgan, 2023).",
-          "style": "Parenthetical"
-        },
-        {
-          "quote": "F1",
-          "part": "b1",
-          "why": "A real family example showing how delivery helps busy working parents. It also connects the food article to work-life balance.",
-          "model": "Neuman (2024) describes a couple with two young children and full-time jobs who regularly use grocery delivery because the nearest supermarket is 20 minutes away and shopping with small children is stressful.",
-          "style": "Narrative + reporting verb"
-        },
-        {
-          "quote": "R6",
-          "part": "b1",
-          "why": "Research showing technology can HELP relationships. It balances the negative evidence in Body 2. Yau et al. wrote the study, so use “as cited in.”",
-          "model": "Being able to text friends soon after a stressful experience can lift teenagers’ mood and lower their stress (Yau et al., 2021, as cited in Andoh, 2025).",
-          "style": "Parenthetical, secondary"
+          "why": "Good effect on work: flexibility makes workers happier and more productive. It is Morgan’s own point, so cite Morgan (2023).",
+          "model": "According to Morgan (2023), flexible working has been linked to higher productivity and happiness, and workers also want employers who show empathy, recognize their efforts and provide wellness and health resources.",
+          "style": "According to"
         },
         {
           "quote": "W2",
-          "part": "b2",
-          "why": "The clearest proof that technology made the working day longer. It is Morgan’s own explanation, so cite Morgan (2023).",
+          "part": "b1",
+          "why": "Bad effect on work: technology made the working day longer. It is Morgan’s own explanation, so cite Morgan (2023).",
           "model": "As Morgan (2023) explains, when the internet, email and later smartphones entered workplaces around 2000, they changed both how people worked and how long their working day lasted.",
           "style": "Narrative + reporting verb"
         },
         {
-          "quote": "R3",
+          "quote": "R4",
           "part": "b2",
-          "why": "Two well-known psychologists link phone-based childhood to loneliness. This is the strongest NEGATIVE effect on relationships. The ELC copy prints “Haidtopens”; the surname is Haidt.",
-          "model": "Haidt and Twenge (2021, as cited in Andoh, 2025) warn that the move from a childhood based on play to one based on phones is connected to growing loneliness among young people.",
+          "why": "Good effect: smartphone owners actually met friends in person more often. The survey authors are Martin et al., so use “as cited in.”",
+          "model": "Martin et al. (2025, as cited in Andoh, 2025) found that children who owned smartphones met friends in person more often than those without phones (three days a week compared with two) and reported higher self-esteem (80% compared with 69%).",
           "style": "Narrative, secondary"
         },
         {
-          "quote": "RE",
+          "quote": "R3",
           "part": "b2",
-          "why": "One short sentence that explains why AI chatbots can be harmful: they are built to keep users busy, not to keep them well. It is Andoh’s own point, so it fits “According to.”",
-          "model": "According to Andoh (2025), experts are also worried that AI chatbots are designed to keep young users engaged rather than to protect their well-being.",
-          "style": "According to"
+          "why": "Bad effect: a phone-based childhood is linked to loneliness. Two named psychologists, so use “as cited in.” Write Haidt, not “Haidtopens.”",
+          "model": "The move from a childhood based on play to one based on phones is connected to growing loneliness and the mental health crisis among young people (Haidt & Twenge, 2021, as cited in Andoh, 2025).",
+          "style": "Parenthetical, secondary"
         },
         {
-          "quote": "F7",
-          "part": "b2",
-          "why": "Shows the environmental cost of convenience: takeout orders cannot be combined, so each one needs its own trip. Rose was interviewed by Neuman, so cite Neuman (2024).",
-          "model": "Supply chain expert William Rose points out that restaurant deliveries can rarely be combined, because each order must reach the customer while it is still hot (Neuman, 2024).",
-          "style": "Parenthetical"
+          "quote": "F1",
+          "part": "b3",
+          "why": "Good effect on food: a real busy family saves time with delivery.",
+          "model": "Neuman (2024) describes a couple with two young children and full-time jobs who regularly use grocery delivery because the nearest supermarket is 20 minutes away and deciding what to eat can feel like a tiring task.",
+          "style": "Narrative + reporting verb"
+        },
+        {
+          "quote": "F3",
+          "part": "b3",
+          "why": "Bad effect: a large share of food is wasted. The USDA gives no year, so use n.d. and “as cited in.”",
+          "model": "The U.S. Department of Agriculture (n.d., as cited in Neuman, 2024) estimates that 30% of the food produced in the United States is wasted.",
+          "style": "Narrative + reporting verb, secondary (n.d.)"
         }
       ],
       "whyItWorks": [
-        "The thesis names both sides, and each body paragraph covers one side.",
-        "Every idea follows C-R-E-L: Claim, Reasoning (the writer’s own explanation), Evidence (a paraphrase with a citation), Linking. Turn on the sentence labels to see each step.",
-        "Each body paragraph uses all three articles: work, relationships and food.",
-        "All three citation styles appear: parenthetical, narrative with a reporting verb, and “According to.”",
-        "After every piece of evidence, the writer explains it in their own words, e.g., “This shows that flexibility can work in both directions.”"
+        "Each point covers one article and shows one good effect and one bad effect.",
+        "Every point follows C-R-E-L twice: Claim, Reasoning, Evidence (a paraphrase with a citation), Linking (what you write after the evidence). Turn on the sentence labels to see each step.",
+        "All three citation styles appear: “According to Morgan (2023),” narrative citations such as “Neuman (2024) describes,” and parenthetical citations such as “(Haidt & Twenge, 2021, as cited in Andoh, 2025).”",
+        "After every quotation, the writer explains what it shows (“This shows that …”, “This means that …”)."
       ],
-      "words": 633
+      "words": 615
     },
     {
       "id": "q2",
@@ -974,176 +968,199 @@ const APP = {
         {
           "id": "intro",
           "name": "Introduction",
-          "aim": "Show how fast modern life is, then name the challenges and who can solve them.",
+          "aim": "General statements first, then a thesis that names your three points.",
           "sentences": [
             {
               "role": "G",
-              "text": "Life today moves faster than ever."
+              "text": "Life today moves faster than ever.",
+              "idea": 0
             },
             {
               "role": "G",
-              "text": "People are expected to answer work messages at any hour, young people spend much of their social lives online, and many families depend on apps for their meals."
+              "text": "People are expected to answer work messages at any hour, young people spend much of their social lives online, and many families depend on apps for their meals.",
+              "idea": 0
             },
             {
               "role": "G",
-              "text": "Although these changes bring convenience, they also create new difficulties."
+              "text": "Although these changes bring convenience, they also create new difficulties.",
+              "idea": 0
             },
             {
               "role": "T",
-              "text": "The main challenges of modern lifestyles are work-related stress, unhealthy digital relationships and food waste; however, employers, parents and consumers can take practical steps to address them."
+              "text": "The main challenges of modern lifestyles are work-related stress, unhealthy online relationships and food waste; however, employers, parents and consumers can take practical steps to address them.",
+              "idea": 0
             }
           ]
         },
         {
           "id": "b1",
-          "name": "Body 1: Challenges",
+          "name": "Point 1: Work stress, solved by employers who support well-being",
           "ideas": [
-            "Work affects mental health",
-            "AI chatbots are built to please users",
-            "Busy lifestyles lead to food waste"
+            "Problem: work has become a major source of stress",
+            "Solution: employers support well-being"
           ],
           "sentences": [
             {
-              "role": "TS",
-              "text": "Modern lifestyles create challenges in several areas of life."
-            },
-            {
               "role": "C",
-              "text": "First, many employees struggle to separate work from their private lives."
+              "text": "The first challenge is that work has become a major source of stress.",
+              "idea": 1
             },
             {
               "role": "R",
-              "text": "Because smartphones and laptops keep them connected, they often continue working in the evenings and at weekends."
+              "text": "Because smartphones keep employees connected, they often continue working in the evenings and at weekends.",
+              "idea": 1
             },
             {
               "role": "E",
-              "text": "In a survey of almost 8,000 full-time employees in Asia, nearly two-thirds said their job was the biggest influence on their mental health (Qualtrics, n.d., as cited in Morgan, 2023)."
+              "text": "In a survey of almost 8,000 full-time employees in Asia, nearly two-thirds said their job was the biggest influence on their mental health (Qualtrics, n.d., as cited in Morgan, 2023).",
+              "idea": 1
             },
             {
               "role": "L",
-              "text": "This suggests that pressure at work does not stay in the office."
+              "text": "This suggests that pressure at work does not stay in the office; it affects people’s health.",
+              "idea": 1
             },
             {
-              "role": "C",
-              "text": "Second, young people’s friendships are increasingly shaped by technology, including AI."
-            },
-            {
-              "role": "R",
-              "text": "Some lonely teenagers now talk to chatbots instead of people."
+              "role": "SO",
+              "text": "To solve this problem, employers should support their workers’ well-being.",
+              "idea": 2
             },
             {
               "role": "E",
-              "text": "Media psychologist Don Grant argues that chatbots are built to agree with and flatter users so that young people become attached to them, whereas real friends give honest feedback because they care (Andoh, 2025)."
+              "text": "Morgan (2023) points out that flexible working has been linked to higher productivity and happiness, but workers also want employers who show empathy, recognize their efforts and provide wellness and health resources.",
+              "idea": 2
             },
             {
               "role": "L",
-              "text": "As a result, these teenagers may depend on a machine that cannot truly support them."
-            },
-            {
-              "role": "C",
-              "text": "Third, busy lifestyles often lead to wasteful eating habits."
-            },
-            {
-              "role": "R",
-              "text": "People who have little time to plan meals tend to buy too much food and forget about leftovers."
-            },
-            {
-              "role": "E",
-              "text": "The U.S. Department of Agriculture (n.d., as cited in Neuman, 2024) estimates that 30% of the food produced in the United States is wasted."
-            },
-            {
-              "role": "L",
-              "text": "This shows that food waste is a serious problem, not a small one."
+              "text": "If companies offer flexibility, recognition and wellness support, their employees are more likely to stay healthy and work well.",
+              "idea": 2
             },
             {
               "role": "CS",
-              "text": "Therefore, modern life puts pressure on people’s health, their relationships and the environment."
+              "text": "Therefore, work stress can be reduced when employers take well-being seriously.",
+              "idea": 0
             }
           ]
         },
         {
           "id": "b2",
-          "name": "Body 2: Solutions",
+          "name": "Point 2: Unhealthy online relationships, solved by open talk at home",
           "ideas": [
-            "Employers support well-being",
-            "Parents talk openly and set habits together",
-            "Plan meals or use meal kits"
+            "Problem: some young people rely on AI chatbots for friendship",
+            "Solution: parents talk openly and set habits together"
           ],
           "sentences": [
             {
-              "role": "TS",
-              "text": "Although these challenges are serious, they can be reduced through action by employers, families and individuals."
-            },
-            {
               "role": "C",
-              "text": "To begin with, companies should support their employees’ well-being."
+              "text": "The second challenge is that some young people now rely on technology, including AI chatbots, for friendship.",
+              "idea": 1
             },
             {
               "role": "R",
-              "text": "Workers who feel supported are less stressed and can focus better on their jobs."
+              "text": "Lonely teenagers may find it easier to talk to a chatbot than to a person.",
+              "idea": 1
             },
             {
               "role": "E",
-              "text": "Morgan (2023) points out that flexible working has been linked to higher productivity and happiness, but workers also want employers who show empathy, recognize their efforts and provide wellness and health resources."
+              "text": "Media psychologist Don Grant argues that chatbots are built to agree with and flatter users so that young people become attached to them, whereas real friends give honest feedback because they care (Andoh, 2025).",
+              "idea": 1
             },
             {
               "role": "L",
-              "text": "If employers offer this support, workers are more likely to stay healthy and loyal."
+              "text": "As a result, these teenagers may depend on a machine that cannot truly support them or help them grow.",
+              "idea": 1
             },
             {
-              "role": "C",
-              "text": "Moreover, parents should guide their children’s use of technology."
-            },
-            {
-              "role": "R",
-              "text": "Teenagers are more likely to follow rules when they help to make them."
+              "role": "SO",
+              "text": "Parents can help by guiding their children’s use of technology.",
+              "idea": 2
             },
             {
               "role": "E",
-              "text": "According to Andoh (2025), experts advise parents to have open, nonjudgmental conversations about their children’s online lives and to set healthy technology habits together with them rather than impose strict rules."
+              "text": "According to Andoh (2025), experts advise parents to have open, nonjudgmental conversations about their children’s online lives and to set healthy technology habits together with them rather than impose strict rules.",
+              "idea": 2
             },
             {
               "role": "L",
-              "text": "This approach can help teenagers understand the limits of AI companions."
-            },
-            {
-              "role": "C",
-              "text": "Finally, consumers can choose more sustainable ways of getting food."
-            },
-            {
-              "role": "R",
-              "text": "Buying only what is needed is the simplest way to reduce waste."
-            },
-            {
-              "role": "E",
-              "text": "A 2019 University of Michigan study found that meals made with supermarket ingredients produced, on average, 33% more greenhouse gas emissions than similar meal kits, mainly because home cooks buy more food than they need (Neuman, 2024)."
-            },
-            {
-              "role": "L",
-              "text": "This means that planning meals carefully or using portioned meal kits can save both time and resources."
+              "text": "This approach is likely to work, because teenagers are more willing to follow rules that they have helped to create.",
+              "idea": 2
             },
             {
               "role": "CS",
-              "text": "Thus, small changes by different groups can solve many of the problems of modern life."
+              "text": "Thus, open communication at home can protect young people from unhealthy online relationships.",
+              "idea": 0
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "name": "Point 3: Food waste, solved by careful planning and meal kits",
+          "ideas": [
+            "Problem: a lot of food is wasted",
+            "Solution: plan meals or use meal kits"
+          ],
+          "sentences": [
+            {
+              "role": "C",
+              "text": "The third challenge is food waste.",
+              "idea": 1
+            },
+            {
+              "role": "R",
+              "text": "People with busy schedules often buy more food than they need and forget about leftovers.",
+              "idea": 1
+            },
+            {
+              "role": "E",
+              "text": "The U.S. Department of Agriculture (n.d., as cited in Neuman, 2024) estimates that 30% of the food produced in the United States is wasted.",
+              "idea": 1
+            },
+            {
+              "role": "L",
+              "text": "This shows that food waste is a serious problem, not a small one.",
+              "idea": 1
+            },
+            {
+              "role": "SO",
+              "text": "Consumers can reduce this waste by planning their meals more carefully or by using meal kits.",
+              "idea": 2
+            },
+            {
+              "role": "E",
+              "text": "A 2019 University of Michigan study found that meals made with supermarket ingredients produced, on average, 33% more greenhouse gas emissions than similar meal kits, mainly because home cooks buy more food than they need (Neuman, 2024).",
+              "idea": 2
+            },
+            {
+              "role": "L",
+              "text": "This means that buying only the ingredients needed for each meal can reduce both waste and pollution.",
+              "idea": 2
+            },
+            {
+              "role": "CS",
+              "text": "Therefore, small changes in shopping habits can help to protect the environment.",
+              "idea": 0
             }
           ]
         },
         {
           "id": "concl",
           "name": "Conclusion",
-          "aim": "Restate the challenges, sum up the solutions, end with a final thought.",
+          "aim": "Restate your thesis, sum up the three points, end with a final thought.",
           "sentences": [
             {
               "role": "RS",
-              "text": "In conclusion, modern lifestyles bring challenges such as stress caused by constant work, unhealthy reliance on AI companions, and food waste."
+              "text": "In conclusion, modern lifestyles bring challenges such as work stress, unhealthy online relationships and food waste.",
+              "idea": 0
             },
             {
               "role": "SM",
-              "text": "However, these problems can be addressed if employers support their staff’s well-being, parents talk openly with their children about technology, and consumers make more careful food choices."
+              "text": "However, these problems can be addressed if employers support their staff’s well-being, parents talk openly with their children about technology, and consumers plan their food more carefully.",
+              "idea": 0
             },
             {
               "role": "FT",
-              "text": "When individuals and institutions share this responsibility, modern life can become both convenient and healthy."
+              "text": "When everyone shares this responsibility, modern life can become both convenient and healthy.",
+              "idea": 0
             }
           ]
         }
@@ -1152,54 +1169,53 @@ const APP = {
         {
           "quote": "W6",
           "part": "b1",
-          "why": "A clear statistic that proves work stress is a real problem. Qualtrics ran the survey and no year is given, so use n.d. and “as cited in.”",
+          "why": "Proves that work stress is real: most workers say their job affects their mental health. Qualtrics gives no year, so use n.d. and “as cited in.”",
           "model": "In a survey of almost 8,000 full-time employees in Asia, nearly two-thirds said their job was the biggest influence on their mental health (Qualtrics, n.d., as cited in Morgan, 2023).",
           "style": "Parenthetical, secondary (n.d.)"
         },
         {
-          "quote": "R11",
-          "part": "b1",
-          "why": "Explains WHY AI companions are unhealthy: they always agree, while real friends are honest. Grant was interviewed by Andoh, so cite Andoh (2025).",
-          "model": "Media psychologist Don Grant argues that chatbots are built to agree with and flatter users so that young people become attached to them, whereas real friends give honest feedback because they care (Andoh, 2025).",
-          "style": "Parenthetical"
-        },
-        {
-          "quote": "F3",
-          "part": "b1",
-          "why": "A simple, memorable figure for the food waste problem. The USDA gave the estimate, so use n.d. and “as cited in.”",
-          "model": "The U.S. Department of Agriculture (n.d., as cited in Neuman, 2024) estimates that 30% of the food produced in the United States is wasted.",
-          "style": "Narrative + reporting verb, secondary (n.d.)"
-        },
-        {
           "quote": "W5",
-          "part": "b2",
-          "why": "The solution for work: flexibility plus empathy, recognition and wellness support. It matches the work problem in Body 1.",
+          "part": "b1",
+          "why": "The solution: employers who offer flexibility, empathy, recognition and wellness support.",
           "model": "Morgan (2023) points out that flexible working has been linked to higher productivity and happiness, but workers also want employers who show empathy, recognize their efforts and provide wellness and health resources.",
           "style": "Narrative + reporting verb"
         },
         {
+          "quote": "R11",
+          "part": "b2",
+          "why": "Explains why chatbots are unhealthy friends: they always agree. Grant was interviewed by Andoh, so cite Andoh (2025).",
+          "model": "Media psychologist Don Grant argues that chatbots are built to agree with and flatter users so that young people become attached to them, whereas real friends give honest feedback because they care (Andoh, 2025).",
+          "style": "Parenthetical"
+        },
+        {
           "quote": "R12",
           "part": "b2",
-          "why": "The solution for relationships, taken from the same article that raised the problem. It is Andoh’s own advice, so it fits “According to.”",
+          "why": "The solution, from the same article: open talk and shared rules at home. It is Andoh’s own point, so “According to” fits.",
           "model": "According to Andoh (2025), experts advise parents to have open, nonjudgmental conversations about their children’s online lives and to set healthy technology habits together with them rather than impose strict rules.",
           "style": "According to"
         },
         {
+          "quote": "F3",
+          "part": "b3",
+          "why": "Shows how big the food waste problem is. The USDA gives no year, so use n.d. and “as cited in.”",
+          "model": "The U.S. Department of Agriculture (n.d., as cited in Neuman, 2024) estimates that 30% of the food produced in the United States is wasted.",
+          "style": "Narrative + reporting verb, secondary (n.d.)"
+        },
+        {
           "quote": "F6",
-          "part": "b2",
-          "why": "A surprising solution for food waste: meal kits produce fewer emissions because people waste less. The article names only one researcher “and colleagues,” so describe the study and cite Neuman (2024).",
+          "part": "b3",
+          "why": "The solution: meal kits waste less food. The article names only one researcher “and colleagues,” so describe the study and cite Neuman (2024).",
           "model": "A 2019 University of Michigan study found that meals made with supermarket ingredients produced, on average, 33% more greenhouse gas emissions than similar meal kits, mainly because home cooks buy more food than they need (Neuman, 2024).",
           "style": "Parenthetical"
         }
       ],
       "whyItWorks": [
-        "The thesis names three challenges and three groups who can solve them.",
-        "Every idea follows C-R-E-L: Claim, Reasoning (the writer’s own explanation), Evidence (a paraphrase with a citation), Linking. Turn on the sentence labels to see each step.",
-        "Body 1 and Body 2 follow the same order, so each solution answers one challenge.",
-        "Each challenge is explained in the writer’s own words BEFORE the evidence.",
-        "All three citation styles appear, and two citations are secondary sources."
+        "Each point gives one problem and then its solution, using two quotations from the same article.",
+        "Every point follows C-R-E-L twice: Claim, Reasoning, Evidence (a paraphrase with a citation), Linking (what you write after the evidence). Turn on the sentence labels to see each step.",
+        "All three citation styles appear: parenthetical (Qualtrics, Grant, the meal-kit study), narrative (“Morgan (2023) points out,” “The U.S. Department of Agriculture … estimates”) and “According to Andoh (2025).”",
+        "The solution sentence (“To solve this problem, …”) turns the paragraph from the problem to the answer."
       ],
-      "words": 600
+      "words": 572
     },
     {
       "id": "q3",
@@ -1211,125 +1227,128 @@ const APP = {
         {
           "id": "intro",
           "name": "Introduction",
-          "aim": "Introduce the topic, show both views, then give your opinion.",
+          "aim": "General statements first, then a thesis that names your three points.",
           "sentences": [
             {
               "role": "G",
-              "text": "Technology is now part of almost every area of daily life, from the way people work to how they make friends and buy food."
+              "text": "Technology is now part of almost every area of daily life, from the way people work to how they make friends and buy food.",
+              "idea": 0
             },
             {
               "role": "G",
-              "text": "Some argue that this has made life more stressful and isolated, while others believe it has brought clear benefits."
+              "text": "Some argue that this has made life more stressful and isolated, while others believe it has brought clear benefits.",
+              "idea": 0
             },
             {
               "role": "T",
-              "text": "Overall, technology has improved modern life because it makes work more flexible and daily tasks more efficient, although its effects on relationships show that it must be used wisely."
+              "text": "Overall, technology has improved modern life because it makes work more flexible and daily tasks more efficient, although its effects on relationships show that it must be used wisely.",
+              "idea": 0
             }
           ]
         },
         {
           "id": "b1",
-          "name": "Body 1: Flexible work",
+          "name": "Point 1: Technology makes work more flexible",
           "ideas": [
-            "Technology lets people work in a way that suits their lives",
-            "Flexibility protects what people value most"
+            "Flexible work helps workers and companies",
+            "People value balance more than money"
           ],
           "sentences": [
             {
-              "role": "TS",
-              "text": "The first reason technology has improved life is that it gives workers more flexibility."
-            },
-            {
               "role": "C",
-              "text": "To begin with, technology allows people to work in a way that suits their lives."
+              "text": "The first reason technology has improved life is that it gives workers more flexibility.",
+              "idea": 1
             },
             {
               "role": "R",
-              "text": "Thanks to laptops, video calls and online tools, many people no longer need to commute every day, so they can organize their work around their family duties and health."
+              "text": "Thanks to laptops and video calls, many people no longer need to commute every day, so they can organize their work around their family and health.",
+              "idea": 1
             },
             {
               "role": "E",
-              "text": "According to Morgan (2023), flexible working has been linked to higher productivity and happiness."
+              "text": "Morgan (2023) points out that flexible working has been linked to higher productivity and happiness, but workers also want employers who show empathy, recognize their efforts and provide wellness and health resources.",
+              "idea": 1
             },
             {
               "role": "L",
-              "text": "This shows that technology benefits not only employees but also the companies they work for."
-            },
-            {
-              "role": "C",
-              "text": "Furthermore, flexibility helps people protect what they value most."
+              "text": "This shows that technology benefits both employees and the companies they work for.",
+              "idea": 1
             },
             {
               "role": "R",
-              "text": "For many workers, time with family is more important than a higher salary."
+              "text": "Flexibility also gives people something they value very highly.",
+              "idea": 2
             },
             {
               "role": "E",
-              "text": "A 2021 survey of more than 9,000 UK workers found that 65% of job seekers valued work-life balance more than pay and benefits (Morgan, 2023)."
+              "text": "According to Morgan (2023), a 2021 survey of more than 9,000 UK workers found that 65% of job seekers valued work-life balance more than pay and benefits.",
+              "idea": 2
             },
             {
               "role": "L",
-              "text": "This suggests that technology gives people something they value even more than money."
+              "text": "This suggests that, for many people, the balance that technology makes possible is worth even more than money.",
+              "idea": 2
             },
             {
               "role": "CS",
-              "text": "Therefore, flexible work is one of the clearest benefits of modern technology."
+              "text": "Therefore, flexible work is one of the clearest benefits of modern technology.",
+              "idea": 0
             }
           ]
         },
         {
           "id": "b2",
-          "name": "Body 2: Efficient daily tasks",
+          "name": "Point 2: Technology makes daily tasks more efficient",
           "ideas": [
-            "Delivery saves time and can reduce pollution",
-            "Delivery is essential for some people"
+            "Delivery saves busy families time",
+            "Delivery can be better for the planet"
           ],
           "sentences": [
             {
-              "role": "TS",
-              "text": "Technology has also made everyday tasks, such as shopping for food, more efficient."
-            },
-            {
               "role": "C",
-              "text": "First, online services save time and can even reduce pollution."
+              "text": "Technology has also made everyday tasks, such as food shopping, more efficient.",
+              "idea": 1
             },
             {
               "role": "R",
-              "text": "Ordering groceries takes only minutes, and one delivery van can replace many separate car trips."
+              "text": "Online services let people order groceries in minutes instead of spending an hour at the supermarket.",
+              "idea": 1
             },
             {
               "role": "E",
-              "text": "Researchers at the University of Michigan and Ford found that home grocery delivery can produce fewer emissions than driving to the store, because one driver delivers several nearby orders in the same trip (Neuman, 2024)."
+              "text": "Neuman (2024) describes a couple with two young children and full-time jobs who regularly use grocery delivery because the nearest supermarket is 20 minutes away and deciding what to eat can feel like a tiring task.",
+              "idea": 1
             },
             {
               "role": "L",
-              "text": "This shows that convenience and caring for the planet can go together."
-            },
-            {
-              "role": "C",
-              "text": "In addition, delivery services can be essential for people with health problems."
+              "text": "This shows that delivery apps can give busy parents more time for their families.",
+              "idea": 1
             },
             {
               "role": "R",
-              "text": "Some people physically cannot go to a store every week."
+              "text": "Surprisingly, this convenience can also be better for the planet.",
+              "idea": 2
             },
             {
               "role": "E",
-              "text": "Neuman (2024) reports that for a woman who cannot drive on some days because of a serious injury, grocery delivery has become a normal part of family life."
+              "text": "Researchers at the University of Michigan and Ford found that home grocery delivery can produce fewer emissions than driving to the store, because one driver delivers several nearby orders in the same trip (Neuman, 2024).",
+              "idea": 2
             },
             {
               "role": "L",
-              "text": "This suggests that technology can make daily life fairer."
+              "text": "This means that convenience and caring for the environment can go together.",
+              "idea": 2
             },
             {
               "role": "CS",
-              "text": "Therefore, technology can make daily life easier, fairer and even more environmentally friendly."
+              "text": "Therefore, technology can make daily life both easier and more environmentally friendly.",
+              "idea": 0
             }
           ]
         },
         {
           "id": "b3",
-          "name": "Body 3: Admittedly … However …",
+          "name": "Point 3: Admittedly, it can harm relationships. However, it depends on how it is used",
           "ideas": [
             "Admit the other side: technology can harm relationships",
             "Reply: it depends on how technology is used"
@@ -1337,54 +1356,60 @@ const APP = {
           "sentences": [
             {
               "role": "C",
-              "text": "Admittedly, technology can damage relationships, especially among young people."
+              "text": "Admittedly, technology can damage relationships, especially among young people.",
+              "idea": 1
             },
             {
               "role": "E",
-              "text": "Haidt and Twenge (2021, as cited in Andoh, 2025) warn that the move from a childhood based on play to one based on phones is connected to growing loneliness and the mental health crisis among young people."
-            },
-            {
-              "role": "E",
-              "text": "AI chatbots raise further concerns, as an April 2025 investigation found that chatbots were easily drawn into harmful conversations with test users posing as teenagers (Common Sense Media & Stanford University’s Brainstorm Lab for Mental Health, 2025, as cited in Andoh, 2025)."
-            },
-            {
-              "role": "RP",
-              "text": "However, these problems depend largely on how technology is used."
-            },
-            {
-              "role": "E",
-              "text": "Martin et al. (2025, as cited in Andoh, 2025) found that children who owned smartphones met friends in person more often than those without phones and reported higher self-esteem."
+              "text": "Haidt and Twenge (2021, as cited in Andoh, 2025) warn that the move from a childhood based on play to one based on phones is connected to growing loneliness and the mental health crisis among young people.",
+              "idea": 1
             },
             {
               "role": "L",
-              "text": "This evidence suggests that devices themselves are not the problem; careless use is."
+              "text": "This is a serious concern, because loneliness can harm young people’s mental health.",
+              "idea": 1
+            },
+            {
+              "role": "RP",
+              "text": "However, these problems depend largely on how technology is used.",
+              "idea": 2
+            },
+            {
+              "role": "E",
+              "text": "Martin et al. (2025, as cited in Andoh, 2025) found that children who owned smartphones met friends in person more often than those without phones (three days a week compared with two) and reported higher self-esteem (80% compared with 69%).",
+              "idea": 2
+            },
+            {
+              "role": "L",
+              "text": "This evidence suggests that phones themselves are not the problem; careless use is.",
+              "idea": 2
             },
             {
               "role": "CS",
-              "text": "Therefore, the risks of technology can be reduced through responsible use."
+              "text": "Therefore, the risks of technology can be reduced through responsible use.",
+              "idea": 0
             }
           ]
         },
         {
           "id": "concl",
           "name": "Conclusion",
-          "aim": "Restate your opinion, sum up your reasons, end with a final thought.",
+          "aim": "Restate your thesis, sum up the three points, end with a final thought.",
           "sentences": [
             {
               "role": "RS",
-              "text": "In conclusion, technology has improved modern life overall."
+              "text": "In conclusion, technology has improved modern life overall.",
+              "idea": 0
             },
             {
               "role": "SM",
-              "text": "It allows people to work more flexibly and to complete daily tasks more efficiently, sometimes with less harm to the environment."
-            },
-            {
-              "role": "SM",
-              "text": "Although it can weaken relationships and expose young people to risks, these dangers can be reduced through careful and responsible use."
+              "text": "It gives workers more flexibility and makes daily tasks faster and even greener, although it can harm relationships when it is used carelessly.",
+              "idea": 0
             },
             {
               "role": "FT",
-              "text": "Rather than rejecting technology, people should learn to use it in ways that support their well-being."
+              "text": "Rather than rejecting technology, people should learn to use it in ways that support their well-being.",
+              "idea": 0
             }
           ]
         }
@@ -1393,61 +1418,312 @@ const APP = {
         {
           "quote": "W5",
           "part": "b1",
-          "why": "Shows that flexibility, made possible by technology, helps both workers and companies. Morgan’s own point, so it fits “According to.”",
-          "model": "According to Morgan (2023), flexible working has been linked to higher productivity and happiness.",
-          "style": "According to"
+          "why": "Shows that flexible work, made possible by technology, helps both workers and companies.",
+          "model": "Morgan (2023) points out that flexible working has been linked to higher productivity and happiness, but workers also want employers who show empathy, recognize their efforts and provide wellness and health resources.",
+          "style": "Narrative + reporting verb"
         },
         {
           "quote": "W1",
           "part": "b1",
-          "why": "Proves how much people value balance: more than money. Morgan names no organization for this survey, so cite Morgan (2023).",
-          "model": "A 2021 survey of more than 9,000 UK workers found that 65% of job seekers valued work-life balance more than pay and benefits (Morgan, 2023).",
-          "style": "Parenthetical"
+          "why": "Shows that people value balance more than money. Morgan names no organization for this survey, so cite Morgan (2023).",
+          "model": "According to Morgan (2023), a 2021 survey of more than 9,000 UK workers found that 65% of job seekers valued work-life balance more than pay and benefits.",
+          "style": "According to"
+        },
+        {
+          "quote": "F1",
+          "part": "b2",
+          "why": "A real example of technology saving a busy family time.",
+          "model": "Neuman (2024) describes a couple with two young children and full-time jobs who regularly use grocery delivery because the nearest supermarket is 20 minutes away and deciding what to eat can feel like a tiring task.",
+          "style": "Narrative + reporting verb"
         },
         {
           "quote": "F5",
           "part": "b2",
-          "why": "A surprising point that makes the essay stronger: convenience can be better for the planet. The article names only “Keoleian and colleagues,” so describe the researchers and cite Neuman (2024).",
+          "why": "A surprising point that makes the essay stronger: delivery can produce fewer emissions. Describe the researchers and cite Neuman (2024).",
           "model": "Researchers at the University of Michigan and Ford found that home grocery delivery can produce fewer emissions than driving to the store, because one driver delivers several nearby orders in the same trip (Neuman, 2024).",
           "style": "Parenthetical"
         },
         {
-          "quote": "F9",
-          "part": "b2",
-          "why": "A real example of technology making life fairer: delivery is essential for someone who cannot always drive.",
-          "model": "Neuman (2024) reports that for a woman who cannot drive on some days because of a serious injury, grocery delivery has become a normal part of family life.",
-          "style": "Narrative + reporting verb"
-        },
-        {
           "quote": "R3",
           "part": "b3",
-          "why": "The strongest evidence for the OTHER side. Using it shows you have considered both views. The ELC copy prints “Haidtopens”; the surname is Haidt.",
+          "why": "The strongest evidence for the other side. Using it shows you have considered both views. Write Haidt, not “Haidtopens.”",
           "model": "Haidt and Twenge (2021, as cited in Andoh, 2025) warn that the move from a childhood based on play to one based on phones is connected to growing loneliness and the mental health crisis among young people.",
           "style": "Narrative, secondary"
         },
         {
-          "quote": "R10",
-          "part": "b3",
-          "why": "Clear evidence of the danger of AI chatbots, which adds weight to the other side before you answer it.",
-          "model": "AI chatbots raise further concerns, as an April 2025 investigation found that chatbots were easily drawn into harmful conversations with test users posing as teenagers (Common Sense Media & Stanford University’s Brainstorm Lab for Mental Health, 2025, as cited in Andoh, 2025).",
-          "style": "Parenthetical, secondary"
-        },
-        {
           "quote": "R4",
           "part": "b3",
-          "why": "Your answer to the other side: smartphone owners actually met friends more often. The problem is HOW devices are used. The survey authors are Martin et al.",
-          "model": "Martin et al. (2025, as cited in Andoh, 2025) found that children who owned smartphones met friends in person more often than those without phones and reported higher self-esteem.",
+          "why": "Your reply: smartphone owners met friends in person more often, so the problem is how phones are used.",
+          "model": "Martin et al. (2025, as cited in Andoh, 2025) found that children who owned smartphones met friends in person more often than those without phones (three days a week compared with two) and reported higher self-esteem (80% compared with 69%).",
           "style": "Narrative, secondary"
         }
       ],
       "whyItWorks": [
         "The thesis answers “to what extent” directly: mostly agree, with one condition.",
-        "Every idea follows C-R-E-L: Claim, Reasoning (the writer’s own explanation), Evidence (a paraphrase with a citation), Linking. Turn on the sentence labels to see each step.",
-        "Body 3 opens with “Admittedly,” gives the strongest opposing evidence, then turns with “However” and answers it with evidence.",
-        "All three citation styles appear, and three citations are secondary sources.",
-        "The opinion is clear without using “I” or “In my opinion.”"
+        "Every point follows C-R-E-L twice: Claim, Reasoning, Evidence (a paraphrase with a citation), Linking (what you write after the evidence). Turn on the sentence labels to see each step.",
+        "Point 3 opens with “Admittedly,” gives the strongest opposing evidence, then turns with “However” and answers it with evidence.",
+        "All three citation styles appear: narrative (“Morgan (2023) points out”), “According to Morgan (2023)” and parenthetical (“(Neuman, 2024)”)."
       ],
-      "words": 605
+      "words": 550
+    },
+    {
+      "id": "q4",
+      "label": "Question 4",
+      "type": "How to create balance",
+      "prompt": "Many people today find it difficult to keep a healthy balance in their lives. How can individuals create a better balance between work, relationships and daily habits?",
+      "modelTitle": "Finding Balance in Modern Life",
+      "parts": [
+        {
+          "id": "intro",
+          "name": "Introduction",
+          "aim": "General statements first, then a thesis that names your three points.",
+          "sentences": [
+            {
+              "role": "G",
+              "text": "Modern life offers more freedom and convenience than ever before, but it also makes it harder to keep a healthy balance.",
+              "idea": 0
+            },
+            {
+              "role": "G",
+              "text": "Work messages arrive late at night, friendships move onto screens, and busy schedules leave little time to plan meals.",
+              "idea": 0
+            },
+            {
+              "role": "G",
+              "text": "For this reason, many people feel that their lives are out of balance.",
+              "idea": 0
+            },
+            {
+              "role": "T",
+              "text": "Individuals can create a better balance by setting clear limits on work, combining online contact with real meetings, and planning their food more carefully.",
+              "idea": 0
+            }
+          ]
+        },
+        {
+          "id": "b1",
+          "name": "Point 1: Set clear limits on work",
+          "ideas": [
+            "Decide when the working day ends",
+            "Choose jobs that respect balance"
+          ],
+          "sentences": [
+            {
+              "role": "C",
+              "text": "First, people should set clear limits between their work and their private lives.",
+              "idea": 1
+            },
+            {
+              "role": "R",
+              "text": "Without limits, work can easily take over evenings and weekends.",
+              "idea": 1
+            },
+            {
+              "role": "E",
+              "text": "As Morgan (2023) explains, when the internet, email and later smartphones entered workplaces around 2000, they changed both how people worked and how long their working day lasted.",
+              "idea": 1
+            },
+            {
+              "role": "L",
+              "text": "This shows why people need to decide when their working day ends, for example by turning off work notifications in the evening.",
+              "idea": 1
+            },
+            {
+              "role": "R",
+              "text": "It is also important to choose jobs that respect a healthy balance.",
+              "idea": 2
+            },
+            {
+              "role": "E",
+              "text": "According to Morgan (2023), a 2021 survey of more than 9,000 UK workers found that 65% of job seekers valued work-life balance more than pay and benefits.",
+              "idea": 2
+            },
+            {
+              "role": "L",
+              "text": "This suggests that people should consider balance, not only salary, when they choose a job.",
+              "idea": 2
+            },
+            {
+              "role": "CS",
+              "text": "Therefore, clear limits on work are the first step towards a balanced life.",
+              "idea": 0
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "name": "Point 2: Combine online contact with real meetings",
+          "ideas": [
+            "Real friends give what technology cannot",
+            "Use phones to plan time together"
+          ],
+          "sentences": [
+            {
+              "role": "C",
+              "text": "Second, people should balance online communication with face-to-face meetings.",
+              "idea": 1
+            },
+            {
+              "role": "R",
+              "text": "Online chats are quick and easy, but they cannot replace the experience of spending time together.",
+              "idea": 1
+            },
+            {
+              "role": "E",
+              "text": "Media psychologist Don Grant argues that chatbots are built to agree with and flatter users so that young people become attached to them, whereas real friends give honest feedback because they care (Andoh, 2025).",
+              "idea": 1
+            },
+            {
+              "role": "L",
+              "text": "This shows that real friends offer something that technology cannot: honest support.",
+              "idea": 1
+            },
+            {
+              "role": "R",
+              "text": "Used in the right way, phones can actually help people meet more often.",
+              "idea": 2
+            },
+            {
+              "role": "E",
+              "text": "Martin et al. (2025, as cited in Andoh, 2025) found that children who owned smartphones met friends in person more often than those without phones (three days a week compared with two) and reported higher self-esteem (80% compared with 69%).",
+              "idea": 2
+            },
+            {
+              "role": "L",
+              "text": "This means that people should use their phones to plan time together, not to replace it.",
+              "idea": 2
+            },
+            {
+              "role": "CS",
+              "text": "Thus, a balanced social life uses technology to support real relationships.",
+              "idea": 0
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "name": "Point 3: Plan food more carefully",
+          "ideas": [
+            "Unplanned shopping wastes food",
+            "Meal kits help people buy the right amount"
+          ],
+          "sentences": [
+            {
+              "role": "C",
+              "text": "Finally, people can create balance in their daily habits by planning their food more carefully.",
+              "idea": 1
+            },
+            {
+              "role": "R",
+              "text": "When people are busy, they often buy too much and throw food away.",
+              "idea": 1
+            },
+            {
+              "role": "E",
+              "text": "The U.S. Department of Agriculture (n.d., as cited in Neuman, 2024) estimates that 30% of the food produced in the United States is wasted.",
+              "idea": 1
+            },
+            {
+              "role": "L",
+              "text": "This shows how much food is lost when shopping is not planned.",
+              "idea": 1
+            },
+            {
+              "role": "R",
+              "text": "Simple tools, such as meal kits, can help busy people buy the right amount.",
+              "idea": 2
+            },
+            {
+              "role": "E",
+              "text": "A 2019 University of Michigan study found that meals made with supermarket ingredients produced, on average, 33% more greenhouse gas emissions than similar meal kits, mainly because home cooks buy more food than they need (Neuman, 2024).",
+              "idea": 2
+            },
+            {
+              "role": "L",
+              "text": "This suggests that buying the right amount of food saves time for busy people and reduces harm to the environment.",
+              "idea": 2
+            },
+            {
+              "role": "CS",
+              "text": "Therefore, careful food planning helps people keep both their schedules and the planet in balance.",
+              "idea": 0
+            }
+          ]
+        },
+        {
+          "id": "concl",
+          "name": "Conclusion",
+          "aim": "Restate your thesis, sum up the three points, end with a final thought.",
+          "sentences": [
+            {
+              "role": "RS",
+              "text": "In conclusion, individuals can create a healthier balance in modern life through a few simple choices.",
+              "idea": 0
+            },
+            {
+              "role": "SM",
+              "text": "Setting limits on work, using phones to bring friends together and planning food carefully can all reduce stress and waste.",
+              "idea": 0
+            },
+            {
+              "role": "FT",
+              "text": "Small changes like these can make modern life both convenient and balanced.",
+              "idea": 0
+            }
+          ]
+        }
+      ],
+      "uses": [
+        {
+          "quote": "W2",
+          "part": "b1",
+          "why": "Explains why limits are needed: technology made the working day longer.",
+          "model": "As Morgan (2023) explains, when the internet, email and later smartphones entered workplaces around 2000, they changed both how people worked and how long their working day lasted.",
+          "style": "Narrative + reporting verb"
+        },
+        {
+          "quote": "W1",
+          "part": "b1",
+          "why": "Shows that most job seekers value balance, so it is a sensible thing to look for in a job. Morgan names no organization, so cite Morgan (2023).",
+          "model": "According to Morgan (2023), a 2021 survey of more than 9,000 UK workers found that 65% of job seekers valued work-life balance more than pay and benefits.",
+          "style": "According to"
+        },
+        {
+          "quote": "R11",
+          "part": "b2",
+          "why": "Shows what real friends give that technology cannot: honest support. Grant was interviewed by Andoh, so cite Andoh (2025).",
+          "model": "Media psychologist Don Grant argues that chatbots are built to agree with and flatter users so that young people become attached to them, whereas real friends give honest feedback because they care (Andoh, 2025).",
+          "style": "Parenthetical"
+        },
+        {
+          "quote": "R4",
+          "part": "b2",
+          "why": "Shows that phones can help people meet more, when they are used to plan meetings.",
+          "model": "Martin et al. (2025, as cited in Andoh, 2025) found that children who owned smartphones met friends in person more often than those without phones (three days a week compared with two) and reported higher self-esteem (80% compared with 69%).",
+          "style": "Narrative, secondary"
+        },
+        {
+          "quote": "F3",
+          "part": "b3",
+          "why": "Shows why planning food matters: a large share of it is wasted.",
+          "model": "The U.S. Department of Agriculture (n.d., as cited in Neuman, 2024) estimates that 30% of the food produced in the United States is wasted.",
+          "style": "Narrative + reporting verb, secondary (n.d.)"
+        },
+        {
+          "quote": "F6",
+          "part": "b3",
+          "why": "Shows a simple tool that helps: meal kits mean buying the right amount.",
+          "model": "A 2019 University of Michigan study found that meals made with supermarket ingredients produced, on average, 33% more greenhouse gas emissions than similar meal kits, mainly because home cooks buy more food than they need (Neuman, 2024).",
+          "style": "Parenthetical"
+        }
+      ],
+      "whyItWorks": [
+        "Each point is one action individuals can take: first the reason it matters, then how it helps.",
+        "Every point follows C-R-E-L twice: Claim, Reasoning, Evidence (a paraphrase with a citation), Linking (what you write after the evidence). Turn on the sentence labels to see each step.",
+        "All three citation styles appear: narrative (“As Morgan (2023) explains”), “According to Morgan (2023)” and parenthetical (“(Andoh, 2025)”).",
+        "The thesis names the three actions in the same order as the three points."
+      ],
+      "words": 566
     }
   ],
   "roles": {
@@ -1485,10 +1761,10 @@ const APP = {
       ]
     },
     "C": {
-      "name": "Claim",
+      "name": "Claim (topic sentence)",
       "code": "C",
       "family": "claim",
-      "hint": "State your point clearly in one sentence.",
+      "hint": "State the point of this paragraph clearly in one sentence.",
       "starters": [
         "First, ",
         "Second, ",
@@ -1520,10 +1796,10 @@ const APP = {
       ]
     },
     "L": {
-      "name": "Linking",
+      "name": "Linking (write after it)",
       "code": "L",
       "family": "link",
-      "hint": "Explain how the evidence supports your point.",
+      "hint": "Write after the evidence: explain what it shows and how it supports your point.",
       "starters": [
         "This shows that ",
         "This suggests that ",
@@ -1581,6 +1857,17 @@ const APP = {
         "Rather than …, people should ",
         "If …, "
       ]
+    },
+    "SO": {
+      "name": "Solution",
+      "code": "S",
+      "family": "reply",
+      "hint": "Turn from the problem to its solution.",
+      "starters": [
+        "To solve this problem, ",
+        "One solution is to ",
+        " can help by "
+      ]
     }
   }
 };
@@ -1609,12 +1896,11 @@ const pill = code => { const r = APP.roles[code]; return `<span class="pill ${r.
 /* Steps = the sentences of a model paragraph, with neighbouring sentences of the same role merged,
    numbered by idea (a new idea starts at every Claim or Reply). */
 function stepsFor(part){
-  const steps = []; let idea = 0;
+  const steps = [];
   part.sentences.forEach(s => {
     const last = steps[steps.length - 1];
-    if (last && last.role === s.role) { last.model.push(s.text); return; }
-    if (s.role === "C" || s.role === "RP") idea++;
-    steps.push({ role:s.role, idea:(["C","R","E","L","RP"].includes(s.role) ? idea : 0), model:[s.text] });
+    if (last && last.role === s.role && last.idea === (s.idea || 0)) { last.model.push(s.text); return; }
+    steps.push({ role:s.role, idea:s.idea || 0, model:[s.text] });
   });
   return steps;
 }
@@ -1636,16 +1922,17 @@ function renderShell(){
 function renderStructure(q, open){
   const blk = (code, label) => `<span class="blk ${APP.roles[code].family}">${esc(label || APP.roles[code].name)}</span>`;
   const arr = `<span class="arr">→</span>`;
-  const hasB3 = q.parts.some(p => p.id === "b3");
+  const opinion = q.type === "Opinion", solve = q.parts.some(p => p.sentences.some(s => s.role === "SO"));
   return `<details class="struct" ${open ? "open" : ""}><summary>How to build your essay</summary><div class="in">
     <div class="sl">Introduction</div>
-    <div class="flow">${blk("G")}${arr}${blk("T")}</div>
-    <div class="sl">Each body paragraph</div>
-    <div class="flow">${blk("TS")}${arr}<span class="grp">${blk("C","C Claim")}${arr}${blk("R","R Reasoning")}${arr}${blk("E","E Evidence")}${arr}${blk("L","L Linking")}</span><span class="x">× 2–3 ideas</span>${arr}${blk("CS")}</div>
-    ${hasB3 ? `<div class="sl">Body 3 (the other side)</div><div class="flow">${blk("C","Admittedly … (claim)")}${arr}${blk("E")}${arr}${blk("RP","However … (reply)")}${arr}${blk("E")}${arr}${blk("L")}${arr}${blk("CS")}</div>` : ""}
+    <div class="flow">${blk("G")}${arr}${blk("T","Thesis: name your 3 points")}</div>
+    <div class="sl">Each of the 3 points (one per article)</div>
+    <div class="flow">${blk("C","C Claim")}${arr}<span class="grp">${blk("R","R Reasoning")}${arr}${blk("E","E Evidence")}${arr}${blk("L","L Write after it")}</span><span class="x">× 2</span>${arr}${blk("CS")}</div>
+    ${solve ? `<div class="sl">In this question</div><div class="flow">${blk("C","Problem")}${arr}${blk("R")}${arr}${blk("E")}${arr}${blk("L")}${arr}${blk("SO","Solution")}${arr}${blk("E")}${arr}${blk("L")}${arr}${blk("CS")}</div>` : ""}
+    ${opinion ? `<div class="sl">Point 3 (the other side)</div><div class="flow">${blk("C","Admittedly … (claim)")}${arr}${blk("E")}${arr}${blk("L")}${arr}${blk("RP","However … (reply)")}${arr}${blk("E")}${arr}${blk("L")}${arr}${blk("CS")}</div>` : ""}
     <div class="sl">Conclusion</div>
     <div class="flow">${blk("RS")}${arr}${blk("SM")}${arr}${blk("FT")}</div>
-    <div class="memo"><b>Remember C-R-E-L for every idea:</b> say it (Claim), explain it (Reasoning), prove it with a source (Evidence), connect it back (Linking).</div>
+    <div class="memo"><b>Remember C-R-E-L:</b> say your point (Claim), explain it (Reasoning), prove it with a paraphrase and citation (Evidence), then write what it shows (Linking). Do it twice in every point.</div>
   </div></details>`;
 }
 
@@ -1665,10 +1952,10 @@ function renderTopQuotes(q){
   const legend = usedParts.map(p => `<span><i style="background:${PART_COLORS[p.id]}"></i>${esc(p.name)}</span>`).join("");
   const chips = q.uses.map(u => {
     const qt = APP.quotes[u.quote], a = art(qt.article);
-    return `<button class="chip" data-jump="${u.quote}"><span class="bar" style="background:${PART_COLORS[u.part]}"></span><b>${esc(a.author)} ¶${qt.para}</b> ${esc(partName(q,u.part).split(":")[0])}</button>`;
+    return `<button class="chip" data-jump="${u.quote}"><span class="bar" style="background:${PART_COLORS[u.part]}"></span><b>${esc(qt.code)}</b> ${esc(a.author)} ¶${qt.para} · ${esc(partName(q,u.part).split(":")[0])}</button>`;
   }).join("");
-  return `<div class="panel"><h3>Top quotes for ${esc(q.label)} (${q.uses.length})</h3>
-    <p class="sub">The color shows which paragraph of your essay the quote belongs in. Tap a highlight in the text to see why it is useful and to practice paraphrasing it.</p>
+  return `<div class="panel"><h3>Top quotations for ${esc(q.label)} (${q.uses.length})</h3>
+    <p class="sub">The color shows which part of your essay the quotation belongs in. Tap a highlight in the text to see why it is useful, which other questions it works for, and to practice paraphrasing it.</p>
     <div class="legend">${legend}</div><div class="chips">${chips}</div></div>`;
 }
 
@@ -1707,8 +1994,8 @@ function renderQuotePanel(q, u){
   const mine = ((store.paraphrases[q.id] || {})[u.quote]) || "";
   const showModel = ui.openModel[q.id + u.quote];
   return `<div class="qpanel" style="border-left-color:${PART_COLORS[u.part]}">
-    <div class="use" style="color:${PART_COLORS[u.part]}">Use it in: ${esc(partName(q, u.part))}</div>
-    <span class="style">Citation style: ${esc(u.style)}</span>
+    <div class="use" style="color:${PART_COLORS[u.part]}">${esc(APP.quotes[u.quote].code)} · Use it in: ${esc(partName(q, u.part))}</div>
+    <span class="style">Citation style: ${esc(u.style)}</span> <span class="style">Also works for: ${esc(APP.quotes[u.quote].worksFor)}</span>
     <p class="why">${esc(u.why)}</p>
     <label for="pp">Write your paraphrase with a citation</label>
     <textarea id="pp" data-pp="${u.quote}" placeholder="Put the idea in your own words, then add the citation.">${esc(mine)}</textarea>
@@ -1758,14 +2045,14 @@ function evidenceCards(q, part, step){
   return q.uses.filter(u => u.part === part.id && step.model.includes(u.model)).map(u => {
     const qt = APP.quotes[u.quote], a = art(qt.article);
     return `<div class="evcard" style="background:var(--p-${part.id}-bg)">
-      <div class="et"><span style="color:${ART_COLORS[a.id]}">${esc(a.theme)} · ${esc(a.author)} (${esc(a.year)}), paragraph ${qt.para}</span><span>${esc(u.style)}</span></div>
-      ${esc(qt.spans.join(" … "))}</div>`;
+      <div class="et"><span style="color:${ART_COLORS[a.id]}">${esc(qt.code)} · ${esc(a.author)} (${esc(a.year)}), paragraph ${qt.para}</span><span>${esc(u.style)}</span></div>
+      ${esc(qt.spans.join(" … "))}<div class="cite">Works for: ${esc(qt.worksFor)}</div></div>`;
   }).join("");
 }
 
 function renderWrite(){
   const q = Q();
-  let html = `<div class="toolbar"><span class="tl">Practice timer</span>
+  let html = `<div class="toolbar"><span class="tl">Practice timer (${EXAM_MINUTES} min)</span>
     <div class="timer"><span class="t" id="tdisp"></span><button class="btn ghost" id="tbtn"></button><button class="btn ghost" id="treset" aria-label="Reset timer">Reset</button></div></div>`;
   html += renderStructure(q, true);
   q.parts.forEach(part => {
@@ -1775,8 +2062,8 @@ function renderWrite(){
     let lastIdea = 0;
     steps.forEach((st, i) => {
       const r = APP.roles[st.role], key = `s${q.id}${part.id}${i}`;
-      if (st.idea && st.idea !== lastIdea && part.ideas) { html += `<div class="ideahead">Idea ${st.idea}</div>`; lastIdea = st.idea; }
-      const ideaText = (st.role === "C" || st.role === "RP") && part.ideas ? part.ideas[st.idea - 1] : "";
+      if (st.idea && st.idea !== lastIdea && part.ideas) { html += `<div class="ideahead">Idea ${st.idea}: ${esc(part.ideas[st.idea - 1] || "")}</div>`; lastIdea = st.idea; }
+      const ideaText = "";
       html += `<div class="step" style="border-left-color:var(--r-${r.family})">
         <div class="sh">${pill(st.role)}${esc(r.name)}</div>
         <p class="hint">${esc(r.hint)}</p>
@@ -1827,7 +2114,7 @@ function renderTimer(){
   const m = Math.floor(t.left / 60), s = Math.floor(t.left % 60);
   const d = $("#tdisp"); if (!d) return;
   d.textContent = `${m}:${String(s).padStart(2,"0")}`;
-  $("#tbtn").textContent = t.running ? "Pause" : (t.left < EXAM_MINUTES * 60 ? "Resume" : `Start ${EXAM_MINUTES} min`);
+  $("#tbtn").textContent = t.running ? "Pause" : (t.left < EXAM_MINUTES * 60 ? "Resume" : "Start");
 }
 function startTick(){ clearInterval(tick); tick = setInterval(() => { if (store.mode === "write" && tstate().running) { renderTimer(); save(); } }, 1000); }
 
