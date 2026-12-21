@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Two Windows · Short Story Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* === THEME ===
+   Two windows, two stories. Louise Mallard sits at an open window full of
+   spring sky; Tom Benecke climbs out of a window eleven stories above a
+   night street. The page moves from a spring morning (left) to a city night
+   (right), crossed by thin window frames. */
+:root {
+  --spring-1: #f7dccb;
+  --spring-2: #b9d2ee;
+  --night-1: #1d2752;
+  --night-2: #0c1229;
+  --lamp: #f2c14e;
+  --lamp-soft: #fbefcf;
+  --paper: #f3e07a;
+  --brick: #8c3d2b;
+  --brick-soft: #f3e1db;
+  --hour: #3e6aa8;
+  --hour-soft: #e4edf8;
+  --pocket: #8c3d2b;
+  --pocket-soft: #f6e5df;
+  --write: #2f6b55;
+  --write-soft: #e2f0e9;
+  --card: #fffdf9;
+  --ink: #18202f;
+  --muted: #5d6576;
+  --line: #dcdfe6;
+  --soft: #f1f3f7;
+  --good: #23683f;
+  --good-bg: #dfeee3;
+  --bad: #a33121;
+  --bad-bg: #f7e0da;
+  --radius: 16px;
+  --shadow: 0 1px 2px rgba(0,0,0,.18), 0 18px 40px rgba(12,18,41,.28);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  line-height: 1.5;
+  min-height: 100vh;
+  background-color: var(--night-2);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 2px, transparent 2px 120px),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 2px, transparent 2px 120px),
+    radial-gradient(40% 30% at 85% 12%, rgba(242,193,78,.25), transparent 70%),
+    linear-gradient(115deg, var(--spring-1) 0%, var(--spring-2) 30%, var(--night-1) 62%, var(--night-2) 100%);
+  background-attachment: fixed;
+}
+
+.app { max-width: 760px; margin: 0 auto; padding: 22px 16px 48px; }
+.hidden { display: none !important; }
+
+/* === HEADER === */
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; }
+
+.window-icon {
+  flex: 0 0 46px;
+  height: 56px;
+  border-radius: 6px 6px 3px 3px;
+  border: 3px solid var(--card);
+  background:
+    linear-gradient(90deg, transparent 47%, var(--card) 47% 53%, transparent 53%),
+    linear-gradient(180deg, transparent 47%, var(--card) 47% 53%, transparent 53%),
+    linear-gradient(135deg, var(--spring-2) 0 50%, var(--night-1) 50% 100%);
+  box-shadow: 0 6px 14px rgba(0,0,0,.25);
+}
+
+.kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--night-1);
+  margin: 0 0 4px;
+}
+
+.title {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 700;
+  margin: 0;
+  color: var(--night-2);
+}
+
+.subtitle { font-size: 14px; color: #34405e; margin: 6px 0 0; font-weight: 500; }
+
+.btn-ghost {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  background: rgba(255,255,255,.85);
+  border: 1px solid rgba(12,18,41,.15);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* === CARDS & BUTTONS === */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 20px;
+}
+
+.card + .card { margin-top: 14px; }
+
+.btn {
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 20px;
+  cursor: pointer;
+  background: var(--ink);
+  color: #fff;
+  width: 100%;
+}
+
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.btn-lamp { background: var(--lamp); color: var(--ink); }
+.btn-secondary { background: var(--soft); color: var(--ink); border: 1px solid var(--line); }
+.btn + .btn { margin-top: 10px; }
+
+.btn-small {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  cursor: pointer;
+  background: var(--write);
+  color: #fff;
+}
+
+/* === HOME === */
+.lead { font-size: 16px; margin: 0 0 16px; }
+
+.tiles { display: grid; gap: 12px; }
+
+.tile {
+  font: inherit;
+  text-align: left;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.tile:focus-visible { outline: 3px solid var(--lamp); outline-offset: 2px; }
+
+.tile-pane {
+  width: 54px;
+  height: 64px;
+  border-radius: 6px;
+  border: 3px solid var(--ink);
+  position: relative;
+  overflow: hidden;
+}
+
+.tile-pane::before, .tile-pane::after {
+  content: "";
+  position: absolute;
+  background: var(--ink);
+}
+.tile-pane::before { left: 50%; top: 0; bottom: 0; width: 3px; transform: translateX(-50%); }
+.tile-pane::after { top: 50%; left: 0; right: 0; height: 3px; transform: translateY(-50%); }
+
+.pane-hour { background: linear-gradient(180deg, var(--spring-2), #e9f2fb 70%, #9fc28c 70%); }
+.pane-pocket { background: linear-gradient(180deg, var(--night-1), var(--night-2)); }
+.pane-pocket .lit { position: absolute; width: 8px; height: 8px; background: var(--lamp); border-radius: 1px; }
+.pane-write { background: repeating-linear-gradient(180deg, #fff 0 9px, #cfe3d9 9px 10px); }
+
+.tile-name { font-family: "Fraunces", Georgia, serif; font-size: 20px; font-weight: 700; line-height: 1.15; display: block; }
+.tile-meta { font-size: 14px; color: var(--muted); display: block; margin-top: 3px; }
+.tile-status { font-size: 13px; font-weight: 700; display: block; margin-top: 6px; }
+.tile-hour .tile-status { color: var(--hour); }
+.tile-pocket .tile-status { color: var(--pocket); }
+.tile-write .tile-status { color: var(--write); }
+
+.home-send { margin-top: 16px; }
+
+/* === SETUP === */
+.label { font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 10px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+
+.chip {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] { background: var(--story-color, var(--ink)); border-color: var(--story-color, var(--ink)); color: #fff; }
+
+.count-note { font-size: 14px; color: var(--muted); margin: 0 0 18px; }
+
+.setup-title { font-family: "Fraunces", Georgia, serif; font-size: 26px; margin: 0 0 4px; }
+.setup-author { font-size: 14px; color: var(--muted); margin: 0 0 16px; }
+
+/* === QUIZ === */
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.pill {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  background: rgba(255,255,255,.92);
+  color: var(--story-color, var(--ink));
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.progress { margin-bottom: 16px; }
+
+.track {
+  height: 14px;
+  border-radius: 4px;
+  background: rgba(255,255,255,.25);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.35);
+}
+
+.fill { height: 100%; width: 0%; transition: width .5s ease; }
+
+/* The hour: a clock face slowly filling with spring light */
+.story-hour .fill { background: linear-gradient(90deg, var(--spring-1), var(--spring-2)); }
+
+/* The ledge: a row of bricks leading back to the window */
+.story-pocket .fill {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 22px, rgba(255,255,255,.55) 22px 24px),
+    linear-gradient(180deg, #b45a43, var(--brick));
+}
+
+.progress-label { font-size: 13px; color: #fff; margin-top: 8px; font-weight: 500; }
+
+.status, .progress-label, .write-group { text-shadow: 0 1px 3px rgba(12,18,41,.55); }
+
+.section-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  border-radius: 6px;
+  padding: 3px 8px;
+  margin-bottom: 12px;
+}
+.story-hour .section-tag { color: var(--hour); background: var(--hour-soft); }
+.story-pocket .section-tag { color: var(--pocket); background: var(--pocket-soft); }
+
+.question { font-size: 21px; line-height: 1.35; font-weight: 700; margin: 0 0 18px; }
+
+.options { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+
+.option {
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.option:focus-visible { outline: 3px solid var(--lamp); outline-offset: 2px; }
+
+.option .letter {
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--soft);
+  border: 1px solid var(--line);
+}
+
+.option .text { padding-top: 2px; }
+.option.is-locked { cursor: default; }
+.option.is-correct { border-color: var(--good); background: var(--good-bg); }
+.option.is-correct .letter { background: var(--good); border-color: var(--good); color: #fff; }
+.option.is-wrong { border-color: var(--bad); background: var(--bad-bg); }
+.option.is-wrong .letter { background: var(--bad); border-color: var(--bad); color: #fff; }
+.option.is-faded { opacity: .5; }
+
+.tag { display: block; font-size: 12px; font-weight: 700; margin-top: 4px; }
+.is-correct .tag { color: var(--good); }
+.is-wrong .tag { color: var(--bad); }
+
+.feedback { margin: 16px 0 0; padding: 12px 14px; border-radius: 12px; font-size: 15px; font-weight: 600; }
+.feedback.good { background: var(--good-bg); color: var(--good); }
+.feedback.bad { background: var(--bad-bg); color: var(--bad); }
+
+.next-wrap { margin-top: 14px; }
+
+/* === ROUND & FINISH === */
+.big { font-family: "Fraunces", Georgia, serif; font-size: 30px; line-height: 1.1; margin: 0 0 10px; }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 20px; }
+
+.stat { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 12px 10px; text-align: center; }
+.stat b { display: block; font-size: 24px; line-height: 1.1; }
+.stat span { font-size: 12px; color: var(--muted); }
+
+/* === WRITING === */
+.write-intro { font-size: 15px; margin: 0; }
+
+.write-group {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 22px;
+  color: #fff;
+  margin: 24px 4px 10px;
+}
+
+.wq-head { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+
+.wq-num {
+  flex: 0 0 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--write);
+}
+
+.wq-question { font-size: 17px; font-weight: 700; margin: 3px 0 0; line-height: 1.35; }
+.wq-hint { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+
+.answer-box {
+  display: block;
+  width: 100%;
+  min-height: 110px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  resize: vertical;
+}
+
+.answer-box:focus { outline: 3px solid rgba(47,107,85,.35); border-color: var(--write); }
+
+.wq-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+.word-count { font-size: 13px; color: var(--muted); }
+
+.check-result { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 12px; }
+.check-title { font-size: 14px; font-weight: 700; margin: 0 0 8px; }
+
+.points { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+.points li { display: flex; gap: 8px; align-items: flex-start; font-size: 15px; padding: 8px 10px; border-radius: 10px; }
+.points li.found { background: var(--good-bg); color: var(--good); }
+.points li.missing { background: var(--bad-bg); color: var(--bad); }
+.points .mark { font-weight: 700; flex: 0 0 18px; }
+
+.model { background: var(--lamp-soft); border-left: 4px solid var(--lamp); border-radius: 8px; padding: 10px 12px; font-size: 15px; }
+.model b { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; color: #7a5a10; }
+
+/* === REPORT === */
+.field {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  margin-bottom: 12px;
+}
+
+.send-note { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+
+.summary { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
+.summary li { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 15px; }
+.summary b { display: block; }
+
+.copied { font-size: 14px; font-weight: 600; color: var(--good); margin: 8px 0 0; min-height: 20px; }
+
+.foot { text-align: center; font-size: 12px; color: rgba(255,255,255,.75); margin-top: 26px; }
+
+/* === PHONE === */
+@media (max-width: 420px) {
+  .title { font-size: 32px; }
+  .question { font-size: 19px; }
+  .card { padding: 18px 16px; }
+  .big { font-size: 26px; }
+  .stat b { font-size: 20px; }
+  .tile-name { font-size: 18px; }
+  .window-icon { flex-basis: 38px; height: 46px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  body { background: #fff; }
+  .btn, .btn-small, .btn-ghost { display: none !important; }
+  .card { box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="top">
+    <div class="brand">
+      <div class="window-icon" aria-hidden="true"></div>
+      <div>
+        <p class="kicker">ACI · Grade 9 · Short Stories</p>
+        <h1 class="title">Two Windows</h1>
+        <p class="subtitle">The Story of an Hour · Contents of the Dead Man's Pocket</p>
+      </div>
+    </div>
+    <button class="btn-ghost hidden" id="menuBtn" type="button">Menu</button>
+  </header>
+
+  <!-- === HOME === -->
+  <section id="homeScreen">
+    <div class="card">
+      <p class="lead">Choose a part. Every part is open, so start wherever you like. In the quizzes, any question you miss comes back in the next round until you get it right.</p>
+      <div class="tiles" id="tiles"></div>
+      <div class="home-send">
+        <button class="btn btn-lamp" id="homeSendBtn" type="button">Send my work to my teacher</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- === QUIZ SETUP === -->
+  <section id="setupScreen" class="hidden">
+    <div class="card">
+      <h2 class="setup-title" id="setupTitle"></h2>
+      <p class="setup-author" id="setupAuthor"></p>
+      <p class="label">Parts of the story</p>
+      <div class="chips" id="sectionChips"></div>
+      <p class="count-note" id="countNote"></p>
+      <button class="btn" id="startBtn" type="button">Start</button>
+    </div>
+  </section>
+
+  <!-- === QUIZ === -->
+  <section id="quizScreen" class="hidden">
+    <div class="status">
+      <span class="pill" id="roundPill">Round 1</span>
+      <span id="qCounter">Question 1 of 1</span>
+    </div>
+    <div class="progress">
+      <div class="track"><div class="fill" id="progressFill"></div></div>
+      <div class="progress-label" id="progressLabel"></div>
+    </div>
+    <div class="card">
+      <span class="section-tag" id="sectionTag"></span>
+      <h2 class="question" id="questionText"></h2>
+      <ul class="options" id="options"></ul>
+      <div id="feedback" aria-live="polite"></div>
+      <div class="next-wrap hidden" id="nextWrap">
+        <button class="btn" id="nextBtn" type="button">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- === ROUND COMPLETE === -->
+  <section id="roundScreen" class="hidden">
+    <div class="card">
+      <h2 class="big" id="roundTitle">Round 1 complete</h2>
+      <p class="lead" id="roundText"></p>
+      <div class="stats">
+        <div class="stat"><b id="rsRight">0</b><span>right this round</span></div>
+        <div class="stat"><b id="rsLeft">0</b><span>to practice again</span></div>
+        <div class="stat"><b id="rsMastered">0</b><span>mastered</span></div>
+      </div>
+      <button class="btn" id="nextRoundBtn" type="button">Start the next round</button>
+    </div>
+  </section>
+
+  <!-- === QUIZ FINISHED === -->
+  <section id="finishScreen" class="hidden">
+    <div class="card">
+      <h2 class="big" id="finishTitle">All questions mastered</h2>
+      <p class="lead" id="finishText"></p>
+      <div class="stats">
+        <div class="stat"><b id="fsFirst">0</b><span>right first time</span></div>
+        <div class="stat"><b id="fsRounds">0</b><span>rounds</span></div>
+        <div class="stat"><b id="fsTotal">0</b><span>questions</span></div>
+      </div>
+      <button class="btn" id="finishHomeBtn" type="button">Back to the menu</button>
+      <button class="btn btn-lamp" id="finishSendBtn" type="button">Send my work to my teacher</button>
+    </div>
+  </section>
+
+  <!-- === SHORT WRITING === -->
+  <section id="writingScreen" class="hidden">
+    <div class="card">
+      <h2 class="setup-title">Short writing</h2>
+      <p class="write-intro">Answer each question in 2–4 full sentences. Use details from the story. Press <b>Check my answer</b> to see which key points you included and a model answer.</p>
+    </div>
+    <div id="writingList"></div>
+    <div class="card">
+      <button class="btn btn-lamp" id="writingSendBtn" type="button">Send my work to my teacher</button>
+    </div>
+  </section>
+
+  <!-- === REPORT === -->
+  <section id="reportScreen" class="hidden">
+    <div class="card">
+      <h2 class="big">Send to my teacher</h2>
+      <p class="send-note">Type your name, copy your report, then open WhatsApp and paste it.</p>
+      <ul class="summary" id="reportSummary"></ul>
+      <input class="field" id="studentName" type="text" placeholder="Your full name" autocomplete="name">
+      <button class="btn btn-lamp" id="copyBtn" type="button">Copy my report</button>
+      <button class="btn btn-secondary" id="waBtn" type="button" disabled>Open WhatsApp</button>
+      <p class="copied" id="copiedMsg" aria-live="polite"></p>
+      <button class="btn btn-secondary" id="reportHomeBtn" type="button" style="margin-top:14px">Back to the menu</button>
+    </div>
+  </section>
+
+  <p class="foot">Based on "The Story of an Hour" by Kate Chopin and "Contents of the Dead Man's Pocket" by Jack Finney</p>
+</div>
+
+<script>
+/* === CONSTANTS === */
+const TEACHER_WHATSAPP = "905053613335";
+const EXAM_MINUTES = 0;            // practice app: no timer
+const SAVE_KEY = "aci9-two-windows-writing";
+
+/* === DATA ===
+   All content lives here, separate from the app logic.
+   stories:   the two stories and how each one's progress is shown
+   sections:  parts of each story, in story order
+   questions: { id, story, section, question, answer, wrong: [3] }
+              every option is written for its own question
+   writing:   { id, story, question, hint, points: [{ text, keys }], model }
+              keys = words that show a point is there (lenient check) */
+const APP = {
+  title: "Two Windows — Short Story Practice",
+  school: "ACI",
+  grade: 9,
+  folder: "aci-9-hour-and-dead-mans-pocket",
+  stories: [
+    { id: "hour", title: "The Story of an Hour", author: "Kate Chopin · 1894",
+      progress: { max: 60, text: (n, max) => "Minutes of the hour passed: " + n + " of " + max } },
+    { id: "pocket", title: "Contents of the Dead Man's Pocket", author: "Jack Finney · 1956",
+      progress: { max: 5, text: (n, max) => n >= max ? "Back through the window!" : "Yards back along the ledge: " + n + " of " + max } }
+  ],
+  sections: [
+    { id: "h-news", story: "hour", label: "The news", chip: "The news" },
+    { id: "h-window", story: "hour", label: "Alone at the window", chip: "At the window" },
+    { id: "h-door", story: "hour", label: "The door opens", chip: "The ending" },
+    { id: "p-sheet", story: "pocket", label: "The yellow sheet", chip: "The yellow sheet" },
+    { id: "p-ledge", story: "pocket", label: "Out on the ledge", chip: "On the ledge" },
+    { id: "p-trapped", story: "pocket", label: "Trapped outside", chip: "Trapped" },
+    { id: "p-inside", story: "pocket", label: "Back inside", chip: "Back inside" }
+  ],
+  questions: [
+    /* --- The Story of an Hour: the news --- */
+    { id: "h01", story: "hour", section: "h-news",
+      question: "What health problem does Mrs. Mallard have?",
+      answer: "Heart trouble",
+      wrong: ["Weak lungs", "Poor eyesight", "Back pain"] },
+    { id: "h02", story: "hour", section: "h-news",
+      question: "Who tells Mrs. Mallard that her husband has died?",
+      answer: "Her sister, Josephine",
+      wrong: ["Her husband's friend, Richards", "Her doctor, who came quickly", "A neighbor who read the newspaper"] },
+    { id: "h03", story: "hour", section: "h-news",
+      question: "How does Josephine tell her the news?",
+      answer: "In broken sentences and veiled hints",
+      wrong: ["In one clear and direct sentence", "In a short letter left on the table", "In a loud voice in front of guests"] },
+    { id: "h04", story: "hour", section: "h-news",
+      question: "How did Richards learn about the railroad accident?",
+      answer: "He was in the newspaper office when the report came in",
+      wrong: ["He saw the train crash from a nearby street", "He got a letter from Brently's company", "He heard about it from Brently's doctor"] },
+    { id: "h05", story: "hour", section: "h-news",
+      question: "What did Richards do before he hurried to the house?",
+      answer: "He made sure the news was true with a second telegram",
+      wrong: ["He went to the scene of the accident to find Brently", "He went to tell the family doctor what had happened", "He waited at the station for the next train to arrive"] },
+    { id: "h06", story: "hour", section: "h-news",
+      question: "How does Mrs. Mallard react when she first hears the news?",
+      answer: "She weeps at once in her sister's arms",
+      wrong: ["She sits silently and cannot believe it", "She laughs and walks out of the house", "She faints and falls to the floor"] },
+
+    /* --- The Story of an Hour: alone at the window --- */
+    { id: "h07", story: "hour", section: "h-window",
+      question: "After she stops crying, where does Mrs. Mallard go?",
+      answer: "To her room, alone",
+      wrong: ["Into the garden, with Josephine", "Downstairs, to talk with Richards", "To the station, to wait for news"] },
+    { id: "h08", story: "hour", section: "h-window",
+      question: "Where does she sit in her room?",
+      answer: "In a comfortable armchair facing the open window",
+      wrong: ["On her bed, with the curtains pulled closed", "At her desk, facing a large mirror", "On the floor, with her back against the door"] },
+    { id: "h09", story: "hour", section: "h-window",
+      question: "What season is it in the story?",
+      answer: "Spring",
+      wrong: ["Autumn", "Winter", "Summer"] },
+    { id: "h10", story: "hour", section: "h-window",
+      question: "Which sounds come to her through the open window?",
+      answer: "A peddler, a distant song, and sparrows",
+      wrong: ["Church bells, a barking dog, and a train", "Children playing, a piano, and thunder", "Horses, a shouting crowd, and a clock"] },
+    { id: "h11", story: "hour", section: "h-window",
+      question: "How is Mrs. Mallard described?",
+      answer: "Young, with a fair, calm face",
+      wrong: ["Old, with a tired, wrinkled face", "Young, with an angry, red face", "Middle-aged, with a cheerful face"] },
+    { id: "h12", story: "hour", section: "h-window",
+      question: "Which word does she whisper again and again?",
+      answer: "\"Free\"",
+      wrong: ["\"Alone\"", "\"Gone\"", "\"Why\""] },
+    { id: "h13", story: "hour", section: "h-window",
+      question: "What does she know will happen when she sees her husband's body?",
+      answer: "She will cry again over his kind, tender hands",
+      wrong: ["She will turn away and feel nothing at all", "She will refuse to go to his funeral", "She will blame Richards for bringing the news"] },
+    { id: "h14", story: "hour", section: "h-window",
+      question: "How did Mrs. Mallard feel about her husband?",
+      answer: "She had loved him sometimes, but often she had not",
+      wrong: ["She had loved him deeply on every single day", "She had always been afraid of his cruel temper", "She had married him only for his money"] },
+    { id: "h15", story: "hour", section: "h-window",
+      question: "What does Josephine do while her sister is in her room?",
+      answer: "She kneels at the door and begs her to open it",
+      wrong: ["She sends Richards to bring the doctor", "She sits downstairs and writes to the family", "She goes home and leaves her sister alone"] },
+    { id: "h16", story: "hour", section: "h-window",
+      question: "What is Mrs. Mallard's first name?",
+      answer: "Louise",
+      wrong: ["Josephine", "Margaret", "Elizabeth"] },
+    { id: "h17", story: "hour", section: "h-window",
+      question: "How do her thoughts about a long life change?",
+      answer: "Before, she feared a long life; now she prays for one",
+      wrong: ["Before, she wanted a long life; now she fears one", "She has always hoped that her life would be short", "She decides she does not care how long she lives"] },
+
+    /* --- The Story of an Hour: the door opens --- */
+    { id: "h18", story: "hour", section: "h-door",
+      question: "How does Louise come down the stairs?",
+      answer: "Like a goddess of Victory",
+      wrong: ["Like a ghost, pale and silent", "Like a child, running and laughing", "Like a widow, slow and dressed in black"] },
+    { id: "h19", story: "hour", section: "h-door",
+      question: "Who opens the front door with a latchkey?",
+      answer: "Brently Mallard, her husband",
+      wrong: ["Richards, her husband's friend", "The family doctor", "A railroad company officer"] },
+    { id: "h20", story: "hour", section: "h-door",
+      question: "Why didn't Brently Mallard know about the accident?",
+      answer: "He had been far away from where it happened",
+      wrong: ["He had been asleep in a hotel all day", "He had been told it was a different train", "He had been at home all day and never left"] },
+    { id: "h21", story: "hour", section: "h-door",
+      question: "What is Brently carrying when he comes in?",
+      answer: "His grip-sack and umbrella",
+      wrong: ["A newspaper and some flowers", "A telegram and his hat", "A box of gifts and his coat"] },
+    { id: "h22", story: "hour", section: "h-door",
+      question: "What does Richards try to do when Brently comes in?",
+      answer: "Block Louise's view of her husband",
+      wrong: ["Push Brently back out of the door", "Catch Louise before she can fall", "Run upstairs to bring Josephine"] },
+    { id: "h23", story: "hour", section: "h-door",
+      question: "According to the doctors, what killed Louise?",
+      answer: "Heart disease — \"of the joy that kills\"",
+      wrong: ["The shock of the railroad accident news", "A bad fall on the stairs", "A fever she caught by the window"] },
+    { id: "h24", story: "hour", section: "h-door",
+      question: "What is ironic about the ending?",
+      answer: "The doctors think she died of joy, but the reader knows she lost her new freedom",
+      wrong: ["The doctors think she died of sadness, but the reader knows she died of a fever", "Josephine thinks her sister is ill, but the reader knows she is only asleep", "Richards thinks Brently is dead, but the reader knows he was never on a train"] },
+
+    /* --- Contents of the Dead Man's Pocket: the yellow sheet --- */
+    { id: "p01", story: "pocket", section: "p-sheet",
+      question: "Where does the story take place?",
+      answer: "An apartment eleven stories above Lexington Avenue, New York",
+      wrong: ["An office ten stories above a busy street in Chicago", "A small house on a quiet road outside Boston", "A hotel room twenty stories up in Los Angeles"] },
+    { id: "p02", story: "pocket", section: "p-sheet",
+      question: "What is Tom Benecke doing at the start of the story?",
+      answer: "Typing an interoffice memo at his desk",
+      wrong: ["Writing a letter to his boss by hand", "Reading the newspaper by the window", "Getting ready to go to the movies"] },
+    { id: "p03", story: "pocket", section: "p-sheet",
+      question: "Where is Tom's wife, Clare, going?",
+      answer: "To a movie",
+      wrong: ["To her mother's house", "To a dinner party", "To the public library"] },
+    { id: "p04", story: "pocket", section: "p-sheet",
+      question: "What does Clare say about Tom's work?",
+      answer: "That he works too much and too hard",
+      wrong: ["That his idea will make them both rich", "That he should ask his boss for a raise", "That he should stay late at the office instead"] },
+    { id: "p05", story: "pocket", section: "p-sheet",
+      question: "What is written on the yellow sheet?",
+      answer: "Notes and figures for his grocery display idea",
+      wrong: ["A letter that Clare wrote him years ago", "The address of a new apartment they want", "A list of the bills they still need to pay"] },
+    { id: "p06", story: "pocket", section: "p-sheet",
+      question: "How did Tom collect the information on the sheet?",
+      answer: "By counting shoppers and reading at the library",
+      wrong: ["By asking his boss and his coworkers", "By phoning grocery stores across the city", "By buying a report from another company"] },
+    { id: "p07", story: "pocket", section: "p-sheet",
+      question: "About how long would it take Tom to do the research again?",
+      answer: "About two months",
+      wrong: ["About two days", "About two weeks", "About two years"] },
+    { id: "p08", story: "pocket", section: "p-sheet",
+      question: "Why does Tom want his idea to succeed?",
+      answer: "To stand out at work and start the climb to the top",
+      wrong: ["To get a raise right away and buy Clare a gift", "To leave his job and open his own grocery store", "To prove to Clare that she was wrong about him"] },
+    { id: "p09", story: "pocket", section: "p-sheet",
+      question: "Why does Tom open the window?",
+      answer: "The apartment feels hot",
+      wrong: ["He wants to watch Clare leave", "He hears a strange noise outside", "He wants to air out the smoke"] },
+    { id: "p10", story: "pocket", section: "p-sheet",
+      question: "How does the yellow sheet get out of the window?",
+      answer: "A draft blows it out when the front door opens",
+      wrong: ["Tom knocks it out with his elbow by accident", "A strong wind blows the window wide open", "Clare picks it up and drops it outside"] },
+    { id: "p11", story: "pocket", section: "p-sheet",
+      question: "Where does the yellow sheet stop?",
+      answer: "About five yards along the ledge, against a wall",
+      wrong: ["On the sidewalk eleven stories below", "On the balcony of the apartment below", "On the roof of a car parked outside"] },
+
+    /* --- Contents of the Dead Man's Pocket: out on the ledge --- */
+    { id: "p12", story: "pocket", section: "p-ledge",
+      question: "How wide is the ledge?",
+      answer: "About as wide as his shoe is long",
+      wrong: ["About as wide as a city sidewalk", "About as wide as his thumb", "About as wide as a doorway"] },
+    { id: "p13", story: "pocket", section: "p-ledge",
+      question: "How does Tom move along the ledge?",
+      answer: "Sideways, facing the building, on the balls of his feet",
+      wrong: ["Forwards, facing the street, holding on to a rope", "Backwards, with his back pressed against the wall", "On his knees, crawling slowly toward the paper"] },
+    { id: "p14", story: "pocket", section: "p-ledge",
+      question: "What does Tom hold on to as he moves?",
+      answer: "The grooves between the bricks",
+      wrong: ["An iron railing along the ledge", "A drainpipe running down the wall", "The edge of the roof above him"] },
+    { id: "p15", story: "pocket", section: "p-ledge",
+      question: "What happens when Tom looks down at the street?",
+      answer: "He shakes violently and almost faints",
+      wrong: ["He feels calm and keeps on moving", "He drops the yellow sheet to the street", "He shouts for Clare at the top of his voice"] },
+    { id: "p16", story: "pocket", section: "p-ledge",
+      question: "After grabbing the paper, where does Tom hold it so his hands are free?",
+      answer: "In his teeth",
+      wrong: ["In his shirt pocket", "Under his arm", "Inside his shoe"] },
+
+    /* --- Contents of the Dead Man's Pocket: trapped outside --- */
+    { id: "p17", story: "pocket", section: "p-trapped",
+      question: "What happens when Tom gets back to his window?",
+      answer: "The window drops shut and he cannot open it",
+      wrong: ["Someone inside has locked the window", "The glass cracks and cuts his hand", "He climbs in but drops the paper"] },
+    { id: "p18", story: "pocket", section: "p-trapped",
+      question: "Why is Tom afraid to hit the glass hard at first?",
+      answer: "If it doesn't break, the push back could knock him off the ledge",
+      wrong: ["The broken glass could cut his face and blind him", "The loud noise could make the neighbors call the police", "Clare would be angry with him for breaking the window"] },
+    { id: "p19", story: "pocket", section: "p-trapped",
+      question: "Before he uses his fist, what does Tom hit the glass with?",
+      answer: "A half dollar, and then his shoe",
+      wrong: ["His wallet, and then his watch", "His elbow, and then his knee", "A key, and then his belt buckle"] },
+    { id: "p20", story: "pocket", section: "p-trapped",
+      question: "What does Tom set on fire to get attention?",
+      answer: "Letters from his pocket",
+      wrong: ["The yellow sheet", "His handkerchief", "A newspaper page"] },
+    { id: "p21", story: "pocket", section: "p-trapped",
+      question: "What is the man across the street doing?",
+      answer: "Reading a newspaper",
+      wrong: ["Watching television", "Eating his dinner", "Talking on the phone"] },
+    { id: "p22", story: "pocket", section: "p-trapped",
+      question: "What happens when Tom drops coins to the street?",
+      answer: "No one connects them to him",
+      wrong: ["A police officer looks up and sees him", "People gather and point up at the ledge", "Children pick them up and wave at him"] },
+    { id: "p23", story: "pocket", section: "p-trapped",
+      question: "When does Tom expect Clare to come home?",
+      answer: "In about four hours, after two movies",
+      wrong: ["In about an hour, after one short movie", "Tomorrow morning, after visiting a friend", "In about twenty minutes, after a quick walk"] },
+    { id: "p24", story: "pocket", section: "p-trapped",
+      question: "What does Tom imagine strangers would find in his pocket if he fell?",
+      answer: "A sheet of notes that no one could understand",
+      wrong: ["A note telling Clare how much he loved her", "A wallet full of money and family photos", "His office address and his boss's phone number"] },
+    { id: "p25", story: "pocket", section: "p-trapped",
+      question: "What does Tom regret while he is trapped on the ledge?",
+      answer: "The evenings he spent working instead of being with Clare",
+      wrong: ["Taking a job with a wholesale grocery company", "Moving into an apartment on such a high floor", "Not finishing his memo before Clare left home"] },
+
+    /* --- Contents of the Dead Man's Pocket: back inside --- */
+    { id: "p26", story: "pocket", section: "p-inside",
+      question: "How does Tom finally break the glass?",
+      answer: "He punches it with his fist, shouting Clare's name",
+      wrong: ["He kicks it hard with both of his feet", "He hits it again and again with his shoe", "He throws his heavy watch straight at it"] },
+    { id: "p27", story: "pocket", section: "p-inside",
+      question: "What happens to the yellow sheet at the end?",
+      answer: "It blows out of the window again",
+      wrong: ["Tom tears it up and throws it away", "Tom gives it to Clare to keep safe", "Tom finishes his memo with it that night"] },
+    { id: "p28", story: "pocket", section: "p-inside",
+      question: "How does Tom react when the yellow sheet flies away again?",
+      answer: "He bursts out laughing and goes to find Clare",
+      wrong: ["He climbs straight back out to get it", "He sits down at his desk and cries", "He runs downstairs to search the street"] }
+  ],
+  writing: [
+    /* --- The Story of an Hour --- */
+    { id: "w01", story: "hour",
+      question: "Why do Josephine and Richards break the news to Mrs. Mallard so carefully?",
+      hint: "Think about her health.",
+      points: [
+        { text: "She has heart trouble.", keys: ["heart"] },
+        { text: "They are afraid the shock could hurt or kill her.", keys: ["shock", "hurt", "harm", "kill", "die", "dangerous", "ill", "sick"] },
+        { text: "Josephine uses broken sentences and hints / Richards checks the news first.", keys: ["broken", "hint", "slow", "gentl", "careful", "telegram", "check", "sure"] }
+      ],
+      model: "Mrs. Mallard has heart trouble, so they are afraid that sudden bad news could hurt or even kill her. That is why Josephine tells her in broken sentences and hints, and Richards makes sure the news is true with a second telegram before he comes." },
+    { id: "w02", story: "hour",
+      question: "What does Mrs. Mallard see and hear through the open window? Why is this important?",
+      hint: "Think about the season and the feeling of the scene.",
+      points: [
+        { text: "Details: trees with new spring life, blue sky, rain, a peddler, a song, sparrows.", keys: ["tree", "sky", "blue", "rain", "peddler", "song", "sing", "sparrow", "bird", "cloud"] },
+        { text: "It is spring — a time of new life.", keys: ["spring", "new life", "alive", "fresh"] },
+        { text: "It matches her new feeling of freedom and a new life beginning.", keys: ["free", "new life", "new beginning", "begin", "start", "future", "hope"] }
+      ],
+      model: "Through the window she sees trees full of new spring life and patches of blue sky, and she hears a peddler, a distant song and sparrows. It is spring, a season of new life. This is important because it matches what she begins to feel: that a new, free life is starting for her." },
+    { id: "w03", story: "hour",
+      question: "Why does Mrs. Mallard whisper \"free, free, free\"? Was her husband cruel to her?",
+      hint: "Think about what his death means for her future, and how she remembers him.",
+      points: [
+        { text: "She will now live for herself; no one will control her choices.", keys: ["herself", "own life", "control", "decide", "choice", "will", "independ"] },
+        { text: "Her husband was not cruel: he was kind and loved her.", keys: ["kind", "tender", "love", "not cruel", "wasn't cruel", "was not cruel", "gentle"] },
+        { text: "She wanted freedom itself, not to escape a bad man.", keys: ["freedom", "free"] }
+      ],
+      model: "She whispers \"free\" because her husband's death means she can now live for herself, and no one will control her choices. Her husband was not cruel; she remembers his kind, tender hands and a face that looked at her with love. What she wants is freedom itself, not escape from a bad man." },
+    { id: "w04", story: "hour",
+      question: "How do Mrs. Mallard's feelings about the future change during the hour?",
+      hint: "Compare what she felt about a long life before, and what she prays for now.",
+      points: [
+        { text: "Before: she shuddered at the thought that her life might be long.", keys: ["before", "shudder", "afraid", "fear", "scared", "didn't want", "did not want"] },
+        { text: "Now: she prays that her life will be long.", keys: ["pray", "now", "wants", "hope"] },
+        { text: "The future now looks like it belongs to her.", keys: ["her own", "herself", "free", "freedom", "belong"] }
+      ],
+      model: "Before, she shuddered at the thought that her life might be long. Now she prays that it will be long, because the years ahead will belong to her. In one hour, the future changes from something she feared into something she wants." },
+    { id: "w05", story: "hour",
+      question: "Explain the irony of the ending.",
+      hint: "What do the doctors think? What does the reader know?",
+      points: [
+        { text: "The doctors say she died of \"the joy that kills\" — joy at seeing her husband alive.", keys: ["doctor", "joy"] },
+        { text: "Really, the shock of losing her new freedom kills her.", keys: ["freedom", "free", "lost", "lose", "shock"] },
+        { text: "The reader knows something the doctors do not.", keys: ["reader", "we know", "they don't know", "do not know", "doesn't know", "irony", "ironic", "opposite"] }
+      ],
+      model: "The doctors say she died of heart disease, \"of the joy that kills,\" as if she was so happy to see her husband alive that her heart failed. The reader knows the opposite: the shock of losing her new freedom kills her. The irony is that the reader understands what the doctors do not." },
+
+    /* --- Contents of the Dead Man's Pocket --- */
+    { id: "w06", story: "pocket",
+      question: "Why does Tom decide to climb out onto the ledge for the yellow sheet?",
+      hint: "Think about the work on the sheet and what he wants at his job.",
+      points: [
+        { text: "The sheet holds the research for his grocery display idea.", keys: ["research", "note", "idea", "display", "grocer", "work"] },
+        { text: "Doing it again would take about two months.", keys: ["two months", "2 months", "months", "again", "replace"] },
+        { text: "He wants to get ahead at work, and he doesn't think it is very dangerous.", keys: ["ahead", "promot", "top", "career", "boss", "ambiti", "stand out", "not dangerous", "safe", "easy"] }
+      ],
+      model: "The yellow sheet holds all the research for his grocery display idea, and doing it again would take about two months. Tom wants this idea to help him stand out and climb to the top at work. He also thinks the ledge is wide enough, so at first he does not see it as very dangerous." },
+    { id: "w07", story: "pocket",
+      question: "How does Tom move along the ledge at first, and how does he stay calm?",
+      hint: "Think about his body, his hands and his eyes.",
+      points: [
+        { text: "He faces the building and moves sideways.", keys: ["sideways", "face", "facing", "wall", "building", "crab"] },
+        { text: "He holds on to the grooves between the bricks with his fingertips.", keys: ["brick", "finger", "groove", "mortar"] },
+        { text: "He does not let himself look down.", keys: ["look down", "not look", "didn't look", "doesn't look", "eyes"] }
+      ],
+      model: "Tom faces the building and moves sideways along the ledge on the balls of his feet. He slides his fingertips along the grooves between the bricks to hold on. He stays calm because he does not let himself look down at the street." },
+    { id: "w08", story: "pocket",
+      question: "What happens to Tom when he looks down? Why is this an important moment?",
+      hint: "Describe his body, then think about what he suddenly understands.",
+      points: [
+        { text: "He shakes violently, his knees go weak and he almost faints.", keys: ["shak", "trembl", "faint", "knee", "weak", "fall"] },
+        { text: "He suddenly understands how dangerous the ledge really is.", keys: ["danger", "realiz", "understand", "afraid", "fear", "terr", "die", "death"] },
+        { text: "The story becomes much more tense / a fight to survive.", keys: ["tense", "tension", "surviv", "suspense", "turning", "panic"] }
+      ],
+      model: "When Tom looks down, he shakes violently, his knees and legs lose their strength and he almost faints. This is important because he suddenly understands how dangerous the ledge really is. From this moment the story becomes much more tense: it is now a fight to survive, not a trip to get a piece of paper." },
+    { id: "w09", story: "pocket",
+      question: "How does Tom try to get help while he is trapped? Why does each attempt fail?",
+      hint: "Remember the shouting, the glass, the fire and the coins.",
+      points: [
+        { text: "He shouts for help, but no one hears.", keys: ["shout", "yell", "scream", "call"] },
+        { text: "He hits the glass with a half dollar and his shoe, but it does not break.", keys: ["half dollar", "coin", "shoe", "glass", "hit", "window"] },
+        { text: "He burns letters, but the man across the street does not notice.", keys: ["letter", "fire", "burn", "match", "light"] },
+        { text: "He drops coins, but no one connects them to him.", keys: ["drop", "threw", "throw", "money"] }
+      ],
+      model: "First Tom shouts for help, but no one hears him. He hits the glass with a half dollar and then his shoe, but it does not break. He sets fire to letters from his pocket and drops them, but the man across the street does not notice. He drops coins, but no one on the street connects them to him." },
+    { id: "w10", story: "pocket",
+      question: "At the end, the yellow sheet flies out the window again and Tom laughs. What does this show about how he has changed?",
+      hint: "Compare what mattered to him at the start with what matters now.",
+      points: [
+        { text: "At the start, his work and ambition mattered most.", keys: ["work", "job", "ambiti", "career", "start", "beginning", "before"] },
+        { text: "Now he knows Clare and his life matter more than the paper.", keys: ["clare", "wife", "life", "family", "love"] },
+        { text: "He goes to find Clare instead of chasing the paper.", keys: ["find", "goes", "movie", "leave", "door", "instead"] }
+      ],
+      model: "At the start, Tom's work and ambition mattered more to him than anything, even an evening with Clare. When the yellow sheet flies away again, he just laughs, because he now knows that his life and his wife matter far more than the paper. He leaves it and goes to find Clare." }
+  ]
+};
+
+/* === STATE === */
+const state = {
+  story: null,                 // the story being quizzed
+  selected: new Set(),         // chosen sections
+  pool: [],
+  round: 0,
+  queue: [],
+  index: 0,
+  answered: false,
+  roundRight: 0,
+  mastered: new Set(),
+  firstTry: {},
+  missedEver: new Set(),
+  results: {},                 // per story: { total, mastered, first, rounds, done, parts, missed: [ids] }
+  writing: {},                 // per writing id: { text, checked, found: [bool] }
+  copied: false
+};
+
+/* === HELPERS === */
+const $ = (id) => document.getElementById(id);
+const LETTERS = ["A", "B", "C", "D"];
+const STORY_BY_ID = Object.fromEntries(APP.stories.map((s) => [s.id, s]));
+const SECTION_BY_ID = Object.fromEntries(APP.sections.map((s) => [s.id, s]));
+const QUESTION_BY_ID = Object.fromEntries(APP.questions.map((q) => [q.id, q]));
+const SCREENS = ["homeScreen", "setupScreen", "quizScreen", "roundScreen", "finishScreen", "writingScreen", "reportScreen"];
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function show(screenId) {
+  SCREENS.forEach((id) => $(id).classList.toggle("hidden", id !== screenId));
+  $("menuBtn").classList.toggle("hidden", screenId === "homeScreen");
+  window.scrollTo({ top: 0 });
+}
+
+function storyColor(storyId) {
+  return storyId === "hour" ? "var(--hour)" : "var(--pocket)";
+}
+
+function setStoryTheme(storyId) {
+  const app = $("app");
+  app.classList.remove("story-hour", "story-pocket");
+  if (storyId) app.classList.add("story-" + storyId);
+  app.style.setProperty("--story-color", storyId ? storyColor(storyId) : "var(--ink)");
+}
+
+function quizInProgress() {
+  return !$("quizScreen").classList.contains("hidden") || !$("roundScreen").classList.contains("hidden");
+}
+
+/* === SAVING WRITING (this device only) === */
+function saveWriting() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state.writing)); } catch (e) { /* storage not available */ }
+}
+
+function loadWriting() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (raw) state.writing = JSON.parse(raw) || {};
+  } catch (e) { state.writing = {}; }
+}
+
+/* === HOME === */
+function buildTiles() {
+  const wrap = $("tiles");
+  wrap.innerHTML = "";
+
+  APP.stories.forEach((s) => {
+    const count = APP.questions.filter((q) => q.story === s.id).length;
+    const r = state.results[s.id];
+    let status = "Not started";
+    if (r && r.done) status = "Mastered ✓ (" + r.first + "/" + r.total + " right first time)";
+    else if (r) status = "In progress: " + r.mastered + " of " + r.total + " mastered";
+
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "tile tile-" + s.id;
+    b.innerHTML =
+      '<span class="tile-pane pane-' + s.id + '">' +
+        (s.id === "pocket" ? '<span class="lit" style="left:8px;top:8px"></span><span class="lit" style="right:8px;top:40px"></span>' : "") +
+      '</span>' +
+      '<span><span class="tile-name"></span><span class="tile-meta"></span><span class="tile-status"></span></span>';
+    b.querySelector(".tile-name").textContent = s.title;
+    b.querySelector(".tile-meta").textContent = s.author + " · " + count + " questions";
+    b.querySelector(".tile-status").textContent = status;
+    b.addEventListener("click", () => openSetup(s.id));
+    wrap.appendChild(b);
+  });
+
+  const done = APP.writing.filter((w) => state.writing[w.id] && state.writing[w.id].text.trim()).length;
+  const w = document.createElement("button");
+  w.type = "button";
+  w.className = "tile tile-write";
+  w.innerHTML = '<span class="tile-pane pane-write"></span><span><span class="tile-name">Short writing</span><span class="tile-meta"></span><span class="tile-status"></span></span>';
+  w.querySelector(".tile-meta").textContent = APP.writing.length + " questions · both stories";
+  w.querySelector(".tile-status").textContent = done ? done + " of " + APP.writing.length + " answered" : "Not started";
+  w.addEventListener("click", openWriting);
+  wrap.appendChild(w);
+}
+
+function goHome() {
+  setStoryTheme(null);
+  buildTiles();
+  show("homeScreen");
+}
+
+/* === QUIZ SETUP === */
+function openSetup(storyId) {
+  state.story = storyId;
+  state.selected = new Set(APP.sections.filter((s) => s.story === storyId).map((s) => s.id));
+  setStoryTheme(storyId);
+  $("setupTitle").textContent = STORY_BY_ID[storyId].title;
+  $("setupAuthor").textContent = STORY_BY_ID[storyId].author;
+  buildChips();
+  show("setupScreen");
+}
+
+function buildChips() {
+  const wrap = $("sectionChips");
+  wrap.innerHTML = "";
+  const storySections = APP.sections.filter((s) => s.story === state.story);
+  const allIds = storySections.map((s) => s.id);
+
+  const all = document.createElement("button");
+  all.type = "button";
+  all.className = "chip";
+  all.textContent = "Whole story";
+  all.setAttribute("aria-pressed", String(state.selected.size === allIds.length));
+  all.addEventListener("click", () => {
+    state.selected = new Set(allIds);
+    buildChips();
+  });
+  wrap.appendChild(all);
+
+  storySections.forEach((s) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.textContent = s.chip;
+    b.setAttribute("aria-pressed", String(state.selected.size !== allIds.length && state.selected.has(s.id)));
+    b.addEventListener("click", () => {
+      if (state.selected.size === allIds.length) state.selected = new Set([s.id]);
+      else if (state.selected.has(s.id)) state.selected.delete(s.id);
+      else state.selected.add(s.id);
+      buildChips();
+    });
+    wrap.appendChild(b);
+  });
+
+  const n = APP.questions.filter((q) => state.selected.has(q.section)).length;
+  $("countNote").textContent = n === 1 ? "1 question selected" : n + " questions selected";
+  $("startBtn").disabled = n === 0;
+}
+
+function partsText() {
+  const storySections = APP.sections.filter((s) => s.story === state.story);
+  if (state.selected.size === storySections.length) return "Whole story";
+  return storySections.filter((s) => state.selected.has(s.id)).map((s) => s.chip).join(", ");
+}
+
+function startQuiz() {
+  state.pool = APP.questions.filter((q) => state.selected.has(q.section));
+  if (!state.pool.length) return;
+  state.round = 0;
+  state.mastered = new Set();
+  state.firstTry = {};
+  state.missedEver = new Set();
+  recordResult(false);
+  startRound(state.pool);
+}
+
+/* === ROUNDS (mastery loop) === */
+function startRound(questions) {
+  state.round += 1;
+  state.index = 0;
+  state.roundRight = 0;
+
+  // Balanced correct-answer positions: spread evenly across A–D, then shuffled.
+  const ordered = shuffle(questions);
+  const positions = shuffle(ordered.map((_, i) => i % 4));
+
+  state.queue = ordered.map((q, i) => {
+    const opts = shuffle(q.wrong);
+    opts.splice(positions[i], 0, q.answer);
+    return { q, options: opts, correctIndex: positions[i] };
+  });
+
+  show("quizScreen");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const item = state.queue[state.index];
+  state.answered = false;
+
+  $("roundPill").textContent = state.round === 1 ? "Round 1" : "Round " + state.round + " · Practice";
+  $("qCounter").textContent = "Question " + (state.index + 1) + " of " + state.queue.length;
+  $("sectionTag").textContent = SECTION_BY_ID[item.q.section].label;
+  $("questionText").textContent = item.q.question;
+  updateProgress();
+
+  const list = $("options");
+  list.innerHTML = "";
+  item.options.forEach((text, i) => {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "option";
+    b.innerHTML = '<span class="letter">' + LETTERS[i] + '</span><span class="text"></span>';
+    b.querySelector(".text").textContent = text;
+    b.addEventListener("click", () => choose(i));
+    li.appendChild(b);
+    list.appendChild(li);
+  });
+
+  $("feedback").innerHTML = "";
+  $("nextWrap").classList.add("hidden");
+}
+
+function choose(i) {
+  if (state.answered) return;
+  state.answered = true;
+
+  const item = state.queue[state.index];
+  const id = item.q.id;
+  const correct = i === item.correctIndex;
+  const buttons = $("options").querySelectorAll(".option");
+
+  buttons.forEach((b, k) => {
+    b.classList.add("is-locked");
+    b.setAttribute("aria-disabled", "true");
+    if (k === item.correctIndex) {
+      b.classList.add("is-correct");
+      if (!correct) addTag(b, "Correct answer");
+    } else if (k === i) {
+      b.classList.add("is-wrong");
+      addTag(b, "Your answer");
+    } else {
+      b.classList.add("is-faded");
+    }
+  });
+
+  if (!(id in state.firstTry)) state.firstTry[id] = correct;
+
+  const fb = $("feedback");
+  fb.innerHTML = "";
+  const d = document.createElement("div");
+  if (correct) {
+    state.mastered.add(id);
+    state.roundRight += 1;
+    d.className = "feedback good";
+    d.textContent = "Correct!";
+  } else {
+    state.missedEver.add(id);
+    d.className = "feedback bad";
+    d.textContent = "Not quite. The correct answer is " + LETTERS[item.correctIndex] + ": " + item.options[item.correctIndex];
+  }
+  fb.appendChild(d);
+
+  recordResult(false);
+  updateProgress();
+  $("nextBtn").textContent = state.index === state.queue.length - 1 ? "Finish round" : "Next";
+  $("nextWrap").classList.remove("hidden");
+  $("nextBtn").focus({ preventScroll: true });
+  $("nextWrap").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function addTag(btn, text) {
+  const t = document.createElement("span");
+  t.className = "tag";
+  t.textContent = text;
+  btn.querySelector(".text").appendChild(t);
+}
+
+function next() {
+  if (!state.answered) return;
+  if (state.index < state.queue.length - 1) {
+    state.index += 1;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else {
+    endRound();
+  }
+}
+
+/* === PROGRESS: minutes of the hour / yards along the ledge === */
+function updateProgress() {
+  const total = state.pool.length;
+  const m = state.mastered.size;
+  const f = total ? m / total : 0;
+  const p = STORY_BY_ID[state.story].progress;
+  $("progressFill").style.width = (f * 100) + "%";
+  $("progressLabel").textContent = p.text(Math.round(p.max * f), p.max) + " · Mastered " + m + " of " + total;
+}
+
+function recordResult(done) {
+  state.results[state.story] = {
+    total: state.pool.length,
+    mastered: state.mastered.size,
+    first: state.pool.filter((q) => state.firstTry[q.id]).length,
+    rounds: state.round,
+    done: done,
+    parts: partsText(),
+    missed: state.pool.filter((q) => state.missedEver.has(q.id)).map((q) => q.id)
+  };
+}
+
+function endRound() {
+  const left = state.pool.filter((q) => !state.mastered.has(q.id));
+  if (!left.length) {
+    finishQuiz();
+    return;
+  }
+  $("roundTitle").textContent = "Round " + state.round + " complete";
+  $("roundText").textContent = left.length === 1
+    ? "One question needs another try. Here it comes again."
+    : left.length + " questions need another try. They come back in a new order.";
+  $("rsRight").textContent = state.roundRight;
+  $("rsLeft").textContent = left.length;
+  $("rsMastered").textContent = state.mastered.size + "/" + state.pool.length;
+  $("nextRoundBtn").textContent = left.length === 1 ? "Practice 1 question" : "Practice " + left.length + " questions";
+  show("roundScreen");
+}
+
+function nextRound() {
+  startRound(state.pool.filter((q) => !state.mastered.has(q.id)));
+}
+
+function finishQuiz() {
+  recordResult(true);
+  const total = state.pool.length;
+  const first = state.results[state.story].first;
+  $("finishTitle").textContent = "All " + total + " questions mastered";
+  $("finishText").textContent = state.round === 1
+    ? "You answered every question correctly in one round."
+    : "You kept going until every question was right.";
+  $("fsFirst").textContent = first + "/" + total;
+  $("fsRounds").textContent = state.round;
+  $("fsTotal").textContent = total;
+  show("finishScreen");
+}
+
+/* === SHORT WRITING === */
+function openWriting() {
+  setStoryTheme(null);
+  buildWriting();
+  show("writingScreen");
+}
+
+function wordCount(text) {
+  const t = text.trim();
+  return t ? t.split(/\s+/).length : 0;
+}
+
+function checkPoints(w, text) {
+  const t = " " + text.toLowerCase().replace(/[’']/g, "'") + " ";
+  return w.points.map((p) => p.keys.some((k) => t.includes(k.toLowerCase())));
+}
+
+function buildWriting() {
+  const list = $("writingList");
+  list.innerHTML = "";
+  let lastStory = null;
+
+  APP.writing.forEach((w, n) => {
+    if (w.story !== lastStory) {
+      const h = document.createElement("h3");
+      h.className = "write-group";
+      h.textContent = STORY_BY_ID[w.story].title;
+      list.appendChild(h);
+      lastStory = w.story;
+    }
+
+    const saved = state.writing[w.id] || { text: "", checked: false, found: [] };
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML =
+      '<div class="wq-head"><span class="wq-num">' + (n + 1) + '</span><p class="wq-question"></p></div>' +
+      '<p class="wq-hint"></p>' +
+      '<textarea class="answer-box" rows="4" placeholder="Write your answer here…"></textarea>' +
+      '<div class="wq-actions"><span class="word-count"></span><button class="btn-small" type="button">Check my answer</button></div>' +
+      '<div class="check-result hidden" aria-live="polite"></div>';
+    card.querySelector(".wq-question").textContent = w.question;
+    card.querySelector(".wq-hint").textContent = w.hint;
+
+    const box = card.querySelector(".answer-box");
+    const counter = card.querySelector(".word-count");
+    const result = card.querySelector(".check-result");
+    box.value = saved.text;
+    box.setAttribute("aria-label", "Answer to question " + (n + 1));
+    counter.textContent = wordCount(saved.text) + " words";
+
+    box.addEventListener("input", () => {
+      const cur = state.writing[w.id] || { text: "", checked: false, found: [] };
+      cur.text = box.value;
+      state.writing[w.id] = cur;
+      counter.textContent = wordCount(box.value) + " words";
+      state.copied = false;
+      saveWriting();
+    });
+
+    card.querySelector(".btn-small").addEventListener("click", () => {
+      if (!box.value.trim()) {
+        result.classList.remove("hidden");
+        result.innerHTML = '<p class="check-title">Write your answer first, then check it.</p>';
+        box.focus();
+        return;
+      }
+      const found = checkPoints(w, box.value);
+      state.writing[w.id] = { text: box.value, checked: true, found: found };
+      saveWriting();
+      renderCheck(w, result, found);
+    });
+
+    if (saved.checked && saved.text.trim()) renderCheck(w, result, checkPoints(w, saved.text));
+    list.appendChild(card);
+  });
+}
+
+function renderCheck(w, result, found) {
+  const count = found.filter(Boolean).length;
+  result.classList.remove("hidden");
+  result.innerHTML = "";
+
+  const title = document.createElement("p");
+  title.className = "check-title";
+  title.textContent = count === w.points.length
+    ? "Great — you included all " + w.points.length + " key points."
+    : "Key points you included: " + count + " of " + w.points.length + ". Add the missing ones and check again.";
+  result.appendChild(title);
+
+  const ul = document.createElement("ul");
+  ul.className = "points";
+  w.points.forEach((p, i) => {
+    const li = document.createElement("li");
+    li.className = found[i] ? "found" : "missing";
+    li.innerHTML = '<span class="mark">' + (found[i] ? "✓" : "–") + '</span><span></span>';
+    li.lastChild.textContent = p.text;
+    ul.appendChild(li);
+  });
+  result.appendChild(ul);
+
+  const model = document.createElement("div");
+  model.className = "model";
+  model.innerHTML = "<b>Model answer</b><span></span>";
+  model.lastChild.textContent = w.model;
+  result.appendChild(model);
+}
+
+/* === REPORT === */
+function openReport() {
+  setStoryTheme(null);
+  state.copied = false;
+  $("waBtn").disabled = true;
+  $("copyBtn").textContent = "Copy my report";
+  $("copiedMsg").textContent = "";
+
+  const ul = $("reportSummary");
+  ul.innerHTML = "";
+  APP.stories.forEach((s) => {
+    const li = document.createElement("li");
+    li.innerHTML = "<b></b><span></span>";
+    li.firstChild.textContent = s.title;
+    li.lastChild.textContent = quizStatus(s.id);
+    ul.appendChild(li);
+  });
+  const wli = document.createElement("li");
+  wli.innerHTML = "<b>Short writing</b><span></span>";
+  wli.lastChild.textContent = answeredCount() + " of " + APP.writing.length + " questions answered";
+  ul.appendChild(wli);
+
+  show("reportScreen");
+}
+
+function answeredCount() {
+  return APP.writing.filter((w) => state.writing[w.id] && state.writing[w.id].text.trim()).length;
+}
+
+function quizStatus(storyId) {
+  const r = state.results[storyId];
+  if (!r) return "Quiz not started";
+  if (r.done) return "All " + r.total + " mastered · right first time: " + r.first + "/" + r.total + " · rounds: " + r.rounds;
+  return "In progress: " + r.mastered + " of " + r.total + " mastered · round " + r.rounds;
+}
+
+function buildReport() {
+  const name = $("studentName").value.trim();
+  const date = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const lines = [
+    APP.title,
+    "Name: " + name,
+    "School: " + APP.school + " · Grade " + APP.grade,
+    "Date: " + date,
+    ""
+  ];
+
+  APP.stories.forEach((s) => {
+    const r = state.results[s.id];
+    lines.push("== " + s.title.toUpperCase() + " (quiz) ==");
+    lines.push(quizStatus(s.id));
+    if (r) {
+      lines.push("Parts: " + r.parts);
+      if (r.missed.length) {
+        lines.push("Questions I missed at least once (" + r.missed.length + "):");
+        r.missed.forEach((id) => lines.push("- " + QUESTION_BY_ID[id].question));
+      } else {
+        lines.push("Questions I missed: none");
+      }
+    }
+    lines.push("");
+  });
+
+  lines.push("== SHORT WRITING (" + answeredCount() + " of " + APP.writing.length + " answered) ==");
+  APP.writing.forEach((w, n) => {
+    const a = state.writing[w.id];
+    lines.push("");
+    lines.push((n + 1) + ". " + w.question);
+    if (a && a.text.trim()) {
+      lines.push("My answer: " + a.text.trim());
+      const found = checkPoints(w, a.text);
+      lines.push("Key points included: " + found.filter(Boolean).length + "/" + w.points.length);
+    } else {
+      lines.push("My answer: (not answered)");
+    }
+  });
+
+  return lines.join("\n");
+}
+
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise((resolve, reject) => {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy") ? resolve() : reject();
+    } catch (e) {
+      reject(e);
+    }
+    document.body.removeChild(ta);
+  });
+}
+
+function copyReport() {
+  if (!$("studentName").value.trim()) {
+    $("copiedMsg").textContent = "Please type your name first.";
+    $("studentName").focus();
+    return;
+  }
+  copyText(buildReport()).then(() => {
+    state.copied = true;
+    $("copyBtn").textContent = "Copied ✓";
+    $("copiedMsg").textContent = "Copied ✓ Now open WhatsApp and paste your report.";
+    $("waBtn").disabled = false;
+  }).catch(() => {
+    $("copiedMsg").textContent = "Copying did not work. Please try again.";
+  });
+}
+
+function openWhatsApp() {
+  if (!state.copied) return;
+  const msg = "Hi! Here is my Two Windows short story report. I'll paste it below.";
+  window.open("https://wa.me/" + TEACHER_WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+}
+
+/* === NAVIGATION === */
+function goMenu() {
+  if (quizInProgress() && !confirm("Go back to the menu? Your progress in this quiz round will stop here.")) return;
+  goHome();
+}
+
+/* === EVENTS === */
+$("startBtn").addEventListener("click", startQuiz);
+$("nextBtn").addEventListener("click", next);
+$("nextRoundBtn").addEventListener("click", nextRound);
+$("finishHomeBtn").addEventListener("click", goHome);
+$("finishSendBtn").addEventListener("click", openReport);
+$("homeSendBtn").addEventListener("click", openReport);
+$("writingSendBtn").addEventListener("click", openReport);
+$("reportHomeBtn").addEventListener("click", goHome);
+$("copyBtn").addEventListener("click", copyReport);
+$("waBtn").addEventListener("click", openWhatsApp);
+$("menuBtn").addEventListener("click", goMenu);
+$("studentName").addEventListener("input", () => {
+  state.copied = false;
+  $("waBtn").disabled = true;
+  $("copyBtn").textContent = "Copy my report";
+  $("copiedMsg").textContent = "";
+});
+
+document.addEventListener("keydown", (e) => {
+  if ($("quizScreen").classList.contains("hidden")) return;
+  if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+  const k = e.key.toUpperCase();
+  const map = { "1": 0, "2": 1, "3": 2, "4": 3, A: 0, B: 1, C: 2, D: 3 };
+  if (!state.answered && k in map) {
+    e.preventDefault();
+    choose(map[k]);
+  } else if (state.answered && e.key === "Enter" && document.activeElement !== $("nextBtn")) {
+    e.preventDefault();
+    next();
+  }
+});
+
+/* === INIT === */
+loadWriting();
+buildTiles();
+</script>
+</body>
+</html>
