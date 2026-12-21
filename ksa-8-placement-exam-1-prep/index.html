@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Do We Miss at First? Placement Exam Practice</title>
+<meta name="claude:search" content="Exam practice app for a Grade 8 scholars placement test on six works. Students answer multiple-choice questions, write interpretations, rebuttals and comparisons, take a 50-minute mock exam, and copy a report for their teacher. Dark teal cover with an eye drawing.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* === COLORS AND TYPE === */
+:root{
+  --bg:#e6eeec; --card:#fbfdfc; --ink:#14292b; --soft:#4b6265; --line:#c3d2cf;
+  --deep:#0f4146; --deep-2:#0a3035; --sun:#f2b134; --sun-soft:#fdeec6;
+  --good:#1c7048; --good-soft:#dcf1e4; --miss:#a63d1c; --miss-soft:#fbe5dc;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible",ui-sans-serif,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);color-scheme:light;overflow-wrap:break-word}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:1.65rem;font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0}
+button,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--deep);font-weight:700}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.stack{display:grid;gap:16px}
+.stack>*{min-width:0}
+.soft{color:var(--soft)}
+.small{font-size:.9rem}
+
+/* === COVER === */
+.cover{background:var(--deep);color:#eff7f5;padding:26px 0 30px}
+.cover .wrap{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.cover h1{font-size:clamp(2rem,7.5vw,3.5rem);font-weight:800;letter-spacing:-.025em;margin:4px 0 10px}
+.cover p{color:#c6dcd9;max-width:46ch}
+.cover svg{width:clamp(84px,20vw,170px);height:auto;display:block}
+
+/* === NAVIGATION === */
+.nav{position:sticky;top:0;z-index:5;background:var(--deep-2)}
+.nav .wrap{display:flex;gap:4px;align-items:center;flex-wrap:wrap;padding-block:6px}
+.nav button{background:none;border:0;color:#d3e5e2;padding:9px 12px;border-radius:8px;font-weight:700;min-height:44px}
+.nav button[aria-current=true]{background:var(--sun);color:var(--deep-2)}
+.nav .motion{margin-left:auto;font-weight:400;font-size:.9rem;text-decoration:underline;text-underline-offset:3px}
+main{padding:24px 0 64px}
+
+/* === SHARED PIECES === */
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.btn{background:var(--deep);color:#fff;border:0;border-radius:9px;padding:11px 18px;font-weight:700;min-height:46px}
+.btn:hover{background:var(--deep-2)}
+.btn.alt{background:none;color:var(--deep);box-shadow:inset 0 0 0 2px var(--deep)}
+.btn.alt:hover{background:#dce8e5}
+.btn:disabled{background:#c5d0ce;color:#5b6c6d;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--card);border:1.5px solid var(--line);border-radius:9px;padding:8px 13px;min-height:44px;font-weight:700;text-align:left}
+.chip[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.parts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.part{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.part:hover{border-color:var(--deep)}
+.part b{font-family:var(--display);font-size:1.08rem}
+.part .min{grid-row:1/3;font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--deep);min-width:2.6ch;text-align:center;line-height:1}
+.part .min small{display:block;font:400 .78rem var(--body);color:var(--soft)}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--deep);min-height:32px}
+details>*+*{margin-top:8px}
+ul,ol{margin:0;padding-left:1.25em}
+li+li{margin-top:5px}
+.links{display:grid;gap:6px;padding:0;list-style:none}
+.notice{background:var(--sun-soft);border-radius:9px;padding:12px 14px}
+
+/* === QUESTIONS === */
+.q{font-size:1.2rem;font-weight:700;line-height:1.35;text-wrap:pretty}
+.opts{display:grid;gap:9px}
+.opt{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px 15px;min-height:50px}
+.opt:hover:not(:disabled){border-color:var(--deep)}
+.opt[aria-pressed=true]{border-color:var(--deep);box-shadow:inset 0 0 0 1.5px var(--deep);background:#eaf3f1}
+.opt:disabled{cursor:default;color:inherit}
+.opt.right{background:var(--good-soft);border-color:var(--good)}
+.opt.wrong{background:var(--miss-soft);border-color:var(--miss)}
+.say{border-radius:9px;padding:12px 14px}
+.say.right{background:var(--good-soft)} .say.wrong{background:var(--miss-soft)}
+.para{line-height:2}
+.sent{display:inline;background:#edf3f1;border:0;border-bottom:2px solid var(--line);padding:2px 5px;border-radius:4px;text-align:left;line-height:1.7}
+.sent:hover:not(:disabled){background:#d9e7e3}
+.sent.right{background:var(--good-soft);border-color:var(--good)} .sent.wrong{background:var(--miss-soft);border-color:var(--miss)}
+.mark{background:var(--sun-soft);border-left:4px solid var(--sun);padding:12px 14px;border-radius:0 9px 9px 0;font-size:1.1rem}
+
+/* === WRITING === */
+.scene{background:#edf3f1;border-radius:9px;padding:13px 15px}
+.desk{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+.desk.has-pic{grid-template-columns:minmax(0,1fr) clamp(92px,24vw,190px)}
+.desk textarea{width:100%;min-height:190px;border:1.5px solid var(--soft);border-radius:10px;background:#fff;padding:12px;resize:vertical;line-height:1.6}
+.pic{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.pic svg{display:block;width:100%;height:auto}
+.checks{display:grid;gap:8px;padding:0;margin:0;list-style:none}
+.checks li{margin:0;padding:10px 13px;border-radius:9px}
+.checks .ok{background:var(--good-soft)} .checks .no{background:var(--miss-soft)}
+.checks b{display:block}
+.model{border-left:4px solid var(--deep);padding:4px 0 4px 14px}
+.model span{display:block}
+.model span+span{margin-top:7px}
+.model i{font-style:normal;font-weight:700;color:var(--deep)}
+.duo{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.duo>div{border-radius:9px;padding:12px 14px}
+
+/* === EXAM === */
+.clock{font:800 1.45rem var(--display);font-variant-numeric:tabular-nums;color:#fff}
+.exam-on .practice-nav{display:none}
+#name{width:100%;max-width:340px;border:1.5px solid var(--soft);border-radius:9px;background:#fff;padding:10px 12px;min-height:46px}
+.report{white-space:pre-wrap;max-height:360px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:9px;padding:14px;font-size:.95rem}
+
+/* === ANIMATIONS (each loop is about 3 seconds; the still frame is the picture without movement) === */
+.pic svg *{transform-box:fill-box;transform-origin:center}
+.mv{animation:mv 3s ease-in-out infinite}
+.fd{animation:fd 3s ease-in-out infinite}
+.gr{animation:gr 3s ease-in-out infinite}
+.sp{animation:sp 3s linear infinite}
+.tn{animation:tn 3s ease-in-out infinite}
+.sh{animation:sh .35s linear infinite}
+@keyframes mv{0%,12%,100%{transform:translate(var(--x0,0),var(--y0,0))}50%,75%{transform:translate(var(--x,0),var(--y,0))}}
+@keyframes fd{0%,12%,100%{opacity:var(--a,1)}50%,80%{opacity:var(--b,0)}}
+@keyframes gr{0%,12%,100%{transform:scale(var(--s0,1))}50%,75%{transform:scale(var(--s,1.15))}}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes tn{0%,12%,100%{transform:rotate(0)}50%,75%{transform:rotate(var(--r,30deg))}}
+@keyframes sh{0%,100%{transform:translateX(-1px)}50%{transform:translateX(1px)}}
+.still .pic svg *,.still .cover svg *{animation:none!important}
+.eye-gap{animation:fd 5s ease-in-out infinite;--a:0;--b:1}
+@media (prefers-reduced-motion:reduce){.pic svg *,.cover svg *{animation:none!important}}
+@media (max-width:480px){.card{padding:15px}.nav button{padding:9px 7px;font-size:.95rem}.nav .motion{font-size:.82rem}.cover{padding:20px 0 22px}}
+</style>
+</head>
+<body>
+<header class="cover practice-nav"><div class="wrap">
+  <div>
+    <p id="kicker"></p>
+    <h1 id="title"></h1>
+    <p id="intro"></p>
+  </div>
+  <svg viewBox="0 0 170 150" aria-hidden="true">
+    <path d="M8 75Q85 0 162 75Q85 150 8 75Z" fill="#eff7f5"/>
+    <circle cx="85" cy="75" r="34" fill="#2f8078"/><circle cx="85" cy="75" r="16" fill="#0a3035"/>
+    <circle cx="124" cy="60" r="12" fill="#0f4146"/>
+    <circle class="eye-gap" cx="124" cy="60" r="12.5" fill="#eff7f5" opacity="0"/>
+  </svg>
+</div></header>
+<nav class="nav" aria-label="Main"><div class="wrap" id="nav"></div></nav>
+<main><div class="wrap stack" id="view"></div></main>
+
+<script>
+/* === CONSTANTS === */
+const TEACHER_WHATSAPP = "905053613335";
+const EXAM_MINUTES = 50;
+
+/* === DATA === */
+const APP = {
+  title: "What Do We Miss at First?",
+  school: "Koç Scholars Academy", grade: 8,
+  folder: "ksa-8-placement-exam-1-prep",
+  kicker: "Scholars Placement · Exam practice",
+  intro: "Practice all six parts of the exam with the six works you prepared. Everything is open, so start anywhere.",
+
+  works: {
+    suh:   { name: "Do Ho Suh", source: "Lehmann Maupin", url: "https://www.lehmannmaupin.com/artists/do-ho-suh", names: "\\bsuh\\b|public figures|\\bhub\\b" },
+    song:  { name: "Nothing Ever Happens", source: "Del Amitri", url: "https://www.youtube.com/watch?v=ONGtk6mUFdQ", names: "del amitri|nothing ever happens|\\bsong\\b" },
+    btn:   { name: "The buttons that do nothing", source: "BBC Future", url: "https://www.bbc.com/future/article/20150415-the-buttons-that-do-nothing", names: "\\bbbc\\b|\\bbuttons?\\b" },
+    poem:  { name: "Those Winter Sundays", source: "Robert Hayden", url: "https://poets.org/poem/those-winter-sundays", names: "hayden|winter sundays|\\bpoem\\b" },
+    eye:   { name: "Find Your Blind Spot!", source: "Scientific American", url: "https://www.scientificamerican.com/article/find-your-blind-spot/", names: "blind spot|scientific american" },
+    ghost: { name: "The Ghost Army's Artists at War", source: "National Gallery of Art", url: "https://www.nga.gov/stories/articles/ghost-armys-artists-war", names: "ghost army|camoufleur" }
+  },
+
+  shortNames: { suh:"Do Ho Suh", song:"The song", btn:"Buttons", poem:"The poem", eye:"Blind spot", ghost:"Ghost Army" },
+
+  parts: [
+    { id: "mc",     title: "Multiple choice",   min: 10, about: "One answer for each of 12 questions" },
+    { id: "song",    title: "The song",          min: 4,  about: "Explain an interpretation" },
+    { id: "apply",   title: "New situations",    min: 8,  about: "Apply ideas to three situations" },
+    { id: "rebut",   title: "Two rebuttals",     min: 10, about: "Assertion, reason, example, impact" },
+    { id: "compare", title: "Compare two works", min: 7,  about: "A precise detail from each" },
+    { id: "broad",   title: "Broad prompt",      min: 11, about: "Your answer and two works that fit" }
+  ],
+
+  /* devices = the precise details students can use. "quote" is a description in plain words, not a quotation.
+     "match" lists word patterns; all of them must appear for the detail to be recognized. */
+  devices: [
+    { id:"d01", type:"suh",  quote:"He makes life-size copies of his old homes out of fabric.", paragraph:"Biography", effect:"A home can travel with us as a memory.", modelSentence:"Suh copies his old homes in fabric, which suggests that a home can travel with us.", wrongOptions:[], hint:"What are the rooms made of?", match:["fabric|cloth|textile","home|house|studio|room"] },
+    { id:"d02", type:"suh",  quote:"The title of Hub gives a full street address in Seoul.", paragraph:"Works pictured", effect:"Memory holds on to one exact place.", modelSentence:"The title of Hub is a real address in Seoul, so the memory belongs to one exact place.", wrongOptions:[], hint:"Read the whole title.", match:["\\baddress\\b|sungbook","seoul|title|hub|home|house"] },
+    { id:"d03", type:"suh",  quote:"In Public Figures the top is empty, and many small figures hold it up.", paragraph:"Works pictured", effect:"Ordinary people carry what we admire.", modelSentence:"In Public Figures, small figures hold up an empty base, so we notice the people who are usually ignored.", wrongOptions:[], hint:"Look at the top, then underneath.", match:["empty|no statue|nobody|no one|nothing","figures|people","hold|held|carry|carries|lift|support|under"] },
+    { id:"d04", type:"song", quote:"Post office clerks close up and secretaries switch off their typewriters.", paragraph:"Verse 1", effect:"The day ends in the same way for everyone.", modelSentence:"Clerks and secretaries finish work in the same small ways, which suggests a life of routine.", wrongOptions:[], hint:"What do the workers do?", match:["post office|clerk|typewriter|secretar"] },
+    { id:"d05", type:"song", quote:"The record needle goes back to the start of the song.", paragraph:"Chorus", effect:"Each day repeats the one before.", modelSentence:"The needle goes back to the start, which suggests that each day repeats the last one.", wrongOptions:[], hint:"What moves on the record player?", match:["\\bneedle\\b|record player|\\bthe record\\b","start|begin|again|back|repeat"] },
+    { id:"d06", type:"song", quote:"Everyone sings along, but they will be lonely tonight and tomorrow.", paragraph:"Chorus", effect:"People share a routine and still feel alone.", modelSentence:"Everyone sings along but stays lonely, so being together does not mean being connected.", wrongOptions:[], hint:"What do people do, and how do they feel?", match:["\\bsing","lonel|alone|along"] },
+    { id:"d07", type:"btn",  quote:"At a crossing in central London, the lights changed at set times.", paragraph:"Crossings", effect:"We think we caused something that was going to happen anyway.", modelSentence:"The London lights changed at set times, so pressing the button only felt important.", wrongOptions:[], hint:"What really controlled the lights?", match:["crossing|lights?\\b|pedestrian","set time|timer|timetable|timed|program|fixed|interval|automatic|anyway|by themselves|schedule|no effect|does nothing|did nothing"] },
+    { id:"d08", type:"btn",  quote:"Psychologist Ellen Langer called it the \u201cillusion of control.\u201d", paragraph:"The psychologist", effect:"Feeling in control can calm us, even when the control is not real.", modelSentence:"Langer's illusion of control explains why pressing a useless button can still calm people.", wrongOptions:[], hint:"What did Langer call it?", match:["illusion of control|langer"] },
+    { id:"d09", type:"btn",  quote:"Buttons on train doors and thermostats often change nothing.", paragraph:"Everyday examples", effect:"We trust familiar objects without checking them.", modelSentence:"Many thermostat buttons change nothing, which shows how easily we trust familiar objects.", wrongOptions:[], hint:"Where else do people press?", match:["thermostat|train door|door button"] },
+    { id:"d10", type:"poem", quote:"The father's hands are cracked and sore from the week's work.", paragraph:"Stanza 1", effect:"His care costs him something.", modelSentence:"His hands are cracked and sore, so we see that his care costs him something.", wrongOptions:[], hint:"What does the speaker say about his hands?", match:["\\bhands?\\b","crack|ache|aching|sore|rough|hurt|pain"] },
+    { id:"d11", type:"poem", quote:"He gets up early in the cold and lights the fires, and nobody thanks him.", paragraph:"Stanza 1", effect:"Quiet work is easy to miss.", modelSentence:"He warms the house before anyone wakes, and nobody thanks him, so his work goes unnoticed.", wrongOptions:[], hint:"What happens before the family wakes?", match:["\\bfires?\\b|warm","thank|early|cold|wake|woke|before"] },
+    { id:"d12", type:"poem", quote:"He also polishes the child's good shoes.", paragraph:"Stanza 3", effect:"Love appears in small, practical actions.", modelSentence:"He polishes the child's good shoes, which shows love through a small action.", wrongOptions:[], hint:"What does he do besides the fires?", match:["\\bshoes?\\b","polish|clean|shin"] },
+    { id:"d13", type:"poem", quote:"The child is afraid of the anger that is always in the house.", paragraph:"Stanza 2", effect:"Fear stops the child from seeing the love.", modelSentence:"The child fears the anger in the house, so he does not see the love there.", wrongOptions:[], hint:"What feeling fills the house?", match:["\\banger|\\bangry|\\bfear|afraid","house|home"] },
+    { id:"d14", type:"eye",  quote:"Where the optic nerve leaves the eye, there are no light-sensing cells.", paragraph:"Background", effect:"The gap is built into how we see.", modelSentence:"There are no light-sensing cells at the blind spot, so everyone has a gap in their sight.", wrongOptions:[], hint:"What is missing at that place?", match:["optic nerve|no light|light-sens|no cells|no rods|no cones"] },
+    { id:"d15", type:"eye",  quote:"With one eye covered, a shape on the card disappears.", paragraph:"Observations and Results", effect:"Something can be in front of us and still be missed.", modelSentence:"A shape on the card disappears, although it is still there, so sight is not perfect.", wrongOptions:[], hint:"What happens to the shape?", match:["shape|\\bdot\\b|\\bmark\\b|\\bcard\\b","disappear|vanish|invisible"] },
+    { id:"d16", type:"eye",  quote:"The brain completes the line even where the shape has vanished.", paragraph:"Observations and Results", effect:"The brain guesses, and we believe the guess.", modelSentence:"The brain completes the line, which shows that part of what we see is a guess.", wrongOptions:[], hint:"What does the line look like?", match:["\\bline\\b|\\bgap\\b","brain|complete|continu|unbroken|fill"] },
+    { id:"d17", type:"ghost",quote:"Soldiers lift a tank by hand because it is inflatable.", paragraph:"Opening photograph", effect:"Something can look powerful and be full of air.", modelSentence:"Four soldiers can lift the tank because it is inflatable, so its power is only an appearance.", wrongOptions:[], hint:"Look at the opening photograph.", match:["inflatable|rubber|balloon|full of air|filled with air|dummy|fake|blow","\\btanks?\\b"] },
+    { id:"d18", type:"ghost",quote:"Artists added shadows, oil stains and footprints around the fake tanks.", paragraph:"How to make an army out of shadow and oil stains", effect:"Small details make a big lie believable.", modelSentence:"Oil stains and footprints made the army believable, so small details did the real work.", wrongOptions:[], hint:"What was on the ground?", match:["\\boil\\b|footprint|shadow|tire track|tyre track|\\btracks\\b"] },
+    { id:"d19", type:"ghost",quote:"Vehicles with big speakers played recorded army sounds.", paragraph:"Completing the illusion with sound and radio", effect:"We trust a story more when several senses agree.", modelSentence:"Recorded sounds came from big speakers, so ears and eyes told the enemy the same story.", wrongOptions:[], hint:"What could the enemy hear?", match:["speaker|sounds?\\b|radio","fake|record|play|imaginary|truck|vehicle"] },
+    { id:"d20", type:"ghost",quote:"In March 1945 they built a false river crossing, miles from the real one.", paragraph:"Completing the illusion with sound and radio", effect:"Attention on the wrong place hides the right one.", modelSentence:"A false crossing pulled attention away from the real one and helped to save lives.", wrongOptions:[], hint:"What happened near the Rhine?", match:["crossing|rhine|\\briver\\b","fake|decoy|false|miles|pretend"] }
+  ],
+
+  vocab: [],
+
+  /* set 1 and 2 = practice; set 3 = kept for Exam A */
+  questions: [
+    { id:"q01", work:"suh", set:1, q:"Do Ho Suh copies homes where he has lived. What does he make them from?", a:"Fabric, at the size of the real rooms", wrong:["Concrete, at half the size of the rooms","Cardboard, small enough for a desk","Glass, at twice the size of the rooms"], why:"He is best known for life-size fabric copies of places where he has lived." },
+    { id:"q02", work:"suh", set:1, q:"In Public Figures, what is unusual?", a:"The top is empty and small figures hold it up", wrong:["The top is crowded and nobody stands below it","The top shows the artist and a long list of names","The top is broken and small figures walk away"], why:"We expect a statue on top. The people are underneath, doing the work." },
+    { id:"q03", work:"suh", set:2, q:"Why does fabric suit an artwork about moving to new places?", a:"It is light and can travel, as a memory can", wrong:["It is heavy and stays still, as a wall does","It is cheap and wears out, as a toy does","It is bright and loud, as a poster can be"], why:"Fabric can be folded and carried, so the home seems to move with the person." },
+    { id:"q04", work:"suh", set:2, q:"The title of Hub includes a full street address in Seoul. What does this suggest?", a:"The work remembers one exact place", wrong:["The work is sold at that address","The work could be any house at all","The work must never leave that street"], why:"A real address ties the memory to one particular home." },
+    { id:"q05", work:"suh", set:3, q:"Which idea does Public Figures support best?", a:"Ordinary people carry what we admire", wrong:["Famous leaders need taller statues","Artists do better work when alone","Old monuments are safer than new ones"], why:"The hero's place is empty, so we look at the many people below." },
+    { id:"q06", work:"suh", set:3, q:"How do Suh's fabric rooms answer the question \u201cWhat do we miss at first?\u201d", a:"We see the walls first and the memories later", wrong:["We see the price first and the artist later","We see the visitors first and the door later","We see the museum first and the street later"], why:"The rooms look like buildings, but they are about memory, safety and leaving." },
+
+    { id:"q07", work:"song", set:1, q:"What kind of actions fill the opening of the song?", a:"Ordinary jobs at the end of a working day", wrong:["Dangerous trips at the start of a long war","Exciting games at the end of a school year","Family meals at the start of a winter holiday"], why:"Clerks close up and secretaries get ready to go home." },
+    { id:"q08", work:"song", set:1, q:"In the chorus, what does the record needle do?", a:"It goes back to the start of the song", wrong:["It breaks in the middle of the song","It stops just before the song ends","It jumps to a completely new song"], why:"The same song plays again from the beginning." },
+    { id:"q09", work:"song", set:2, q:"What does the needle suggest about people's days?", a:"Each day repeats the one before it", wrong:["Each day is better than the last one","Each day brings a different surprise","Each day passes too fast to enjoy"], why:"The song starts again, and so does the same routine." },
+    { id:"q10", work:"song", set:2, q:"People in the chorus sing along, but they are lonely too. What does this contrast suggest?", a:"People can share a routine and still feel alone", wrong:["People who sing well will always find friends","People feel lonely only after the music stops","People should sing at work to finish earlier"], why:"They do the same thing together, but it does not connect them." },
+    { id:"q11", work:"song", set:3, q:"Which reading of the title fits the song best?", a:"Things happen, but nothing really changes", wrong:["Nobody in the town ever goes to work","The singer has forgotten his whole past","Something exciting is about to begin"], why:"The verse is full of actions. The point is that they change nothing." },
+    { id:"q12", work:"song", set:3, q:"A student writes, \u201cThe song is happy because everyone sings.\u201d What does this reading miss?", a:"The singing repeats and the people stay lonely", wrong:["The singing is loud and the people start dancing","The singing is new and the people learn the words","The singing is short and the people go on a trip"], why:"The chorus puts loneliness right next to the singing." },
+
+    { id:"q13", work:"btn", set:1, q:"At the crossing in central London, what controlled the lights?", a:"A program with set times", wrong:["The number of people waiting","The first person to press","A police officer on the corner"], why:"The red and green lights had programmed intervals." },
+    { id:"q14", work:"btn", set:1, q:"What did psychologist Ellen Langer call the effect?", a:"The illusion of control", wrong:["The comfort of machines","The problem of patience","The habit of pressing"], why:"She used this name in a famous paper in 1975." },
+    { id:"q15", work:"btn", set:2, q:"Someone presses the button and the light turns green. What mistake might they make?", a:"Thinking that their press caused the change", wrong:["Thinking that the green light was broken","Thinking that the drivers pressed it first","Thinking that the road was already empty"], why:"Two things happened one after the other. One did not cause the other." },
+    { id:"q16", work:"btn", set:2, q:"Besides crossings, where does the article look for buttons like these?", a:"On train doors and thermostats", wrong:["On game consoles and cameras","On pianos and old telephones","On cash machines and ovens"], why:"The article asks about crossings, train doors and thermostats." },
+    { id:"q17", work:"btn", set:3, q:"Why can a button that does nothing still make people feel better?", a:"It gives them a feeling of control", wrong:["It gives them a much shorter wait","It gives them a reward for waiting","It gives them a view of the traffic"], why:"Doing something can feel better than doing nothing." },
+    { id:"q18", work:"btn", set:3, q:"Which new example works like the buttons in the article?", a:"A \u201cfaster\u201d key that never changes the speed", wrong:["A light switch that turns on the kitchen lamp","A doorbell that rings in the living room","A brake that stops the bicycle right away"], why:"Only this one feels useful without having a real effect." },
+
+    { id:"q19", work:"poem", set:1, q:"What does the father do before the family gets up?", a:"He lights the fires in the cold and dark", wrong:["He leaves for work without saying a word","He cooks a big breakfast for the family","He clears the snow from the front steps"], why:"He does this on Sundays too, when he could rest." },
+    { id:"q20", work:"poem", set:1, q:"What does the speaker remember fearing in the house?", a:"Anger that was always there", wrong:["Strangers outside the window","Darkness in the long hallway","A fire that spread too fast"], why:"The anger in the house makes him get up slowly and carefully." },
+    { id:"q21", work:"poem", set:2, q:"What do the father's sore hands add to the poem?", a:"They show what his care costs him", wrong:["They show that he fears the cold","They show that he wants attention","They show that he dislikes Sundays"], why:"He has worked hard all week, and he still gets up first." },
+    { id:"q22", work:"poem", set:2, q:"How does the child speak to his father?", a:"Coldly, as if he does not care", wrong:["Warmly, with thanks for the fire","Angrily, with a list of problems","Shyly, with a question about work"], why:"He does not see what his father has done for him." },
+    { id:"q23", work:"poem", set:3, q:"What does the adult speaker finally understand?", a:"Quiet work was his father's way to show love", wrong:["Loud anger was his father's only real feeling","Cold mornings were the family's best memories","Good shoes were the family's most costly gift"], why:"The poem ends with a question about what he did not know then." },
+    { id:"q24", work:"poem", set:3, q:"Which detail best supports the idea that love can go unnoticed?", a:"Nobody thanks the father for the warm rooms", wrong:["The morning is dark and the weather is freezing","The speaker is an adult when he tells the story","The family gets up later than the father does"], why:"The care is real, but nobody says that they have seen it." },
+
+    { id:"q25", work:"eye", set:1, q:"Why can't an eye see anything at its blind spot?", a:"There are no light-sensing cells there", wrong:["There is too much light at that place","The eyelid always covers that place","The pupil is much too small there"], why:"The optic nerve leaves the eye at that place." },
+    { id:"q26", work:"eye", set:1, q:"One eye is covered and the card moves closer. What happens to the other shape?", a:"It disappears at one distance", wrong:["It changes to another color","It grows and fills the card","It moves to the other side"], why:"At that distance, the shape falls on the blind spot." },
+    { id:"q27", work:"eye", set:2, q:"Why do we usually not notice the gap?", a:"The brain fills it from what is around it", wrong:["The eye moves it to the other side quickly","The brain turns it into a small bright dot","The eye closes for a moment to protect it"], why:"The picture looks complete, so nothing seems to be missing." },
+    { id:"q28", work:"eye", set:2, q:"A line runs through the shape. When the shape vanishes, how does the line look?", a:"It still looks complete", wrong:["It has a large black hole","It bends around the shape","It disappears completely"], why:"The brain uses the visible parts of the line to complete it." },
+    { id:"q29", work:"eye", set:3, q:"What happens in the activity when both eyes are open?", a:"Both shapes stay in view", wrong:["Both shapes disappear at once","Only one shape stays in view","The two shapes join together"], why:"The gap only shows when one eye is covered." },
+    { id:"q30", work:"eye", set:3, q:"Which idea does the activity support?", a:"We can miss something and not know it", wrong:["We see better when we are in a hurry","We should trust one eye more than two","We need strong light to see any shape"], why:"The shape is gone, but the brain gives us no warning." },
+
+    { id:"q31", work:"ghost", set:1, q:"What was the main job of the Ghost Army?", a:"To make the enemy believe in a false army", wrong:["To repair tanks that came back from battle","To paint portraits of the army's generals","To teach other soldiers to cross a river"], why:"While the enemy watched the false army, real units could move." },
+    { id:"q32", work:"ghost", set:1, q:"In the opening photograph, how can four soldiers lift a tank?", a:"It is an inflatable copy", wrong:["It is missing its engine","It is hanging from a crane","It is floating in a river"], why:"The tank is a dummy, filled with air." },
+    { id:"q33", work:"ghost", set:2, q:"Why did the artists add oil stains and footprints?", a:"To suggest that many men had been there", wrong:["To help the soldiers find their way back","To stop the rubber tanks from sliding","To show where the real tanks were hidden"], why:"A tank alone is not enough. The ground must tell the same story." },
+    { id:"q34", work:"ghost", set:2, q:"What did the sound unit add to the illusion?", a:"Recorded army noise from big speakers", wrong:["Live music for the tired soldiers","Warning bells for the nearby towns","Spoken orders for the real tanks"], why:"The enemy could hear an army as well as see one." },
+    { id:"q35", work:"ghost", set:3, q:"In March 1945, why did the Ghost Army build a false river crossing?", a:"To pull attention away from the real one", wrong:["To give the army a second way to cross","To test how strong the rubber tanks were","To make a stage for the soldiers' show"], why:"Enemy units moved away from the real crossing, which helped to save lives." },
+    { id:"q36", work:"ghost", set:3, q:"The article compares the illusion to theater. What does this suggest?", a:"Many small parts made one story believable", wrong:["The soldiers hoped to become actors later","The enemy knew that it was only a show","The war was less serious than people thought"], why:"Tanks, tracks, sounds and radio messages worked together." }
+  ],
+
+  /* === WRITING TASKS === kind: song | apply | rebut | compare | broad */
+  tasks: [
+    { id:"s1", kind:"song", set:1, work:"song", q:"What does the song suggest about everyday life? Explain one interpretation and use one precise detail.",
+      model:["The song suggests that everyday life can become a circle that nobody questions.","In the chorus, the record needle goes back to the start and everyone sings along again.","This matters because the people act as if repetition is normal, so they never try to change the song."] },
+    { id:"s2", kind:"song", set:2, work:"song", q:"Someone says, \u201cIt is just a cheerful sing-along.\u201d Explain a different interpretation and use one precise detail.",
+      model:["I think the song is sad under its easy tune.","Everyone sings along in the chorus, but they will be lonely tonight and tomorrow.","This suggests that people can do the same thing together and still feel no real connection."] },
+    { id:"s3", kind:"song", set:3, work:"song", q:"The verse shows workers going home. What does this suggest about their lives? Explain one interpretation and use one precise detail.",
+      model:["The verse suggests that the workers' lives are ruled by routine.","Secretaries switch off their typewriters and put on their coats, and clerks close the post office.","These actions are small and automatic, which shows that tomorrow will probably be the same."] },
+
+    { id:"a1", kind:"apply", set:1, work:"btn", scene:"A school app has a button that says \u201cAsk for a shorter lunch line.\u201d The button sends nothing, but pupils who press it complain less.", q:"Why might the button change how pupils feel?", link:"pupil|student|lunch|line|app|complain", concept:"control|button|langer",
+      model:["The button gives pupils an illusion of control, as in the BBC article.","The lunch line is not shorter, but pressing the button lets them do something while they wait.","They complain less because they feel that they have acted."] },
+    { id:"a2", kind:"apply", set:1, work:"eye", scene:"Two friends watch the same video of a match. In one corner, a player takes off her hat. One friend says, \u201cThat never happened,\u201d and she is completely sure.", q:"How can someone be so sure and still be wrong?", link:"friend|video|match|hat|player|corner", concept:"blind spot|brain|gap|miss",
+      model:["The blind spot activity shows that we can miss something and feel no gap.","In the same way, the friend did not notice that she had missed the player's hat.","She is sure because her picture of the match feels complete."] },
+    { id:"a3", kind:"apply", set:1, work:"poem", scene:"Every evening, a school cleaner sharpens the pencils in Class 8B. Nobody in the class knows who does it.", q:"What might the class understand later, and why?", link:"class|pencil|cleaner|pupil|student|school", concept:"father|unnoticed|quiet|thank|love|care|poem|hayden",
+      model:["The class may understand later that somebody cared for them quietly.","In the poem, nobody thanks the father for lighting the fires until his son is an adult.","The pencils are similar because the work is useful but silent, so it is easy to miss."] },
+
+    { id:"b1", kind:"apply", set:2, work:"ghost", scene:"A new caf\u00e9 is empty. The owner puts half-full cups on the tables and plays recorded voices. People walking past start to come in.", q:"How do the owner's details work on people?", link:"cup|voice|caf|owner|table|people", concept:"ghost|detail|believ|illusion|artist|army|sound",
+      model:["The owner uses small details to tell a false story, as the Ghost Army did.","The artists used oil stains and recorded sounds, and the owner uses cups and voices.","People come in because everything they see and hear says that the caf\u00e9 is popular."] },
+    { id:"b2", kind:"apply", set:2, work:"suh", scene:"A girl moves to another country. She cuts a piece from her old bedroom curtain and sews it inside her school bag.", q:"Why might this small piece of cloth matter to her?", link:"girl|she|her|bag|curtain|country", concept:"suh|memor|home|fabric|cloth|carry",
+      model:["The cloth lets her carry part of her home with her.","Do Ho Suh does something similar when he copies his old homes in fabric.","It matters because the bedroom is far away, but the memory and the feeling of safety can travel."] },
+    { id:"b3", kind:"apply", set:2, work:"song", scene:"Every Monday, a class opens the same book and answers the same kind of question. One day the teacher asks what they learned last week. Nobody remembers.", q:"How could the class's routine explain this?", link:"class|teacher|monday|book|lesson|question|week", concept:"routine|repeat|same|song|needle|again|automatic",
+      model:["The class has stopped noticing its own lessons because every Monday feels the same.","It is like the record needle in the song, which goes back to the start again and again.","When nothing seems new, the days mix together, so nobody remembers one lesson."] },
+
+    { id:"c1", kind:"apply", set:3, work:"poem", scene:"Every morning, a grandfather sends the same message: \u201cTake your coat.\u201d His granddaughter finds it annoying. Then he goes on a long trip and the messages stop.", q:"What might she notice now, and why?", link:"grandfather|grandpa|message|coat|she|granddaughter|trip", concept:"love|care|father|poem|hayden|action|quiet|unnoticed",
+      model:["She might notice that the messages were his way to show love.","The son in the poem also understands his father's care later, when he remembers the fires and the shoes.","She sees it now because the small action is missing, so the silence feels different."] },
+    { id:"c2", kind:"apply", set:3, work:"btn", scene:"A boy has worn the same socks for three matches, and his team has won all three. He says the socks are the reason.", q:"Why might he believe this?", link:"sock|boy|match|team|won|win", concept:"control|langer|button|cause",
+      model:["The boy connects two events, although one did not cause the other.","People at the London crossing can make the same mistake when the light changes after they press the button.","He believes in the socks because they give him a feeling of control before a match."] },
+    { id:"c3", kind:"apply", set:3, work:"suh", scene:"After a school play, the newsletter prints one photograph: the main actor, alone. Thirty other pupils made the costumes, the lights and the music.", q:"How could one of the works help readers see what is missing?", link:"play|actor|photo|pupil|student|costume|newsletter|light|music", concept:"figures|suh|people|support|hold|ordinary",
+      model:["Public Figures by Do Ho Suh could help readers think about the other thirty pupils.","In that work, the top is empty and many small figures hold it up.","It would remind readers that the actor could shine because other people supported the play."] },
+
+    { id:"r1", kind:"rebut", set:1, work:"btn", motion:"Every public button should have a real effect.", opp:"A button that does nothing is useless.", topic:"button|effect|useful|useless",
+      model:["A button that does not change the lights can still change how people feel.","People are calmer when they can do something while they wait.","In the BBC article, the lights at a London crossing changed at set times, but pressing the button could still give people a feeling of control.","A button can therefore be useful even when it does not move the traffic."] },
+    { id:"r2", kind:"rebut", set:1, work:"eye", motion:"People should trust only what they see.", opp:"If I saw it with my own eyes, it must be true.", topic:"eye|see|sight|saw|true|trust",
+      model:["Our eyes are useful, but they do not show us everything.","The brain fills in missing parts and does not tell us that it has guessed.","In the blind spot activity, a shape disappears while the line through it still looks complete.","It is therefore wiser to check what we saw than to trust a single look."] },
+    { id:"r3", kind:"rebut", set:2, work:"poem", motion:"Love should always be put into words.", opp:"If people never say that they love you, they do not care.", topic:"love|care|say|word",
+      model:["Some people show love without saying it.","Actions take time and effort, so they can prove care as strongly as words.","In \u201cThose Winter Sundays,\u201d the father gets up in the cold to light the fires and also polishes his child's shoes.","Listening only for words can therefore make us miss the people who care for us most."] },
+    { id:"r4", kind:"rebut", set:2, work:"ghost", motion:"Artists have nothing useful to offer in a war.", opp:"In a war, only weapons can help.", topic:"war|weapon|artist|art\\b|help",
+      model:["Weapons matter in a war, but skill and imagination can help too.","If the enemy looks in the wrong place, fewer soldiers face an attack.","In March 1945, the Ghost Army built a false river crossing with inflatable tanks and recorded sounds, miles from the real one.","Artists can therefore help to save lives, not only decorate walls."] },
+    { id:"r5", kind:"rebut", set:3, work:"suh", motion:"Monuments should show only famous leaders.", opp:"One great person makes history.", topic:"leader|person|people|histor|hero|monument",
+      model:["Leaders matter, but they do not make history alone.","Every leader depends on many people whose names are forgotten.","In Do Ho Suh's Public Figures, the top is empty and many small figures hold the whole thing up.","Monuments should therefore help us to see the many people behind one famous name."] },
+    { id:"r6", kind:"rebut", set:3, work:"song", motion:"Everyone should follow the same routine every day.", opp:"Doing the same thing every day makes people happy.", topic:"routine|same|every day|happy|happi",
+      model:["A routine can be useful, but it does not always make people happy.","When every day is the same, people can stop choosing and simply repeat.","In \u201cNothing Ever Happens,\u201d the needle goes back to the start and people sing along, but they are still lonely.","A good life therefore needs some change as well as routine."] },
+
+    { id:"m1", kind:"compare", set:1, q:"Compare two works that show something hidden behind what people see first. Use a precise detail from each.", pair:["poem","suh"],
+      model:["Both \u201cThose Winter Sundays\u201d and Public Figures by Do Ho Suh show people whose work is easy to miss.","In the poem, the father lights the fires and nobody thanks him, while in Public Figures many small figures hold up an empty base.","However, the poem is about one father and a private memory, whereas Suh's work is about crowds and public history. The poem makes us regret, and the sculpture makes us look down and count the people."] },
+    { id:"m2", kind:"compare", set:2, q:"Compare two works that show people accepting something without questioning it. Use a precise detail from each.", pair:["song","btn"],
+      model:["Both \u201cNothing Ever Happens\u201d and the BBC article about buttons show habits that people do not question.","In the song, the needle goes back to the start and everyone sings along, while in the article people press buttons at a crossing where the lights change at set times.","However, the habit in the song leaves people lonely, whereas the button can make them calmer because they feel in control."] },
+    { id:"m3", kind:"compare", set:3, q:"Compare two works that show how the mind can be fooled. Use a precise detail from each.", pair:["eye","ghost"],
+      model:["Both the blind spot activity and the Ghost Army article show that the mind completes a picture from a few clues.","In the activity, the brain completes a line where a shape has disappeared, while the Ghost Army used oil stains and footprints to suggest hundreds of men.","The difference is that nobody plans the trick in our eyes, whereas the artists fooled the enemy on purpose. One mistake is natural, and the other was designed."] },
+
+    { id:"p1", kind:"broad", set:1, q:"What makes quiet work valuable? Explain your answer and show how two works would fit your response.", topic:"quiet|work|valu", pair:["poem","suh"],
+      model:["I believe that quiet work is valuable because other people depend on it, even when they do not see it.","\u201cThose Winter Sundays\u201d would support this. The father lights the fires in the cold and nobody thanks him, but the whole family needs the warm rooms.","Public Figures would add a wider view. Its small figures hold up an empty base, which suggests that whole societies depend on people we ignore.","However, there is a limit. Work should not stay hidden if people are treated unfairly, so sometimes we must speak about it."] },
+    { id:"p2", kind:"broad", set:2, q:"Can it ever be good to be fooled? Explain your answer and show how two works would fit your response.", topic:"fool|trick|good|decei|illusion", pair:["btn","ghost"],
+      model:["I think that being fooled can be good when it protects people or calms them, but only in special cases.","The BBC article would support this, because a button at a crossing can give people a feeling of control although the lights change at set times.","The Ghost Army article would add a stronger example. A false river crossing with inflatable tanks pulled attention away from the real one and helped to save lives.","However, a trick is not good when it takes away a real choice. People should know the truth when a decision affects their safety."] },
+    { id:"p3", kind:"broad", set:3, q:"When should we look again at something we think we know? Explain your answer and show how two works would fit your response.", topic:"look|know|again", pair:["eye","poem"],
+      model:["I believe that we should look again when we feel completely sure, because a feeling of certainty can hide a gap.","The blind spot activity would support this. A shape disappears, but the brain completes the line, so we do not notice that anything is missing.","\u201cThose Winter Sundays\u201d would add that we can also misread people. The speaker sees his father's love only when he remembers the polished shoes and the fires as an adult.","However, we cannot check everything twice. In an emergency, we must sometimes trust our first look."] }
+  ],
+
+  steps: {
+    song:["Say what the song suggests.","Give one precise detail from the first 90 seconds.","Explain how that detail shows your idea."],
+    apply:["Choose one idea from the works.","Connect it to something in the situation.","Explain how or why it fits."],
+    rebut:["Assertion: answer the opponent's claim directly.","Reason: explain why.","Example: use a detail from the work.","Impact: say what this proves about the motion."],
+    compare:["Name two works and say what they share.","Give one precise detail from each.","Explain one important difference."],
+    broad:["Answer the question and say why.","First work: give a detail and explain how it supports you.","Second work: give a detail and explain what it adds.","Give one limit or exception to your answer."]
+  },
+  examples: {
+    song:{ weak:"The song is about life and it is a bit sad. I like the chorus.", strong:"The song suggests that people get stuck in routine. The needle goes back to the start, so tomorrow sounds exactly like today.", why:"The strong answer chooses one idea, uses one detail and explains the link." },
+    apply:{ weak:"This is like the BBC article because there is a button.", strong:"The button gives people a feeling of control, as in the BBC article. They cannot change the wait, but pressing lets them act, so they feel calmer.", why:"The strong answer applies the idea and does not stop at \u201cthis is like.\u201d" },
+    rebut:{ weak:"I disagree because that is not true. Buttons are useful for everybody.", strong:"A button can help people even when it does not change the lights. It lets them act while they wait. The London lights changed at set times, but pressing could still feel calming. The button therefore helps people, not traffic.", why:"The strong answer replies to the exact claim and uses a detail from the work." },
+    compare:{ weak:"Both works are about things we do not see. They are interesting.", strong:"Both works show care that is missed. The father lights the fires without thanks, while Suh's small figures hold up an empty base. The poem is private, whereas the sculpture is about public history.", why:"The strong answer has a detail from each work and a real difference." },
+    broad:{ weak:"Quiet work is good. The poem and the sculpture are both about quiet work.", strong:"Quiet work is valuable because others depend on it. In the poem, the father's early fires warm the whole family. In Suh's Public Figures, small figures hold up an empty base, which adds that crowds matter too. However, unfair work should not stay hidden.", why:"The strong answer takes a position, uses a detail from each work and gives a limit." }
+  },
+  moves: ["Assertion","Reason","Example","Impact"]
+};
+
+/* === ANIMATIONS === one per detail, keyed by id. Set any slot to null to show the calm fallback. */
+const svg = (inner, bg="#eef5f3") => `<svg viewBox="0 0 120 100" aria-hidden="true"><rect width="120" height="100" fill="${bg}"/>${inner}</svg>`;
+const man = (x,y,c="#14292b",s=1) => `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-13" r="4" fill="${c}"/><path d="M-4.500 -8h9l1.500 11h-3v9h-6v-9h-3z" fill="${c}"/></g>`;
+const ANIMATIONS = {
+  d01: svg(`<rect x="38" y="72" width="44" height="22" rx="3" fill="#9a5b2e"/><path d="M52 72v-6h16v6" fill="none" stroke="#6d3d1c" stroke-width="3"/><g class="mv" style="--y:26px"><path d="M40 34L60 16L80 34V60H40Z" fill="#5fb3a8" fill-opacity=".45" stroke="#2f8078" stroke-width="1.500"/><path d="M54 60V46h12v14M45 38h9v8h-9zM66 38h9v8h-9z" fill="none" stroke="#2f8078" stroke-width="1.500"/></g>`),
+  d02: svg(`<path d="M0 80H120V100H0Z" fill="#b9ccc8"/><path d="M8 80V56l12-11 12 11v24zM88 80V56l12-11 12 11v24z" fill="#a9bdb9"/><path d="M44 80V52l16-14 16 14v28z" fill="#f2b134"/><rect x="55" y="64" width="10" height="16" fill="#8a5a12"/><g class="mv" style="--y0:-6px;--y:4px"><path d="M60 34C48 20 51 6 60 6S72 20 60 34Z" fill="#c4472b"/><circle cx="60" cy="16" r="4" fill="#fff"/></g>`),
+  d03: svg(`<g class="fd" style="--a:1;--b:.12"><path d="M44 34l-4-20 11 9 9-13 9 13 11-9-4 20z" fill="#f2b134"/></g>${[18,39,60,81,102].map((x,i)=>`<g class="fd" style="--a:.3;--b:1;animation-delay:${i*.12}s">${man(x,84,"#0f4146",1.25)}</g>`).join("")}<path d="M8 47H112" stroke="#8fa7a3" stroke-width="3"/>`),
+  d04: svg(`<rect x="10" y="16" width="62" height="70" fill="#4b6265"/><g class="fd" style="--a:1;--b:.1"><rect x="18" y="26" width="46" height="26" fill="#ffd977"/></g><rect x="18" y="26" width="46" height="26" fill="none" stroke="#dfeae7" stroke-width="2"/><rect x="28" y="60" width="26" height="26" fill="#2c3f42"/><path d="M0 87H120" stroke="#8fa7a3" stroke-width="3"/><g class="mv" style="--x0:-22px;--x:14px">${man(88,76,"#a63d1c",1.35)}</g>`,"#cdd9e4"),
+  d05: svg(`<circle cx="52" cy="52" r="38" fill="#14292b"/><g class="sp"><circle cx="52" cy="52" r="29" fill="none" stroke="#3f5558" stroke-width="2" stroke-dasharray="120 62"/><circle cx="52" cy="52" r="21" fill="none" stroke="#3f5558" stroke-width="2" stroke-dasharray="80 52"/><circle cx="52" cy="52" r="12" fill="#f2b134"/><path d="M52 43v5" stroke="#8a5a12" stroke-width="3"/></g><circle cx="52" cy="52" r="2" fill="#fff"/><g class="tn" style="--r:20deg;transform-box:view-box;transform-origin:106px 14px"><path d="M106 14L96 66L80 74" fill="none" stroke="#7d9490" stroke-width="4" stroke-linecap="round"/></g><circle cx="106" cy="14" r="6" fill="#4b6265"/>`),
+  d06: svg(`${[6,45,84].map(x=>`<rect x="${x}" y="42" width="30" height="48" fill="#33505a"/><rect x="${x+5}" y="50" width="20" height="26" fill="#ffd977"/>${man(x+15,71,"#14292b",.8)}`).join("")}<g class="mv" style="--x:36px;--y:-7px"><path d="M22 32V14l12-3v17" fill="none" stroke="#0f4146" stroke-width="2.500"/><ellipse cx="18.500" cy="32" rx="4" ry="3" fill="#0f4146"/><ellipse cx="30.500" cy="28" rx="4" ry="3" fill="#0f4146"/></g>`,"#b9cbdc"),
+  d07: svg(`<rect x="12" y="10" width="30" height="66" rx="6" fill="#14292b"/><circle cx="27" cy="26" r="10" fill="#5b2a22"/><g class="fd" style="--a:1;--b:.1"><circle cx="27" cy="26" r="10" fill="#e2563b"/></g><circle cx="27" cy="58" r="10" fill="#1d4a37"/><g class="fd" style="--a:.1;--b:1"><circle cx="27" cy="58" r="10" fill="#46c27f"/></g><path d="M42 24H62" stroke="#4b6265" stroke-width="2.500"/><circle cx="78" cy="26" r="16" fill="#fff" stroke="#0f4146" stroke-width="3"/><g class="sp" style="transform-box:view-box;transform-origin:78px 26px"><path d="M78 26V15" stroke="#a63d1c" stroke-width="3" stroke-linecap="round"/></g><path d="M42 66H50M60 74l5 5" stroke="#a63d1c" stroke-width="2.500"/><rect x="68" y="68" width="24" height="24" rx="4" fill="#f2b134"/><circle cx="80" cy="80" r="6" fill="#a63d1c"/><g class="mv" style="--x0:8px;--x:0px"><path d="M86 80H102" stroke="#d99a72" stroke-width="7" stroke-linecap="round"/><rect x="101" y="73" width="16" height="14" rx="4" fill="#d99a72"/></g>`),
+  d08: svg(`<g class="mv" style="--x:22px"><rect x="8" y="16" width="62" height="28" rx="5" fill="#0f4146"/><path d="M14 22h12v9H14zM30 22h12v9H30zM46 22h12v9H46z" fill="#cfe6f2"/><circle cx="22" cy="45" r="5" fill="#14292b"/><circle cx="56" cy="45" r="5" fill="#14292b"/></g><path d="M0 51H120" stroke="#8fa7a3" stroke-width="2"/><g class="tn" style="--r:-70deg"><circle cx="36" cy="78" r="16" fill="none" stroke="#a63d1c" stroke-width="4"/><path d="M36 78V94M36 78L22 70M36 78L50 70" stroke="#a63d1c" stroke-width="4"/></g><path d="M56 74h7M76 66l7-4" stroke="#4b6265" stroke-width="2.500"/><path d="M66 64l6 10M74 74l-8 -2" stroke="#e2563b" stroke-width="2"/>${man(98,88,"#14292b",1.3)}`),
+  d09: svg(`<rect x="10" y="16" width="62" height="62" rx="10" fill="#fff" stroke="#8fa7a3" stroke-width="2"/><g class="tn" style="--r:110deg"><circle cx="41" cy="47" r="21" fill="#0f4146"/><path d="M41 30v11" stroke="#f2b134" stroke-width="4" stroke-linecap="round"/></g><rect x="90" y="14" width="12" height="58" rx="6" fill="#fff" stroke="#8fa7a3" stroke-width="2"/><circle cx="96" cy="78" r="10" fill="#e2563b"/><rect x="93.500" y="46" width="5" height="28" fill="#e2563b"/><path d="M104 46h8" stroke="#14292b" stroke-width="2"/>`),
+  d10: svg(`<path d="M36 94V66L24 50q-3-7 4-8l12 10V20q0-6 5-6t5 6V14q0-6 5.500-6t5.500 6v6q0-6 5-6t5 6v8q0-5 4.500-5t4.500 5V68L78 94Z" fill="#c98a62"/><g class="fd" style="--a:1;--b:.25"><path d="M46 58l7 6-3 7 8 6M66 54l-5 8 6 5-3 8M52 32l5 4-3 5M72 40l-4 5 4 4" fill="none" stroke="#8c2f1b" stroke-width="2.200" stroke-linecap="round"/></g>`,"#d7e2ec"),
+  d11: svg(`<rect width="120" height="100" fill="#7f9fbd"/><g class="fd" style="--a:.35;--b:1"><rect width="120" height="100" fill="#ffd18a"/></g><path d="M8 52h34v8H8zM8 60v22M42 60v22" stroke="#5a3a22" stroke-width="3" fill="#fff"/><circle cx="17" cy="49" r="5" fill="#8a5a3b"/><rect x="82" y="40" width="34" height="46" fill="#5a4a44"/><rect x="88" y="54" width="22" height="32" fill="#201a1a"/><g class="gr" style="--s0:.75;--s:1.150;transform-origin:center bottom"><path d="M99 84C88 82 90 71 97 62c0 6 4 5 4 10 3-3 3-5 3-7 5 7 6 18-5 19Z" fill="#ef7a2a"/><path d="M99 84c-5-1-4-7 0-11 1 3 5 7 0 11Z" fill="#ffd977"/></g>${man(66,74,"#14292b",1.45)}<path d="M0 88H120" stroke="#5a3a22" stroke-width="3"/>`),
+  d12: svg(`<path d="M20 74V38h26q2 16 22 20 26 4 28 20v4H20Z" fill="#3d2417"/><path d="M18 78H98v7H18z" fill="#1c100a"/><path d="M44 47l10-4M49 54l10-5M57 59l8-6" stroke="#d9c3b4" stroke-width="2.500"/><g class="mv" style="--x0:-4px;--x:20px;--y:7px"><path d="M56 40q10-10 20 0l4 10q-12 8-24 0Z" fill="#f2b134"/></g><g class="fd" style="--a:.9;--b:.1"><path d="M98 34l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff"/></g>`,"#c7d8d5"),
+  d13: svg(`<path d="M14 44L56 12L98 44V88H14Z" fill="#33505a"/><rect x="24" y="48" width="64" height="34" fill="#4d2520"/><g class="sh"><path d="M30 60l9-9 7 14 9-13 8 13 9-13 9 9" fill="none" stroke="#e2563b" stroke-width="4" stroke-linejoin="round"/><path d="M32 74l8-6 8 7 9-7 9 7 9-7 7 6" fill="none" stroke="#f08a5c" stroke-width="3" stroke-linejoin="round"/></g><g class="mv" style="--x0:0px;--x:5px">${man(108,80,"#14292b",1)}</g><path d="M0 89H120" stroke="#8fa7a3" stroke-width="3"/>`),
+  d14: svg(`<circle cx="58" cy="50" r="38" fill="#fff" stroke="#0f4146" stroke-width="3"/><path d="M85 23A38 38 0 0 1 95 43M95 63A38 38 0 0 1 80 81" fill="none" stroke="#f2b134" stroke-width="7"/><path d="M22 40Q32 50 22 60" fill="#2f8078" stroke="#0f4146" stroke-width="2"/><path d="M94 45H120V61H93Z" fill="#c9a58f"/><g class="fd" style="--a:.15;--b:1"><path d="M0 50L30 50L86 27M30 50L86 74" fill="none" stroke="#e8a512" stroke-width="2.500"/></g><path d="M30 50L88 53" stroke="#e8a512" stroke-width="2.500" stroke-dasharray="4 3"/><circle cx="94" cy="53" r="9" fill="#14292b"/>`),
+  d15: svg(`<g class="gr" style="--s0:.85;--s:1.050"><rect x="10" y="26" width="100" height="48" rx="4" fill="#fff" stroke="#8fa7a3" stroke-width="2"/><path d="M28 42v16M20 50h16" stroke="#0f4146" stroke-width="4"/><circle cx="92" cy="50" r="8" fill="#eef2f1" stroke="#c3d2cf" stroke-dasharray="3 2"/><g class="fd" style="--a:1;--b:0"><circle cx="92" cy="50" r="9" fill="#c4472b"/></g></g>`),
+  d16: svg(`<rect x="8" y="26" width="104" height="48" rx="4" fill="#fff" stroke="#8fa7a3" stroke-width="2"/><path d="M8 50H112" stroke="#0f4146" stroke-width="4"/><g class="fd" style="--a:1;--b:0"><circle cx="82" cy="50" r="11" fill="#c4472b"/></g><g class="fd" style="--a:0;--b:1" opacity="0"><path d="M70 50H94" stroke="#f2b134" stroke-width="5"/></g>`),
+  d17: svg(`<path d="M0 90H120" stroke="#8a9a5b" stroke-width="5"/><g class="mv" style="--y0:5px;--y:-7px"><rect x="22" y="38" width="76" height="16" rx="8" fill="#6f8048"/><path d="M42 38q2-15 18-15t18 15z" fill="#7f9155"/><path d="M76 30H112" stroke="#6f8048" stroke-width="5" stroke-linecap="round"/><path d="M30 46h60" stroke="#53622f" stroke-width="3" stroke-dasharray="7 5"/><path d="M48 32q3-5 9-5" stroke="#cdd9a7" stroke-width="2.500" fill="none"/></g>${[26,48,72,94].map(x=>`${man(x,78,"#14292b",1.1)}<path d="M${x-4} 68L${x-7} 56M${x+4} 68L${x+7} 56" stroke="#14292b" stroke-width="2.500"/>`).join("")}`,"#dfe9ee"),
+  d18: svg(`<path d="M0 34H120V100H0Z" fill="#b59a6f"/><path d="M66 34q2-14 20-14t20 14z" fill="#6f8048"/><path d="M60 34h54v8H60z" fill="#53622f"/><path d="M58 42h58l-10 10H44z" fill="#5d4c30" opacity=".6"/>${[[14,88],[26,78],[36,88],[48,76],[58,86],[70,72]].map(([x,y],i)=>`<g class="fd" style="--a:.25;--b:1;animation-delay:${i*.13}s"><ellipse cx="${x}" cy="${y}" rx="3.500" ry="6" fill="#4d3b20"/><circle cx="${x}" cy="${y+8}" r="2.500" fill="#4d3b20"/></g>`).join("")}<g class="gr" style="--s0:.7;--s:1.100"><path d="M86 72q12-6 20 2t-4 13-20-3 4-12z" fill="#1b1712"/></g>`),
+  d19: svg(`<rect x="8" y="52" width="38" height="26" rx="3" fill="#53622f"/><path d="M46 60h12l6 9v9H46z" fill="#6f8048"/><circle cx="20" cy="80" r="6" fill="#14292b"/><circle cx="52" cy="80" r="6" fill="#14292b"/><path d="M16 38h12l14-10v30L28 48H16z" fill="#14292b"/>${[0,1,2].map(i=>`<g class="fd" style="--a:.15;--b:1;animation-delay:${i*.2}s"><path d="M${52+i*9} ${36-i*5}q${6+i*2} ${8+i*4} 0 ${16+i*9}" fill="none" stroke="#c4472b" stroke-width="3" stroke-linecap="round"/></g>`).join("")}<g fill="none" stroke="#6f8048" stroke-width="2" stroke-dasharray="3 3"><rect x="86" y="58" width="28" height="12" rx="4"/><path d="M92 58q1-9 9-9t8 9"/><rect x="90" y="24" width="24" height="10" rx="4"/><path d="M95 24q1-7 7-7t7 7"/></g>`,"#e8edda"),
+  d20: svg(`<path d="M0 42q30-8 60 0t60 0v22q-30 8-60 0t-60 0z" fill="#6aa6c9"/><g fill="none" stroke="#53622f" stroke-width="2.200" stroke-dasharray="4 3"><rect x="8" y="76" width="22" height="9" rx="4"/><path d="M12 76q1-7 7-7t7 7"/><path d="M14 40v26M24 40v26"/></g><g class="mv" style="--x0:-8px;--x:2px"><path d="M8 18q12-12 24 0-12 12-24 0z" fill="#fff" stroke="#14292b" stroke-width="2"/><circle cx="20" cy="18" r="4.500" fill="#14292b"/></g><path d="M20 28v9" stroke="#c4472b" stroke-width="2.500" stroke-dasharray="3 2"/><g class="mv" style="--y0:22px;--y:-26px"><path d="M84 56h28l-5 9H89z" fill="#0f4146"/>${man(93,46,"#14292b",.75)}${man(103,46,"#14292b",.75)}</g>`,"#dfe8c9")
+};
+
+/* === STATE === */
+const KEY = "onur-" + APP.folder + "-v1";
+const fresh = () => ({ name:"", motion:true, text:{}, checked:{}, missed:[], exam:null, done:null });
+let S = fresh();
+try { S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+let UI = { view:"home", part:null, work:"all", quiz:null, tab:"write", move:null, copied:false, ask:null };
+if (S.exam) UI.view = "exam";
+
+/* === HELPERS === */
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const question = id => APP.questions.find(q => q.id === id);
+const task = id => APP.tasks.find(t => t.id === id);
+const part = id => APP.parts.find(p => p.id === id);
+const plain = t => t.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, " ");
+const has = (t, pattern) => new RegExp(pattern).test(t);
+const wordCount = t => (t.trim().match(/\S+/g) || []).length;
+
+/* === ANALYSIS CHECKS === three simple checks per answer, never a grade */
+const EXPLAIN = "because|\\bso\\b|this (shows|means|suggests|matters|proves)|which (shows|means|suggests)|therefore|\\bsince\\b|suggests?|shows?|as a result|that is why|\\bmeans\\b|when |\\bif\\b";
+const detailFound = (t, work) => APP.devices.find(d => d.type === work && d.match.every(m => has(t, m)));
+const worksNamed = t => Object.keys(APP.works).filter(w => has(t, APP.works[w].names));
+function worksUsed(t) { return Object.keys(APP.works).filter(w => detailFound(t, w) && (has(t, APP.works[w].names) || w === "poem" && /\bfather\b/.test(t) || w === "eye" && /brain/.test(t))); }
+function checkTask(k, raw) {
+  const t = plain(raw), W = APP.works, title = w => W[w].name;
+  const c = (ok, label, fix) => ({ ok: !!ok, label, fix });
+  const explained = has(t, EXPLAIN);
+  if (k.kind === "song") return [
+    c(has(t, "routine|repeat|same|chang|lonel|alone|stuck|trap|bor(ed|ing)|circle|cycle|habit|connect|protest|automatic|sad|empty"), "Your idea about the song", "Say what the song suggests about life or people."),
+    c(detailFound(t, "song"), "A precise detail", "Add one action from the verse or the image from the chorus."),
+    c(explained, "The link explained", "Explain how your detail shows your idea.")];
+  if (k.kind === "apply") return [
+    c(worksNamed(t).length || detailFound(t, k.work) || has(t, k.concept), "An idea from the works", "Use an idea from one of the six works."),
+    c(has(t, k.link), "Connected to the situation", "Mention something from this situation."),
+    c(explained, "How or why explained", "Explain how or why the idea fits.")];
+  if (k.kind === "rebut") return [
+    c(has(t, k.topic) && has(t, "\\bbut\\b|however|\\bnot\\b|n't|although|even|instead|\\byet\\b|without|\\bcan\\b|still|alone"), "The claim answered", "Answer the opponent's exact words."),
+    c(explained, "The reason explained", "Explain why your answer is true."),
+    c(detailFound(t, k.work), "An accurate detail", "Add a precise detail from \u201c" + title(k.work) + "\u201d.")];
+  const used = worksUsed(t), named = worksNamed(t), bare = named.filter(w => !used.includes(w));
+  const detailFix = used.length === 1 ? "One detail is clear. Add a precise detail from a second work" + (bare.length ? ": \u201c" + title(bare[0]) + "\u201d." : ".")
+                                      : "Name each work and add a precise detail from it.";
+  if (k.kind === "compare") return [
+    c(new Set([...named, ...used]).size > 1, "Two works named", "Name both works clearly."),
+    c(used.length > 1, "A precise detail from each", detailFix),
+    c(has(t, "both|whereas|while|similar|unlike|contrast|however|differen|\\bbut\\b|in the same way"), "The comparison explained", "Say how the works are similar and how they differ.")];
+  return [
+    c(has(t, k.topic) && has(t, "\\bi (think|believe|would|agree|argue)|because|should|\\bis\\b|\\bcan\\b"), "A clear answer", "Answer the question directly and say why."),
+    c(used.length > 1, "Two works that fit", detailFix),
+    c(has(t, "however|although|\\bbut\\b|limit|exception|not always|sometimes|unless|only (in|if|when)"), "A limit or exception", "Say when your answer might not be true.")];
+}
+
+/* === WRITING BOX === */
+function pictureFor(k, raw) {
+  const t = plain(raw), allowed = k.work ? [k.work, ...worksNamed(t)] : worksNamed(t);
+  let best = null, at = -1;
+  APP.devices.forEach(d => {
+    if (!allowed.includes(d.type) || !d.match.every(m => has(t, m))) return;
+    const p = Math.max(...d.match.map(m => { let last = -1; for (const x of t.matchAll(new RegExp(m, "g"))) last = x.index; return last; }));
+    if (p > at) { at = p; best = d.id; }
+  });
+  return best;
+}
+const pictureHtml = id => id ? `<div class="pic">${ANIMATIONS[id] || `<svg viewBox="0 0 120 100" aria-hidden="true"><rect width="120" height="100" fill="#eef5f3"/></svg>`}</div>` : "";
+const modelHtml = k => `<div class="model">${k.model.map((m, i) => `<span>${k.kind === "rebut" ? `<i>${APP.moves[i]}:</i> ` : ""}${esc(m)}</span>`).join("")}</div>`;
+const checksHtml = list => `<ul class="checks">${list.map(x => `<li class="${x.ok ? "ok" : "no"}"><b>${x.ok ? "\u2713" : "\u2192"} ${x.label}</b>${x.ok ? "" : esc(x.fix)}</li>`).join("")}</ul>`;
+function promptHtml(k) {
+  if (k.kind === "rebut") return `<div class="stack" style="gap:8px"><p><b>Motion:</b> ${esc(k.motion)}</p><p class="scene"><b>Opponent:</b> \u201c${esc(k.opp)}\u201d</p><p class="q">Write a short rebuttal. Use a detail from \u201c${esc(APP.works[k.work].name)}\u201d.</p></div>`;
+  return `${k.scene ? `<p class="scene"><b>Imagined situation:</b> ${esc(k.scene)}</p>` : ""}<p class="q">${esc(k.q)}</p>`;
+}
+function taskHtml(k, mode) {
+  const key = mode + ":" + k.id, text = S.text[key] || "", pic = pictureFor(k, text), checked = mode === "p" && S.checked[key];
+  return `<section class="card stack">${promptHtml(k)}
+    <div class="desk ${pic ? "has-pic" : ""}" data-desk="${key}"><textarea data-write="${key}" aria-label="Your answer" placeholder="Write your answer here" autocapitalize="sentences">${esc(text)}</textarea>${pictureHtml(pic)}</div>
+    ${mode === "p" ? `<div class="row"><button class="btn" data-do="check" data-id="${k.id}">Check my analysis</button></div><div data-result="${key}">${checked ? resultHtml(k, text) : ""}</div>` : ""}</section>`;
+}
+function resultHtml(k, text) {
+  if (wordCount(text) < 12) return `<p class="notice" role="status">Write at least two full sentences first, then check again.</p>`;
+  return `<div class="stack" role="status">${checksHtml(checkTask(k, text))}<p class="small soft">These checks look for key words. Your teacher will read your ideas.</p><details><summary>Compare with a strong answer</summary>${modelHtml(k)}</details></div>`;
+}
+function helpHtml(kind) {
+  const e = APP.examples[kind], bank = Object.keys(APP.works).filter(w => kind !== "song" || w === "song");
+  return `<section class="card stack"><details><summary>Steps for this part</summary><ol>${APP.steps[kind].map(s => `<li>${esc(s)}</li>`).join("")}</ol></details>
+    <details><summary>A weak answer and a strong answer</summary><div class="duo"><div class="say wrong"><b>Weak</b><p>${esc(e.weak)}</p></div><div class="say right"><b>Strong</b><p>${esc(e.strong)}</p></div></div><p>${esc(e.why)}</p></details>
+    <details><summary>Details you can use</summary>${bank.map(w => `<div><b>${esc(APP.works[w].name)}</b><ul>${APP.devices.filter(d => d.type === w).map(d => `<li>${esc(d.quote)}</li>`).join("")}</ul></div>`).join("")}</details></section>`;
+}
+
+/* === MULTIPLE CHOICE PRACTICE === a missed question comes back in the next round */
+function startQuiz(ids) { UI.quiz = { queue: shuffle(ids), next: [], round: 1, picked: null, order: null }; }
+function quizHtml() {
+  const z = UI.quiz;
+  if (!z.queue.length) return `<section class="card stack"><h3>You have answered every question correctly.</h3><p>Choose another work above, or go through these again.</p><div class="row"><button class="btn" data-do="quiz-again">Practice again</button></div></section>`;
+  const q = question(z.queue[0]);
+  z.order = z.order || shuffle([q.a, ...q.wrong]);
+  const answered = z.picked !== null, right = z.picked === q.a;
+  return `<section class="card stack"><p class="small soft">${esc(APP.works[q.work].name)} \u00b7 Round ${z.round} \u00b7 ${z.queue.length} left in this round</p>
+    <p class="q">${esc(q.q)}</p>
+    <div class="opts">${z.order.map((o, i) => `<button class="opt ${answered && o === q.a ? "right" : ""} ${answered && o === z.picked && !right ? "wrong" : ""}" data-do="pick" data-i="${i}" ${answered ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div>
+    ${answered ? `<div class="say ${right ? "right" : "wrong"}" role="status"><b>${right ? "Correct." : "The answer is: " + esc(q.a) + "."}</b> ${esc(q.why)}${right ? "" : " This question will come back."}</div><div class="row"><button class="btn" data-do="next-q">Next question</button></div>` : ""}</section>`;
+}
+function practiceIds() { return APP.questions.filter(q => q.set < 3 && (UI.work === "all" || q.work === UI.work)).map(q => q.id); }
+
+/* === A.R.E. FIND AND SPOT === */
+function newMove(kind) {
+  const last = UI.move && UI.move.id + UI.move.i; let k, i;
+  do { k = shuffle(APP.tasks.filter(t => t.kind === "rebut" && t.set < 3))[0]; i = Math.floor(Math.random() * 4); } while (k.id + i === last);
+  UI.move = { kind, id: k.id, i, picked: null };
+}
+const MOVE_WHY = ["The assertion answers the opponent's claim directly.","The reason explains why the assertion is true.","The example makes the reason concrete with a detail.","The impact says what this proves about the motion."];
+function moveHtml() {
+  const m = UI.move, k = task(m.id), done = m.picked !== null, right = m.picked === m.i;
+  const head = `<p><b>Motion:</b> ${esc(k.motion)}</p><p class="scene"><b>Opponent:</b> \u201c${esc(k.opp)}\u201d</p>`;
+  const body = m.kind === "find"
+    ? `<p class="mark">${esc(k.model[m.i])}</p><p class="q">What job does this sentence do in the rebuttal?</p><div class="opts">${APP.moves.map((n, i) => `<button class="opt ${done && i === m.i ? "right" : ""} ${done && i === m.picked && !right ? "wrong" : ""}" data-do="move" data-i="${i}" ${done ? "disabled" : ""}>${n}</button>`).join("")}</div>`
+    : `<p class="q">Tap the sentence that is the ${APP.moves[m.i].toLowerCase()}.</p><p class="para">${k.model.map((s, i) => `<button class="sent ${done && i === m.i ? "right" : ""} ${done && i === m.picked && !right ? "wrong" : ""}" data-do="move" data-i="${i}" ${done ? "disabled" : ""}>${esc(s)}</button>`).join(" ")}</p>`;
+  return `<section class="card stack">${head}${body}${done ? `<div class="say ${right ? "right" : "wrong"}" role="status"><b>${right ? "Correct." : m.kind === "find" ? "This is the " + APP.moves[m.i].toLowerCase() + "." : "The correct sentence is now green."}</b> ${MOVE_WHY[m.i]}</div><div class="row"><button class="btn" data-do="move-next">Next one</button></div>` : ""}</section>`;
+}
+
+/* === PRACTICE PAGES === */
+const partCards = () => `<div class="parts">${APP.parts.map(p => `<button class="part" data-do="part" data-id="${p.id}"><span class="min">${p.min}<small>min</small></span><b>${p.title}</b><span class="small soft">${p.about}</span></button>`).join("")}</div>`;
+function homeHtml() {
+  return `<h2>Practice one part</h2>${partCards()}
+    <section class="card stack"><h3>Picture it, then write it</h3><p>Take the whole exam in ${EXAM_MINUTES} minutes. A picture appears next to your writing when you use a precise detail. There are no other hints until you finish.</p><div class="row"><button class="btn" data-do="go" data-id="exam">Go to the exam</button></div></section>
+    <section class="card stack"><h3>The six works</h3><p>Read or look at each work again before you practice.</p><ul class="links">${Object.values(APP.works).map(w => `<li><a href="${w.url}" target="_blank" rel="noopener">${esc(w.name)}</a> <span class="soft">${esc(w.source)}</span></li>`).join("")}</ul></section>`;
+}
+function partHtml() {
+  const p = part(UI.part), top = `<div class="row"><button class="btn alt" data-do="go" data-id="home">All parts</button></div><div><h2>${p.title}</h2><p class="soft">${p.about}. In the exam: about ${p.min} minutes.</p></div>`;
+  if (p.id === "mc") {
+    if (!UI.quiz) startQuiz(practiceIds());
+    return `${top}<div class="chips">${[["all", "All works"], ...Object.entries(APP.shortNames)].map(([id, n]) => `<button class="chip" data-do="work" data-id="${id}" aria-pressed="${UI.work === id}">${esc(n)}</button>`).join("")}</div>${quizHtml()}`;
+  }
+  const list = APP.tasks.filter(t => t.kind === p.id && t.set < 3).map(t => taskHtml(t, "p")).join("");
+  if (p.id === "rebut") {
+    const tabs = `<div class="chips">${[["find", "Find the move"], ["spot", "Spot the move"], ["write", "Write a rebuttal"]].map(([id, n]) => `<button class="chip" data-do="tab" data-id="${id}" aria-pressed="${UI.tab === id}">${n}</button>`).join("")}</div>`;
+    if (UI.tab !== "write") { if (!UI.move || UI.move.kind !== UI.tab) newMove(UI.tab); return top + tabs + moveHtml(); }
+    return top + tabs + helpHtml("rebut") + list;
+  }
+  return top + helpHtml(p.id) + list;
+}
+
+/* === EXAM === Exam A uses set 3 (not in practice). Exam B uses set 2 (also in practice). */
+let ticking = null;
+function startExam(which) {
+  const set = which === "A" ? 3 : 2, qs = shuffle(APP.questions.filter(q => q.set === set));
+  Object.keys(S.text).filter(k => k.startsWith("x:")).forEach(k => delete S.text[k]);
+  S.exam = { which, set, end: Date.now() + EXAM_MINUTES * 60000, part: "mc", picks: {}, qs: qs.map(q => ({ id: q.id, order: shuffle([q.a, ...q.wrong]) })) };
+  save();
+}
+const clockText = () => { const s = Math.max(0, Math.round((S.exam.end - Date.now()) / 1000)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
+function leaveBy(id) { let left = EXAM_MINUTES; for (const p of APP.parts) { left -= p.min; if (p.id === id) return left; } }
+function examHtml() {
+  if (!S.exam) {
+    const warn = UI.ask && UI.ask.startsWith("start") ? `<div class="notice stack"><p>Starting a new exam clears the answers from your last exam. Copy your report first if you still need it.</p><div class="row"><button class="btn" data-do="start-yes" data-id="${UI.ask.slice(-1)}">Start the new exam</button><button class="btn alt" data-do="ask-no">Go back</button></div></div>` : "";
+    return `<h2>Picture it, then write it</h2><p>The exam has six parts and lasts ${EXAM_MINUTES} minutes. You can move between the parts. The clock keeps running if you close the page.</p>${warn}
+      <div class="duo"><section class="card stack" style="background:var(--card)"><h3>Exam A</h3><p>New questions that are not in the practice parts.</p><div class="row"><button class="btn" data-do="start" data-id="A">Start Exam A</button></div></section>
+      <section class="card stack" style="background:var(--card)"><h3>Exam B</h3><p>Questions that also appear in the practice parts.</p><div class="row"><button class="btn" data-do="start" data-id="B">Start Exam B</button></div></section></div>
+      ${S.done ? `<div class="row"><button class="btn alt" data-do="go" data-id="results">See my last exam</button></div>` : ""}`;
+  }
+  const x = S.exam, p = part(x.part), i = APP.parts.indexOf(p), nextPart = APP.parts[i + 1];
+  const body = p.id === "mc"
+    ? x.qs.map((o, n) => { const q = question(o.id); return `<section class="card stack"><p class="q">${n + 1}. ${esc(q.q)}</p><div class="opts">${o.order.map((t, j) => `<button class="opt" data-do="exam-pick" data-id="${q.id}" data-i="${j}" aria-pressed="${x.picks[q.id] === t}">${esc(t)}</button>`).join("")}</div></section>`; }).join("")
+    : APP.tasks.filter(t => t.kind === p.id && t.set === x.set).map(t => taskHtml(t, "x")).join("");
+  const by = leaveBy(p.id);
+  return `<div class="chips">${APP.parts.map((a, n) => `<button class="chip" data-do="exam-part" data-id="${a.id}" aria-pressed="${a.id === p.id}">${n + 1}. ${a.title}</button>`).join("")}</div>
+    <div><h2>${p.title}</h2><p class="soft">About ${p.min} minutes. ${by ? `Try to move on when the clock shows ${by}:00.` : "This is the last part."}</p></div>${body}
+    ${UI.ask === "finish" ? `<div class="notice stack"><p>Finish the exam now? You cannot change your answers afterward.</p><div class="row"><button class="btn" data-do="finish-yes">Finish</button><button class="btn alt" data-do="ask-no">Keep working</button></div></div>`
+      : `<div class="row">${nextPart ? `<button class="btn" data-do="exam-part" data-id="${nextPart.id}">Next: ${nextPart.title}</button>` : ""}<button class="btn ${nextPart ? "alt" : ""}" data-do="finish">Finish the exam</button></div>`}`;
+}
+function finishExam() {
+  const x = S.exam, writing = {};
+  APP.tasks.filter(t => t.set === x.set).forEach(t => writing[t.id] = S.text["x:" + t.id] || "");
+  S.done = { which: x.which, set: x.set, date: new Date().toLocaleDateString("en-US", { year:"numeric", month:"long", day:"numeric" }), picks: x.picks, qs: x.qs.map(q => q.id), writing };
+  S.missed = S.done.qs.filter(id => x.picks[id] !== question(id).a);
+  S.exam = null; UI.view = "results"; UI.ask = null; UI.copied = false; save();
+}
+
+/* === RESULTS === */
+function resultsHtml() {
+  const d = S.done; if (!d) return `<h2>No finished exam yet</h2><div class="row"><button class="btn" data-do="go" data-id="exam">Go to the exam</button></div>`;
+  const fix = UI.quiz && UI.quiz.fix;
+  return `<h2>Exam ${d.which}: your answers</h2><p>Look at what is clear and what to add. This is feedback, not a grade.</p>
+    ${S.missed.length ? `<section class="card stack"><h3>Questions to look at again</h3>${S.missed.map(id => { const q = question(id); return `<div><p><b>${esc(q.q)}</b></p><p>${d.picks[id] ? `You chose: ${esc(d.picks[id])}.` : "You did not answer."} <b>The answer is: ${esc(q.a)}.</b> ${esc(q.why)}</p></div>`; }).join("")}<div class="row"><button class="btn" data-do="fix">Practice these again</button></div></section>${fix ? quizHtml() : ""}` : `<p class="say right">All of your multiple-choice answers were correct.</p>`}
+    ${APP.parts.slice(1).map(p => `<h3>${p.title}</h3>` + APP.tasks.filter(t => t.kind === p.id && t.set === d.set).map(t => { const w = d.writing[t.id]; return `<section class="card stack">${promptHtml(t)}<div class="scene" style="white-space:pre-wrap">${w ? esc(w) : "You did not write an answer."}</div>${wordCount(w) >= 12 ? checksHtml(checkTask(t, w)) : ""}<details><summary>Compare with a strong answer</summary>${modelHtml(t)}</details></section>`; }).join("")).join("")}
+    <p class="small soft">The checks look for key words. Your teacher will read your ideas.</p>
+    <div class="row"><button class="btn" data-do="go" data-id="report">Send to my teacher</button></div>`;
+}
+
+/* === REPORT === copy first, then WhatsApp */
+function reportText() {
+  const L = [], add = s => L.push(s), d = S.done;
+  const answer = (t, w) => { add(""); add(t.kind === "rebut" ? "Motion: " + t.motion : (t.scene ? t.scene + " " : "") + t.q); add("Answer: " + w.trim()); if (wordCount(w) >= 12) checkTask(t, w).forEach(c => add((c.ok ? "\u2713 " : "\u2192 ") + c.label + (c.ok ? "" : ": " + c.fix))); const u = APP.devices.filter(v => (t.work ? v.type === t.work : worksUsed(plain(w)).includes(v.type)) && v.match.every(m => has(plain(w), m))); if (u.length) add("Details used: " + u.map(v => v.quote).join(" ")); };
+  add("Name: " + (S.name.trim() || "(no name)")); add("App: " + APP.title + " (Placement Exam practice)"); add("Date: " + new Date().toLocaleDateString("en-US", { year:"numeric", month:"long", day:"numeric" }));
+  if (d) {
+    add(""); add("EXAM " + d.which + ", finished " + d.date);
+    const wrong = d.qs.filter(id => d.picks[id] !== question(id).a);
+    add(wrong.length ? "Multiple choice, questions to review:" : "Multiple choice: every answer was correct.");
+    wrong.forEach(id => add("- " + question(id).q + " Chose: " + (d.picks[id] || "no answer") + ". Answer: " + question(id).a + "."));
+    APP.tasks.filter(t => t.set === d.set && d.writing[t.id].trim()).forEach(t => answer(t, d.writing[t.id]));
+  }
+  const pr = APP.tasks.filter(t => (S.text["p:" + t.id] || "").trim());
+  if (pr.length) { add(""); add("PRACTICE WRITING"); pr.forEach(t => answer(t, S.text["p:" + t.id])); }
+  return L.join("\n");
+}
+const reportHtml = () => `<h2>Send to my teacher</h2>
+  <section class="card stack"><label><b>Your name</b><br><input id="name" value="${esc(S.name)}" autocomplete="name"></label>
+  <p>First copy your report. Then open WhatsApp and paste it into the chat.</p>
+  <div class="row"><button class="btn" data-do="copy">${UI.copied ? "Copied \u2713" : "Copy my report"}</button><button class="btn" id="wa-wait" ${UI.copied ? "hidden" : ""} disabled>Open WhatsApp</button><a class="btn" id="wa-link" style="text-decoration:none" ${UI.copied ? "" : "hidden"} target="_blank" rel="noopener" href="https://wa.me/${TEACHER_WHATSAPP}?text=${encodeURIComponent("Hello, here is my placement exam practice report:")}">Open WhatsApp</a></div>
+  <p class="notice" id="copy-help" role="status" hidden>Copying did not work here. The report is selected, so press and hold it and choose Copy. Then open WhatsApp.</p>
+  <div class="report" id="report" tabindex="0">${esc(reportText())}</div></section>
+  <section class="card stack"><h3>Start over</h3>${UI.ask === "clear" ? `<p>This deletes all of your writing and your last exam from this device.</p><div class="row"><button class="btn" data-do="clear-yes">Delete my work</button><button class="btn alt" data-do="ask-no">Keep my work</button></div>` : `<div class="row"><button class="btn alt" data-do="clear">Delete my work</button></div>`}</section>`;
+
+/* === RENDER === */
+function drawNav() {
+  const live = UI.view === "exam" && S.exam;
+  document.body.classList.toggle("exam-on", !!live);
+  document.body.classList.toggle("still", !S.motion);
+  const item = (id, n) => `<button data-do="go" data-id="${id}" aria-current="${UI.view === id || id === "home" && UI.view === "part" || id === "exam" && UI.view === "results"}">${n}</button>`;
+  $("#nav").innerHTML = (live ? `<span class="clock" id="clock" role="timer">${clockText()}</span>` : item("home", "Practice") + item("exam", "Exam") + item("report", "My report")) + `<button class="motion" data-do="motion" aria-pressed="${S.motion}">Motion ${S.motion ? "on" : "off"}</button>`;
+}
+function draw(top) {
+  drawNav();
+  $("#view").innerHTML = { home: homeHtml, part: partHtml, exam: examHtml, results: resultsHtml, report: reportHtml }[UI.view]();
+  if (top) { const n = $(".nav"); window.scrollTo(0, UI.view === "home" ? 0 : n.offsetTop); }
+  clearInterval(ticking);
+  if (UI.view === "exam" && S.exam) ticking = setInterval(() => { const c = $("#clock"); if (c) c.textContent = Date.now() < S.exam.end ? clockText() : "Time is up"; }, 1000);
+}
+
+/* === EVENTS === */
+const ACT = {
+  go: b => { UI.view = b.dataset.id; UI.ask = null; UI.copied = false; UI.quiz = null; draw(true); },
+  part: b => { UI.view = "part"; UI.part = b.dataset.id; UI.quiz = null; UI.tab = "find"; draw(true); },
+  work: b => { UI.work = b.dataset.id; startQuiz(practiceIds()); draw(); },
+  pick: b => { const z = UI.quiz, id = z.queue[0]; z.picked = z.order[+b.dataset.i]; if (z.picked !== question(id).a) z.next.push(id); draw(); $('[data-do="next-q"]').focus({ preventScroll: true }); },
+  "next-q": () => { const z = UI.quiz; z.queue.shift(); z.picked = z.order = null; if (!z.queue.length && z.next.length) { z.queue = shuffle(z.next); z.next = []; z.round++; } draw(); },
+  "quiz-again": () => { const f = UI.quiz.fix; startQuiz(f ? S.missed : practiceIds()); UI.quiz.fix = f; draw(); },
+  fix: () => { startQuiz(S.missed); UI.quiz.fix = true; draw(); const c = $(".opts"); if (c) c.closest(".card").scrollIntoView({ block: "center" }); },
+  tab: b => { UI.tab = b.dataset.id; draw(); },
+  move: b => { UI.move.picked = +b.dataset.i; draw(); },
+  "move-next": () => { newMove(UI.tab); draw(); },
+  check: b => { const k = task(b.dataset.id), key = "p:" + k.id; S.checked[key] = true; save(); $(`[data-result="${key}"]`).innerHTML = resultHtml(k, S.text[key] || ""); },
+  start: b => { if (S.done) { UI.ask = "start" + b.dataset.id; draw(); } else { startExam(b.dataset.id); draw(true); } },
+  "start-yes": b => { UI.ask = null; startExam(b.dataset.id); draw(true); },
+  "exam-part": b => { S.exam.part = b.dataset.id; UI.ask = null; save(); draw(true); },
+  "exam-pick": b => { const x = S.exam, id = b.dataset.id; x.picks[id] = x.qs.find(q => q.id === id).order[+b.dataset.i]; save(); b.parentNode.querySelectorAll(".opt").forEach(o => o.setAttribute("aria-pressed", o === b)); },
+  finish: () => { UI.ask = "finish"; draw(); $('[data-do="finish-yes"]').scrollIntoView({ block: "center" }); },
+  "finish-yes": () => { finishExam(); draw(true); },
+  "ask-no": () => { UI.ask = null; draw(); },
+  motion: () => { S.motion = !S.motion; save(); drawNav(); },
+  copy: async () => {
+    const text = reportText(); let ok = false; $("#report").textContent = text;
+    try { await Promise.race([navigator.clipboard.writeText(text), new Promise((_, no) => setTimeout(no, 1200))]); ok = true; } catch (e) {
+      const r = document.createRange(); r.selectNodeContents($("#report")); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      try { ok = document.execCommand("copy"); } catch (e2) {}
+    }
+    UI.copied = true; $("#wa-wait").hidden = true; $("#wa-link").hidden = false;
+    if (ok) $('[data-do="copy"]').textContent = "Copied \u2713"; else $("#copy-help").hidden = false;
+  },
+  clear: () => { UI.ask = "clear"; draw(); },
+  "clear-yes": () => { const m = S.motion; S = fresh(); S.motion = m; save(); UI.ask = null; UI.copied = false; draw(true); }
+};
+document.addEventListener("click", e => { const b = e.target.closest("[data-do]"); if (b && !b.disabled) ACT[b.dataset.do](b); });
+document.addEventListener("input", e => {
+  if (e.target.id === "name") { S.name = e.target.value; UI.copied = false; $('[data-do="copy"]').textContent = "Copy my report"; $("#wa-wait").hidden = false; $("#wa-link").hidden = true; $("#report").textContent = reportText(); return save(); }
+  const key = e.target.dataset.write; if (!key) return;
+  S.text[key] = e.target.value; save();
+  const desk = e.target.parentNode, id = pictureFor(task(key.split(":")[1]), e.target.value);
+  if (desk.dataset.pic !== String(id)) { desk.dataset.pic = String(id); const old = desk.querySelector(".pic"); if (old) old.remove(); desk.classList.toggle("has-pic", !!id); if (id) desk.insertAdjacentHTML("beforeend", pictureHtml(id)); }
+});
+$("#kicker").textContent = APP.kicker; $("#title").textContent = APP.title; $("#intro").textContent = APP.intro;
+draw();
+</script>
+</body>
+</html>
