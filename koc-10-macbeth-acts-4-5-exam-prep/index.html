@@ -185,6 +185,8 @@ fieldset.qpick legend { margin-bottom: 6px; padding: 0; }
 .badge { flex: none; font-family: var(--f-display); font-weight: 700; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; border-radius: 999px; padding: 2px 8px; }
 
 .xpick .first-tag { justify-self: center; align-self: center; margin-top: 4px; background: var(--gold-soft); color: #6B5410; border-radius: 999px; padding: 1px 8px; font-weight: 700; }
+.xq-opt { display: flex; gap: 8px; align-items: baseline; width: 100%; text-align: left; font-weight: 400; font-size: .93rem; padding: 8px 10px; margin-top: 6px; border: 2px solid var(--rule); border-radius: 12px; background: #FFFFFF; color: inherit; }
+.xq-opt[aria-pressed="true"] { border-color: var(--blood); background: var(--blood-soft); }
 .given { border: 1px solid var(--rule); border-radius: 12px; padding: 10px 12px; margin: 10px 0; background: #FFFFFF; }
 .given b { font-size: .8rem; color: var(--blood); }
 .given p { margin: 4px 0 0; font-family: var(--f-play); }
@@ -249,11 +251,16 @@ fieldset.qpick legend { margin-bottom: 6px; padding: 0; }
     <div class="card">
       <span class="label">1 · Find</span>
       <h2>The devices are marked. Name each one.</h2>
-      <p class="small">Tap a marked phrase, then choose the device. If you choose wrong, you see the right answer straight away.</p>
+      <p class="small">Read the introduction first, then the extract. Tap a marked phrase, then choose the device. If you choose wrong, you see the right answer straight away.</p>
       <p class="progress-line" id="find-progress"></p>
       <div class="xq" id="xq"></div>
     </div>
-    <div class="card"><div class="play" id="find-play"></div></div>
+    <div class="card">
+      <span class="label">Read the introduction, then the extract</span>
+      <p class="question" id="find-question"></p>
+      <div class="given"><b>Introduction (given)</b><p id="find-given"></p></div>
+      <div class="play" id="find-play"></div>
+    </div>
     <div class="card" id="find-sheet-card" hidden><div id="find-sheet"></div></div>
   </section>
 
@@ -3845,8 +3852,20 @@ function renderPicker() {
   });
   /* the possible exam questions for the chosen extract */
   const E = X();
-  $("xq").innerHTML = '<p class="small"><b>Possible questions on ' + esc(XN(E)) + " (" + esc(E.ref) + "):</b></p><ul>" +
-    E.questions.map((q) => '<li><span class="badge ' + q.kind + '">' + (q.kind === "theme" ? "Theme" : "Character") + "</span> " + esc(q.q) + "</li>").join("") + "</ul>";
+  const st = P(); if (!QBY[st.qid] || QBY[st.qid].x !== E.id) st.qid = E.questions[0].id;
+  $("xq").innerHTML = '<p class="small"><b>Possible questions on ' + esc(XN(E)) + " (" + esc(E.ref) + "). Tap one to read its introduction:</b></p>";
+  E.questions.forEach((q) => {
+    const c = document.createElement("button"); c.type = "button"; c.className = "xq-opt"; c.dataset.q = q.id;
+    c.innerHTML = '<span class="badge ' + q.kind + '">' + (q.kind === "theme" ? "Theme" : "Character") + "</span><span>" + esc(q.q) + "</span>";
+    c.onclick = () => { P().qid = q.id; save(); showFindIntro(); };
+    $("xq").appendChild(c);
+  });
+  showFindIntro();
+}
+function showFindIntro() {
+  const qid = P().qid;
+  document.querySelectorAll(".xq-opt").forEach((c) => c.setAttribute("aria-pressed", c.dataset.q === qid ? "true" : "false"));
+  $("find-question").textContent = QBY[qid].q; $("find-given").textContent = givenIntro(QBY[qid]);
 }
 
 /* === 1 · FIND === */
