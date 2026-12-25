@@ -67,6 +67,7 @@ body.at-start { background-color: var(--tar); background-image: repeating-linear
 .sheet ul { margin: 0; padding-left: 22px; font: .97rem/1.5 var(--f-body); }
 .sheet .sec { font-family: var(--f-body); font-weight: 700; }
 .sheet .src { font-style: italic; font-size: .92rem; color: var(--muted); }
+.sheet .intro { border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
 .sheet .para { white-space: pre-line; }
 mark.dev { background: var(--mark); color: inherit; border-radius: 3px; padding: 1px 2px; box-shadow: inset 0 -2px 0 var(--mark-line); cursor: pointer; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 mark.dev.ok { background: var(--good-soft); box-shadow: inset 0 -2px 0 var(--good); }
@@ -412,6 +413,7 @@ const APP = {
  "sets": [
   {
    "id": "x1",
+   "intro": "Animal Farm (1945) by George Orwell is an allegorical novella about animals who rebel against their human owner, but slowly lose their freedom to the pigs. Orwell wrote it to criticize the Russian Revolution and Stalin’s rule. In this extract from Chapter VII, Napoleon calls all the animals to the yard, only a few days after Squealer accused Snowball of being Jones’s secret agent. Orwell uses authorial choices to present Napoleon as a dictator whom nobody dares to question.",
    "name": "The dogs and the confessions",
    "ref": "Chapter VII",
    "extract": [
@@ -548,6 +550,7 @@ const APP = {
   },
   {
    "id": "x2",
+   "intro": "George Orwell’s Animal Farm (1945) is an allegorical novella in which a revolution for equality slowly turns into a dictatorship. The character of Napoleon represents Joseph Stalin, the leader of the Soviet Union. This extract is from Chapter VIII, some time after Napoleon’s dogs killed many animals in the yard. Napoleon is now rarely seen, and the whole farm must praise him. Orwell uses authorial choices to present Napoleon as a leader who has placed himself far above the other animals.",
    "name": "Our Leader, Comrade Napoleon",
    "ref": "Chapter VIII",
    "extract": [
@@ -709,6 +712,7 @@ const APP = {
   },
   {
    "id": "x4",
+   "intro": "Animal Farm (1945) is an allegorical novella by George Orwell about a group of animals who fight for a farm where everybody is equal. In this extract from Chapter X, many years have passed since the Rebellion, and most of the animals who remember it have died. One evening, the animals see something that they could never have imagined. Orwell uses authorial choices to present Napoleon as a leader who no longer follows the ideas of the Rebellion.",
    "name": "The whip and the two legs",
    "ref": "Chapter X",
    "extract": [
@@ -847,6 +851,7 @@ const APP = {
   },
   {
    "id": "x5",
+   "intro": "In the allegorical novella Animal Farm (1945), George Orwell shows how the leaders of a revolution can take away the freedom that they promised. This extract from Chapter VII takes place during a hard winter, when the animals do not have enough food. Napoleon agrees to sell eggs to the humans, and the hens protest against his decision. Orwell uses authorial choices to present Napoleon as a leader who accepts no disagreement.",
    "name": "The hens and their eggs",
    "ref": "Chapter VII",
    "extract": [
@@ -962,6 +967,7 @@ const APP = {
   },
   {
    "id": "x8",
+   "intro": "George Orwell’s Animal Farm (1945) is an allegorical novella which criticizes the Russian Revolution and the dictatorship of Joseph Stalin. In this extract from Chapter IX, life on the farm is very hard. The animals receive less food than before, while the pigs live in comfort. However, Napoleon organizes ceremonies every week, and the farm soon becomes a Republic. Orwell uses authorial choices to present Napoleon as a leader who cares about his public image more than about the animals.",
    "name": "The demonstrations and the election",
    "ref": "Chapter IX",
    "extract": [
@@ -1079,6 +1085,7 @@ const APP = {
   },
   {
    "id": "x7",
+   "intro": "Animal Farm (1945) by George Orwell is an allegorical novella about animals who create their own rules after they remove their human owner. In time, the pigs begin to break these rules. This extract from Chapter VIII takes place soon after the Battle of the Windmill, when the pigs find a case of whisky in the farmhouse. Orwell uses authorial choices to present Napoleon as a leader who does not respect the laws of the farm.",
    "name": "The whisky and the lie",
    "ref": "Chapter VIII",
    "extract": [
@@ -1198,6 +1205,7 @@ const APP = {
   },
   {
    "id": "x6",
+   "intro": "In Animal Farm (1945), an allegorical novella by George Orwell, the animals remove their human owner because they want to live as equals. This extract is from the end of the novella, in Chapter X. The pigs have invited the neighboring farmers to the farm, and the other animals secretly watch them through the window of the farmhouse. Orwell uses authorial choices to present Napoleon as a leader who has forgotten the purpose of the Rebellion.",
    "name": "From pig to man",
    "ref": "Chapter X (the ending)",
    "extract": [
@@ -1634,6 +1642,8 @@ function renderSheet(el, set, mode) {
   el.innerHTML = "";
   el.appendChild(make("p", "q", "Question: " + APP.question));
   if (mode === "exam") { const ul = make("ul"); APP.instructions.forEach((x) => ul.appendChild(make("li", "", x))); el.appendChild(ul); }
+  el.appendChild(make("p", "sec", "INTRODUCTION:"));
+  el.appendChild(make("p", "intro", set.intro));
   el.appendChild(make("p", "sec", "EXTRACT:"));
   set.extract.forEach((_, i) => {
     const p = make("p", "para"); p.dataset.i = i;
