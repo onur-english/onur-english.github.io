@@ -131,14 +131,14 @@ summary { cursor: pointer; font-weight: 700; min-height: 32px; }
 .zsteps li { border-left: 4px solid var(--red); padding-left: 12px; }
 .zsteps b, .hist b { display: block; font-size: .9rem; }
 .hist { display: grid; gap: 14px; }
-.hist figure { margin: 0; } .hist img { width: 100%; height: auto; display: block; border-radius: 4px; }
-.hist figcaption { font-size: .78rem; color: var(--muted); margin-top: 5px; }
+.shot { margin: 0; } .ahead .shot { max-width: 460px; } .shot img { width: 100%; height: auto; display: block; border-radius: 4px; }
+.shot figcaption { font-size: .78rem; color: var(--muted); margin-top: 5px; }
 .hist .col { gap: 9px; } .hist .use { background: var(--flag-soft); border-radius: 6px; padding: 10px 12px; }
 @media (min-width: 720px) { .hist { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: start; } }
 .hist-links { display: grid; gap: 8px; }
 .hist-links button { justify-content: flex-start; text-align: left; gap: 12px; padding: 7px; border-width: 1px; border-color: var(--rule); font-weight: 400; line-height: 1.35; }
-.hist-links img { width: 86px; height: 62px; object-fit: cover; border-radius: 4px; flex: none; }
-.hist-links b { display: block; }
+.hist-links button img { width: 128px; height: 96px; object-fit: cover; border-radius: 4px; flex: none; }
+.hist-links button b { display: block; }
 
 /* === EXAM === */
 .exam-bar { position: sticky; top: 0; z-index: 25; margin: 0 -16px; background: var(--tar); color: #FFFFFF; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; }
@@ -2599,10 +2599,11 @@ function zoomTool(d) {
   next.onclick = add; box.appendChild(make("p", "zword", d.zoom.word)); box.appendChild(list); box.appendChild(next); add();
   return box;
 }
+function photoFigure(P) { return '<figure class="shot"><img alt="' + esc(P.title) + '" src="' + PHOTOS[P.file] + '"><figcaption>' + esc(P.title) + ". " + esc(P.credit) + "</figcaption></figure>"; }
 /* Real history: a real photo that belongs to exactly this quote */
 function photoTool(d) {
   const P = d.photo, box = make("div", "tool");
-  box.innerHTML = '<div class="hist"><figure><img alt="' + esc(P.title) + '" src="' + PHOTOS[P.file] + '"><figcaption>' + esc(P.title) + ". " + esc(P.credit) + '</figcaption></figure><div class="col"><p><b>Look at the photo</b>' + esc(P.look) + "</p><p><b>Connect it to Orwell’s words</b>" + esc(P.connect) + '</p><p class="use"><b>Use it for step 6</b>' + esc(P.use) + "</p></div></div>";
+  box.innerHTML = '<div class="hist">' + photoFigure(P) + '<div class="col"><p><b>Look at the photo</b>' + esc(P.look) + "</p><p><b>Connect it to Orwell’s words</b>" + esc(P.connect) + '</p><p class="use"><b>Use it for step 6</b>' + esc(P.use) + "</p></div></div>";
   return box;
 }
 function toolsFor(d, first) {
@@ -2616,6 +2617,14 @@ function toolsFor(d, first) {
 let wantPhoto = false;   /* true when the student came from the photo above the extract */
 function renderHistoryLinks(set) {
   const box = $("hist-links"); box.innerHTML = "";
+  if (S.tab === "spot") {
+    set.devices.filter((d) => d.photo).forEach((d) => {
+      const c = make("div", "card clue"), found = S.spot[d.id];
+      c.innerHTML = '<div class="hist">' + photoFigure(d.photo) + '<div class="col"><p><b>Look at the photo</b>' + esc(d.photo.look) + '</p><p class="use"><b>' + (found ? "You found the words" : "Find the words") + "</b>" + (found ? "“" + esc(d.photo.words) + "”" : "Which words in the extract match this photo? Tap them.") + "</p></div></div>";
+      box.appendChild(c);
+    });
+    return;
+  }
   set.devices.filter((d) => d.photo).forEach((d) => {
     const b = make("button"); b.type = "button";
     b.innerHTML = '<img alt="" src="' + PHOTOS[d.photo.file] + '"><span><b>' + esc(d.photo.title) + "</b>The real history behind “" + esc(d.photo.words) + "”</span>";
@@ -2695,18 +2704,19 @@ function renderExamples(set) {
 /* === FIND AND SPOT: name the technique (the word tools open after the answer) === */
 function openQuestion(level, d) {
   const sheet = $("warm-sheet"), box = boxUnder(sheet, d), done = S[level][d.id];
-  box.innerHTML = '<p class="qq">' + quoteHTML(d, false) + '</p><p><b>Which technique is this?</b></p><div class="opts"></div><div class="after col"></div>';
-  const opts = box.querySelector(".opts"), after = box.querySelector(".after"), first = wantPhoto ? "photo" : "";
+  box.innerHTML = '<p class="qq">' + quoteHTML(d, false) + '</p><div class="ahead"></div><p><b>Which technique is this?</b></p><div class="opts"></div><div class="after col"></div>';
+  if (d.photo) box.querySelector(".ahead").innerHTML = photoFigure(d.photo);
+  const opts = box.querySelector(".opts"), after = box.querySelector(".after");
   const reveal = (picked) => {
     const ok = picked === d.type;
     opts.querySelectorAll("button").forEach((b) => { b.disabled = true; if (b.textContent === d.type) b.classList.add("ok"); else if (b.textContent === picked) b.classList.add("no"); });
     box.querySelector(".qq").innerHTML = quoteHTML(d, true);
-    after.innerHTML = '<p class="fb ' + (ok ? "ok" : "no") + '"><b>' + (ok ? "Right, it is " + esc(d.type.toLowerCase()) + ". " : "You chose " + esc(picked.toLowerCase()) + ". It is " + esc(d.type.toLowerCase()) + ". ") + "</b>" + esc(d.hint) + "</p>"; after.appendChild(toolsFor(d, first)); after.insertAdjacentHTML("beforeend", explainHTML(d));
+    after.innerHTML = '<p class="fb ' + (ok ? "ok" : "no") + '"><b>' + (ok ? "Right, it is " + esc(d.type.toLowerCase()) + ". " : "You chose " + esc(picked.toLowerCase()) + ". It is " + esc(d.type.toLowerCase()) + ". ") + "</b>" + esc(d.hint) + "</p>"; box.querySelector(".ahead").remove(); after.appendChild(toolsFor(d, "photo")); after.insertAdjacentHTML("beforeend", explainHTML(d));
   };
   shuffle([d.type].concat(d.wrongOptions)).forEach((name) => {
     const b = make("button", "", name); b.type = "button";
     b.onclick = () => {
-      const r = name === d.type ? "ok" : "no"; if (!S[level][d.id]) S[level][d.id] = r; save(); reveal(name); progress();
+      const r = name === d.type ? "ok" : "no"; if (!S[level][d.id]) S[level][d.id] = r; save(); reveal(name); progress(); if (level === "spot" && d.photo) { const y = box.getBoundingClientRect().top; renderHistoryLinks(SETS[S.set]); window.scrollBy(0, box.getBoundingClientRect().top - y); }
       sheet.querySelectorAll('[data-id="' + d.id + '"]').forEach((x) => x.classList.add(S[level][d.id]));
     };
     opts.appendChild(b);
@@ -2752,7 +2762,7 @@ function renderPicker(box, current, onPick, random) {
 function renderWarm() {
   const set = SETS[S.set], W = WARM[S.tab]; openId = null;
   $("warm-title").textContent = W[0]; $("warm-help").textContent = W[1]; $("structure-box").hidden = $("examples").hidden = S.tab !== "write"; if (S.tab === "write") renderExamples(set);
-  $("hist-links").hidden = S.tab === "spot"; renderHistoryLinks(set);
+  renderHistoryLinks(set);
   renderPicker($("picker"), S.set, (id) => { S.set = id; save(); renderWarm(); });
   renderSheet($("warm-sheet"), set, S.tab); progress();
 }
