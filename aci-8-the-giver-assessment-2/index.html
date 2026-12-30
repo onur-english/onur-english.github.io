@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Giver · Assessment 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Gabarito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* === THEME ===
+   The river that leads from the gray Community to Elsewhere.
+   Each chapter is a stepping stone. Stones turn from gray to red as questions are answered. */
+:root {
+  --river: #0e4a52;
+  --river-deep: #08343a;
+  --water: #7cb9b3;
+  --bank: #e4ede6;
+  --card: #ffffff;
+  --ink: #14282b;
+  --muted: #536669;
+  --line: #cddad3;
+  --soft: #f1f6f2;
+  --stone: #b9c3c0;
+  --apple: #c2342a;
+  --apple-soft: #fbe7e4;
+  --lamp: #f2b632;
+  --lamp-soft: #fdf1d3;
+  --good: #1f7147;
+  --good-soft: #e0f1e7;
+  --bad: #ab2f25;
+  --bad-soft: #fae4e1;
+  --f-display: "Gabarito", "Trebuchet MS", sans-serif;
+  --f-body: "Figtree", system-ui, -apple-system, sans-serif;
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: var(--f-body); font-size: 17px; line-height: 1.5; color: var(--ink); background: var(--bank); min-height: 100vh; }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.15; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--lamp); outline-offset: 2px; }
+.hidden { display: none !important; }
+
+.app { max-width: 760px; margin: 0 auto; padding: 0 16px 56px; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+
+/* === HERO === */
+.hero { background: var(--river); color: #fff; }
+.hero-in { max-width: 760px; margin: 0 auto; padding: 22px 16px 20px; }
+.hero .label { font-size: 14px; font-weight: 600; color: #bfe0db; }
+.hero h1 { font-size: 46px; font-weight: 800; margin: 2px 0 6px; }
+.hero .exam { font-size: 17px; color: #e4f2ef; }
+.scene { display: block; width: 100%; height: auto; margin: 14px 0 4px; }
+.ends { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; color: #bfe0db; margin-bottom: 8px; }
+.stones { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px; }
+.stone { position: relative; height: 46px; border: 0; border-radius: 50% 46% 52% 48% / 56% 52% 48% 44%; background: var(--stone); color: var(--ink); font-family: var(--f-display); font-weight: 800; font-size: 17px; overflow: hidden; }
+.stone i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--apple); transition: height .4s ease; }
+.stone b { position: relative; }
+.stone.full { color: #fff; }
+.hint { font-size: 14px; color: #bfe0db; margin-top: 10px; }
+
+/* === TOP BAR (inside parts) === */
+.bar { background: var(--river); color: #fff; }
+.bar-in { max-width: 760px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 12px; min-height: 60px; }
+.bar button { background: transparent; border: 1.5px solid rgba(255,255,255,.55); color: #fff; border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: 15px; white-space: nowrap; }
+.bar h2 { font-size: 20px; font-weight: 800; flex: 1; }
+.bar .time { font-family: var(--f-display); font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.bar .time.low { color: var(--lamp); }
+
+/* === CARDS, ROWS, BUTTONS === */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.part { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: center; width: 100%; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+.part b { font-family: var(--f-display); font-size: 21px; font-weight: 800; line-height: 1.2; }
+.part span { color: var(--muted); font-size: 15px; grid-column: 1; }
+.part em { font-style: normal; font-weight: 700; font-size: 15px; color: var(--apple); grid-column: 2; grid-row: 1 / span 2; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.part.exam { background: var(--lamp-soft); border-color: #ecd394; }
+.group-title { font-size: 20px; font-weight: 800; margin-top: 10px; }
+.note { color: var(--muted); font-size: 15px; }
+.btn { border: 0; border-radius: 12px; background: var(--river); color: #fff; font-weight: 700; padding: 13px 20px; min-height: 48px; }
+.btn.wide { width: 100%; }
+.btn.line { background: transparent; border: 1.5px solid var(--river); color: var(--river); }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* === QUESTION === */
+.meta { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; font-weight: 600; color: var(--muted); padding-top: 16px; }
+.track { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; margin: 8px 0 14px; }
+.track i { display: block; height: 100%; width: 0; background: var(--apple); border-radius: 999px; transition: width .4s ease; }
+.tag { font-size: 14px; font-weight: 700; color: var(--apple); margin-bottom: 8px; }
+.q { font-size: 21px; font-weight: 600; line-height: 1.4; margin-bottom: 16px; text-wrap: pretty; }
+.gap { display: inline-block; width: 92px; border-bottom: 3px solid var(--apple); margin: 0 3px; transform: translateY(-3px); }
+.picture { display: flex; justify-content: center; background: var(--soft); border-radius: 12px; padding: 8px; margin-bottom: 14px; }
+.picture svg { width: 100%; max-width: 260px; max-height: 140px; }
+.opts { display: grid; gap: 10px; }
+.opt { display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left; background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 13px 14px; }
+.opt b { flex: 0 0 26px; height: 26px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; font-size: 14px; }
+.opt.right { background: var(--good-soft); border-color: var(--good); }
+.opt.right b { background: var(--good); color: #fff; }
+.opt.wrong { background: var(--bad-soft); border-color: var(--bad); }
+.opt.wrong b { background: var(--bad); color: #fff; }
+.opt.off { opacity: .55; }
+.opt.locked { cursor: default; }
+.typed { line-height: 2.1; }
+.tgap { display: inline-flex; align-items: baseline; background: var(--lamp-soft); border-bottom: 3px solid var(--lamp); border-radius: 8px 8px 0 0; padding: 0 4px 0 8px; white-space: nowrap; line-height: 1.5; }
+.tgap input { width: 7.6em; max-width: 50vw; border: 0; background: transparent; padding: 0; font-weight: 700; }
+.tgap input:focus { outline: none; }
+.tgap:focus-within { box-shadow: 0 0 0 3px rgba(242,182,50,.45); }
+.tgap input:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
+.tgap.right { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.tgap.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.fb { margin-top: 14px; border-radius: 12px; padding: 13px 15px; }
+.fb.right { background: var(--good-soft); }
+.fb.wrong { background: var(--bad-soft); }
+.fb b { display: block; }
+.fb.right b { color: var(--good); }
+.fb.wrong b { color: var(--bad); }
+.next { margin-top: 14px; }
+.stack > .fb, .stack > .next { margin-top: 0; }
+
+/* === WRITING === */
+.words { display: flex; flex-wrap: wrap; gap: 8px; }
+.word { border: 1.5px solid var(--line); background: var(--card); border-radius: 999px; padding: 9px 15px; font-weight: 600; min-height: 44px; }
+.word.on { background: var(--river); border-color: var(--river); color: #fff; }
+.word.done { border-color: var(--good); }
+.word.done::after { content: " ✓"; color: var(--good); font-weight: 800; }
+.word.on.done::after { color: #fff; }
+.write { background: var(--card); border: 2px solid var(--river); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.write h3 { font-size: 20px; font-weight: 800; }
+textarea { width: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #fff; resize: vertical; line-height: 1.5; }
+textarea.short { min-height: 96px; }
+textarea.long { min-height: 210px; }
+.count { font-size: 14px; color: var(--muted); }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.checks li { border-radius: 10px; padding: 10px 12px; }
+.checks li.ok { background: var(--good-soft); }
+.checks li.no { background: var(--bad-soft); }
+.checks b { display: block; }
+.checks .ok b { color: var(--good); }
+.checks .no b { color: var(--bad); }
+.model { background: var(--lamp-soft); border-radius: 12px; padding: 14px 16px; }
+.model b.h { display: block; margin-bottom: 4px; }
+.model .used { font-weight: 800; }
+.essay { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.essay h3 { font-size: 20px; font-weight: 800; }
+.moment { width: 100%; text-align: left; background: var(--soft); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.moment small { display: block; font-size: 14px; font-weight: 700; color: var(--apple); }
+.moment.on { background: var(--river); border-color: var(--river); color: #fff; }
+.moment.on small { color: #bfe0db; }
+.quote { font-size: 16px; }
+
+/* === RESULTS, REPORT, MODAL === */
+.nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.num { background: var(--soft); border-radius: 12px; padding: 12px 14px; }
+.num b { display: block; font-family: var(--f-display); font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.num span { font-size: 14px; color: var(--muted); }
+.big { font-size: 28px; font-weight: 800; }
+.field { width: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #fff; }
+.report { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--soft); border-radius: 12px; padding: 14px; font-size: 15px; max-height: 320px; overflow: auto; }
+.status { font-weight: 700; color: var(--good); min-height: 25px; }
+.modal { position: fixed; inset: 0; background: rgba(8,52,58,.6); display: grid; place-items: center; padding: 16px; z-index: 20; }
+.modal .card { max-width: 420px; width: 100%; display: flex; flex-direction: column; gap: 14px; }
+.foot { text-align: center; font-size: 14px; color: var(--muted); margin-top: 26px; }
+
+@media (max-width: 420px) {
+  .hero h1 { font-size: 40px; }
+  .q { font-size: 19px; }
+  .card { padding: 16px; }
+  .part b { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script>
+/* === CONSTANTS === */
+const TEACHER_WHATSAPP = "905053613335";
+const EXAM_MINUTES = 40;          // practice time for the mock exam (the school did not give a time)
+const MOCK = { typed: 8, chapters: 6, analysis: 6, sentences: 3, written: 2 };
+const MIN_WORDS_ANSWER = 40;      // shortest written answer that can explain enough
+const STORE_KEY = "onur-aci8-giver-a2-v1";
+
+/* === DATA === (all content lives here; nothing is written inside the functions) */
+const APP = {
+  title: "The Giver: Assessment 2",
+  school: "ACI",
+  grade: 8,
+  folder: "aci-8-the-giver-assessment-2",
+  examDate: "Thursday, January 7",
+  book: "The Giver by Lois Lowry",
+  chapterCount: 23,
+  ranges: [[1, 6], [7, 12], [13, 17], [18, 23]],
+  topics: [
+    { id: "conflict", name: "Conflicts", sub: "Person vs. self, society, person" },
+    { id: "rules", name: "Rules and life in the Community", sub: "What the rules are and what they control" },
+    { id: "memory", name: "Memories", sub: "Why they exist and what they do to people" },
+    { id: "change", name: "Character change", sub: "Jonas, the Giver and others, before and after" },
+    { id: "character", name: "Characterization", sub: "Actions, words, thoughts, reactions" },
+    { id: "foreshadow", name: "Foreshadowing", sub: "Clues that hint at later events" }
+  ],
+  /* words that show a sentence is about the novel */
+  storyWords: "jonas|giver|receiver|gabriel|gabe|lily|asher|fiona|rosemary|larissa|roberto|caleb|father|mother|parents|elders?|committee|community|annex|elsewhere|ceremony|assignment|release|released|memory|memories|sameness|nurturer|nurturing|newchild|newchildren|twins?|speaker|stirrings|pills?|sled|river|birthmother|spouses?|pilot|twelves?|elevens?|family|families|battlefield|holiday",
+  vocab: [
+    /* id, word, chapter, partOfSpeech, meaning (for the teacher, never shown), example + answer + distractors (choose the word), write + writeAnswers (write the word), stem (accepted beginnings in the student's own sentence) */
+    { id: "v01", word: "distraught", chapter: 1, partOfSpeech: "adjective", meaning: "very upset and worried", stem: "distraught", example: "The Instructor told Asher that ___ was much too strong a word for how he felt while he was watching the salmon.", answer: "distraught", distractors: ["amused", "relaxed", "curious"], write: "Jonas was ___ when he saw his father kill the baby; he cried and refused to go home.", writeAnswers: ["distraught"] },
+    { id: "v02", word: "distracted", chapter: 1, partOfSpeech: "adjective", meaning: "not able to pay attention", stem: "distract", example: "Jonas kept thinking about his skipped number, so he was too ___ to follow the rest of the Ceremony.", answer: "distracted", distractors: ["light-hearted", "enthusiastic", "serene"], write: "Asher was ___ by the salmon and forgot about the time, so he was late for class.", writeAnswers: ["distracted"] },
+    { id: "v03", word: "apprehensive", chapter: 1, partOfSpeech: "adjective", meaning: "worried about something that is going to happen", stem: "apprehens", example: "In December, Jonas feels ___ about the Ceremony of Twelve because he does not know which job the Elders will choose for him.", answer: "apprehensive", distractors: ["light-hearted", "serene", "hasty"], write: "Jonas was ___ on his first day of training, because he did not know what would happen in the Annex.", writeAnswers: ["apprehensive"] },
+    { id: "v04", word: "nurturer", chapter: 2, partOfSpeech: "noun", meaning: "a person who takes care of babies", stem: "nurtur", example: "Jonas's father is a ___, so he spends his working day feeding and washing newchildren.", answer: "Nurturer", distractors: ["Laborer", "Receiver", "Birthmother"], write: "As a ___, Jonas's father worries about Gabriel, who does not sleep well at night.", writeAnswers: ["Nurturer"] },
+    { id: "v05", word: "aptitude", chapter: 2, partOfSpeech: "noun", meaning: "a natural ability", stem: "aptitude", example: "Father's parents could see his ___ for nurturing, because he spent all his free time with newchildren.", answer: "aptitude", distractors: ["burden", "destination", "incident"], write: "The Elders watch each Eleven to discover his or her ___ before they choose an Assignment.", writeAnswers: ["aptitude"] },
+    { id: "v06", word: "adherence", chapter: 2, partOfSpeech: "noun", meaning: "following a rule exactly", stem: "adher", example: "Mother works at the Department of Justice, where she is responsible for ___ to the rules.", answer: "adherence", distractors: ["solitude", "expertise", "hesitation"], write: "The community expects complete ___ to the rules, and a third offense leads to release.", writeAnswers: ["adherence"] },
+    { id: "v07", word: "delight", chapter: 3, partOfSpeech: "noun", meaning: "great pleasure", stem: "delight", example: "Lily was full of ___ when Father brought Gabriel home, and she could not stop talking about him.", answer: "delight", distractors: ["anguish", "solitude", "hesitation"], write: "In the holiday memory, the children open their presents with cries of ___.", writeAnswers: ["delight"] },
+    { id: "v08", word: "startled", chapter: 3, partOfSpeech: "adjective / verb", meaning: "suddenly surprised", stem: "startl", example: "Jonas was ___ to see that Gabriel had pale eyes like his own, because almost everyone else had dark eyes.", answer: "startled", distractors: ["chastised", "obsolete", "hunched"], write: "Jonas was ___ when the Receiver switched off the speaker, because no one else could do that.", writeAnswers: ["startled"] },
+    { id: "v09", word: "incident", chapter: 3, partOfSpeech: "noun", meaning: "something that happens, often unusual or unpleasant", stem: "incident", example: "After the ___ with the apple, the Speaker reminded male Elevens not to take snacks home.", answer: "incident", distractors: ["aptitude", "destination", "burden"], write: "The ___ with the lost pilot frightened everyone, and people were told to go inside at once.", writeAnswers: ["incident"] },
+    { id: "v10", word: "invariably", chapter: 4, partOfSpeech: "adverb", meaning: "always, in every case", stem: "invariabl", example: "Without exception, families ___ share their feelings in the evening and their dreams in the morning.", answer: "invariably", distractors: ["occasionally", "rarely", "hardly"], write: "When children break a rule, they ___ apologize, and the class always accepts the apology.", writeAnswers: ["invariably"] },
+    { id: "v11", word: "gravitate", chapter: 4, partOfSpeech: "verb", meaning: "to move toward something that attracts you", stem: "gravitat", example: "Jonas volunteered in many places, but Fiona seemed to ___ toward the House of the Old, because she loved helping there.", answer: "gravitate", distractors: ["murmur", "contort", "collapse"], write: "Gabriel seems to ___ toward Jonas, and he sleeps best when Jonas is close to him.", writeAnswers: ["gravitate"] },
+    { id: "v12", word: "rapidly", chapter: 5, partOfSpeech: "adverb", meaning: "very quickly", stem: "rapid", example: "Father's news about Gabriel changed everything ___: Jonas had to leave that same night.", answer: "rapidly", distractors: ["neatly", "vaguely", "methodically"], write: "The sled moved ___ down the hill, and the cold air rushed past Jonas's face.", writeAnswers: ["rapidly"] },
+    { id: "v13", word: "fragment", chapter: 5, partOfSpeech: "noun", meaning: "a small broken piece of something", stem: "fragment", example: "Jonas often woke with only a ___ of a dream in his mind, so he could not tell his family the whole story.", answer: "fragment", distractors: ["phenomenon", "requirement", "burden"], write: "On the last hill, only a small ___ of the memory of sunshine was left in Jonas's mind.", writeAnswers: ["fragment"] },
+    { id: "v14", word: "chastise", chapter: 5, partOfSpeech: "verb", meaning: "to criticize or punish someone", stem: "chastis", example: "In her dream, Jonas's mother was ___ for breaking a rule that she did not understand.", answer: "chastised", distractors: ["cradled", "honored", "cultivated"], write: "As a child, Jonas was ___ for shouting “You're released!” at Asher during a game.", writeAnswers: ["chastised"] },
+    { id: "v15", word: "murky", chapter: 5, partOfSpeech: "adjective", meaning: "dark and difficult to see through", stem: "murk", example: "On the battlefield, the air was ___ with smoke, so Jonas could hardly see through it.", answer: "murky", distractors: ["gleaming", "serene", "hueless"], write: "Smoke filled the air, and the morning light on the battlefield was dark and ___.", writeAnswers: ["murky"] },
+    { id: "v16", word: "vague", chapter: 5, partOfSpeech: "adjective", meaning: "not clear or exact", stem: "vague", example: "In a community that wants exact words, Jonas's parents think that “love” is far too ___.", answer: "vague", distractors: ["filthy", "hasty", "immense"], write: "Larissa can only give a ___ answer about release, because she does not know what really happens.", writeAnswers: ["vague"] },
+    { id: "v17", word: "inadequate", chapter: 6, partOfSpeech: "adjective", meaning: "not good enough or not enough", stem: "inadequa", example: "Gabriel's growth was still ___ in December, so he was given one more year before his Naming.", answer: "inadequate", distractors: ["enthusiastic", "serene", "gleaming"], write: "The food in Jonas's bag was ___ for such a long journey, so he and Gabriel were soon hungry.", writeAnswers: ["inadequate"] },
+    { id: "v18", word: "enthusiastic", chapter: 6, partOfSpeech: "adjective", meaning: "full of energy and interest", stem: "enthusias", example: "The applause for Asher was loud and ___, because everyone in the community liked him.", answer: "enthusiastic", distractors: ["dejected", "inadequate", "ominous"], write: "Lily is ___ about becoming a Nine, because she will get her own bicycle.", writeAnswers: ["enthusiastic"] },
+    { id: "v19", word: "acknowledge", chapter: 7, partOfSpeech: "verb", meaning: "to admit or accept that something is true", stem: "acknowledg", example: "The Chief Elder ___ that she had made the audience worry, and she apologized to everyone.", answer: "acknowledged", distractors: ["prohibited", "contorted", "extended"], write: "Everyone could see Jonas's pale eyes, but no one would ___ them, because it was rude to talk about differences.", writeAnswers: ["acknowledge"] },
+    { id: "v20", word: "obvious", chapter: 7, partOfSpeech: "adjective", meaning: "easy to see or understand", stem: "obvious", example: "It was ___ to the audience that something was wrong, because the Chief Elder went from Eighteen straight to Twenty.", answer: "obvious", distractors: ["vague", "obsolete", "hueless"], write: "After he watched the video, it was ___ to Jonas that release meant death.", writeAnswers: ["obvious"] },
+    { id: "v21", word: "approach", chapter: 7, partOfSpeech: "verb", meaning: "to come nearer", stem: "approach", example: "Jonas felt nervous as he ___ the door of the Annex on his first day of training.", answer: "approached", distractors: ["cradled", "drenched", "cultivated"], write: "When the search planes began to ___, Jonas hid with Gabriel and stayed very still.", writeAnswers: ["approach"] },
+    { id: "v22", word: "unusual", chapter: 7, partOfSpeech: "adjective", meaning: "different from what is normal", stem: "unusual", example: "Jonas's pale eyes are ___, because almost everyone in the community has dark eyes.", answer: "unusual", distractors: ["obsolete", "enthusiastic", "hasty"], write: "It was very ___ for a child to be skipped at the Ceremony of Twelve, so the audience felt uncomfortable.", writeAnswers: ["unusual"] },
+    { id: "v23", word: "observe", chapter: 8, partOfSpeech: "verb", meaning: "to watch carefully", stem: "observ", example: "The Elders ___ the Elevens at school, at play and during volunteer hours before they choose their Assignments.", answer: "observe", distractors: ["cradle", "drench", "nudge"], write: "Jonas used the screen in the Annex to ___ his father during the release of the twin.", writeAnswers: ["observe"] },
+    { id: "v24", word: "require", chapter: 8, partOfSpeech: "verb", meaning: "to need something", stem: "requir", example: "The Chief Elder explained that the job of Receiver ___ intelligence, integrity, courage and wisdom.", answer: "requires", distractors: ["prohibits", "chastises", "drenches"], write: "Every child is ___ to complete volunteer hours before the Ceremony of Twelve.", writeAnswers: ["required"] },
+    { id: "v25", word: "integrity", chapter: 8, partOfSpeech: "noun", meaning: "honesty and strong moral principles", stem: "integrity", example: "Jonas shows ___ when he saves Gabriel, because he does what is right although it is dangerous.", answer: "integrity", distractors: ["hesitation", "delight", "solitude"], write: "Jonas returned the apple and apologized at once, which showed his ___.", writeAnswers: ["integrity"] },
+    { id: "v26", word: "puzzled", chapter: 8, partOfSpeech: "adjective", meaning: "confused", stem: "puzzl", example: "Jonas was ___ by the apple, because it changed in the air and then looked the same as before.", answer: "puzzled", distractors: ["dejected", "hunched", "cradled"], write: "Asher was ___ when Jonas said the game was cruel, because he knew nothing about war.", writeAnswers: ["puzzled"] },
+    { id: "v27", word: "hesitate", chapter: 9, partOfSpeech: "verb", meaning: "to stop for a moment because you are unsure", stem: "hesita", example: "After the Ceremony, Jonas's friends ___ before they spoke to him, because they did not know how to treat him.", answer: "hesitated", distractors: ["flickered", "collapsed", "gravitated"], write: "There was a short ___ before Jonas's friends spoke to him, as if they were unsure.", writeAnswers: ["hesitation"] },
+    { id: "v28", word: "honor", chapter: 9, partOfSpeech: "noun / verb", meaning: "great respect", stem: "hono", example: "His parents tell Jonas that his selection is a great ___, because the community has only one Receiver.", answer: "honor", distractors: ["fragment", "incident", "hesitation"], write: "The Giver has ___, but he has no power to change the rules.", writeAnswers: ["honor", "honour"] },
+    { id: "v29", word: "prohibit", chapter: 9, partOfSpeech: "verb", meaning: "to forbid something officially", stem: "prohibit", example: "Jonas's instructions ___ him from telling his dreams, so he cannot share the dream of the sled with his family.", answer: "prohibit", distractors: ["require", "acknowledge", "nudge"], write: "Riding a bicycle is ___ for children who are not yet Nine.", writeAnswers: ["prohibited"] },
+    { id: "v30", word: "hasty", chapter: 10, partOfSpeech: "adjective", meaning: "too quick, without careful thought", stem: "hast", example: "Jonas did not want to be rude to the Receiver, so he avoided a ___ answer and chose his words slowly.", answer: "hasty", distractors: ["gleaming", "hunched", "filthy"], write: "Asher often speaks before he thinks, and his ___ words get him into trouble.", writeAnswers: ["hasty"] },
+    { id: "v31", word: "drape", chapter: 10, partOfSpeech: "verb", meaning: "to put cloth loosely over something", stem: "drap", example: "In the Receiver's room, a beautiful cloth was ___ over the bed.", answer: "draped", distractors: ["chastised", "observed", "prohibited"], write: "Jonas kept a blanket ___ around Gabriel to protect him from the cold.", writeAnswers: ["draped"] },
+    { id: "v32", word: "exhilarating", chapter: 10, partOfSpeech: "adjective", meaning: "very exciting", stem: "exhilarat", example: "The first memory was ___: Jonas flew down the snowy hill and felt pure joy.", answer: "exhilarating", distractors: ["excruciating", "ominous", "obsolete"], write: "The speed of the sled was ___, so Jonas wanted to feel it again.", writeAnswers: ["exhilarating"] },
+    { id: "v33", word: "sensation", chapter: 11, partOfSpeech: "noun", meaning: "a physical feeling", stem: "sensation", example: "The snowflakes gave Jonas a cold ___ on his skin that he had never felt before.", answer: "sensation", distractors: ["destination", "expertise", "integrity"], write: "Warm sunshine was a completely new ___ for Jonas's skin.", writeAnswers: ["sensation"] },
+    { id: "v34", word: "perceive", chapter: 11, partOfSpeech: "verb", meaning: "to notice something with your senses", stem: "perce", example: "Jonas is one of the very few people who can ___ the color red.", answer: "perceive", distractors: ["chastise", "extend", "flee"], write: "Most people in the community cannot ___ colors, because Sameness took them away.", writeAnswers: ["perceive"] },
+    { id: "v35", word: "eager", chapter: 11, partOfSpeech: "adjective", meaning: "wanting something very much", stem: "eager", example: "After the sled ride, Jonas was ___ for another memory and asked what came next.", answer: "eager", distractors: ["dejected", "filthy", "obsolete"], write: "Rosemary was ___ to learn, and she asked the Giver for more difficult memories.", writeAnswers: ["eager"] },
+    { id: "v36", word: "destination", chapter: 12, partOfSpeech: "noun", meaning: "the place you are going to", stem: "destination", example: "In his dream, Jonas wanted to reach a ___ beyond the snowy hill, but he woke up before he got there.", answer: "destination", distractors: ["sensation", "burden", "fragment"], write: "Elsewhere is the ___ of Jonas and Gabriel's long journey.", writeAnswers: ["destination"] },
+    { id: "v37", word: "phenomenon", chapter: 12, partOfSpeech: "noun", meaning: "something unusual that happens", stem: "phenomen", example: "The change in Fiona's hair was a strange ___ that only Jonas could see.", answer: "phenomenon", distractors: ["requirement", "aptitude", "nurturer"], write: "Snow is a natural ___ that disappeared when the community chose Climate Control.", writeAnswers: ["phenomenon"] },
+    { id: "v38", word: "impression", chapter: 12, partOfSpeech: "noun", meaning: "an idea or opinion of someone or something", stem: "impress", example: "Jonas's first ___ of the Receiver was of a tired old man with pale eyes like his own.", answer: "impression", distractors: ["requirement", "destruction", "integrity"], write: "The walls full of books made a strong ___ on Jonas, who had seen only three kinds of books before.", writeAnswers: ["impression"] },
+    { id: "v39", word: "hueless", chapter: 13, partOfSpeech: "adjective", meaning: "without color", stem: "hueless", example: "The world looks ___ to most people in the community, because Sameness took all the colors away.", answer: "hueless", distractors: ["gleaming", "filthy", "exhilarating"], write: "Before he saw red, Jonas lived in a ___ world without knowing it.", writeAnswers: ["hueless"] },
+    { id: "v40", word: "anguish", chapter: 13, partOfSpeech: "noun", meaning: "extreme pain or sadness", stem: "anguish", example: "In the memory, an elephant touches the dead body of another elephant and cries out in ___.", answer: "anguish", distractors: ["delight", "expertise", "integrity"], write: "The wounded soldiers on the battlefield cried out in ___.", writeAnswers: ["anguish"] },
+    { id: "v41", word: "immense", chapter: 13, partOfSpeech: "adjective", meaning: "extremely large", stem: "immens", example: "The Giver holds an ___ number of memories, because they come from the whole world and from many generations.", answer: "immense", distractors: ["inadequate", "obsolete", "ominous"], write: "The elephant was an ___ animal, much bigger than anything Jonas had ever seen.", writeAnswers: ["immense"] },
+    { id: "v42", word: "excruciating", chapter: 14, partOfSpeech: "adjective", meaning: "extremely painful", stem: "excruciat", example: "The pain in Jonas's broken leg was ___, so he begged the Giver for medicine.", answer: "excruciating", distractors: ["exhilarating", "light-hearted", "serene"], write: "The memory of war was so ___ that Jonas did not want to go back to the Annex.", writeAnswers: ["excruciating"] },
+    { id: "v43", word: "destruction", chapter: 14, partOfSpeech: "noun", meaning: "serious damage", stem: "destruct", example: "The memory of war showed Jonas death and ___, with wounded men and horses all around him.", answer: "destruction", distractors: ["delight", "aptitude", "adherence"], write: "The Giver remembers terrible hunger, and he remembers the ___ that war brings.", writeAnswers: ["destruction"] },
+    { id: "v44", word: "ominous", chapter: 14, partOfSpeech: "adjective", meaning: "suggesting that something bad will happen", stem: "ominous", example: "The unknown plane in Chapter 1 feels ___ to the reader, because it warns us that the community may not be safe.", answer: "ominous", distractors: ["light-hearted", "enthusiastic", "hueless"], write: "Father's cheerful talk about the smaller twin sounds ___, because we begin to fear what release means.", writeAnswers: ["ominous"] },
+    { id: "v45", word: "drench", chapter: 15, partOfSpeech: "verb", meaning: "to make something completely wet", stem: "drench", example: "Fresh blood ___ the wounded boy's jacket while he asked Jonas for water.", answer: "drenched", distractors: ["cradled", "nudged", "observed"], write: "On the battlefield, the soldiers' uniforms were ___ with blood.", writeAnswers: ["drenched"] },
+    { id: "v46", word: "extend", chapter: 15, partOfSpeech: "verb", meaning: "to stretch out", stem: "exten", example: "Although he was in terrible pain, Jonas ___ his arm so that the wounded boy could reach the water.", answer: "extended", distractors: ["prohibited", "collapsed", "murmured"], write: "Jonas slowly ___ his hand and touched Gabriel's back to give him a memory.", writeAnswers: ["extended"] },
+    { id: "v47", word: "contort", chapter: 15, partOfSpeech: "verb", meaning: "to twist out of its natural shape", stem: "contort", example: "The Giver's face was ___ with pain, so Jonas offered to help him.", answer: "contorted", distractors: ["cradled", "cultivated", "acknowledged"], write: "The wounded boy's face was ___ with pain when he asked for water.", writeAnswers: ["contorted"] },
+    { id: "v48", word: "gleaming", chapter: 16, partOfSpeech: "adjective", meaning: "shining brightly", stem: "gleam", example: "In the holiday memory, the presents are tied with ___ ribbons that shine in the firelight.", answer: "gleaming", distractors: ["filthy", "hunched", "obsolete"], write: "The firelight shone on the ___ gold candle holder.", writeAnswers: ["gleaming"] },
+    { id: "v49", word: "nudge", chapter: 16, partOfSpeech: "verb / noun", meaning: "to push gently", stem: "nudg", example: "In one happy memory, a horse turned from the stream and ___ Jonas's shoulder with its head.", answer: "nudged", distractors: ["chastised", "prohibited", "cultivated"], write: "The horse gave Jonas a friendly ___ with its head.", writeAnswers: ["nudge"] },
+    { id: "v50", word: "solitude", chapter: 16, partOfSpeech: "noun", meaning: "being alone, often happily", stem: "solitude", example: "Alone by a campfire in the forest, Jonas learned to enjoy ___.", answer: "solitude", distractors: ["destruction", "adherence", "anguish"], write: "There is very little ___ in the community, because people are almost never alone.", writeAnswers: ["solitude"] },
+    { id: "v51", word: "obsolete", chapter: 17, partOfSpeech: "adjective", meaning: "no longer used", stem: "obsolete", example: "Jonas's parents tell him that “love” is an almost ___ word that has no use today.", answer: "obsolete", distractors: ["immense", "enthusiastic", "gleaming"], write: "Sleds became ___ when the community got rid of snow and hills.", writeAnswers: ["obsolete"] },
+    { id: "v52", word: "expertise", chapter: 17, partOfSpeech: "noun", meaning: "special skill or knowledge", stem: "expert", example: "Games are Asher's area of ___, because he is training to be Assistant Director of Recreation.", answer: "expertise", distractors: ["solitude", "hesitation", "destruction"], write: "Fiona is gentle and patient, and caring for the Old is her area of ___.", writeAnswers: ["expertise"] },
+    { id: "v53", word: "crouched", chapter: 17, partOfSpeech: "adjective / verb", meaning: "with your knees bent and your body low", stem: "crouch", example: "During the war game, Fiona ran in a ___ position so that the other team could not see her easily.", answer: "crouched", distractors: ["hueless", "vague", "gleaming"], write: "When the planes came, Jonas stayed ___ low under the trees with Gabriel.", writeAnswers: ["crouched"] },
+    { id: "v54", word: "dejected", chapter: 18, partOfSpeech: "adjective", meaning: "sad and without hope", stem: "deject", example: "Jonas answered in a ___ voice, because he did not look forward to becoming the new Receiver.", answer: "dejected", distractors: ["light-hearted", "gleaming", "serene"], write: "Jonas left the war game with his head down, ___ because his friends could not understand him.", writeAnswers: ["dejected"] },
+    { id: "v55", word: "serene", chapter: 18, partOfSpeech: "adjective", meaning: "calm and peaceful", stem: "seren", example: "The community looks calm and ___, but something terrible is hidden behind the word release.", answer: "serene", distractors: ["filthy", "desperate", "excruciating"], write: "Gabriel became quiet and ___ when Jonas gave him the memory of sailing on a lake.", writeAnswers: ["serene"] },
+    { id: "v56", word: "light-hearted", chapter: 18, partOfSpeech: "adjective", meaning: "cheerful and without worries", stem: "light", example: "On the unexpected holiday, Jonas felt free and ___, and he found that he was often laughing.", answer: "light-hearted", distractors: ["excruciating", "dejected", "hunched"], write: "Asher is usually ___ and makes everyone laugh.", writeAnswers: ["light-hearted"] },
+    { id: "v57", word: "glance", chapter: 19, partOfSpeech: "verb", meaning: "to look quickly", stem: "glanc", example: "Jonas ___ quickly at the Giver and then looked back at the screen.", answer: "glanced", distractors: ["fled", "collapsed", "flickered"], write: "People in the audience began to ___ at each other when the Chief Elder skipped Nineteen.", writeAnswers: ["glance"] },
+    { id: "v58", word: "squirm", chapter: 19, partOfSpeech: "verb", meaning: "to twist your body from side to side", stem: "squirm", example: "Gabriel began to ___ in his sleep, so Jonas stroked his back gently.", answer: "squirm", distractors: ["flee", "observe", "acknowledge"], write: "Gabriel cried and ___ in his bed until Jonas patted his back.", writeAnswers: ["squirmed"] },
+    { id: "v59", word: "cradle", chapter: 19, partOfSpeech: "verb", meaning: "to hold gently in your arms", stem: "cradl", example: "On the screen, Father entered the room ___ a tiny newborn twin in his arms.", answer: "cradling", distractors: ["contorting", "chastising", "drenching"], write: "Jonas sat down and ___ Gabriel gently in his arms until the child fell asleep.", writeAnswers: ["cradled"] },
+    { id: "v60", word: "collapse", chapter: 20, partOfSpeech: "verb", meaning: "to fall down or break down suddenly", stem: "collaps", example: "The Giver must stay, because the community could ___ into chaos when the memories come back.", answer: "collapse", distractors: ["squirm", "glance", "murmur"], write: "Jonas was so tired and hungry that he was afraid he would ___ on the hill.", writeAnswers: ["collapse"] },
+    { id: "v61", word: "hunched", chapter: 20, partOfSpeech: "adjective", meaning: "bent forward", stem: "hunch", example: "The Giver rubbed Jonas's ___ shoulders and told him that they would make a plan.", answer: "hunched", distractors: ["gleaming", "hasty", "vague"], write: "After the video, Jonas sat ___ on the bed with his head down.", writeAnswers: ["hunched"] },
+    { id: "v62", word: "burden", chapter: 20, partOfSpeech: "noun", meaning: "something heavy or difficult to carry", stem: "burden", example: "The Giver carries the painful memories alone, and this ___ has made him old and weak.", answer: "burden", distractors: ["aptitude", "delight", "destination"], write: "When Jonas leaves, the memories return, so the ___ is shared by everyone.", writeAnswers: ["burden"] },
+    { id: "v63", word: "flee", chapter: 21, partOfSpeech: "verb", meaning: "to escape by running away", stem: "flee|fled", example: "Jonas had to ___ that same night, because Gabriel was going to be released in the morning.", answer: "flee", distractors: ["squirm", "hesitate", "gravitate"], write: "Jonas ___ across the river on his father's bicycle while the community was asleep.", writeAnswers: ["fled"] },
+    { id: "v64", word: "murmur", chapter: 21, partOfSpeech: "verb / noun", meaning: "to speak very quietly", stem: "murmur", example: "“Go to sleep,” Jonas ___ to Gabriel, so quietly that nobody else could hear him.", answer: "murmured", distractors: ["collapsed", "glanced", "extended"], write: "At the ceremony for the new Caleb, people begin with a quiet ___ and then say his name louder and louder.", writeAnswers: ["murmur"] },
+    { id: "v65", word: "fugitive", chapter: 21, partOfSpeech: "noun", meaning: "a person who is running away from the authorities", stem: "fugitive", example: "Jonas and Gabriel became ___, and planes searched for them by day and by night.", answer: "fugitives", distractors: ["Nurturers", "Laborers", "Spouses"], write: "As a ___, Jonas slept in the day and rode at night so that the planes could not find him.", writeAnswers: ["fugitive"] },
+    { id: "v66", word: "desperate", chapter: 22, partOfSpeech: "adjective", meaning: "ready to do anything because the situation is very bad", stem: "desperat", example: "Jonas became ___ for food, because a few berries and small fish were not enough.", answer: "desperate", distractors: ["serene", "obsolete", "light-hearted"], write: "Jonas was ___ to save Gabriel, so he left without waiting for the plan.", writeAnswers: ["desperate"] },
+    { id: "v67", word: "methodically", chapter: 22, partOfSpeech: "adverb", meaning: "in a careful, ordered way", stem: "methodical", example: "Jonas and the Giver prepared the escape ___, thinking carefully about each step.", answer: "methodically", distractors: ["hastily", "vaguely", "desperately"], write: "The Committee works ___: it watches, takes notes and discusses every child before it decides.", writeAnswers: ["methodically"] },
+    { id: "v68", word: "cultivate", chapter: 22, partOfSpeech: "verb", meaning: "to prepare land and grow plants", stem: "cultivat", example: "Near the community the fields were flat and ___, but later Jonas saw only wild land with no farms.", answer: "cultivated", distractors: ["contorted", "prohibited", "hunched"], write: "There were no ___ fields in the wild land, so Jonas could not find enough food.", writeAnswers: ["cultivated"] },
+    { id: "v69", word: "flicker", chapter: 23, partOfSpeech: "verb", meaning: "to shine with an unsteady light", stem: "flicker", example: "As the sled flew down the hill, Jonas saw lights that ___ in the windows below.", answer: "flickered", distractors: ["murmured", "hesitated", "fled"], write: "In the holiday memory, candles ___ softly on the table.", writeAnswers: ["flicker", "flickered"] },
+    { id: "v70", word: "briskly", chapter: 23, partOfSpeech: "adverb", meaning: "quickly and with energy", stem: "brisk", example: "Jonas rubbed Gabriel's arms and legs ___ to make him warm again.", answer: "briskly", distractors: ["vaguely", "rarely", "serenely"], write: "Jonas tried to walk ___ up the hill, because moving fast kept him warm.", writeAnswers: ["briskly"] },
+    { id: "v71", word: "filthy", chapter: 23, partOfSpeech: "adjective", meaning: "very dirty", stem: "filth", example: "After many days on the road, Jonas and Gabriel were hungry, tired and ___.", answer: "filthy", distractors: ["gleaming", "serene", "hueless"], write: "Their clothes were ___, because they had slept on the ground for many nights.", writeAnswers: ["filthy"] }
+  ],
+  questions: [
+    /* === CHAPTER QUESTIONS === what happens, what changes, why it matters */
+    { id: "c0101", part: "chapters", chapter: 1, question: "What happens to the pilot who flies over the community by mistake?", answer: "He will be released", wrong: ["He will lose his bicycle", "He will become a Laborer", "He will repeat his training"], why: "One honest mistake is enough for release, so the reader sees early how strict the community is." },
+    { id: "c0102", part: "chapters", chapter: 1, question: "What happens to a strong feeling when a family talks about it in the evening?", answer: "They discuss it until it becomes weak", wrong: ["They report it to the Committee at once", "They write it down in the Book of Rules", "They keep it secret until the next day"], why: "The evening telling of feelings helps the community control emotions before they grow." },
+    { id: "c0103", part: "chapters", chapter: 1, question: "Why is Jonas's father worried about one of the newchildren?", answer: "The baby is not growing and may be released", wrong: ["The baby was given to the wrong family unit", "The baby has a twin who was born too early", "The baby is too noisy for the other Nurturers"], why: "This baby is Gabriel. The danger of his release later pushes Jonas to escape." },
+    { id: "c0201", part: "chapters", chapter: 2, question: "How do families in the community get a child?", answer: "They apply, and they are given one", wrong: ["The mother gives birth at home", "They choose one at the Center", "The oldest child picks a baby"], why: "The Elders decide who gets a child, so even family is controlled." },
+    { id: "c0202", part: "chapters", chapter: 2, question: "Which small rule does Father break for the newchild?", answer: "He looks up the baby's name too early", wrong: ["He hides the baby from the Committee", "He gives the baby his own comfort object", "He feeds the baby more than is allowed"], why: "Jonas is amazed that his father breaks a rule. It also shows that Father cares about Gabriel." },
+    { id: "c0203", part: "chapters", chapter: 2, question: "How do the Elders choose the Assignments?", answer: "They watch the children for a long time", wrong: ["They ask the parents what they would like", "They give every child a difficult written test", "They let the children choose from a short list"], why: "Children have no choice about their jobs. The Elders' decision is final." },
+    { id: "c0301", part: "chapters", chapter: 3, question: "What do Jonas and Gabriel have in common?", answer: "They both have pale eyes", wrong: ["They both have a twin", "They both sleep badly", "They both have red hair"], why: "Pale eyes link Jonas, Gabriel and the Giver, the people who can receive memories." },
+    { id: "c0302", part: "chapters", chapter: 3, question: "Why does Mother say Lily should not want to be a Birthmother?", answer: "It brings little honor and ends in hard work", wrong: ["It takes too many years of difficult training", "It is only for girls who were poor students", "It means living far away from the community"], why: "After three births, Birthmothers become Laborers and never have a family of their own." },
+    { id: "c0303", part: "chapters", chapter: 3, question: "What does Jonas see while he is playing with an apple?", answer: "It changes in the air for a moment", wrong: ["It breaks open before he can catch it", "It falls much slower than it should", "It disappears and then comes back"], why: "He is starting to see the color red, the first sign that he is different." },
+    { id: "c0401", part: "chapters", chapter: 4, question: "Why is it awkward to talk about Benjamin's great success?", answer: "People must not speak about being better", wrong: ["Benjamin broke a rule to become successful", "Benjamin's work is a secret of the Elders", "People do not believe what Benjamin did"], why: "Bragging is not allowed, because the community does not want differences between people." },
+    { id: "c0402", part: "chapters", chapter: 4, question: "What does Larissa say about Roberto's release?", answer: "It was a wonderful celebration", wrong: ["It was a very lonely event", "It was a terrible punishment", "It was a boring ceremony"], why: "Larissa thinks release is happy, because nobody has told her what really happens." },
+    { id: "c0403", part: "chapters", chapter: 4, question: "What does Larissa know about what happens after someone goes through the door?", answer: "Nothing: only the Committee knows", wrong: ["Everything: she has seen it many times", "A little: Roberto told her about it", "The truth: but she is afraid to say it"], why: "The Elders hide the information, and this makes the reader suspicious." },
+    { id: "c0501", part: "chapters", chapter: 5, question: "What does Jonas's mother do when she hears his dream about Fiona?", answer: "She tells him to start taking pills", wrong: ["She reports him to the Committee", "She tells him never to see Fiona", "She laughs and changes the subject"], why: "The pills stop the Stirrings, so the community controls love and attraction too." },
+    { id: "c0502", part: "chapters", chapter: 5, question: "How does Jonas feel about the Stirrings in his dream?", answer: "He secretly liked the feeling", wrong: ["He was angry at the feeling", "He was sick from the feeling", "He did not notice the feeling"], why: "Jonas obeys, but he is already sorry to lose a real feeling." },
+    { id: "c0503", part: "chapters", chapter: 5, question: "Until when must people take the pills for the Stirrings?", answer: "Until they enter the House of the Old", wrong: ["Until they receive their Assignments", "Until they are matched with a Spouse", "Until they have a child of their own"], why: "Almost everyone's feelings are controlled for their whole adult life." },
+    { id: "c0601", part: "chapters", chapter: 6, question: "What do the Elders decide about Gabriel in December?", answer: "He gets one more year to develop", wrong: ["He is given to Jonas's family forever", "He is released after the Ceremony", "He is moved to another community"], why: "Gabriel gets extra time, but he is still in danger if he does not improve." },
+    { id: "c0602", part: "chapters", chapter: 6, question: "What does the family have to promise about Gabriel?", answer: "Not to become attached to him", wrong: ["Not to use his secret name", "Not to take him outside at all", "Not to talk about his pale eyes"], why: "The community does not want love for a child who may have to leave." },
+    { id: "c0603", part: "chapters", chapter: 6, question: "What does the community do after the first Caleb is lost in the river?", answer: "It gives the parents a new Caleb", wrong: ["It closes the path to the river", "It releases the parents quickly", "It keeps his name for his sister"], why: "People are treated as if they can be replaced, and sadness is quickly covered up." },
+    { id: "c0701", part: "chapters", chapter: 7, question: "Why was Asher punished when he was a Three?", answer: "He said “smack” instead of “snack”", wrong: ["He cried during the evening meal", "He took a snack from another child", "He shouted at his group's teacher"], why: "He was hit so often that he stopped talking for a time, which shows how cruel the language rules are." },
+    { id: "c0702", part: "chapters", chapter: 7, question: "What does the Chief Elder do that shocks the audience?", answer: "She skips number Nineteen", wrong: ["She forgets number Eighteen", "She starts with number Fifty", "She cancels the last ten jobs"], why: "The whole community notices, and Jonas feels fear and shame in front of everyone." },
+    { id: "c0703", part: "chapters", chapter: 7, question: "What is special about the Ceremony of Twelve?", answer: "It is the time to recognize differences", wrong: ["It is the time to choose your own spouse", "It is the time to say goodbye to parents", "It is the time to learn about release"], why: "Until Twelve, children learn to be the same. Now each one gets a different role." },
+    { id: "c0801", part: "chapters", chapter: 8, question: "What is Jonas selected to be?", answer: "The next Receiver of Memory", wrong: ["The new head of the Elders", "The assistant of the Speaker", "The new Director of Recreation"], why: "This is the turning point: Jonas leaves normal life and starts a lonely training." },
+    { id: "c0802", part: "chapters", chapter: 8, question: "What does the Chief Elder warn Jonas about?", answer: "His training will bring real pain", wrong: ["His friends will leave the community", "His family will have to move away", "His training will last only a year"], why: "She says he will need courage, because nobody else in the community knows this kind of pain." },
+    { id: "c0803", part: "chapters", chapter: 8, question: "How does Jonas know that he may have the Capacity to See Beyond?", answer: "The faces of the crowd change", wrong: ["The Giver calls out his name", "He remembers his strange dream", "The lights in the hall go out"], why: "The faces change as the apple did, so he begins to believe that he is the right choice." },
+    { id: "c0901", part: "chapters", chapter: 9, question: "What does Jonas feel for the first time after the Ceremony?", answer: "He feels separate from other people", wrong: ["He feels prouder than his friends", "He feels angry with his parents", "He feels sorry for the Chief Elder"], why: "People move back to make space for him. His loneliness begins here." },
+    { id: "c0902", part: "chapters", chapter: 9, question: "Which new rule shocks Jonas more than the others?", answer: "He is allowed to lie", wrong: ["He may ask any question", "He must go home alone", "He may not take medicine"], why: "He now wonders if other adults were told the same thing, so he stops trusting people." },
+    { id: "c0903", part: "chapters", chapter: 9, question: "What do Jonas's parents say about the last person chosen to be Receiver?", answer: "Her name may not be spoken", wrong: ["Her name was given to Lily", "She lives in the next town", "She became a Birthmother"], why: "Not speaking a name is the greatest disgrace, and it tells us that something went very wrong." },
+    { id: "c1001", part: "chapters", chapter: 10, question: "What is different about the Receiver's rooms?", answer: "They have a lock and many books", wrong: ["They have no bed and no chairs", "They have cameras in every corner", "They have pictures of old families"], why: "Locks mean privacy and books mean knowledge. Ordinary people have neither." },
+    { id: "c1002", part: "chapters", chapter: 10, question: "What is the Receiver's job?", answer: "To keep the memories of the whole world", wrong: ["To write the history of the community", "To teach the rules to the new Elders", "To choose which people are released"], why: "One person carries all the memories so that everybody else can live without pain." },
+    { id: "c1003", part: "chapters", chapter: 10, question: "Why is Jonas amazed when the Receiver touches the speaker on the wall?", answer: "No one else is able to turn it off", wrong: ["No one else is able to hear it", "It has never worked in that room", "It should be on the other wall"], why: "The Receiver has a freedom that other people do not have: he can choose silence." },
+    { id: "c1101", part: "chapters", chapter: 11, question: "Why does the community no longer have snow?", answer: "It made farming and travel difficult", wrong: ["It frightened the younger children", "It was too expensive to clean up", "It made the river water dangerous"], why: "The community chose Climate Control and Sameness: life is easier, but beauty is lost." },
+    { id: "c1102", part: "chapters", chapter: 11, question: "What happens to the Giver when he gives a memory away?", answer: "The memory becomes weaker for him", wrong: ["The memory becomes stronger for him", "The memory makes him younger again", "The memory comes back the next day"], why: "Giving memories helps him, because he slowly loses some of the weight he carries." },
+    { id: "c1103", part: "chapters", chapter: 11, question: "What is the first painful memory that Jonas receives?", answer: "A burn from the sun", wrong: ["A fall from a horse", "A wound from a war", "A bite from a dog"], why: "It is only a small pain, and it prepares him for much worse memories later." },
+    { id: "c1201", part: "chapters", chapter: 12, question: "What has Jonas been seeing in the apple and in Fiona's hair?", answer: "The color red", wrong: ["The color blue", "A bright light", "A dark shadow"], why: "He is starting to see colors that nobody around him can see." },
+    { id: "c1202", part: "chapters", chapter: 12, question: "Why did colors disappear from the community?", answer: "People chose Sameness long ago", wrong: ["People lost their sight long ago", "The sun became weaker long ago", "The Giver kept them long ago"], why: "They gave up color to have control, and the Giver says they also had to let go of other things." },
+    { id: "c1203", part: "chapters", chapter: 12, question: "What does Jonas say when he learns why there are no colors?", answer: "He says they should not have done it", wrong: ["He says it was a very good decision", "He says he does not want to see them", "He says he will tell the Elders at once"], why: "This is one of the first times that Jonas openly disagrees with the community." },
+    { id: "c1301", part: "chapters", chapter: 13, question: "Why does Jonas become angry about life without colors?", answer: "People have no choices to make", wrong: ["People laugh at him for seeing", "People have uglier clothes now", "People do not thank the Giver"], why: "He wants to choose for himself. Then he worries that wrong choices might be dangerous." },
+    { id: "c1302", part: "chapters", chapter: 13, question: "What happens when Jonas tries to share colors with Asher?", answer: "Asher feels nothing and is uneasy", wrong: ["Asher sees red and is delighted", "Asher reports him to the Elders", "Asher falls asleep on the grass"], why: "Jonas cannot share his new world with his best friend, so he feels more alone." },
+    { id: "c1303", part: "chapters", chapter: 13, question: "What does Jonas see in the elephant memory?", answer: "Men kill an elephant for its tusks", wrong: ["Men save an elephant from a river", "Children ride on a gentle elephant", "A baby elephant is born in a zoo"], why: "He learns about cruelty and about grief, because another elephant mourns the dead one." },
+    { id: "c1401", part: "chapters", chapter: 14, question: "How is the second sled memory different from the first one?", answer: "Jonas falls and breaks his leg", wrong: ["Jonas meets another boy there", "Jonas cannot find the snowy hill", "Jonas rides at night in the dark"], why: "The same sled brings joy and then pain, so Jonas learns that the two belong together." },
+    { id: "c1402", part: "chapters", chapter: 14, question: "How did the Giver use his memory of hunger?", answer: "He advised the Elders against more births", wrong: ["He taught the children to save their food", "He asked for more fields near the river", "He told the Laborers to work much faster"], why: "This shows why memories exist: they give wisdom, and the Elders use it when they need advice." },
+    { id: "c1403", part: "chapters", chapter: 14, question: "What will happen to one of the identical twins?", answer: "The smaller one will be released", wrong: ["The younger one will be adopted", "The weaker one will stay longer", "The louder one will be moved away"], why: "Father says this calmly. Later, Jonas watches what it really means." },
+    { id: "c1404", part: "chapters", chapter: 14, question: "How does Jonas calm Gabriel at night?", answer: "He gives him a peaceful memory", wrong: ["He sings him a very old song", "He gives him one of his pills", "He tells him a story about snow"], why: "Jonas shares a memory without permission, and he learns that Gabriel can receive memories too." },
+    { id: "c1501", part: "chapters", chapter: 15, question: "Why does the Giver give Jonas the memory of war?", answer: "The Giver cannot bear the pain alone", wrong: ["Jonas asks to become a real soldier", "The Elders order him to do it that day", "It is the last memory in the training"], why: "The Giver is suffering so much that he asks Jonas to take some of the pain." },
+    { id: "c1502", part: "chapters", chapter: 15, question: "What does the wounded boy on the battlefield ask for?", answer: "Water", wrong: ["A doctor", "His mother", "A blanket"], why: "Jonas gives it to him although he is wounded himself, and then he watches the boy die." },
+    { id: "c1503", part: "chapters", chapter: 15, question: "What does the Giver say after this memory?", answer: "He asks Jonas to forgive him", wrong: ["He asks Jonas to go to sleep", "He tells Jonas to be stronger", "He tells Jonas to say nothing"], why: "He loves Jonas and feels guilty, because he had to hurt him." },
+    { id: "c1601", part: "chapters", chapter: 16, question: "What is the Giver's favorite memory?", answer: "A family holiday with presents", wrong: ["A boat trip on a quiet lake", "A walk in a green forest", "A birthday with one child"], why: "It shows Jonas grandparents, warmth and love, all missing from his own world." },
+    { id: "c1602", part: "chapters", chapter: 16, question: "What do Jonas's parents say when he asks if they love him?", answer: "They say he should use a more exact word", wrong: ["They say yes and give him a long hug", "They say he must never ask that again", "They say only the Giver can answer that"], why: "They enjoy him and are proud of him, but love has no meaning for them." },
+    { id: "c1603", part: "chapters", chapter: 16, question: "What does Jonas stop doing at the end of this chapter?", answer: "He stops taking his pill", wrong: ["He stops going to school", "He stops visiting Gabriel", "He stops telling the truth"], why: "It is his first planned act against the rules: he chooses to feel." },
+    { id: "c1701", part: "chapters", chapter: 17, question: "Why does the children's game upset Jonas?", answer: "It reminds him of real war and death", wrong: ["It is against the rules of the holiday", "It hurts Gabriel, who is playing too", "It makes him lose in front of Fiona"], why: "The others think it is fun, because they have no memory of war." },
+    { id: "c1702", part: "chapters", chapter: 17, question: "How does Asher react when Jonas asks him to stop the game?", answer: "He is annoyed and does not understand", wrong: ["He is ashamed and stops it at once", "He is afraid and calls the Speaker", "He is amused and starts a new game"], why: "The two friends now live in different worlds, and Jonas knows their friendship has changed." },
+    { id: "c1703", part: "chapters", chapter: 17, question: "What can Gabriel do by now?", answer: "Walk and say his own name", wrong: ["Ride on a small bicycle", "Sleep well at the Center", "See the color red clearly"], why: "He is growing in a loving home, which makes the danger to him feel even worse." },
+    { id: "c1704", part: "chapters", chapter: 17, question: "What does Father say about the release of the twin?", answer: "He weighs them and waves goodbye", wrong: ["He travels with the baby Elsewhere", "He leaves the choice to the mother", "He has asked not to do it this time"], why: "Father does not say that anything bad happens. The next chapters show what he leaves out." },
+    { id: "c1801", part: "chapters", chapter: 18, question: "Who was Rosemary?", answer: "The Receiver-in-training before Jonas", wrong: ["The Chief Elder before the present one", "The first Birthmother in the community", "The older sister whom Jonas never met"], why: "Her story explains the “failure” that the Chief Elder talked about in Chapter 8." },
+    { id: "c1802", part: "chapters", chapter: 18, question: "Why did Rosemary ask for release?", answer: "The sad memories were too painful", wrong: ["She wanted to visit Elsewhere", "She had a fight with the Giver", "The Elders told her to do it"], why: "Loneliness and loss were more than she could carry alone." },
+    { id: "c1803", part: "chapters", chapter: 18, question: "What happened to Rosemary's memories after her release?", answer: "They went back to all the people", wrong: ["They were lost forever that day", "They went straight into the river", "They were written down in books"], why: "People suffered because they could not deal with feelings. This gives Jonas and the Giver their idea." },
+    { id: "c1804", part: "chapters", chapter: 18, question: "Which rule was made because of Rosemary?", answer: "The Receiver may not ask for release", wrong: ["The Receiver may not have a family", "The Receiver may not lock his door", "The Receiver may not use the screen"], why: "Jonas read this rule in Chapter 9. Now he understands where it came from." },
+    { id: "c1901", part: "chapters", chapter: 19, question: "How does Jonas learn what release really is?", answer: "He watches a recording of one", wrong: ["He reads about it in a book", "He hears it from his father", "He receives a memory of one"], why: "He sees the truth with his own eyes, so he can never believe the community again." },
+    { id: "c1902", part: "chapters", chapter: 19, question: "What does Father do to the smaller twin?", answer: "He kills him with an injection", wrong: ["He gives him to another Nurturer", "He puts him to sleep with a pill", "He carries him to a waiting car"], why: "The kind father from Chapter 1 kills a healthy baby and says goodbye in a cheerful voice." },
+    { id: "c1903", part: "chapters", chapter: 19, question: "What does the reader learn about Rosemary's release?", answer: "She gave herself the injection", wrong: ["She ran away before it began", "She asked Father to be there", "She changed her mind too late"], why: "She was brave and full of pain, and the Giver has never recovered from it." },
+    { id: "c1904", part: "chapters", chapter: 19, question: "Why can Father do this so calmly?", answer: "He has no memories to help him feel", wrong: ["He was angry with the baby's mother", "He knows that the baby is not real", "He took a pill just before the release"], why: "He is not an evil man. He does not understand what death means." },
+    { id: "c2001", part: "chapters", chapter: 20, question: "What will happen to the community if Jonas leaves?", answer: "All his memories will return to the people", wrong: ["All the people will follow him Elsewhere", "All the rules will stay exactly the same", "All the Elders will ask him for release"], why: "This is the point of the plan: the people will have to feel again." },
+    { id: "c2002", part: "chapters", chapter: 20, question: "Why does the Giver refuse to go with Jonas?", answer: "The people will need his help", wrong: ["The Elders will not allow it", "The river is too deep for him", "The food is only for one man"], why: "Without him there would be chaos, as there was after Rosemary." },
+    { id: "c2003", part: "chapters", chapter: 20, question: "What did the Giver experience in his own way before he became Receiver?", answer: "He heard music", wrong: ["He saw the snow", "He smelled smoke", "He felt the wind"], why: "Jonas sees beyond and the Giver hears beyond. Music returns in the last lines of the book." },
+    { id: "c2004", part: "chapters", chapter: 20, question: "What does the Giver tell Jonas about Rosemary at the end of the chapter?", answer: "She was his daughter", wrong: ["She is still alive", "She was his teacher", "She is Fiona's aunt"], why: "Now we understand why he was too sad to help the people ten years ago." },
+    { id: "c2101", part: "chapters", chapter: 21, question: "Why does Jonas have to leave earlier than planned?", answer: "Gabriel will be released in the morning", wrong: ["The Elders have discovered the whole plan", "The Giver becomes ill and cannot help him", "Asher tells the Speaker what he has heard"], why: "Jonas chooses Gabriel's life over his own safety and over the careful plan." },
+    { id: "c2102", part: "chapters", chapter: 21, question: "Which rules does Jonas break on the night he leaves?", answer: "He goes out at night, takes food and a bicycle", wrong: ["He opens the gate, burns his sheet and shouts", "He enters the Annex, breaks the screen and hides", "He wakes his sister, steals a car and lies to her"], why: "These are serious offenses, so he knows that he can never go back." },
+    { id: "c2103", part: "chapters", chapter: 21, question: "How does Jonas hide from the planes that search for body heat?", answer: "He uses memories of snow", wrong: ["He swims under the water", "He covers them with leaves", "He rides only in the rain"], why: "The memories save their lives. Knowledge from the past protects them." },
+    { id: "c2104", part: "chapters", chapter: 21, question: "Whose bicycle does Jonas take, and why?", answer: "His father's: it has a child seat", wrong: ["Lily's: it is small and very light", "Asher's: it is faster than his own", "The Giver's: it has a strong lamp"], why: "He takes it for Gabriel, which shows that he is thinking like a parent now." },
+    { id: "c2201", part: "chapters", chapter: 22, question: "What does Jonas see for the first time on the journey?", answer: "Wild animals and waterfalls", wrong: ["Tall buildings and new cars", "Other children and schools", "Trains and wide, busy roads"], why: "He sees with his own eyes what he knew only from memories, and it makes him happy." },
+    { id: "c2202", part: "chapters", chapter: 22, question: "What is Jonas's greatest fear on this part of the journey?", answer: "That Gabriel will starve", wrong: ["That the Giver will be angry", "That he will meet a soldier", "That the bicycle will be stolen"], why: "He is afraid for Gabriel, not for himself, because he loves him." },
+    { id: "c2203", part: "chapters", chapter: 22, question: "What happens to Jonas's body in this chapter?", answer: "He hurts his ankle in a fall", wrong: ["He loses his sight for a day", "He burns his skin in the sun", "He cuts his hand on a stone"], why: "His pain is now real and not a memory, but he keeps going." },
+    { id: "c2204", part: "chapters", chapter: 22, question: "What does Jonas think about his choice to leave?", answer: "He would have starved for feelings at home", wrong: ["He should have waited for the Ceremony", "He would like to go home and say sorry", "He should have asked his father to come"], why: "He is hungry now, but life without love, color and choice would be another kind of hunger." },
+    { id: "c2301", part: "chapters", chapter: 23, question: "Why does Jonas have to leave the bicycle?", answer: "The hill is too steep and snowy", wrong: ["The planes have come back again", "The river has carried it away", "Gabriel is too heavy to carry"], why: "He must climb with Gabriel in his arms, so everything depends on his own strength." },
+    { id: "c2302", part: "chapters", chapter: 23, question: "What helps Jonas to reach the top of the hill?", answer: "Happy memories of people he loves", wrong: ["Warm clothes that he finds there", "A path that somebody has cleared", "A song that Gabriel starts to sing"], why: "These are his own memories, not the Giver's. Love keeps him alive." },
+    { id: "c2303", part: "chapters", chapter: 23, question: "What does Jonas find at the top of the hill?", answer: "The sled from his first memory", wrong: ["The Giver, who waits for him", "The gate of the next community", "A warm house with an open door"], why: "The story returns to its first memory. This time the ride is his own." },
+    { id: "c2304", part: "chapters", chapter: 23, question: "Why is the ending of the novel unclear?", answer: "We cannot be sure that the lights are real", wrong: ["We do not learn if Gabriel is on the sled", "We do not know which community he left", "We cannot tell who is telling the story"], why: "Jonas may have reached Elsewhere, or he may be dying in the snow. Readers disagree about it." },
+
+    /* === ANALYSIS QUESTIONS === the six topics of the study guide */
+    /* Conflicts */
+    { id: "a101", part: "analysis", topic: "conflict", question: "Jonas knows that “release” means death, but his father does it as a normal job. Which conflict grows here?", answer: "Person vs. person: Jonas and his father", wrong: ["Person vs. self: Father and his guilt", "Person vs. person: Jonas and the Giver", "Person vs. self: Jonas and his Stirrings"], why: "Jonas can no longer trust or go home to his father, although Father does not even know there is a conflict." },
+    { id: "a102", part: "analysis", topic: "conflict", question: "Which moment best shows person vs. society?", answer: "Jonas leaves with Gabriel to save his life", wrong: ["Jonas looks for the exact word for his fear", "Jonas helps Larissa in the bathing room", "Jonas waits for his number at the Ceremony"], why: "The community has decided that Gabriel must die. Jonas refuses that decision with his actions." },
+    { id: "a103", part: "analysis", topic: "conflict", question: "In Chapter 9, Jonas reads that he may lie. Which conflict does this start?", answer: "Person vs. self: who can he still believe?", wrong: ["Person vs. person: can he beat Asher now?", "Person vs. nature: can he survive outside?", "Person vs. person: will Lily tell on him?"], why: "He was taught never to lie. Now he fights with doubt and fear inside his own mind." },
+    { id: "a104", part: "analysis", topic: "conflict", question: "Which moment shows person vs. person between Jonas and Asher?", answer: "Asher defends the war game", wrong: ["Asher apologizes to the class", "Asher rides home with Jonas", "Asher receives his Assignment"], why: "Asher says that games are his job. Jonas knows that the game copies real death, so they cannot agree." },
+    { id: "a105", part: "analysis", topic: "conflict", question: "How does the conflict between Jonas and the community grow?", answer: "From quiet questions to open escape", wrong: ["From open escape to quiet questions", "From anger at Lily to anger at Asher", "From love of war to fear of war"], why: "First he only wonders, then he stops his pill, and in the end he leaves with Gabriel." },
+    { id: "a106", part: "analysis", topic: "conflict", question: "What is the Giver's conflict with himself?", answer: "He hurts Jonas although he loves him", wrong: ["He wants to be the new Chief Elder", "He hates his books but needs them", "He likes the rules but forgets them"], why: "His job is to pass on pain, so after the war memory he asks Jonas to forgive him." },
+    { id: "a107", part: "analysis", topic: "conflict", question: "In Chapter 23, Jonas wants to lie down and sleep in the snow. Which conflict is this?", answer: "Person vs. self: giving up or going on", wrong: ["Person vs. person: Jonas or the pilots", "Person vs. society: rules or feelings", "Person vs. person: Jonas or Gabriel"], why: "Nobody is following him now. He has to defeat his own tiredness to save Gabriel." },
+    { id: "a108", part: "analysis", topic: "conflict", question: "Why does the community's plan for Gabriel make the main conflict urgent?", answer: "Jonas has only one night to act", wrong: ["Jonas has to ask Father to vote", "Jonas needs a new Assignment", "Jonas must train a new Receiver"], why: "The plan with the Giver needed two weeks. Now Jonas must choose at once between safety and Gabriel." },
+
+    /* Rules and life in the Community */
+    { id: "a201", part: "analysis", topic: "rules", question: "Families must share feelings and dreams every day. What does this rule control?", answer: "Emotions and privacy", wrong: ["Food and medicine", "Jobs and education", "Travel and weather"], why: "Nobody can keep a feeling or a dream private, so nothing dangerous can grow in secret." },
+    { id: "a202", part: "analysis", topic: "rules", question: "Which rule takes away people's free will the most?", answer: "The Elders choose your job for life", wrong: ["Nines can ride their own bicycles", "Sevens get a jacket with buttons", "Fours wear jackets that close behind"], why: "A person's whole future is decided by the Committee, and nobody may say no without leaving." },
+    { id: "a203", part: "analysis", topic: "rules", question: "How does the community control information?", answer: "Only the Receiver is allowed many books", wrong: ["Only the Elders are allowed to use words", "Only the Twelves are allowed to go to class", "Only the Nurturers are allowed to read names"], why: "People have only three kinds of books at home, so they cannot learn how life was before." },
+    { id: "a204", part: "analysis", topic: "rules", question: "Who or what makes people follow the rules every day?", answer: "The Speaker, apologies and fear of release", wrong: ["Soldiers, prisons and high walls of stone", "Money, prizes and trips to other places", "Judges, newspapers and long school exams"], why: "The community needs no soldiers. Public shame and the threat of release are enough." },
+    { id: "a205", part: "analysis", topic: "rules", question: "Why does the community insist on “precision of language”?", answer: "It limits what people can say and feel", wrong: ["It helps people to write better stories", "It prepares children for foreign travel", "It lets people speak freely with Elders"], why: "Words like “love” are called inexact, so people lose the word and then the feeling." },
+    { id: "a206", part: "analysis", topic: "rules", question: "The word “release” is used instead of “killing.” Why is this important?", answer: "It hides the truth and keeps people calm", wrong: ["It is shorter and easier for the children", "It shows that people are free to go home", "It makes the ceremony sound more serious"], why: "It is a euphemism. People cannot protest against something that they do not understand." },
+    { id: "a207", part: "analysis", topic: "rules", question: "Which of these is NOT possible in the community?", answer: "Choosing the person you marry", wrong: ["Doing volunteer hours after school", "Asking other people for forgiveness", "Riding a bicycle when you are Ten"], why: "The Elders match the Spouses, so love has nothing to do with marriage." },
+    { id: "a208", part: "analysis", topic: "rules", question: "What does the community gain from Sameness, and what does it lose?", answer: "It gains safety and loses real choice", wrong: ["It gains color and loses its safety", "It gains freedom and loses its order", "It gains memories and loses its rules"], why: "There is no hunger or war, but there is no color, love or freedom either. This is the price." },
+
+    /* Memories */
+    { id: "a301", part: "analysis", topic: "memory", question: "Why does the community give all the memories to one person?", answer: "So that others never have to feel pain", wrong: ["So that others can read them in books", "So that children can study the old days", "So that the Elders can enjoy the best ones"], why: "The people want a life without pain, but they still want advice from someone who remembers." },
+    { id: "a302", part: "analysis", topic: "memory", question: "What does the Giver say is worse than the pain of the memories?", answer: "The loneliness of holding them", wrong: ["The noise of the loudspeaker", "The cold air in the Annex", "The anger of the Committee"], why: "Memories need to be shared. This idea leads to the plan to give them back." },
+    { id: "a303", part: "analysis", topic: "memory", question: "What does the sled memory teach Jonas in Chapter 14?", answer: "Joy and pain can come from one thing", wrong: ["Snow is always dangerous for children", "The Giver does not like happy memories", "Medicine can take away every memory"], why: "The first ride was joyful and the second one broke his leg, so real life has both sides." },
+    { id: "a304", part: "analysis", topic: "memory", question: "How do memories change the way Jonas sees his family?", answer: "He sees that they do not know real love", wrong: ["He sees that they are secretly unhappy", "He sees that they want to be Receivers", "He sees that they remember the war too"], why: "After the holiday memory he asks if they love him, and their answer shows what is missing." },
+    { id: "a305", part: "analysis", topic: "memory", question: "What effect do the shared memories have on Gabriel?", answer: "They calm him and help him sleep", wrong: ["They make him afraid of Jonas", "They stop him from learning to walk", "They turn his pale eyes darker"], why: "Memories build a bond between them, stronger than the one between Jonas and his parents." },
+    { id: "a306", part: "analysis", topic: "memory", question: "What happened to people when Rosemary's memories came back to them?", answer: "They suffered and did not know what to do", wrong: ["They were happy and asked for some more", "They forgot them again in a few minutes", "They noticed nothing and kept on working"], why: "It proves that the people can feel, but they will need the Giver's help next time." },
+    { id: "a307", part: "analysis", topic: "memory", question: "Why does the memory of war make the children's game unbearable for Jonas?", answer: "He knows what a dying boy looks like", wrong: ["He knows that Asher will win the game", "He knows that the Speaker is watching", "He knows that Fiona hates loud noises"], why: "The others only pretend to die. Jonas has held water to the lips of a boy who really died." },
+    { id: "a308", part: "analysis", topic: "memory", question: "At the end, which memories help Jonas most on the hill?", answer: "His own memories of people he loves", wrong: ["The Giver's memories of old battles", "The Elders' memories of the rules", "Lily's memories of her toy elephant"], why: "He no longer needs the Giver's memories. He has a life of his own to remember." },
+
+    /* Character change */
+    { id: "a401", part: "analysis", topic: "change", question: "How is Jonas different at the end of the novel?", answer: "He makes his own choices about life", wrong: ["He trusts the Elders more than before", "He forgets the feelings he once had", "He wants to be like his father now"], why: "At first he obeys and apologizes for an apple. Later he breaks the biggest rules to save a life." },
+    { id: "a402", part: "analysis", topic: "change", question: "Which pair shows Jonas “before” and “after” best?", answer: "He takes the pill; he throws it away", wrong: ["He likes Fiona; he likes Asher more", "He rides a bicycle; he learns to swim", "He is afraid of Lily; he is kind to her"], why: "The pill is a sign of obedience. When he stops taking it, he chooses real feelings." },
+    { id: "a403", part: "analysis", topic: "change", question: "How does the Giver change because of Jonas?", answer: "He decides to act and help the people", wrong: ["He decides to forget all his memories", "He becomes stricter about the rules", "He becomes proud of the Committee"], why: "For years he only suffered in silence. Jonas gives him the courage to plan a change." },
+    { id: "a404", part: "analysis", topic: "change", question: "What changes in Jonas's friendship with Asher?", answer: "Jonas feels more, so they grow apart", wrong: ["Asher gets angry, so they stop talking", "Asher moves away, so they write letters", "Jonas gets busy, so Asher finds Lily"], why: "Asher stays the same. The distance comes from the memories that only Jonas has." },
+    { id: "a405", part: "analysis", topic: "change", question: "Which moment is the biggest turning point for Jonas?", answer: "Watching the release of the twin", wrong: ["Getting his folder with the rules", "Seeing Fiona's hair near the door", "Hearing Lily talk about her dream"], why: "Before this he has doubts. After it he knows that the community kills, and he cannot stay." },
+    { id: "a406", part: "analysis", topic: "change", question: "How does Jonas's idea of courage change?", answer: "From waiting for his turn to risking his life", wrong: ["From fighting with friends to winning games", "From speaking loudly to staying in his room", "From riding fast to sleeping during the day"], why: "In Chapter 7 he needs courage to stand on a stage. In Chapter 21 he rides into the dark for Gabriel." },
+    { id: "a407", part: "analysis", topic: "change", question: "Which character does NOT really change, and why?", answer: "Father, because he has no memories", wrong: ["Jonas, because he has the memories", "The Giver, because he meets Jonas", "Gabriel, because he learns to walk"], why: "Father is as cheerful at the release as in Chapter 1. Without memories he cannot see what is wrong." },
+    { id: "a408", part: "analysis", topic: "change", question: "What does Jonas's care for Gabriel show about his change?", answer: "He has learned to love someone", wrong: ["He has learned to follow orders", "He has learned to be a Nurturer", "He has learned to hide his fear"], why: "The family promised not to become attached. Jonas breaks that promise, and it makes him human." },
+
+    /* Characterization */
+    { id: "a501", part: "analysis", topic: "character", question: "Jonas thinks carefully until he finds the word “apprehensive.” What trait do his thoughts show?", answer: "He is thoughtful and exact", wrong: ["He is lazy and careless", "He is proud and selfish", "He is funny and noisy"], why: "Lowry shows us his thoughts in the first lines, so we know him as someone who thinks deeply." },
+    { id: "a502", part: "analysis", topic: "character", question: "Asher mixes up words and makes people laugh. How does Lowry show his character here?", answer: "Through what he says", wrong: ["Through what he wears", "Through what he owns", "Through what he fears"], why: "His words are fast and often wrong, so we see that he is cheerful, warm and careless." },
+    { id: "a503", part: "analysis", topic: "character", question: "Father says goodbye to the dead twin in a sweet voice. What does this action show?", answer: "He is gentle but does not understand death", wrong: ["He is cruel and enjoys hurting the babies", "He is sad but hides it from his co-workers", "He is angry because he has to work so late"], why: "His kind voice and his terrible action do not match, and this shocks the reader." },
+    { id: "a504", part: "analysis", topic: "character", question: "After the Ceremony, people make space around Jonas. Which method of characterization is this?", answer: "How others react to him", wrong: ["How he speaks to others", "How he looks at himself", "How he remembers others"], why: "Their respect and distance show us that Jonas is now special and alone." },
+    { id: "a505", part: "analysis", topic: "character", question: "The Giver looks older than he is. What does this suggest about him?", answer: "The memories have worn him out", wrong: ["The food in the Annex is bad", "The Elders treat him very badly", "The books have hurt his eyes"], why: "His tired body shows the weight that he carries for the whole community." },
+    { id: "a506", part: "analysis", topic: "character", question: "Lily talks a lot and asks many questions. What does this show?", answer: "She is lively and curious", wrong: ["She is cruel and jealous", "She is quiet and nervous", "She is wise and patient"], why: "She says openly what she sees, for example that Gabriel has eyes like Jonas's." },
+    { id: "a507", part: "analysis", topic: "character", question: "Jonas gives water to the dying boy although he is wounded. What trait does this action show?", answer: "Compassion", wrong: ["Jealousy", "Obedience", "Impatience"], why: "Even inside a memory of terrible pain, he thinks of another person first." },
+    { id: "a508", part: "analysis", topic: "character", question: "Fiona is trained to release the Old and accepts it calmly. What does Lowry show with this?", answer: "Good people can do harm without knowing it", wrong: ["Fiona was never really Jonas's friend", "Fiona wants to become the next Receiver", "Good people always see when a rule is wrong"], why: "The Giver tells Jonas about Fiona's work in Chapter 20. Kind people do terrible things because nobody feels anything." },
+
+    /* Foreshadowing */
+    { id: "a601", part: "analysis", topic: "foreshadow", question: "What does the changing apple in Chapter 3 foreshadow?", answer: "Jonas can see what others cannot", wrong: ["Jonas will get ill from bad food", "Asher will become a great player", "The community will run out of food"], why: "It is the first sign of the Capacity to See Beyond, which the Chief Elder names in Chapter 8." },
+    { id: "a602", part: "analysis", topic: "foreshadow", question: "In Chapter 1, release is called a terrible punishment. What does this hint at?", answer: "Release is really death", wrong: ["Release is a long journey", "Release is a new school", "Release is a secret prize"], why: "If people only moved away, nobody would be so afraid of it. Chapter 19 shows the truth." },
+    { id: "a603", part: "analysis", topic: "foreshadow", question: "What do Gabriel's pale eyes foreshadow?", answer: "He can receive memories like Jonas", wrong: ["He will become ill and lose his sight", "He is the lost brother of the Giver", "He will be the next Chief Elder"], why: "In Chapter 14 the memory of sailing passes from Jonas to Gabriel by accident." },
+    { id: "a604", part: "analysis", topic: "foreshadow", question: "Caleb was lost in the river in Chapter 6. How does this prepare the reader for later?", answer: "The river is linked to loss and escape", wrong: ["The river will flood the whole community", "The river is where the Old are released", "The river is the place where Jonas trains"], why: "The Giver plans to say that Jonas was lost in the river too, and Jonas crosses it when he leaves." },
+    { id: "a605", part: "analysis", topic: "foreshadow", question: "The Chief Elder says that the last selection failed. What does this foreshadow?", answer: "The story of Rosemary", wrong: ["The story of Caleb", "The story of Benjamin", "The story of Larissa"], why: "We learn only in Chapter 18 why it was a failure, so the reader waits for ten chapters." },
+    { id: "a606", part: "analysis", topic: "foreshadow", question: "What does the first sled memory foreshadow?", answer: "The ride at the end of the novel", wrong: ["The race between the two friends", "The accident that Lily will have", "The return of snow to the fields"], why: "Jonas starts with a sled in someone else's memory and ends with a sled in his own life." },
+    { id: "a607", part: "analysis", topic: "foreshadow", question: "In Chapter 4, nobody can tell Jonas what happens behind the special door. What is the effect?", answer: "The reader becomes suspicious of release", wrong: ["The reader starts to laugh at Larissa", "The reader thinks that Jonas is not clever", "The reader feels sure that release is good"], why: "Lowry hides the answer, and this silence is a clue that something is wrong." },
+    { id: "a608", part: "analysis", topic: "foreshadow", question: "Jonas dreams of a place beyond the snowy hill in Chapter 12. What does the dream hint at?", answer: "His journey to Elsewhere", wrong: ["His new job in the Annex", "His first day at school", "His talk with the Elders"], why: "He feels that something good is waiting there. In Chapter 23 he climbs a real hill and hopes for the same." }
+  ],
+  /* === WRITTEN ANSWERS ===
+     keys: words that show the student answers the question.
+     moments[].keys: details that show the student describes this exact moment (2 needed).
+     quote: a short line students can remember (only where it is certain). */
+  writing: [
+    { id: "w01", topic: "rules", question: "How does the community control people's emotions? Support your answer with a specific example from the novel.", keys: "control|emotion|feeling|not allowed|rule",
+      moments: [
+        { id: "w01a", chapter: 5, moment: "Jonas tells his family about his dream of Fiona, and his mother gives him a pill for the Stirrings.", quote: "", keys: "dream|fiona|mother|pill|stirring|bath|tub",
+          model: "The community controls people's emotions by stopping them before they can grow. In Chapter 5, Jonas tells his family about a dream in which he wants Fiona to get into the bathtub, and his mother immediately gives him a pill for the Stirrings. This shows that a normal feeling is treated like an illness that needs medicine. Jonas secretly liked the feeling, but he has no right to keep it. As a result, people in the community never learn what love or attraction is, and they do not even know what they have lost." },
+        { id: "w01b", chapter: 1, moment: "After dinner, every member of Jonas's family has to share a feeling, although Jonas would like to keep his private.", quote: "", keys: "dinner|evening|share|family|private|hidden|lily|telling",
+          model: "The community controls emotions by making them public. In Chapter 1, Jonas's family sits together after dinner for the evening telling of feelings. Jonas is worried about the Ceremony of Twelve and would like to keep this to himself, but that is against the rules, so he has to share it. The family then talks about each feeling until it becomes weak, as they do with Lily's anger. This shows that the ritual looks caring, but it really takes away privacy. Nobody can keep a strong feeling long enough to question the community." }
+      ] },
+    { id: "w02", topic: "rules", question: "How do the rules of the community take away free will and choice?", keys: "choice|choose|free|will|decide|rule",
+      moments: [
+        { id: "w02a", chapter: 7, moment: "At the Ceremony of Twelve, the Chief Elder gives every child a job that the Committee has chosen.", quote: "", keys: "ceremony|twelve|assignment|job|elder|committee|asher|fiona",
+          model: "The rules take away free will because the most important decisions in life are made by the Elders. In Chapter 7, the Chief Elder calls the new Twelves to the stage and gives each one an Assignment that the Committee has chosen after watching them for years. Asher becomes Assistant Director of Recreation and Fiona becomes Caretaker of the Old, but nobody asks them what they want. Everyone claps, because people believe that the Elders are never wrong. This shows that the community feels safe and fair, but the people in it are not free, because they never learn to choose for themselves." },
+        { id: "w02b", chapter: 13, moment: "Jonas is angry because without colors he cannot even choose between a blue and a red tunic.", quote: "", keys: "color|colour|red|blue|tunic|clothes|giver|sameness|wrong",
+          model: "The rules of the community remove even the smallest choices. In Chapter 13, Jonas tells the Giver that he would like to wake up and decide between a blue tunic and a red one, but he cannot, because Sameness has taken all the colors away. At first he thinks this is unfair. Then he imagines people choosing the wrong job or the wrong spouse, and he becomes afraid. This is important because it shows how the community works: it makes people believe that choice is dangerous. Later, Jonas understands that a life without choice is worse than a life with mistakes." }
+      ] },
+    { id: "w03", topic: "conflict", question: "Describe one important conflict between Jonas and the community. How does it grow?", keys: "conflict|society|community|against|rule|disagree|grow",
+      moments: [
+        { id: "w03a", chapter: 21, moment: "Jonas hears that Gabriel will be released in the morning, so he takes him and leaves the same night.", quote: "", keys: "gabriel|gabe|release|night|bicycle|river|escape|leave|father",
+          model: "The main conflict in the novel is person vs. society: Jonas believes that every life matters, but the community kills those who do not fit in. This conflict grows slowly, from a few private questions to open escape. In Chapter 21, Father says at dinner that Gabriel will be released the next morning. Jonas now knows what this means, so he takes food and his father's bicycle and crosses the river with Gabriel that same night. He breaks several serious rules at once. This is important because Jonas stops only thinking against the community and starts to act against it." },
+        { id: "w03b", chapter: 16, moment: "Jonas decides one morning that he will not take his pill anymore.", quote: "", keys: "pill|stirring|morning|throw|stop|feeling|love",
+          model: "Jonas is in conflict with a society that does not want people to feel. The conflict grows after he receives the holiday memory and asks his parents if they love him. They laugh and tell him to use a more exact word. The next morning, in Chapter 16, Jonas does not take his pill for the Stirrings; he throws it away. This is a small and silent action, but it is his first planned act against the rules. It shows that he now trusts his own feelings more than the community, and it prepares us for his escape." }
+      ] },
+    { id: "w04", topic: "conflict", question: "Explain a conflict that Jonas has with himself (person vs. self).", keys: "himself|self|conflict|doubt|decide|inside|mind",
+      moments: [
+        { id: "w04a", chapter: 9, moment: "Jonas reads on his instruction sheet that he is allowed to lie.", quote: "", keys: "lie|rule|instruction|sheet|folder|parents|adult|trust",
+          model: "In Chapter 9, Jonas has a conflict with himself about truth and trust. He opens his folder and reads the last rule on his sheet: he may lie. All his life he has been taught to use exact words and never to lie, so this rule frightens him. Then he has a worse thought. If he may lie, perhaps other adults received the same rule, and perhaps his own father lies to him. He could ask, but he would never know if the answer was true. This shows that his trust in the community starts to break from the inside, before anyone has done anything to him." },
+        { id: "w04b", chapter: 23, moment: "Jonas is freezing on the hill and wants to sleep, but he keeps climbing for Gabriel.", quote: "", keys: "hill|snow|cold|sleep|gabriel|gabe|climb|sunshine|tired",
+          model: "Near the end of the novel, Jonas fights against himself. In Chapter 23, he is climbing a steep hill in the snow with Gabriel in his arms. He is so cold and weak that he wants to lie down and sleep, but he knows that this would mean death for both of them. He looks for a last piece of the memory of sunshine and gives it to Gabriel, and then he thinks of the people he loves. This shows that the hardest battle is now inside him. He wins it because he loves Gabriel more than he fears the pain." }
+      ] },
+    { id: "w05", topic: "memory", question: "Why do memories exist in the novel, and why are they important for the community?", keys: "memor|wisdom|advice|important|remember|past",
+      moments: [
+        { id: "w05a", chapter: 14, moment: "The Elders wanted more births, but the Giver remembered hunger and advised them against it.", quote: "", keys: "hunger|hungry|birth|elder|committee|advi|starv|population",
+          model: "Memories are important because they give wisdom that the community needs but does not want to feel. In Chapter 14, the Giver tells Jonas that the Elders once wanted to increase the number of births so that there would be more Laborers. He remembered a time when there were too many people and not enough food, so he advised them not to do it. The Elders listened, but they did not want to hear about the pain of that hunger. This shows how unfair the system is: everybody profits from the memories, but only one person suffers for them." },
+        { id: "w05b", chapter: 18, moment: "After Rosemary's release, her memories returned to the people, and they could not cope with them.", quote: "", keys: "rosemary|release|return|people|suffer|ten years|loneliness|loss",
+          model: "The memories exist so that somebody can carry the feelings of the past while the others live without them. In Chapter 18, the Giver explains what happened ten years earlier. Rosemary asked for release after only five weeks, and her memories of loneliness and loss went back to all the people. They suffered terribly, because they had never felt anything like this and nobody helped them. This moment is important for two reasons. It shows why the community is afraid of memories, and it gives Jonas and the Giver the idea that the people can receive them again." }
+      ] },
+    { id: "w06", topic: "memory", question: "What effect do the painful memories have on Jonas?", keys: "effect|change|pain|memor|alone|lonel|understand",
+      moments: [
+        { id: "w06a", chapter: 15, moment: "Jonas receives the memory of war, where a wounded boy asks him for water and dies.", quote: "“Please,” he gasped, “take some of the pain.” (the Giver, p. 118)", keys: "war|boy|water|die|dying|battle|soldier|wounded|blood",
+          model: "The painful memories make Jonas older and lonelier. In Chapter 15, the Giver is suffering so much that he asks Jonas to “take some of the pain,” and Jonas receives the memory of war. He lies wounded on a battlefield and gives water to a boy who then dies next to him. After this, Jonas does not want to go back to the Annex. The memory also separates him from his friends, because two chapters later he cannot watch them play a war game. This shows that knowledge has a price: Jonas now understands suffering, but nobody of his own age can understand him." },
+        { id: "w06b", chapter: 14, moment: "Jonas breaks his leg in the second sled memory and goes home alone with the pain.", quote: "", keys: "sled|leg|hill|broke|medicine|ice|home|family",
+          model: "Painful memories teach Jonas what it means to be alone. In Chapter 14, he rides the sled again, but this time he falls and breaks his leg. The pain is so strong that he begs for medicine, but the Giver is not allowed to give him any. That evening his leg still hurts, and he looks at his family and thinks that they have never known pain. This is important because Jonas starts to see how empty their comfortable life is. The pain makes him feel separate from them, but it also makes him wiser." }
+      ] },
+    { id: "w07", topic: "change", question: "How does Jonas change from the beginning to the end of the novel?", keys: "change|before|after|beginning|end|at first|becomes|became",
+      moments: [
+        { id: "w07a", chapter: 3, moment: "At the beginning, Jonas apologizes for taking an apple. At the end, he takes food, a bicycle and Gabriel.", quote: "", keys: "apple|apolog|bicycle|food|gabriel|gabe|rule|obey",
+          model: "Jonas changes from an obedient child into a person who decides for himself what is right. At the beginning, in Chapter 3, he takes an apple home, hears an announcement about it, and apologizes the next morning. Even this small mistake makes him feel ashamed. In Chapter 21, he takes food, his father's bicycle and Gabriel, and he leaves the community in the middle of the night. This time he does not apologize, because he knows that saving a child is more important than following a rule. The contrast shows how much the memories have taught him about love, truth and courage." },
+        { id: "w07b", chapter: 19, moment: "Jonas watches his father release the smaller twin and does not want to go home.", quote: "", keys: "twin|father|video|screen|watch|inject|needle|release|home",
+          model: "The biggest change in Jonas happens in Chapter 19. At the beginning of the novel he trusts his father and believes that release is only a sad punishment. Then he watches a video in which his father puts a needle into the smaller twin and says goodbye in a cheerful voice. Jonas understands that the baby is dead and that his father has lied to him. After this, he refuses to go home. This moment changes him completely, because he can no longer live in a community that kills people and calls it release. From now on he wants to change it." }
+      ] },
+    { id: "w08", topic: "change", question: "How does the Giver change during the novel, and why?", keys: "giver|change|at first|before|after|because|becomes|decid",
+      moments: [
+        { id: "w08a", chapter: 20, moment: "The Giver makes a plan with Jonas and decides to stay and help the people.", quote: "", keys: "plan|stay|help|people|community|leave|escape|chaos",
+          model: "At first the Giver suffers in silence, but later he decides to act. For many years he believes that nothing can change, and in Chapter 11 he says that he has honor but no power. In Chapter 20, after Jonas has seen the truth about release, the Giver makes a plan with him. Jonas will leave so that the memories return to everyone, and the Giver will stay to help the people with their new feelings. This shows that he has found hope and courage. He changes because he loves Jonas and because he does not want to fail again, as he feels he did after Rosemary." },
+        { id: "w08b", chapter: 18, moment: "The Giver finally talks to Jonas about Rosemary, whom he loved and lost.", quote: "", keys: "rosemary|love|lost|daughter|release|ten years|sad|grief|talk",
+          model: "The Giver becomes more open because of Jonas. At the beginning he only says that the last selection was a failure, and he does not want to talk about it. In Chapter 18, he finally tells Jonas about Rosemary: how much he loved her, how eager she was to learn, and how she asked for release when the sad memories became too much. He admits that he was too full of grief to help the people afterward. This is important because he shares his pain for the first time. When he is no longer alone with it, he can start to think about a different future." }
+      ] },
+    { id: "w09", topic: "character", question: "How does Lowry show what kind of person Jonas's father is?", keys: "father|character|show|kind|gentle|person|trait",
+      moments: [
+        { id: "w09a", chapter: 19, moment: "Father weighs the twins, kills the smaller one and says goodbye in a cheerful voice.", quote: "", keys: "twin|inject|needle|smaller|bye|voice|wave|chute|weigh",
+          model: "Lowry shows through his actions and his words that Father is gentle but completely blind to what he does. In Chapter 19, he weighs the newborn twins and speaks to them in a sweet, playful voice. Then he injects the smaller one, puts the body into a carton, and waves goodbye as he sends it down a chute. The contrast between his kind voice and his terrible action shocks the reader. It suggests that he is not evil. He has no memories and no real feelings, so he does not understand that he has killed a child. In this way, Lowry blames the community more than the man." },
+        { id: "w09b", chapter: 2, moment: "Father looks up Gabriel's name before the Naming because he hopes it will help him.", quote: "", keys: "name|gabriel|gabe|list|rule|help|newchild|baby|broke",
+          model: "At the beginning, Lowry uses Father's actions to make him seem warm and caring. In Chapter 2, he admits that he broke a rule: he looked at the list to find out Gabriel's name before the Ceremony, because he hoped that using it would help the weak baby. Jonas is surprised, because adults almost never break rules. This shows that Father is patient and really cares about the newchildren. It is also important for later, because the reader likes him. When he kills the twin in Chapter 19, we are even more shocked that such a gentle man can do it." }
+      ] },
+    { id: "w10", topic: "character", question: "Choose one trait of Jonas. How does Lowry show it through his actions, words or thoughts?", keys: "jonas is|trait|shows|brave|caring|thoughtful|honest|kind|courage|compassion",
+      moments: [
+        { id: "w10a", chapter: 14, moment: "Jonas gives Gabriel the peaceful memory of sailing to help him sleep.", quote: "", keys: "gabriel|gabe|sail|memory|sleep|night|back|lake",
+          model: "Jonas is a caring person, and Lowry shows this through his actions. In Chapter 14, Gabriel cannot sleep, so Jonas lets him stay in his room and pats his back. By accident, he gives him part of a peaceful memory of sailing on a lake. When Gabriel wakes again, Jonas gives him the rest of the memory on purpose, although nobody has allowed this. He loses something beautiful so that a baby can feel calm. This shows that his kindness is stronger than his fear of the rules. It also prepares us for the moment when he risks his life for Gabriel." },
+        { id: "w10b", chapter: 1, moment: "In the first lines, Jonas looks for the exact word for his feeling and chooses “apprehensive.”", quote: "“Apprehensive, Jonas decided.” (Chapter 1)", keys: "apprehensive|word|frighten|december|ceremony|thought|exact|first",
+          model: "Jonas is thoughtful, and Lowry shows this through his thoughts. In the first lines of Chapter 1, he believes that he is frightened, but then he stops and corrects himself. He remembers what real fear was like when the plane flew over the community, and he looks for a better word until he finds “apprehensive.” This shows that he does not simply repeat words; he examines what he feels. This trait is important for the whole story. Because he thinks so carefully, he starts to notice what other people never question, and this makes him the right person to receive the memories." }
+      ] },
+    { id: "w11", topic: "foreshadow", question: "How does Lowry use foreshadowing to prepare the reader for the truth about release?", keys: "foreshadow|clue|hint|release|suspicious|prepare|later",
+      moments: [
+        { id: "w11a", chapter: 4, moment: "Larissa describes Roberto's happy release but does not know what happens behind the door.", quote: "", keys: "larissa|roberto|door|old|celebration|know|committee|happen",
+          model: "Lowry gives the reader small clues about release long before the truth comes out. In Chapter 4, Larissa tells Jonas about the wonderful celebration for Roberto, who bowed and walked through a special door. When Jonas asks what happens after that, she does not know, and she says that only the Committee does. This is foreshadowing, because the reader begins to ask why the Elders keep it secret. If release were a happy journey, nobody would need to hide it. In Chapter 19, we finally see what is behind the door, and this early clue makes sense." },
+        { id: "w11b", chapter: 1, moment: "A pilot flies the wrong way by mistake, and the Speaker says that he will be released.", quote: "“NEEDLESS TO SAY, HE WILL BE RELEASED” (Chapter 1)", keys: "pilot|plane|mistake|speaker|wrong|announce|punish",
+          model: "From the first chapter, Lowry hints that release is something dark. A young pilot turns the wrong way by mistake and flies over the community. The Speaker calmly announces: “NEEDLESS TO SAY, HE WILL BE RELEASED.” Jonas knows that this is a terrible punishment, and he remembers that he was told off for using the word as a joke. This is foreshadowing, because people would not be so afraid of release if it only meant moving to another place. The clue makes the reader uneasy, and in Chapter 19 we learn that the pilot was probably killed for one small mistake." }
+      ] },
+    { id: "w12", topic: "foreshadow", question: "How does an early moment in the novel prepare the reader for the ending?", keys: "foreshadow|ending|end|later|prepare|hint|early",
+      moments: [
+        { id: "w12a", chapter: 11, moment: "The first memory that Jonas receives is a sled ride down a snowy hill.", quote: "", keys: "sled|snow|hill|memory|giver|ride|first|light",
+          model: "Jonas's first memory prepares the reader for the last scene of the novel. In Chapter 11, the Giver lets him ride a sled down a snowy hill, and Jonas feels cold air, speed and pure joy for the first time. Later he dreams about this hill again and feels that something good is waiting beyond it. In Chapter 23, he reaches the top of a real hill with Gabriel, finds a sled, and rides toward lights in the distance. The early memory works as foreshadowing. It also shows his development, because at first he only borrows someone else's experience, but at the end he lives his own." },
+        { id: "w12b", chapter: 3, moment: "Lily notices that Gabriel has the same pale eyes as Jonas.", quote: "", keys: "eyes|pale|gabriel|gabe|lily|same|different|memor",
+          model: "Gabriel's pale eyes are an early clue about the ending. In Chapter 3, Father brings the baby home, and Lily says that he has the same unusual eyes as Jonas. The family finds this comment rude, because people should not talk about differences. However, the reader understands that the two are connected in some way. In Chapter 14, we learn that Gabriel can receive memories, just like Jonas. This connection leads to the end of the novel, when Jonas cannot let him die and takes him to Elsewhere. Lowry therefore uses one small detail to prepare the most important decision in the story." }
+      ] }
+  ]
+};
+
+/* === ANIMATIONS === (one empty slot for each word; when a slot has an SVG, it shows above the question) */
+const ANIMATIONS = {
+  v01: null, v02: null, v03: null, v04: null, v05: null, v06: null, v07: null, v08: null,
+  v09: null, v10: null, v11: null, v12: null, v13: null, v14: null, v15: null, v16: null,
+  v17: null, v18: null, v19: null, v20: null, v21: null, v22: null, v23: null, v24: null,
+  v25: null, v26: null, v27: null, v28: null, v29: null, v30: null, v31: null, v32: null,
+  v33: null, v34: null, v35: null, v36: null, v37: null, v38: null, v39: null, v40: null,
+  v41: null, v42: null, v43: null, v44: null, v45: null, v46: null, v47: null, v48: null,
+  v49: null, v50: null, v51: null, v52: null, v53: null, v54: null, v55: null, v56: null,
+  v57: null, v58: null, v59: null, v60: null, v61: null, v62: null, v63: null, v64: null,
+  v65: null, v66: null, v67: null, v68: null, v69: null, v70: null, v71: null
+};
+
+/* === STORAGE === (progress stays on this device) */
+const blank = () => ({ done: {}, first: {}, missed: {}, texts: {}, mock: null, name: "" });
+let S = blank();
+try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(STORE_KEY) || "{}")); } catch (e) { /* storage not available */ }
+function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) { /* storage not available */ } }
+
+/* === HELPERS === */
+const root = document.getElementById("root");
+const LETTERS = ["A", "B", "C", "D"];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const norm = (s) => String(s).toLowerCase().replace(/[^a-z]/g, "");
+const wordCount = (s) => (s.trim().match(/[A-Za-z0-9’'-]+/g) || []).length;
+const byId = (id) => document.getElementById(id);
+function shuffle(list) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function el(html) { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; }
+
+/* === ITEMS === (one item = one question the app can ask) */
+const topicName = (id) => APP.topics.find((t) => t.id === id).name;
+const chooseItem = (v) => ({ key: v.id + "-mc", kind: "mc", tag: "Vocabulary · Chapter " + v.chapter, q: v.example, answer: v.answer, wrong: v.distractors, slot: v.id, chapter: v.chapter });
+const writeItem = (v) => ({ key: v.id + "-w", kind: "type", tag: "Vocabulary · Chapter " + v.chapter, q: v.write, answers: v.writeAnswers, slot: v.id, chapter: v.chapter });
+const storyItem = (q) => ({ key: q.id, kind: "mc", tag: q.part === "chapters" ? "Chapter " + q.chapter : topicName(q.topic), q: q.question, answer: q.answer, wrong: q.wrong, why: q.why, chapter: q.chapter });
+const CHOOSE = APP.vocab.map(chooseItem);
+const WRITE = APP.vocab.map(writeItem);
+const STORY = APP.questions.filter((q) => q.part === "chapters").map(storyItem);
+const ANALYSIS = APP.questions.filter((q) => q.part === "analysis").map((q) => Object.assign(storyItem(q), { topic: q.topic }));
+const ALL = CHOOSE.concat(WRITE, STORY, ANALYSIS);
+const inRange = (list, r) => list.filter((i) => i.chapter >= r[0] && i.chapter <= r[1]);
+const doneIn = (list) => list.filter((i) => S.done[i.key]).length;
+const chapterItems = (c) => STORY.concat(CHOOSE, WRITE).filter((i) => i.chapter === c);
+
+/* === SCREENS === */
+let timer = null;
+let mock = null;
+function show(html) { root.innerHTML = html; window.scrollTo(0, 0); }
+function bar(title, extra) {
+  return `<div class="bar"><div class="bar-in"><button type="button" id="back">Back</button><h2>${esc(title)}</h2>${extra || ""}</div></div>`;
+}
+function rowButton(id, title, sub, list) {
+  return `<button type="button" class="part" data-row="${id}"><b>${esc(title)}</b><span>${esc(sub)}</span><em>${doneIn(list)} of ${list.length}</em></button>`;
+}
+const SCENE = `<svg class="scene" viewBox="0 0 720 130" aria-hidden="true">
+  <path d="M0 96 Q120 70 250 92 T500 82 T720 40 V130 H0Z" fill="#0a3c43"/>
+  <path d="M0 116 C140 92 210 132 340 112 S560 104 720 78" fill="none" stroke="#7cb9b3" stroke-width="13" stroke-linecap="round"/>
+  <g fill="#b9c3c0"><path d="M26 86V64l14-11 14 11v22z"/><path d="M66 82V60l14-11 14 11v22z"/><path d="M106 81V59l14-11 14 11v22z"/><path d="M146 84V62l14-11 14 11v22z"/></g>
+  <g fill="#0a3c43"><path d="M36 86V73h8v13zM76 82V69h8v13zM116 81V68h8v13zM156 84V71h8v13z"/></g>
+  <path d="M590 72 Q640 26 720 18 V70 Q650 66 590 72Z" fill="#eef5f2"/>
+  <g><circle cx="646" cy="50" r="5" fill="#c2342a"/><circle cx="664" cy="42" r="5" fill="#f2b632"/><circle cx="682" cy="47" r="5" fill="#2f8f5b"/><circle cx="699" cy="37" r="5" fill="#c2342a"/></g>
+</svg>`;
+
+function home() {
+  stopMock();
+  const texts = Object.keys(S.texts);
+  const sent = texts.filter((k) => k[0] === "v").length;
+  const answers = texts.filter((k) => k[0] === "w").length;
+  show(`<header class="hero"><div class="hero-in">
+      <p class="label">${esc(APP.school)} Grade ${APP.grade}</p>
+      <h1>The Giver</h1>
+      <p class="exam">Assessment 2 is on ${esc(APP.examDate)}.</p>
+      ${SCENE}
+      <div class="ends"><span>The Community</span><span>Elsewhere</span></div>
+      <div class="stones" id="stones"></div>
+      <p class="hint">Tap a chapter to practice its story and its words.</p>
+    </div></header>
+    <main class="app stack" style="padding-top:18px">
+      <button type="button" class="part" data-go="vocab"><b>Vocabulary</b><span>Choose the word, write the word, write your own sentences</span><em>${doneIn(CHOOSE.concat(WRITE))} of ${CHOOSE.length + WRITE.length}</em></button>
+      <button type="button" class="part" data-go="story"><b>Chapter by chapter</b><span>What happens, what changes and why it matters</span><em>${doneIn(STORY)} of ${STORY.length}</em></button>
+      <button type="button" class="part" data-go="analysis"><b>Analysis</b><span>Conflicts, rules, memories, characters, foreshadowing</span><em>${doneIn(ANALYSIS)} of ${ANALYSIS.length}</em></button>
+      <button type="button" class="part" data-go="written"><b>Written answers</b><span>Pick a moment from the novel and explain it</span><em>${answers} written</em></button>
+      <button type="button" class="part exam" data-go="mock"><b>Mock exam</b><span>${EXAM_MINUTES} minutes with every kind of question</span><em>${S.mock ? "Try again" : "Start"}</em></button>
+      <button type="button" class="part" data-go="report"><b>Send to my teacher</b><span>Copy your report and paste it in WhatsApp</span><em></em></button>
+      <p class="foot">Based on <i>The Giver</i> by Lois Lowry</p>
+    </main>`);
+  const stones = byId("stones");
+  for (let c = 1; c <= APP.chapterCount; c++) {
+    const list = chapterItems(c), part = doneIn(list) / list.length;
+    const b = el(`<button type="button" class="stone${part > 0.6 ? " full" : ""}" aria-label="Chapter ${c}, ${doneIn(list)} of ${list.length} done"><i style="height:${Math.round(part * 100)}%"></i><b>${c}</b></button>`);
+    b.onclick = () => startSet("Chapter " + c, list, home);
+    stones.appendChild(b);
+  }
+  const go = { vocab: vocabScreen, story: storyScreen, analysis: analysisScreen, written: writtenScreen, mock: mockIntro, report: reportScreen };
+  root.querySelectorAll("[data-go]").forEach((b) => { b.onclick = go[b.dataset.go]; });
+}
+
+function listScreen(title, groups, self) {
+  show(bar(title) + `<main class="app stack" style="padding-top:18px">` + groups.map((g, gi) =>
+    (g.title ? `<h3 class="group-title">${esc(g.title)}</h3>` : "") + g.rows.map((r, ri) => rowButton(gi + "-" + ri, r.name, r.sub, r.items)).join("")).join("") + `<div id="extra"></div></main>`);
+  byId("back").onclick = home;
+  root.querySelectorAll("[data-row]").forEach((b) => {
+    const [gi, ri] = b.dataset.row.split("-").map(Number), r = groups[gi].rows[ri];
+    b.onclick = () => startSet(r.name + (groups[gi].title ? ": " + groups[gi].title.toLowerCase() : ""), r.items, self);
+  });
+}
+const rangeName = (r) => "Chapters " + r[0] + "–" + r[1];
+function rangeRows(list) {
+  return APP.ranges.map((r) => { const items = inRange(list, r); return { name: rangeName(r), sub: items.length + " questions", items }; });
+}
+function vocabScreen() {
+  listScreen("Vocabulary", [
+    { title: "Choose the word", rows: rangeRows(CHOOSE) },
+    { title: "Write the word", rows: rangeRows(WRITE) }
+  ], vocabScreen);
+  const n = Object.keys(S.texts).filter((k) => k[0] === "v").length;
+  const x = el(`<div class="stack"><h3 class="group-title">Write your own sentences</h3><button type="button" class="part"><b>Sentences about the novel</b><span>Use a word to write about an event, a character or a rule</span><em>${n} of ${APP.vocab.length}</em></button></div>`);
+  x.querySelector("button").onclick = sentenceScreen;
+  byId("extra").appendChild(x);
+}
+function storyScreen() { listScreen("Chapter by chapter", [{ rows: rangeRows(STORY) }], storyScreen); }
+function analysisScreen() {
+  listScreen("Analysis", [{ rows: APP.topics.map((t) => ({ name: t.name, sub: t.sub, items: ANALYSIS.filter((i) => i.topic === t.id) })) }], analysisScreen);
+}
+
+/* === PRACTICE ROUNDS === (missed questions come back until they are right) */
+let run = null;
+function startSet(title, items, back) {
+  const open = items.filter((i) => !S.done[i.key]);
+  run = { title, back, all: open.length ? open : items, right: new Set(), round: 0 };
+  nextRound();
+}
+function prepare(items) {
+  const order = { mc: 0, type: 1 };
+  const list = shuffle(items).sort((a, b) => order[a.kind] - order[b.kind]);
+  const start = Math.floor(Math.random() * 4);
+  const spots = shuffle(list.filter((i) => i.kind === "mc").map((_, n) => (n + start) % 4));
+  return list.map((item) => {
+    if (item.kind !== "mc") return { item };
+    const at = spots.pop(), options = shuffle(item.wrong);
+    options.splice(at, 0, item.answer);
+    return { item, options, at };
+  });
+}
+function nextRound() {
+  run.round++;
+  run.queue = prepare(run.all.filter((i) => !run.right.has(i.key)));
+  run.at = 0; run.roundRight = 0;
+  ask();
+}
+function ask() {
+  const entry = run.queue[run.at];
+  show(bar(run.title) + `<main class="app">
+    <div class="meta"><span>${run.round === 1 ? "Question" : "Try again: question"} ${run.at + 1} of ${run.queue.length}</span><span id="score">${run.right.size} of ${run.all.length} right</span></div>
+    <div class="track"><i id="fill" style="width:${run.right.size / run.all.length * 100}%"></i></div>
+    <div class="card" id="box"></div></main>`);
+  byId("back").onclick = () => run.back();
+  question(byId("box"), entry, (ok) => {
+    const k = entry.item.key;
+    if (!(k in S.first)) S.first[k] = ok;
+    if (ok) { run.right.add(k); run.roundRight++; S.done[k] = true; } else S.missed[k] = true;
+    save();
+    byId("score").textContent = `${run.right.size} of ${run.all.length} right`;
+    byId("fill").style.width = run.right.size / run.all.length * 100 + "%";
+  }, () => { run.at++; run.at < run.queue.length ? ask() : endRound(); }, run.at === run.queue.length - 1 ? "Finish this round" : "Next question");
+}
+function endRound() {
+  const left = run.all.length - run.right.size;
+  show(bar(run.title) + `<main class="app stack" style="padding-top:18px"><div class="card stack">
+    <h2 class="big">${left ? "Round " + run.round + " finished" : "Everything is right"}</h2>
+    <p>${left ? (left === 1 ? "One question comes back now." : left + " questions come back now, in a new order.") : (run.round === 1 ? "You answered every question correctly the first time." : "You kept going until every answer was right.")}</p>
+    <div class="nums"><div class="num"><b>${run.roundRight}</b><span>right this round</span></div><div class="num"><b>${left}</b><span>to try again</span></div></div>
+    ${left ? `<button type="button" class="btn wide" id="again">Try the ${left === 1 ? "last question" : left + " questions"} again</button>` : `<button type="button" class="btn wide" id="close">Choose another part</button>`}
+  </div></main>`);
+  byId("back").onclick = () => run.back();
+  if (left) byId("again").onclick = nextRound; else byId("close").onclick = () => run.back();
+}
+
+/* === ONE QUESTION === (used in practice and in the mock exam) */
+function question(box, entry, onAnswer, onNext, nextLabel) {
+  const item = entry.item;
+  const svg = item.slot && !mock ? ANIMATIONS[item.slot] : null;
+  const head = `<p class="tag">${esc(item.tag)}</p>` + (svg ? `<div class="picture" aria-hidden="true">${svg}</div>` : "");
+  const finish = (ok, rightText) => {
+    const f = el(`<div class="fb ${ok ? "right" : "wrong"}" role="status"><b>${ok ? "Correct" : "The correct answer is: " + esc(rightText)}</b>${item.why ? esc(item.why) : ""}</div>`);
+    const n = el(`<button type="button" class="btn wide next">${esc(nextLabel)}</button>`);
+    n.onclick = onNext;
+    box.append(f, n);
+    onAnswer(ok);
+    n.focus({ preventScroll: true });
+    n.scrollIntoView({ block: "nearest" });
+  };
+  if (item.kind === "mc") {
+    box.innerHTML = head + `<p class="q">${esc(item.q).replace("___", '<span class="gap"></span>')}</p><div class="opts"></div>`;
+    const opts = box.querySelector(".opts");
+    entry.options.forEach((text, i) => {
+      const b = el(`<button type="button" class="opt"><b>${LETTERS[i]}</b><span>${esc(text)}</span></button>`);
+      b.onclick = () => {
+        if (opts.dataset.locked) return;
+        opts.dataset.locked = "1";
+        [...opts.children].forEach((o, k) => o.classList.add("locked", k === entry.at ? "right" : k === i ? "wrong" : "off"));
+        finish(i === entry.at, item.answer);
+      };
+      opts.appendChild(b);
+    });
+  } else {
+    const main = item.answers[0], parts = item.q.split("___");
+    const letters = norm(main).length;
+    box.innerHTML = head + `<p class="note" style="margin-bottom:8px">Write the word from your vocabulary list. It has ${letters} letters.</p>
+      <p class="q typed">${esc(parts[0])}<span class="tgap"><span>${esc(main[0])}</span><input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="The rest of the word"></span>${esc(parts[1])}</p>
+      <button type="button" class="btn wide" data-check>Check</button>`;
+    const input = box.querySelector("input"), check = box.querySelector("[data-check]");
+    const go = () => {
+      const t = norm(input.value);
+      if (!t) { input.focus(); return; }
+      if (input.disabled) return;
+      const ok = item.answers.some((a) => norm(a) === t || norm(a) === norm(main[0]) + t);
+      input.disabled = true;
+      check.remove();
+      box.querySelector(".tgap").classList.add(ok ? "right" : "wrong");
+      finish(ok, main);
+    };
+    check.onclick = go;
+    input.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); go(); } };
+    input.focus({ preventScroll: true });
+  }
+}
+
+/* === WRITING: YOUR OWN SENTENCES === */
+const usesWord = (text, v) => new RegExp("\\b(" + v.stem + ")", "i").test(text);
+const usesStory = (text) => new RegExp("\\b(" + APP.storyWords + ")\\b", "i").test(text);
+const usesReason = (text) => /\b(because|when|after|before|while|so|although|until|since|if|who|which|as)\b/i.test(text);
+function checkSentence(text, v) {
+  const n = wordCount(text);
+  return [
+    usesWord(text, v) ? { ok: true, t: "You used the word" } : { ok: false, t: "The word is missing", d: `Use “${v.word}” in your sentence. You can change its form.` },
+    usesStory(text) ? { ok: true, t: "It is about the novel" } : { ok: false, t: "It is not about the novel yet", d: "Name a character, a place or a rule, for example Jonas, the Annex or the Ceremony." },
+    (usesReason(text) && n >= 9) || n >= 12 ? { ok: true, t: "It shows what is happening" } : { ok: false, t: "Add what is happening", d: "Say when or why it happens. Use because, when, after or so." }
+  ];
+}
+function checksHtml(list) {
+  return `<ul class="checks">${list.map((c) => `<li class="${c.ok ? "ok" : "no"}"><b>${esc(c.t)}</b>${c.d ? esc(c.d) : ""}</li>`).join("")}</ul>`;
+}
+function strongSentence(v) {
+  // shows the sentence that passes the same three checks
+  const pairs = [[v.example, v.answer], [v.write, v.writeAnswers[0]]];
+  const [text, word] = pairs.find(([t, w]) => checkSentence(t.replace("___", w), v).every((c) => c.ok)) || pairs[0];
+  return `<div class="model"><b class="h">A strong sentence</b>${esc(text).replace("___", `<span class="used">${esc(word)}</span>`)}</div>`;
+}
+function sentenceBox(v, key, onChecked) {
+  const b = el(`<div class="write"><h3>${esc(v.word)}</h3><p class="note">Write one sentence about the novel with this word.</p>
+    <textarea class="short" aria-label="Your sentence with ${esc(v.word)}"></textarea>
+    <button type="button" class="btn">Check my sentence</button><div class="stack" data-out></div></div>`);
+  const t = b.querySelector("textarea"), out = b.querySelector("[data-out]");
+  if (!mock) { t.value = S.texts[key] || ""; }
+  t.oninput = () => { if (mock) { mock.texts[key] = t.value; } else { if (t.value.trim()) S.texts[key] = t.value; else delete S.texts[key]; save(); } };
+  b.querySelector("button").onclick = () => {
+    if (!t.value.trim()) { t.focus(); return; }
+    const list = checkSentence(t.value, v);
+    out.innerHTML = checksHtml(list) + strongSentence(v);
+    if (onChecked) onChecked(list);
+  };
+  return b;
+}
+function sentenceScreen() {
+  show(bar("Your own sentences") + `<main class="app stack" style="padding-top:18px" id="list"><p>Tap a word. The writing box opens under it.</p></main>`);
+  byId("back").onclick = vocabScreen;
+  const list = byId("list");
+  for (let c = 1; c <= APP.chapterCount; c++) {
+    const g = el(`<section class="stack"><h3 class="group-title">Chapter ${c}</h3><div class="words"></div></section>`);
+    APP.vocab.filter((v) => v.chapter === c).forEach((v) => {
+      const b = el(`<button type="button" class="word${S.texts[v.id] ? " done" : ""}">${esc(v.word)}</button>`);
+      b.onclick = () => {
+        const open = b.classList.contains("on");
+        list.querySelectorAll(".word.on").forEach((w) => w.classList.remove("on"));
+        list.querySelectorAll(".write").forEach((w) => w.remove());
+        list.querySelectorAll(".word").forEach((w) => w.classList.toggle("done", !!S.texts[w.dataset.id]));
+        if (open) return;
+        b.classList.add("on");
+        const box = sentenceBox(v, v.id, () => b.classList.add("done"));
+        g.appendChild(box);
+        box.querySelector("textarea").focus({ preventScroll: true });
+        box.scrollIntoView({ block: "nearest" });
+      };
+      b.dataset.id = v.id;
+      g.querySelector(".words").appendChild(b);
+    });
+    list.appendChild(g);
+  }
+}
+
+/* === WRITING: WRITTEN ANSWERS === */
+const hits = (text, keys) => keys.split("|").filter((k) => text.toLowerCase().includes(k)).length;
+function checkAnswer(text, w, moment) {
+  const n = wordCount(text), low = text.toLowerCase();
+  const answers = hits(text, w.keys) > 0;
+  const details = moment ? hits(text, moment.keys) : Math.max(...w.moments.map((m) => hits(text, m.keys)));
+  const names = new Set(low.match(new RegExp("\\b(" + APP.storyWords + ")\\b", "g")) || []).size;
+  const exact = details >= 2 || (!moment && names >= 4);
+  const explains = /\b(because|shows?|suggests?|means|therefore|important|as a result|so that|proves?|reveals?|hints?|prepares?|teaches|understands?)\b/.test(low);
+  return [
+    answers ? { ok: true, t: "You answer the question" } : { ok: false, t: "Answer the question first", d: "Use words from the question in your first sentence." },
+    exact ? { ok: true, t: "You describe an exact moment" } : { ok: false, t: "The moment is not exact yet", d: moment ? "Say who is there, what happens and what changes: " + moment.moment : "Say who is there, where it happens and what happens. Name the chapter if you can." },
+    explains && n >= MIN_WORDS_ANSWER ? { ok: true, t: "You explain why it matters" } : { ok: false, t: "Explain more", d: explains ? `You have ${n} words. Say what this moment shows about the character or the community.` : "Say what this moment shows. Use because, this shows or this is important." }
+  ];
+}
+const modelHtml = (m) => `<div class="model"><b class="h">Example answer</b>${esc(m.model)}</div>`;
+function answerBox(w, moment, key, onChecked) {
+  const b = el(`<div class="write"><h3>Your answer</h3>${moment && moment.quote ? `<p class="quote">A line you can remember: ${esc(moment.quote)}</p>` : ""}
+    <textarea class="long" aria-label="Your answer"></textarea><p class="count"></p>
+    <div class="btns"><button type="button" class="btn" data-check>Check my answer</button>${mock ? "" : `<button type="button" class="btn line" data-model>Read an example</button>`}</div><div class="stack" data-out></div></div>`);
+  const t = b.querySelector("textarea"), out = b.querySelector("[data-out]"), count = b.querySelector(".count");
+  const tell = () => { const n = wordCount(t.value); count.textContent = n + (n === 1 ? " word" : " words"); };
+  if (!mock) t.value = S.texts[key] || "";
+  tell();
+  t.oninput = () => { tell(); if (mock) { mock.texts[key] = t.value; } else { if (t.value.trim()) S.texts[key] = t.value; else delete S.texts[key]; save(); } };
+  b.querySelector("[data-check]").onclick = () => {
+    if (!t.value.trim()) { t.focus(); return; }
+    const list = checkAnswer(t.value, w, moment);
+    out.innerHTML = checksHtml(list) + (moment ? modelHtml(moment) : w.moments.map(modelHtml).join(""));
+    if (onChecked) onChecked(list);
+  };
+  if (!mock) b.querySelector("[data-model]").onclick = () => { out.innerHTML = out.querySelector(".model") && !out.querySelector(".checks") ? "" : modelHtml(moment); };
+  return b;
+}
+function writtenScreen() {
+  show(bar("Written answers") + `<main class="app stack" style="padding-top:18px" id="list"><p>Tap the moment you want to use. The writing box opens under it. A good answer does three things: it answers the question, describes one exact moment and explains why it matters.</p></main>`);
+  byId("back").onclick = home;
+  const list = byId("list");
+  APP.topics.forEach((t) => {
+    list.appendChild(el(`<h3 class="group-title">${esc(t.name)}</h3>`));
+    APP.writing.filter((w) => w.topic === t.id).forEach((w) => {
+      const card = el(`<section class="essay"><h3>${esc(w.question)}</h3></section>`);
+      w.moments.forEach((m) => {
+        const b = el(`<button type="button" class="moment"><small>Chapter ${m.chapter}${S.texts[m.id] ? " · written" : ""}</small>${esc(m.moment)}</button>`);
+        b.onclick = () => {
+          const open = b.classList.contains("on");
+          list.querySelectorAll(".moment.on").forEach((x) => x.classList.remove("on"));
+          list.querySelectorAll(".write").forEach((x) => x.remove());
+          if (open) return;
+          b.classList.add("on");
+          b.after(answerBox(w, m, m.id));
+          b.scrollIntoView({ block: "nearest" });
+        };
+        card.appendChild(b);
+      });
+      list.appendChild(card);
+    });
+  });
+}
+
+/* === EXAM === */
+function mockIntro() {
+  show(bar("Mock exam") + `<main class="app stack" style="padding-top:18px"><div class="card stack">
+    <h2 class="big">${EXAM_MINUTES} minutes</h2>
+    <p>You write ${MOCK.typed} vocabulary words and ${MOCK.sentences} sentences of your own, answer ${MOCK.chapters + MOCK.analysis} questions about the novel, and write ${MOCK.written} answers with examples.</p>
+    <p>The questions are different every time. After each one you see the correct answer. Nothing helps you before you answer.</p>
+    <button type="button" class="btn wide" id="go">Start the exam</button></div></main>`);
+  byId("back").onclick = home;
+  byId("go").onclick = startMock;
+}
+function startMock() {
+  const take = (list, n) => shuffle(list).slice(0, n);
+  const typed = take(WRITE, MOCK.typed), used = typed.map((i) => i.slot);
+  const analysis = shuffle(APP.topics).slice(0, MOCK.analysis).map((t) => take(ANALYSIS.filter((i) => i.topic === t.id), 1)[0]);
+  const chapters = [...Array(MOCK.chapters)].map((_, n) => take(STORY.filter((i) => Math.floor((i.chapter - 1) * MOCK.chapters / APP.chapterCount) === n), 1)[0]);
+  const queue = prepare(typed).concat(
+    take(APP.vocab.filter((v) => !used.includes(v.id)), MOCK.sentences).map((v) => ({ sentence: v })),
+    prepare(chapters), prepare(analysis),
+    take(APP.writing, MOCK.written).map((w) => ({ written: w })));
+  mock = { queue, at: 0, end: Date.now() + EXAM_MINUTES * 60000, right: 0, asked: 0, review: [], texts: {}, checks: {} };
+  timer = setInterval(tick, 500);
+  mockAsk();
+}
+function stopMock() { clearInterval(timer); timer = null; mock = null; }
+function tick() {
+  const left = Math.max(0, Math.round((mock.end - Date.now()) / 1000)), t = byId("time");
+  if (t) { t.textContent = Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0"); t.classList.toggle("low", left < 300); }
+  if (left === 0) mockEnd(true);
+}
+function mockAsk() {
+  const e = mock.queue[mock.at], last = mock.at === mock.queue.length - 1;
+  const label = last ? "Finish the exam" : "Next question";
+  show(bar("Mock exam", `<span class="time" id="time"></span>`) + `<main class="app"><div class="meta"><span>Question ${mock.at + 1} of ${mock.queue.length}</span></div>
+    <div class="track"><i style="width:${mock.at / mock.queue.length * 100}%"></i></div><div class="card stack" id="box"></div></main>`);
+  tick();
+  byId("back").onclick = () => modal("Leave the exam?", "Your answers in this exam will be lost.", "Leave", home);
+  const box = byId("box"), next = () => { mock.at++; last ? mockEnd(false) : mockAsk(); };
+  if (e.item) {
+    question(box, e, (ok) => { mock.asked++; if (ok) mock.right++; else mock.review.push(e.item); }, next, label);
+    return;
+  }
+  const n = el(`<button type="button" class="btn line wide">${label}</button>`);
+  n.onclick = next;
+  const store = (key) => (list) => { mock.checks[key] = list; };
+  if (e.sentence) box.append(el(`<p class="tag">Vocabulary · Chapter ${e.sentence.chapter}</p>`), sentenceBox(e.sentence, e.sentence.id, store(e.sentence.id)), n);
+  else box.append(el(`<p class="tag">${esc(topicName(e.written.topic))}</p>`), el(`<p class="q" style="margin:0">${esc(e.written.question)}</p>`), answerBox(e.written, null, e.written.id, store(e.written.id)), n);
+}
+function mockEnd(timeUp) {
+  const m = mock;
+  const written = m.queue.filter((e) => !e.item).map((e) => {
+    const id = e.sentence ? e.sentence.id : e.written.id, text = (m.texts[id] || "").trim();
+    const list = text ? (e.sentence ? checkSentence(text, e.sentence) : checkAnswer(text, e.written, null)) : [];
+    return { task: e.sentence ? "Sentence with “" + e.sentence.word + "”" : e.written.question, text, need: list.filter((c) => !c.ok).map((c) => c.t) };
+  });
+  S.mock = { date: new Date().toISOString(), right: m.right, asked: m.asked, total: m.queue.filter((e) => e.item).length, review: m.review.map((i) => i.key), written };
+  save();
+  stopMock();
+  const r = S.mock;
+  show(bar("Mock exam") + `<main class="app stack" style="padding-top:18px"><div class="card stack">
+    <h2 class="big">${timeUp ? "Time is up" : "Exam finished"}</h2>
+    <div class="nums"><div class="num"><b>${r.right} of ${r.total}</b><span>questions right</span></div><div class="num"><b>${written.filter((w) => w.text).length} of ${written.length}</b><span>writing tasks done</span></div></div>
+    ${m.review.length ? `<h3>Look at these again</h3>` + m.review.map((i) => `<div class="fb wrong"><b>${esc(i.answer || i.answers[0])}</b>${esc(i.q).replace("___", "_____")}</div>`).join("") : ""}
+    ${written.map((w) => `<div class="model"><b class="h">${esc(w.task)}</b>${w.text ? esc(w.text) + (w.need.length ? `<br><b>${esc(w.need.join(". "))}.</b>` : "") : "No answer"}</div>`).join("")}
+    <div class="btns">${m.review.length ? `<button type="button" class="btn" id="redo">Practice the missed questions</button>` : ""}<button type="button" class="btn line" id="send">Send to my teacher</button></div>
+  </div></main>`);
+  byId("back").onclick = home;
+  if (m.review.length) byId("redo").onclick = () => {
+    m.review.forEach((i) => { delete S.done[i.key]; });
+    startSet("Missed in the exam", m.review, home);
+  };
+  byId("send").onclick = reportScreen;
+}
+
+/* === REPORT === */
+function buildReport() {
+  const line = (name, list) => `${name}: ${doneIn(list)} of ${list.length}`;
+  const tried = ALL.filter((i) => i.key in S.first), first = tried.filter((i) => S.first[i.key]).length;
+  const out = [APP.title, "Name: " + S.name.trim(), `${APP.school} Grade ${APP.grade}`,
+    "Date: " + new Date().toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric" }), "",
+    "PRACTICE (answered correctly)", line("Choose the word", CHOOSE), line("Write the word", WRITE), line("Chapter by chapter", STORY), line("Analysis", ANALYSIS),
+    `Right the first time: ${first} of ${tried.length} tried`];
+  if (S.mock) {
+    out.push("", "LAST MOCK EXAM", `Questions right: ${S.mock.right} of ${S.mock.total}`);
+    S.mock.written.forEach((w) => out.push("", w.task, w.text || "(no answer)", ...(w.need.length ? ["To improve: " + w.need.join("; ")] : [])));
+  }
+  const sentences = APP.vocab.filter((v) => S.texts[v.id]);
+  if (sentences.length) { out.push("", "MY SENTENCES"); sentences.forEach((v) => out.push(`${v.word}: ${S.texts[v.id].trim()}`)); }
+  const answers = [];
+  APP.writing.forEach((w) => w.moments.forEach((m) => { if (S.texts[m.id]) answers.push([w, m]); }));
+  if (answers.length) { out.push("", "MY WRITTEN ANSWERS"); answers.forEach(([w, m]) => out.push("", w.question, `Chapter ${m.chapter}`, S.texts[m.id].trim())); }
+  const missed = ALL.filter((i) => S.missed[i.key]);
+  if (missed.length) { out.push("", "QUESTIONS I MISSED AT LEAST ONCE"); missed.forEach((i) => out.push(`${i.tag}: ${i.q.replace("___", "_____")} → ${i.answer || i.answers[0]}`)); }
+  return out.join("\n");
+}
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+  return new Promise((yes, no) => {
+    const t = document.createElement("textarea");
+    t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    t.remove(); ok ? yes() : no();
+  });
+}
+function reportScreen() {
+  show(bar("Send to my teacher") + `<main class="app stack" style="padding-top:18px"><div class="card stack">
+    <label for="name"><b>Your full name</b></label><input class="field" id="name" autocomplete="name" value="${esc(S.name)}">
+    <button type="button" class="btn wide" id="copy">Copy my report</button>
+    <button type="button" class="btn line wide" id="wa" disabled>Open WhatsApp</button>
+    <p class="status" id="status" role="status"></p>
+    <div class="report" id="preview" tabindex="0"></div>
+  </div><button type="button" class="btn line" id="reset">Delete my progress and start again</button></main>`);
+  byId("back").onclick = home;
+  const preview = () => { byId("preview").textContent = buildReport(); };
+  preview();
+  byId("name").oninput = (e) => { S.name = e.target.value; save(); preview(); byId("wa").disabled = true; byId("copy").textContent = "Copy my report"; byId("status").textContent = ""; };
+  byId("copy").onclick = () => {
+    if (!S.name.trim()) { byId("status").textContent = "Write your name first."; byId("name").focus(); return; }
+    copyText(buildReport()).then(() => { byId("copy").textContent = "Copied ✓"; byId("status").textContent = "Now open WhatsApp and paste your report."; byId("wa").disabled = false; },
+      () => { byId("status").textContent = "The report could not be copied. Press and hold the text below to copy it."; });
+  };
+  byId("wa").onclick = () => window.open("https://wa.me/" + TEACHER_WHATSAPP + "?text=" + encodeURIComponent("Hello! Here is my report for The Giver, Assessment 2:"), "_blank");
+  byId("reset").onclick = () => modal("Delete your progress?", "Your answers, sentences and reports on this device will be deleted.", "Delete", () => { S = blank(); save(); home(); });
+}
+function modal(title, text, yes, action) {
+  const m = el(`<div class="modal" role="dialog" aria-modal="true"><div class="card"><h2>${esc(title)}</h2><p>${esc(text)}</p><div class="btns"><button type="button" class="btn" data-no>Stay here</button><button type="button" class="btn line" data-yes>${esc(yes)}</button></div></div></div>`);
+  m.querySelector("[data-no]").onclick = () => m.remove();
+  m.querySelector("[data-yes]").onclick = () => { m.remove(); action(); };
+  document.body.appendChild(m);
+  m.querySelector("[data-no]").focus();
+}
+
+/* === INIT === */
+home();
+</script>
+</body>
+</html>
