@@ -6492,7 +6492,7 @@ function renderPlay(el, E, mode) {
     const v = make("div", "verse"); let line = make("div", "ln"); v.appendChild(line);
     pieces(E, i).forEach((x) => x.t.split("\n").forEach((t, k) => {
       if (k) { line = make("div", "ln"); v.appendChild(line); } if (!t) return;
-      if (mode === "exam") { t.split(/(\s+)/).forEach((w) => { if (!w) return; if (/^\s+$/.test(w)) { line.append(w); return; } const s = make("span", "w", w); if (x.d) s.dataset.id = x.d.id; line.appendChild(s); }); return; }
+      if (mode === "exam") { const s = make("span", "w", t); if (x.d) s.dataset.id = x.d.id; line.appendChild(s); return; }
       if (!x.d) { line.append(t); return; } const m = make("mark", "dev", t), id = x.d.id; m.dataset.id = id; m.tabIndex = k ? -1 : 0; m.setAttribute("role", "button");
       if (mode === "find" && st.find[id]) m.classList.add(S.again[id] ? "no" : "ok"); if (mode === "write" && (st.w[id] || "").trim()) m.classList.add("ok"); line.appendChild(m);
     })); el.appendChild(v);
@@ -6678,7 +6678,7 @@ function renderToday() {
   const top = make("section", "map"), sum = Math.round(totalNow()); top.setAttribute("aria-label", "Your paragraph");
   top.innerHTML = '<p class="hi">' + esc(S.name) + "</p><h2>" + (fresh ? "Your exam paragraph has 15 sentences" : sum + " of 100 points so far") + '</h2><p class="small">' + (fresh ? "Every brick is one sentence. Wide bricks are worth more points. Tap a brick to see what it needs." : "A brick fills when your sentence is strong. Tap a brick to practice it.") + "</p>";
   const wall = make("div", "wall tap"); wall.innerHTML = bricksHTML((r, d) => skill(r, d), true); wall.querySelectorAll(".brick").forEach((b) => { b.onclick = () => openPart(b.dataset.k); if (!fresh && b.dataset.k === keyOf(w[0], w[1])) b.classList.add("next"); }); top.appendChild(wall);
-  const go = button("", "go", () => startRound(buildRound())); go.innerHTML = "<b>Start today’s round</b><span>8 short tasks. Writing task: " + esc(nameOf(w[0], w[1]).toLowerCase()) + ".</span>"; top.appendChild(go); box.appendChild(top);
+  const go = button("", "go", () => startRound(buildRound())); go.innerHTML = "<b>Start today’s round</b><span>8 short tasks. Writing task: " + esc(PARTS[w[0]].name.toLowerCase() + (w[1] ? " (device " + w[1] + ")" : "")) + ".</span>"; top.appendChild(go); box.appendChild(top);
   const L = LIST().filter((E) => !E.off), off = LIST().filter((E) => E.off), c = make("div", "card back"), mix = mixLine(), next = Object.keys(S.due).filter((id) => BY[id] && inList(id)).map((id) => S.due[id].at).filter((a) => a > dayNow()).sort((a, b) => a - b)[0];
   c.appendChild(make("h3", "", back.length ? plural(back.length, "quote comes back today", "quotes come back today") : "No quotes come back today"));
   c.appendChild(make("p", "small muted", back.length ? "You remember better when you meet a quote again on another day." : next ? "The next one comes back " + (next === dayNow() + 1 ? "tomorrow." : "in " + (next - dayNow()) + " days.") : "Every quote that you practice comes back a few days later."));
