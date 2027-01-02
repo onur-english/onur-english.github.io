@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Terakki 8 Exam II practice</title><meta name="description" content="Practice for the Grade 8 Term I second written exam in English."><meta name="theme-color" content="#07080c">
+<title>Terakki 8 Exam II practice</title><meta name="description" content="Practice for the Grade 8 Term I second written exam in English."><meta name="robots" content="noindex"><meta name="theme-color" content="#07080c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e2636'/%3E%3Ccircle cx='16' cy='17.5' r='10' fill='%23a07c1c'/%3E%3Ccircle cx='16' cy='14.5' r='10' fill='%23ffc83d'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
@@ -42,8 +42,8 @@ main{max-width:760px;margin:0 auto;padding:22px 16px 90px}main.wide{max-width:11
 .board{background:var(--board);border-radius:26px;padding:22px 12px 18px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px 6px}
 .key{border:0;background:none;color:#fff;padding:0;display:flex;flex-direction:column;align-items:center;gap:9px;font-size:13px;line-height:1.2;font-weight:500}
 .disc{--f:0%;position:relative;width:min(17vw,84px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:700 min(8vw,38px)/1 var(--disp);color:var(--ink);
-background:linear-gradient(to top,var(--c) var(--f),color-mix(in srgb,var(--c) 30%,#39445c) var(--f));box-shadow:0 6px 0 color-mix(in srgb,var(--c) 45%,#10151f);transition:transform .08s,box-shadow .08s}
-.disc.low{color:#fff}.key:active .disc{transform:translateY(5px);box-shadow:0 1px 0 color-mix(in srgb,var(--c) 45%,#10151f)}
+border:5px solid var(--c);background:linear-gradient(to top,var(--c) var(--f),#2b364e var(--f));box-shadow:0 6px 0 color-mix(in srgb,var(--c) 55%,#10151f);transition:transform .08s,box-shadow .08s}
+.disc.low{color:var(--c)}.key:active .disc{transform:translateY(5px);box-shadow:0 1px 0 color-mix(in srgb,var(--c) 55%,#10151f)}
 .key b{font-weight:600;min-height:2.4em;display:flex;align-items:flex-start;text-align:center;justify-content:center}.key span.n{color:#b9c3d6;font-size:12.5px;margin-top:-6px;text-align:center}
 .key:focus-visible{outline-color:#fff}
 @media(min-width:620px){.board{padding:30px 24px 26px;gap:26px 10px}.key{font-size:15px}.key b{min-height:0}.key span.n{font-size:13.5px}}
@@ -107,9 +107,11 @@ textarea{width:100%;border:1.5px solid #9fadb7;border-radius:12px;padding:12px 1
 .bank{display:flex;flex-wrap:wrap;gap:7px}.bank span{background:color-mix(in srgb,var(--c) 30%,#fff);border-radius:8px;padding:4px 11px;font-weight:600}.bank span.used{opacity:.4;text-decoration:line-through}
 .bars{display:flex;flex-direction:column;gap:13px}.bar{display:grid;grid-template-columns:30px 1fr auto;gap:4px 11px;align-items:center;border:0;background:none;text-align:left;padding:0;width:100%}.bar b{font-weight:600}.bar em{font-style:normal;font-weight:600;font-size:15px}.bar u{grid-column:2/4;height:11px;border-radius:6px;background:#dbe4e9;overflow:hidden;text-decoration:none}.bar u i{display:block;height:100%;background:var(--c);border-radius:6px}.bar .chip{grid-row:1/3}
 .ans{border-top:1px solid var(--line);padding:10px 0;font-size:16px;display:flex;flex-direction:column;gap:3px}.ans .y{color:var(--ok);font-weight:600}.ans .x{color:var(--no);font-weight:600}
-.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:60;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;max-width:90vw;font-weight:500}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));width:max-content;transform:translateX(-50%);z-index:60;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;max-width:90vw;font-weight:500}
 dialog{border:0;border-radius:18px;padding:22px;max-width:min(420px,90vw)}dialog::backdrop{background:rgba(20,26,38,.5)}dialog p{margin-bottom:16px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.part-L input.gap:not(.ok):not(.no){background:#e9eff2}
+@media(max-width:560px){.player input{flex:1 1 calc(100% - 190px)}.player .sb{flex:1}}
 </style></head><body>
 <header id="start" class="cover">
   <div class="cover-in">
@@ -485,7 +487,7 @@ function around(it) {
   if (M.count(line) > 55) { const L = M.sentences(line.replace(/\b(Mrs?|Ms|Dr)\./g, "$1\u0003")).map((x) => x.replace(/\u0003/g, ".")), i = L.findIndex((x) => x.indexOf("\u0001" + it.i + "\u0002") >= 0); s = L.slice(Math.max(0, i - 1), i + 2).join(" "); } else if (it.t.talk && at > 0) s = all[at - 1] + "\n" + line;
   return { s, toks: toks.filter((x) => x.a) };
 }
-function clozeLine(host, s, toks, it, w) { s.split("\n").forEach((ln) => { const p = make("p"), m = ln.match(/^([A-Z][\w. ]{1,22}):\s/); if (m && it.t && it.t.talk) { p.append(make("span", "who", m[1] + ":")); ln = ln.slice(m[0].length); } ln.split(/(\u0001\d+\u0002)/).forEach((x) => { const g = x.match(/\u0001(\d+)\u0002/); if (!g) p.append(x); else if (+g[1] === it.i) p.append(w); else { const o = toks[+g[1]]; p.append(o.a[0].replace("~", " " + (o.mid || "") + " ")); } }); host.append(p); }); }
+function clozeLine(host, s, toks, it, w) { s.split("\n").forEach((ln) => { const p = make("p"), m = ln.match(/^([A-Z][\w. ]{1,22}):\s/); if (m && it.t && it.t.talk) { p.append(make("span", "who", m[1] + ":")); ln = ln.slice(m[0].length); } ln.split(/(\u0001\d+\u0002)/).forEach((x) => { const g = x.match(/\u0001(\d+)\u0002/); if (!g) p.append(x); else if (+g[1] === it.i) p.append(w); else { const o = toks[+g[1]]; if (has(it.k.replace(/\d+$/, o.i))) p.append(o.a[0].replace("~", " " + (o.mid || "") + " ")); else p.append("…… ", make("span", "base", "(" + o.base + ")")); } }); host.append(p); }); }
 const speech = (x) => '<div class="speech"><b>' + esc(x.sp) + "</b>“" + esc(x.q) + "”</div>";
 function paras(t, only, mark) { const d = make("div", "text"); t.paras.forEach((x, i) => { if (only && only !== i + 1) return; const p = make("p", "num"); p.dataset.n = i + 1; const at = mark ? x.indexOf(mark) : -1; if (at >= 0) { p.append(x.slice(0, at), make("mark", "", mark), x.slice(at + mark.length)); } else p.textContent = x; d.append(p); }); return d; }
 /* draws the question in host; check() gives { ok, blank, html } */
@@ -523,16 +525,16 @@ function readCheck(it, v) {
 }
 
 /* === ROUND: one task on each screen === */
-let R = null;
+let R = null, NOWAIT = 0;
 function startRound(keys, title, end) { hush(); R = { L: keys.slice(), n: 0, all: keys.length, title, miss: [], ok: 0, back: 0, end }; $("round").hidden = false; document.body.style.overflow = "hidden"; task(); }
 function closeRound() { hush(); R = null; $("round").hidden = true; $("round").innerHTML = ""; document.body.style.overflow = ""; show(); }
 function shell(part, pct) { const r = $("round"); r.innerHTML = ""; const t = make("div", "r-top"), x = button("×", "", closeRound); x.setAttribute("aria-label", "Close"); t.append(x, html('<i style="width:' + Math.round(pct * 100) + '%"></i>', "r-bar")); const b = make("div", "r-body"), i = make("div", "r-in"), f = make("div", "r-foot"), fi = make("div"); b.append(i); f.append(fi); r.append(t, b, f); return { i, fi, b }; }
 function task() {
   const k = R.L[R.n], it = IT[k], again = R.n >= R.all, sh = shell(it.p, R.n / R.L.length), h = html(chip(it.p) + "<span>" + PARTS[it.p].n + "</span><small>" + (again ? "once more" : S.it[k] && S.it[k].m ? "from last time" : PARTS[it.p].r) + "</small>", "r-part"), c = make("div", "task part-" + it.p); sh.i.append(h, c);
-  const go = button("Check", "primary", () => step()); let done = false; const d = draw(it, c, { go: () => step() }); if (!d.auto) sh.fi.append(go);
+  const go = button("Check", "primary", () => step()); let done = false, when = 0; c.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches("input,textarea")) e.preventDefault(); }, true); const d = draw(it, c, { go: () => step() }); if (!d.auto) sh.fi.append(go);
   function step() {
-    if (done) { R.n++; if (R.n < R.L.length) task(); else finish(); return; }
-    const r = d.check(); if (r.blank) { toast("Write an answer first. A guess is fine, too."); return; } done = true;
+    if (done) { if (Date.now() - when < 250 && !NOWAIT) return; R.n++; if (R.n < R.L.length) task(); else finish(); return; }
+    const r = d.check(); if (r.blank) { toast("Write an answer first. A guess is fine, too."); return; } done = true; when = Date.now();
     if (!again) { record(k, r.ok); if (r.ok) R.ok++; else { R.miss.push(k); if (R.back < 3) { R.L.push(k); R.back++; } } }
     const s = html(r.html, "say " + (r.ok ? "ok" : "no")); s.setAttribute("role", "status"); c.append(s); if (!go.parentNode) sh.fi.append(go); go.textContent = R.n + 1 < R.L.length ? "Next" : "Finish"; go.focus({ preventScroll: true }); toView(s);
   }
@@ -547,7 +549,7 @@ function answerLine(it) { const K = it.kind; if (K === "word" || K === "verb") {
 
 /* today's eight: missed answers first, then new ones from the parts with the most to win */
 function pickToday(n) {
-  const L = due().slice(0, 4), want = ["W", "T", "S", "P", "V", "R", "S", "T", "W", "O", "S", "V", "P", "W", "T"], low = ORDER.filter((p) => p !== "L").sort((a, b) => level(a) - level(b))[0]; want.splice(1, 0, low);
+  const L = due().slice(0, 4), want = ["W", "T", "S", "P", "V", "R", "S", "T", "W", "O", "S", "V", "P", "W", "T"], low = ORDER.filter((p) => p !== "L").sort((a, b) => level(a) - level(b))[0]; if (low !== "W") want.splice(1, 0, low);
   for (const p of want.concat(want, want)) { if (L.length >= n) break; const k = MAIN[p].filter((x) => !S.it[x] && L.indexOf(x) < 0 && L.indexOf(x + ":a") < 0 && !(IT[x].kind === "fl" && IT[x].p === "V" && !S.it[x.replace(/:\w+$/, ":mc")] && IT[x.replace(/:\w+$/, ":mc")]))[0]; if (!k) continue; L.push(IT[k].kind === "report" && !S.it[k + ":a"] ? k + ":a" : k); }
   if (L.length < n) shuffle(Object.keys(IT).filter((k) => !IT[k].mock && IT[k].p !== "L" && IT[k].kind !== "parts" && L.indexOf(k) < 0)).slice(0, n - L.length).forEach((k) => L.push(k)); return L;
 }
@@ -582,7 +584,7 @@ function board() {
   const b = make("div", "board"); ORDER.forEach((p) => { const f = Math.round(level(p) * 100), k = button("", "key part-" + p, () => go("practice", { part: p })); k.innerHTML = '<span class="disc' + (f < 42 ? " low" : "") + '" style="--f:' + f + '%">' + p + "</span><b>" + PARTS[p].n + '</b><span class="n">' + lineOf(p) + "</span>"; k.setAttribute("aria-label", PARTS[p].n + ", " + lineOf(p)); b.append(k); }); return b;
 }
 function pageToday(m) {
-  const c = make("div", "col"), d = due().length, n = S.days[today()] || 0; c.append(make("h2", "", (S.name ? S.name + ", " : "") + (n ? "ready for eight more?" : "here are today's eight.").replace(/^./, (x) => S.name ? x : x.toUpperCase())));
+  const c = make("div", "col"), d = due().length, n = S.days[today()] || 0; c.append(make("h2", "", (S.name ? S.name + ", " : "") + (n >= 8 ? "ready for eight more?" : n ? "let's go on with today's questions." : "here are today's eight.").replace(/^./, (x) => S.name ? x : x.toUpperCase())));
   c.append(make("p", "", d ? (d > 4 ? "Four" : ["", "One", "Two", "Three", "Four"][d]) + " from last time first, then new ones." : "Eight short questions from different parts of the exam."));
   const b = button("Start", "primary", () => startRound(pickToday(8), "Today")); b.style.cssText = "min-height:56px;font:700 20px var(--disp)"; c.append(b, board(), make("p", "small muted", "A button fills with color when you answer its questions correctly. Dark space shows what you can still win. Tap a button to practice that part."));
   const L = []; if (!MAIN.L.some((k) => S.it[k])) L.push(["L", "Listen to one text", "About two minutes, with six questions", () => openSet("ls-1")]); if (S.exam) L.unshift(["P", "Finish your mock exam", "Your answers are saved", () => go("exam")]);
