@@ -8266,42 +8266,42 @@ const APP = {
    "a",
    "In the given extract, Shakespeare presents Macbeth as a loyal soldier who is suddenly tempted by the crown to suggest that he is divided between excitement and fear through the use of a metaphor and imagery.",
    "In the given extract, Shakespeare presents Macbeth as a character in the play to suggest that many things are happening to him through the use of literary devices and interesting words.",
-   "Both follow the structure. Only the first one says what kind of man Macbeth is, gives a real message and names the two devices."
+   "Both follow the structure. Only the strong sentence says what kind of man Macbeth is, gives a real message and names the two devices."
   ],
   [
    "topic",
    "c",
    "In the given extract, Shakespeare presents the theme of guilt and conscience to suggest that Macbeth knows his punishment before the crime through the use of personification and a simile.",
    "In the given extract, Shakespeare talks about guilt and conscience, and I will explain this theme with two devices in this paragraph so that the reader can understand it better.",
-   "The second one only announces a plan. The first one already gives a message about this extract."
+   "The weak sentence only announces a plan. The strong sentence already gives a message about this extract."
   ],
   [
    "q",
    "b",
    "First, Shakespeare’s use of a metaphor is especially significant when Lady Macbeth asks the spirits to “fill me from the crown to the toe top-full / Of direst cruelty.”",
    "First, Shakespeare’s use of a metaphor is especially significant in the line, “Come, you spirits / That tend on mortal thoughts, unsex me here, / And fill me from the crown to the toe top-full / Of direst cruelty!”",
-   "The second quotation is too long, and we don’t know who is speaking. Name the speaker and quote only the words that you will explain."
+   "The quotation in the weak sentence is too long, and we don’t know who is speaking. Name the speaker and quote only the words that you will explain."
   ],
   [
    "q",
    "i",
    "Shakespeare also uses imagery when Macbeth tells the ghost, “never shake / Thy gory locks at me.”",
    "Shakespeare also uses imagery when there is a ghost at the dinner and Macbeth is very afraid of it and shouts.",
-   "The second one tells the story, but it has no quotation. Without Shakespeare’s exact words, there is nothing to analyze."
+   "The weak sentence tells the story, but it has no quotation. Without Shakespeare’s exact words, there is nothing to analyze."
   ],
   [
    "dev",
    "h",
    "Shakespeare compares Macbeth’s fears to scorpions to suggest that his own thoughts are poisoning him.",
    "Shakespeare compares Macbeth’s mind to scorpions to suggest that this is a metaphor and not a simile.",
-   "The second one only proves the name of the device. The first one says what the two things share and what this tells us about Macbeth."
+   "The weak sentence only proves the name of the device. The strong sentence says what the two things share and what this tells us about Macbeth."
   ],
   [
    "dev",
    "c",
    "Shakespeare gives justice the human quality of holding out a poisoned cup to suggest that every murderer will be punished in the same way.",
    "Shakespeare gives justice a human quality to suggest that it is like a person who is doing something in this line.",
-   "Which human quality? The first one names the action and explains it. The second one could describe any personification."
+   "Which human quality? The strong sentence names the action and explains it. The weak sentence could describe any personification."
   ],
   [
    "dev",
@@ -8315,28 +8315,28 @@ const APP = {
    "g",
    "The adjective “barren” implies that nothing new can grow from his power, prompting the audience to see how empty his victory is.",
    "The adjective “barren” implies that the sceptre is a barren sceptre, prompting the audience to think about the meaning of this word.",
-   "The second one uses the same word again. The first one explains the word and tells us exactly what the audience sees."
+   "The weak sentence uses the same word again. The strong sentence explains the word and tells us exactly what the audience sees."
   ],
   [
    "word",
    "e",
    "The noun “knell” implies that the small sound of a bell announces a death, prompting the audience to realize that Duncan has only a few moments left.",
    "The word “knell” is a very good word, prompting the audience to feel sad and interested in what will happen next.",
-   "The second one has no word class and no meaning, and “sad and interested” fits every scene. The first one connects the word to Duncan’s death."
+   "The weak sentence has no word class and no meaning, and “sad and interested” fits every scene. The strong sentence connects the word to Duncan’s death."
   ],
   [
    "idea",
    "d",
    "The use of the metaphor reinforces this idea, showing how Lady Macbeth treats her husband’s courage like a tool that she can control.",
    "The use of the metaphor reinforces this idea, showing how Shakespeare uses metaphors in his plays to make them more interesting.",
-   "The second one leaves the extract and talks about all plays. Stay with these words and this character."
+   "The weak sentence leaves the extract and talks about all plays. Stay with these words and this character."
   ],
   [
    "idea",
    "f",
    "Here, Shakespeare highlights that a guilty mind can never find peace again.",
    "Here, Shakespeare highlights that Macbeth has killed the king and that he is now talking to his wife.",
-   "Step ⑤ goes back to the theme. The second one only tells us what has happened."
+   "Step ⑤ goes back to the theme. The weak sentence only tells us what has happened."
   ],
   [
    "play",
@@ -8350,7 +8350,7 @@ const APP = {
    "a",
    "This contrasts with Act 4, Scene 1, when Macbeth decides to kill Macduff’s family without thinking, showing how his conscience has disappeared.",
    "This contrasts with Act 4, Scene 1, when Macbeth goes to see the witches again, showing how there are witches in two different scenes.",
-   "The first one shows how Macbeth has changed. The second one finds a similar event but learns nothing from it."
+   "The strong sentence shows how Macbeth has changed. The weak sentence finds a similar event but learns nothing from it."
   ],
   [
    "close",
@@ -8989,7 +8989,7 @@ function note(id, k, ok, chosen) {
   const A = S.again[id] || {}; if (ok) delete A[k]; else A[k] = 1; if (Object.keys(A).length) S.again[id] = A; else delete S.again[id];
   if (!ok && k === "t" && chosen) { const x = BY[id].type + " / " + chosen; S.mix[x] = (S.mix[x] || 0) + 1; } save(); badge();
 }
-function badge() { const n = backIds().length, b = $("again-n"); b.hidden = !n; b.textContent = n; b.setAttribute("aria-label", n + " quotes come back today"); }
+function badge() { const n = backIds().length, b = $("again-n"); b.hidden = !n; b.textContent = n; b.setAttribute("aria-label", plural(n, "quote comes", "quotes come") + " back today"); }
 function mixLine() { const m = Object.keys(S.mix).map((k) => [k, S.mix[k]]).sort((a, b) => b[1] - a[1])[0]; return m && m[1] >= 2 ? m[0].split(" / ").map((x) => x.toLowerCase()) : null; }
 let openId = null;   /* the quote whose box is open in the text */
 

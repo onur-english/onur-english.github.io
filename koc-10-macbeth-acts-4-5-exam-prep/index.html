@@ -5721,35 +5721,35 @@ const APP = {
    "b",
    "In the given extract, Shakespeare presents Macbeth as a ruthless tyrant who no longer stops to think to suggest that his conscience has disappeared through the use of a metaphor and imagery.",
    "In the given extract, Shakespeare presents Macbeth as a bad person who does many bad things to suggest that he is not a good king through the use of two literary devices.",
-   "“Bad” fits every villain. The first one says exactly what has changed in Macbeth, and it names the devices."
+   "“Bad” fits every villain. The strong sentence says exactly what has changed in Macbeth, and it names the devices."
   ],
   [
    "topic",
    "e",
    "In the given extract, Shakespeare presents the theme of guilt and conscience to suggest that a hidden crime always comes to light through the use of repetition and hyperbole.",
    "In the given extract, Shakespeare writes about Lady Macbeth, who walks in her sleep while a doctor and a servant are watching her, through the use of repetition and hyperbole.",
-   "The second one tells the story. The topic sentence needs the theme and a message about it."
+   "The weak sentence tells the story. The topic sentence needs the theme and a message about it."
   ],
   [
    "q",
    "g",
    "First, Shakespeare’s use of a metaphor is especially significant when Macbeth says, “Life’s but a walking shadow.”",
    "First, Shakespeare’s use of a metaphor is especially significant when “Life’s but a walking shadow, a poor player / That struts and frets his hour upon the stage / And then is heard no more: it is a tale / Told by an idiot.”",
-   "The second quotation is too long, and the speaker is missing. Quote only the words that you will explain."
+   "The quotation in the weak sentence is too long, and the speaker is missing. Quote only the words that you will explain."
   ],
   [
    "q",
    "c",
    "Shakespeare also uses personification when Malcolm says that Scotland “weeps, it bleeds.”",
    "Shakespeare also uses personification when Malcolm says that his country is crying and is hurt.",
-   "The second one puts the play into your own words. You need Shakespeare’s exact words in quotation marks."
+   "The weak sentence puts the play into your own words. You need Shakespeare’s exact words in quotation marks."
   ],
   [
    "dev",
    "d",
    "Shakespeare compares Macbeth to a hunting bird from hell to suggest that he attacks people who cannot defend themselves.",
    "Shakespeare compares Macbeth to a hell-kite to suggest that he is being compared to a kind of bird.",
-   "The second one says the same thing twice. The first one explains what Macbeth and the bird share."
+   "The weak sentence says the same thing twice. The strong sentence explains what Macbeth and the bird share."
   ],
   [
    "dev",
@@ -5763,14 +5763,14 @@ const APP = {
    "a",
    "Shakespeare repeats “Macbeth” to emphasize that the warning is urgent and that only he can hear it.",
    "Shakespeare repeats “Macbeth” to emphasize Macbeth’s name so that the audience remembers it better.",
-   "Ask what the repeated word does in this moment. The second one could be about any name in any play."
+   "Ask what the repeated word does in this moment. The weak sentence could be about any name in any play."
   ],
   [
    "word",
    "c",
    "The noun “yoke” implies that Macbeth’s rule is a heavy weight on every neck, prompting the audience to see Scotland as a suffering animal.",
    "The noun “yoke” implies that there is a yoke on the country, prompting the audience to understand the country.",
-   "The second one only repeats the word. What is a yoke, who carries it, and what does the audience see?"
+   "The weak sentence only repeats the word. What is a yoke, who carries it, and what does the audience see?"
   ],
   [
    "word",
@@ -5791,7 +5791,7 @@ const APP = {
    "h",
    "In this way, Shakespeare reveals that a tyrant destroys himself when he believes that nobody can touch him.",
    "In this way, Shakespeare reveals that Macbeth and Macduff are fighting at the end of the play.",
-   "Step ⑤ goes back to the theme. The second one only tells us what happens."
+   "Step ⑤ goes back to the theme. The weak sentence only tells us what happens."
   ],
   [
    "play",
@@ -5805,7 +5805,7 @@ const APP = {
    "g",
    "This contrasts with Act 1, Scene 3, when Macbeth dreams of “the imperial theme,” showing how his great hope has ended in nothing.",
    "This contrasts with Act 1, Scene 3, when Macbeth meets the witches, showing how he is not with the witches in this scene.",
-   "The first one compares two feelings. The second one compares two places and learns nothing about Macbeth."
+   "The strong sentence compares two feelings. The weak sentence compares two places and learns nothing about Macbeth."
   ],
   [
    "close",
@@ -6444,7 +6444,7 @@ function note(id, k, ok, chosen) {
   const A = S.again[id] || {}; if (ok) delete A[k]; else A[k] = 1; if (Object.keys(A).length) S.again[id] = A; else delete S.again[id];
   if (!ok && k === "t" && chosen) { const x = BY[id].type + " / " + chosen; S.mix[x] = (S.mix[x] || 0) + 1; } save(); badge();
 }
-function badge() { const n = backIds().length, b = $("again-n"); b.hidden = !n; b.textContent = n; b.setAttribute("aria-label", n + " quotes come back today"); }
+function badge() { const n = backIds().length, b = $("again-n"); b.hidden = !n; b.textContent = n; b.setAttribute("aria-label", plural(n, "quote comes", "quotes come") + " back today"); }
 function mixLine() { const m = Object.keys(S.mix).map((k) => [k, S.mix[k]]).sort((a, b) => b[1] - a[1])[0]; return m && m[1] >= 2 ? m[0].split(" / ").map((x) => x.toLowerCase()) : null; }
 let openId = null;   /* the quote whose box is open in the text */
 
